@@ -213,6 +213,7 @@ const sidebars: SidebarsConfig = {
                         'adr/ADR-DS-010-komponentutvikling-og-testing',
                         'adr/ADR-DS-011-dokumentasjon',
                         'adr/ADR-DS-012-tilgjengelighetskrav',
+                        'adr/ADR-DS-012-breakpoints',
                         'adr/ADR-DS-014-sprak-i-komponentene',
                     ],
                 },
