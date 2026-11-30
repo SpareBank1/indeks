@@ -1,0 +1,102 @@
+---
+title: ADR-DS-012 Mobil først og breakpoints
+description: Indeks bygges for 320 px først og legger til for større skjermer med min-width. Breakpointene følger Tailwind-skalaen (sm 640, md 768, lg 1024, xl 1280, 2xl 1536).
+---
+
+import AdrStatusLogg from '@site/src/components/adr/AdrStatusLogg';
+import AdrDeltakere from '@site/src/components/adr/AdrDeltakere';
+
+# ADR-DS-012: Mobil først og breakpoints
+
+<AdrStatusLogg historikk={[{ status: 'Forslag', dato: '2026-11-30' }]} />
+
+## Bakgrunn
+
+Indeks har vært bygget mobil først i praksis. Spacing har mobilverdiene som utgangspunkt ([ADR-DS-008](./ADR-DS-008-spacing-system)), og de responsive utility-klassene bruker bare `min-width`. Prinsippet er likevel aldri besluttet i en egen ADR. Det står bare indirekte i spacing-beslutningen.
+
+Breakpointene hadde et annet problem. Indeks hadde `sm` 768, `md` 1024, `lg` 1280 og `xl` 1600, mens FFE og Tailwind har `md` 768, `lg` 1024 og `xl` 1280. Navnene var forskjøvet ett trinn.
+
+En kartlegging av 137 apper viste dette:
+
+- 768 er den klart vanligste bredden (79 apper), og de fleste skriver den som FFE-variabelen `@breakpoint-md`.
+- Med Tailwind-temaet til Indeks betydde `md:` 1024, mens det betyr 768 i Tailwind og FFE.
+- Responsive Indeks-klasser var i bruk i bare én app.
+
+## Problemstilling
+
+Hvordan skal Indeks og løsningene som bygges med Indeks, tilpasse seg skjermstørrelsen, og hvilke breakpoints skal vi ha?
+
+## Beslutning
+
+### Mobil først
+
+- Grunnstilen er for en skjerm som er 320 px bred. Det er også bredden WCAG 1.4.10 krever at innholdet virker på uten sidelengs scrolling.
+- Større skjermer får mer med `@media (min-width: …)`. Vi bruker ikke `max-width`-spørringer.
+- Layout som tilpasser seg plassen, går foran breakpoints: Grid med `auto-fit` og `min()`, og Stack som bryter til ny linje. Den virker også når en komponent står i en smal kolonne på en stor skjerm.
+- Alt innholdet finnes på alle skjermstørrelser. Det kan vises på en annen måte, men ikke tas bort.
+
+### Breakpointene følger Tailwind-skalaen
+
+| Navn | Fra |
+|---|---|
+| `sm` | 640 px |
+| `md` | 768 px |
+| `lg` | 1024 px |
+| `xl` | 1280 px |
+| `2xl` | 1536 px |
+
+- Klassene beholder bredden og får nytt navn: `ix-sm-*` (768) blir `ix-md-*`, og så videre. `ix-sm-*` på 640 er nytt.
+- `ix-max-w-*` følger de samme navnene.
+- Spacing-tokenene endrer seg fortsatt på 768 og 1024 ([ADR-DS-008](./ADR-DS-008-spacing-system)). Nå heter de trinnene `md` og `lg`.
+
+### Drivere for beslutningen
+
+- Den minste skjermen har minst plass. Det som virker der, er lettere å utvide enn det motsatte.
+- WCAG 2.1 AA krever reflow ved 320 px, og det er husets krav.
+- Samme navn betyr samme bredde i Indeks, FFE og Tailwind, så migrering fra FFE ikke krever omregning.
+- Billig nå, fordi nesten ingen bruker de responsive klassene ennå.
+
+## Konsekvenser
+
+### Hvem påvirkes?
+
+- Alle som lager komponenter i Indeks: grunnstilen skal virke ved 320 px, og komponent-CSS bruker bare `min-width`.
+- Alle som bruker `ix-{breakpoint}-*`, `ix-max-w-*` eller Tailwind-temaet til Indeks. Navnebyttet er et brudd, og changesetet har en tabell over gamle og nye navn.
+
+### Ulemper
+
+- `var(--ix-breakpoint-*)` virker ikke i `@media`, så breakpointet må skrives som tall i egen CSS.
+- FFE `sm` (480) har ingen tilsvarende i Indeks.
+- Den gamle `xl` (1600) blir `2xl` på 1536.
+
+### Tiltak mot ulemper
+
+- Retningslinjen [Mobil først](../retningslinjer/mobil-forst) viser hvordan du skriver breakpointet som tall, og hvordan 480-tilpasninger løses med layout som tilpasser seg plassen eller med `sm`.
+
+## Forkastede alternativer
+
+### Desktop først
+
+Grunnstilen er for store skjermer, og `max-width`-spørringer tar bort for mindre.
+
+**Forkastet fordi:** Mobil blir det som er igjen etter at noe er tatt bort, og innhold forsvinner lettere der det er minst plass.
+
+### Container queries i stedet for breakpoints
+
+Komponentene tilpasser seg containeren, ikke vinduet.
+
+**Forkastet fordi:** Container queries krever Safari 16, og nettlesergulvet er Safari 15.4. Vurderes på nytt når gulvet heves.
+
+### Beholde dagens breakpoint-skala
+
+Ingen brudd, men navnene ville fortsatt bety noe annet enn i FFE og Tailwind.
+
+**Forkastet fordi:** Forskjellen blir dyrere å rette jo flere team som tar Indeks i bruk.
+
+### Følge FFE (sm 480)
+
+Gir 480 et navn, men `sm` ville betydd noe annet enn i Tailwind.
+
+**Forkastet fordi:** Tailwind er det felles språket for nye apper, og 480-behovet løses best uten breakpoint.
+
+<AdrDeltakere utarbeidetAv="Team Designsystem" />
