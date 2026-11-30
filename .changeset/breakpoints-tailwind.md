@@ -15,4 +15,17 @@
 
 Bytt navn ovenfra: `xl` → `2xl` først, så `lg` → `xl`, `md` → `lg` og `sm` → `md`. `--ix-breakpoint-*` er flyttet på samme måte. I Tailwind-temaet betyr `sm:` til `2xl:` nå det samme som i Tailwind uten temaet, så `md:` er 768 og ikke 1024.
 
-Nye responsive klasser: `ix-{bp}-block`, `-inline`, `-inline-block`, `-hidden`, `ix-{bp}-text-left/-center/-right` og `ix-{bp}-max-w-*`.
+**Brudd:** bare display, flex-retning og grid-kolonner har responsive klasser:
+
+- `ix-{bp}-block`, `-flex`, `-grid` og `-hidden`. `-block` og `-hidden` er nye, og alle fire ligger etter `ix-flex` og `ix-grid` i CSS-en, så de vinner på samme element.
+- `ix-{bp}-flex-row` og `-flex-col`.
+- `ix-{bp}-grid-cols-*` og `-col-span-*`.
+
+De andre responsive klassene er fjernet. Slik løser du det uten dem:
+
+| Fjernet | Bruk i stedet |
+|---|---|
+| `ix-{bp}-p-*`, `-m-*`, `-gap-*` | Spacing fra `xl` og oppover, som vokser selv fra `md` og `lg` |
+| `ix-{bp}-w-*`, `-h-*`, `-size-*` | `ix-w-full` med `ix-max-w-*` |
+| `ix-{bp}-inline-flex`, `-flex-wrap`, `-flex-grow*`, `-flex-shrink*`, `-justify-*`, `-items-*`, `-self-*` | `ix-flex-wrap` og gap, eller egen CSS |
+| `ix-{bp}-grid-auto-fit-*`, `-grid-auto-fill-*`, `-grid-rows-*`, `-row-span-*`, `-col-start-*`, `-col-end-*`, `-grid-stretch-middle`, `-inline-grid` | `ix-grid-auto-fit-*` uten prefiks, eller egen CSS |
