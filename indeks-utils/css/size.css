@@ -94,6 +94,26 @@
     .ix-sm-h-fit {
         height: fit-content;
     }
+
+    .ix-sm-max-w-sm {
+        max-width: var(--ix-breakpoint-sm);
+    }
+
+    .ix-sm-max-w-md {
+        max-width: var(--ix-breakpoint-md);
+    }
+
+    .ix-sm-max-w-lg {
+        max-width: var(--ix-breakpoint-lg);
+    }
+
+    .ix-sm-max-w-xl {
+        max-width: var(--ix-breakpoint-xl);
+    }
+
+    .ix-sm-max-w-2xl {
+        max-width: var(--ix-breakpoint-2xl);
+    }
 }
 
 @media (min-width: 768px) {
@@ -132,6 +152,26 @@
 
     .ix-md-h-fit {
         height: fit-content;
+    }
+
+    .ix-md-max-w-sm {
+        max-width: var(--ix-breakpoint-sm);
+    }
+
+    .ix-md-max-w-md {
+        max-width: var(--ix-breakpoint-md);
+    }
+
+    .ix-md-max-w-lg {
+        max-width: var(--ix-breakpoint-lg);
+    }
+
+    .ix-md-max-w-xl {
+        max-width: var(--ix-breakpoint-xl);
+    }
+
+    .ix-md-max-w-2xl {
+        max-width: var(--ix-breakpoint-2xl);
     }
 }
 
@@ -172,6 +212,26 @@
     .ix-lg-h-fit {
         height: fit-content;
     }
+
+    .ix-lg-max-w-sm {
+        max-width: var(--ix-breakpoint-sm);
+    }
+
+    .ix-lg-max-w-md {
+        max-width: var(--ix-breakpoint-md);
+    }
+
+    .ix-lg-max-w-lg {
+        max-width: var(--ix-breakpoint-lg);
+    }
+
+    .ix-lg-max-w-xl {
+        max-width: var(--ix-breakpoint-xl);
+    }
+
+    .ix-lg-max-w-2xl {
+        max-width: var(--ix-breakpoint-2xl);
+    }
 }
 
 @media (min-width: 1280px) {
@@ -211,6 +271,26 @@
     .ix-xl-h-fit {
         height: fit-content;
     }
+
+    .ix-xl-max-w-sm {
+        max-width: var(--ix-breakpoint-sm);
+    }
+
+    .ix-xl-max-w-md {
+        max-width: var(--ix-breakpoint-md);
+    }
+
+    .ix-xl-max-w-lg {
+        max-width: var(--ix-breakpoint-lg);
+    }
+
+    .ix-xl-max-w-xl {
+        max-width: var(--ix-breakpoint-xl);
+    }
+
+    .ix-xl-max-w-2xl {
+        max-width: var(--ix-breakpoint-2xl);
+    }
 }
 
 @media (min-width: 1536px) {
@@ -249,5 +329,25 @@
 
     .ix-2xl-h-fit {
         height: fit-content;
+    }
+
+    .ix-2xl-max-w-sm {
+        max-width: var(--ix-breakpoint-sm);
+    }
+
+    .ix-2xl-max-w-md {
+        max-width: var(--ix-breakpoint-md);
+    }
+
+    .ix-2xl-max-w-lg {
+        max-width: var(--ix-breakpoint-lg);
+    }
+
+    .ix-2xl-max-w-xl {
+        max-width: var(--ix-breakpoint-xl);
+    }
+
+    .ix-2xl-max-w-2xl {
+        max-width: var(--ix-breakpoint-2xl);
     }
 }

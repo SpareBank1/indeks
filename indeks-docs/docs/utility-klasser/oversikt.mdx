@@ -235,7 +235,7 @@ når du trenger ulike verdier i de to retningene.
 
 ### Responsiv spacing
 
-Alle spacing-utilities har også responsive varianter for `sm`, `md`, `lg` og `xl` skjermstørrelser. Disse klassene fungerer på samme måte som standard-variantene, men aktiveres kun ved angitt skjermstørrelse og oppover.
+Alle spacing-utilities har også responsive varianter for `sm`, `md`, `lg`, `xl` og `2xl` skjermstørrelser. Disse klassene fungerer på samme måte som standard-variantene, men aktiveres kun ved angitt skjermstørrelse og oppover.
 
 Skjermstørrelse legges til i klassenavnet som prefix, rett etter det globale `ix`-prefixet. Klassenavn for responsiv spacing bygges opp på denne måten:
 
@@ -457,7 +457,7 @@ Responsiv padding og gap følger samme mønster som responsiv margin.
 
 ### Responsiv flex
 
-Flex-klassene har også responsive varianter for `sm`, `md`, `lg` og `xl` skjermstørrelser. Disse fungerer på samme måte som standard-variantene, men aktiveres kun ved angitt skjermstørrelse og oppover.
+Flex-klassene har også responsive varianter for `sm`, `md`, `lg`, `xl` og `2xl` skjermstørrelser. Disse fungerer på samme måte som standard-variantene, men aktiveres kun ved angitt skjermstørrelse og oppover.
 
 Skjermstørrelse legges til i klassenavnet som prefix, rett etter det globale `ix`-prefixet. Klassenavn for responsiv flex bygges opp på denne måten:
 
@@ -514,7 +514,7 @@ For eksempel kan klassen `.ix-md-flex` brukes for å sette `display: flex` fra `
 
 ### Responsiv grid
 
-Grid-klassene har også responsive varianter for `sm`, `md`, `lg` og `xl` skjermstørrelser. Disse fungerer på samme måte som standard-variantene, men aktiveres kun ved angitt skjermstørrelse og oppover.
+Grid-klassene har også responsive varianter for `sm`, `md`, `lg`, `xl` og `2xl` skjermstørrelser. Disse fungerer på samme måte som standard-variantene, men aktiveres kun ved angitt skjermstørrelse og oppover.
 
 Skjermstørrelse legges til i klassenavnet som prefix, rett etter det globale `ix`-prefixet. Klassenavn for responsiv grid bygges opp på denne måten:
 
@@ -539,7 +539,7 @@ For eksempel kan klassen `.ix-md-grid` brukes for å sette `display: grid` fra `
 
 ### Responsive størrelser
 
-Utility-klassene for størrelser har også responsive varianter for `sm`, `md`, `lg` og `xl` skjermstørrelser. Disse klassene fungerer på samme måte som standard-variantene, men aktiveres kun ved angitt skjermstørrelse og oppover.
+Utility-klassene for størrelser har også responsive varianter for `sm`, `md`, `lg`, `xl` og `2xl` skjermstørrelser. Disse klassene fungerer på samme måte som standard-variantene, men aktiveres kun ved angitt skjermstørrelse og oppover.
 
 | CSS-klasse                        | Verdi                        |
 | --------------------------------- | ---------------------------- |
@@ -548,6 +548,7 @@ Utility-klassene for størrelser har også responsive varianter for `sm`, `md`, 
 | `.ix-<skjermstørrelse>-h-full`    | `height: 100%;`              |
 | `.ix-<skjermstørrelse>-h-fit`     | `height: fit-content;`       |
 | `.ix-<skjermstørrelse>-size-full` | `width: 100%; height: 100%;` |
+| `.ix-<skjermstørrelse>-max-w-sm` til `-max-w-2xl` | `max-width: var(--ix-breakpoint-*);` |
 
 ## Display
 
@@ -557,6 +558,20 @@ Utility-klassene for størrelser har også responsive varianter for `sm`, `md`, 
 | `.ix-inline`       | `display: inline;`       |
 | `.ix-inline-block` | `display: inline-block;` |
 | `.ix-hidden`       | `display: none;`         |
+
+### Responsiv display
+
+Display-klassene har responsive varianter for `sm`, `md`, `lg`, `xl` og `2xl`: `.ix-<skjermstørrelse>-block`, `-inline`, `-inline-block` og `-hidden`. De vinner over `ix-flex` og `ix-grid` på samme element.
+
+```html
+<!-- Bare på mobil -->
+<nav class="ix-flex ix-md-hidden">…</nav>
+
+<!-- Fra md og oppover -->
+<aside class="ix-hidden ix-md-block">…</aside>
+```
+
+Skjul ikke innhold brukeren trenger. Vis det samme innholdet på en annen måte på mobil.
 
 ## Position
 
@@ -589,6 +604,10 @@ Utility-klassene for størrelser har også responsive varianter for `sm`, `md`, 
 | `.ix-underline`         | `text-decoration: underline;`                                     |
 | `.ix-no-underline`      | `text-decoration: none;`                                          |
 | `.ix-line-through`      | `text-decoration: line-through;`                                  |
+
+### Responsiv tekstjustering
+
+`.ix-<skjermstørrelse>-text-left`, `-text-center` og `-text-right` finnes for `sm`, `md`, `lg`, `xl` og `2xl`. For eksempel er `ix-text-center ix-md-text-left` sentrert på mobil og venstrejustert fra `md`.
 
 ## Overflow
 
