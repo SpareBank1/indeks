@@ -132,7 +132,7 @@
     row-gap: var(--ix-spacing-5xl);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
     .ix-sm-gap-0 {
         gap: 0;
     }
@@ -266,7 +266,7 @@
     }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
     .ix-md-gap-0 {
         gap: 0;
     }
@@ -400,7 +400,7 @@
     }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
     .ix-lg-gap-0 {
         gap: 0;
     }
@@ -534,7 +534,7 @@
     }
 }
 
-@media (min-width: 1600px) {
+@media (min-width: 1280px) {
     .ix-xl-gap-0 {
         gap: 0;
     }
@@ -664,6 +664,140 @@
     }
 
     .ix-xl-row-gap-5xl {
+        row-gap: var(--ix-spacing-5xl);
+    }
+}
+
+@media (min-width: 1536px) {
+    .ix-2xl-gap-0 {
+        gap: 0;
+    }
+
+    .ix-2xl-gap-2xs {
+        gap: var(--ix-spacing-2xs);
+    }
+
+    .ix-2xl-gap-xs {
+        gap: var(--ix-spacing-xs);
+    }
+
+    .ix-2xl-gap-sm {
+        gap: var(--ix-spacing-sm);
+    }
+
+    .ix-2xl-gap-md {
+        gap: var(--ix-spacing-md);
+    }
+
+    .ix-2xl-gap-lg {
+        gap: var(--ix-spacing-lg);
+    }
+
+    .ix-2xl-gap-xl {
+        gap: var(--ix-spacing-xl);
+    }
+
+    .ix-2xl-gap-2xl {
+        gap: var(--ix-spacing-2xl);
+    }
+
+    .ix-2xl-gap-3xl {
+        gap: var(--ix-spacing-3xl);
+    }
+
+    .ix-2xl-gap-4xl {
+        gap: var(--ix-spacing-4xl);
+    }
+
+    .ix-2xl-gap-5xl {
+        gap: var(--ix-spacing-5xl);
+    }
+
+    .ix-2xl-col-gap-0 {
+        column-gap: 0;
+    }
+
+    .ix-2xl-col-gap-2xs {
+        column-gap: var(--ix-spacing-2xs);
+    }
+
+    .ix-2xl-col-gap-xs {
+        column-gap: var(--ix-spacing-xs);
+    }
+
+    .ix-2xl-col-gap-sm {
+        column-gap: var(--ix-spacing-sm);
+    }
+
+    .ix-2xl-col-gap-md {
+        column-gap: var(--ix-spacing-md);
+    }
+
+    .ix-2xl-col-gap-lg {
+        column-gap: var(--ix-spacing-lg);
+    }
+
+    .ix-2xl-col-gap-xl {
+        column-gap: var(--ix-spacing-xl);
+    }
+
+    .ix-2xl-col-gap-2xl {
+        column-gap: var(--ix-spacing-2xl);
+    }
+
+    .ix-2xl-col-gap-3xl {
+        column-gap: var(--ix-spacing-3xl);
+    }
+
+    .ix-2xl-col-gap-4xl {
+        column-gap: var(--ix-spacing-4xl);
+    }
+
+    .ix-2xl-col-gap-5xl {
+        column-gap: var(--ix-spacing-5xl);
+    }
+
+    .ix-2xl-row-gap-0 {
+        row-gap: 0;
+    }
+
+    .ix-2xl-row-gap-2xs {
+        row-gap: var(--ix-spacing-2xs);
+    }
+
+    .ix-2xl-row-gap-xs {
+        row-gap: var(--ix-spacing-xs);
+    }
+
+    .ix-2xl-row-gap-sm {
+        row-gap: var(--ix-spacing-sm);
+    }
+
+    .ix-2xl-row-gap-md {
+        row-gap: var(--ix-spacing-md);
+    }
+
+    .ix-2xl-row-gap-lg {
+        row-gap: var(--ix-spacing-lg);
+    }
+
+    .ix-2xl-row-gap-xl {
+        row-gap: var(--ix-spacing-xl);
+    }
+
+    .ix-2xl-row-gap-2xl {
+        row-gap: var(--ix-spacing-2xl);
+    }
+
+    .ix-2xl-row-gap-3xl {
+        row-gap: var(--ix-spacing-3xl);
+    }
+
+    .ix-2xl-row-gap-4xl {
+        row-gap: var(--ix-spacing-4xl);
+    }
+
+    .ix-2xl-row-gap-5xl {
         row-gap: var(--ix-spacing-5xl);
     }
 }

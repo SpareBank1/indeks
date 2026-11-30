@@ -2,20 +2,24 @@
     "breakpoint": {
         "_property": "width",
         "sm": {
-            "value": "768px",
-            "description": "Breakpoint for små skjermer (mobil)."
+            "value": "640px",
+            "description": "Stor mobil og liggende mobil."
         },
         "md": {
-            "value": "1024px",
-            "description": "Breakpoint for mellomstore skjermer (nettbrett)."
+            "value": "768px",
+            "description": "Nettbrett."
         },
         "lg": {
-            "value": "1280px",
-            "description": "Breakpoint for store skjermer (desktop)."
+            "value": "1024px",
+            "description": "Liggende nettbrett og liten laptop."
         },
         "xl": {
-            "value": "1600px",
-            "description": "Breakpoint for ekstra store skjermer (stor desktop)."
+            "value": "1280px",
+            "description": "Desktop."
+        },
+        "2xl": {
+            "value": "1536px",
+            "description": "Stor desktop."
         }
     }
 }
