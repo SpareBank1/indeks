@@ -88,24 +88,11 @@ const ResponsivLayout: React.FC = () => {
                 </div>
             </div>
 
-            <Heading as={'h2'} className="ix-mb-md">
+            <Heading as="h2" addRecommendedSpacing>
                 Responsiv flex
             </Heading>
 
-            <div
-                className="
-                ix-flex
-                ix-gap-md
-                ix-md-justify-center
-                ix-lg-justify-end
-                ix-xl-justify-between
-                ix-2xl-justify-evenly
-                ix-max-w-2xl
-                ix-mx-auto
-                ix-mb-3xl
-                ix-p-sm
-                ix-color-fill-danger-default"
-            >
+            <div className="ix-flex ix-flex-col ix-md-flex-row ix-gap-md ix-max-w-2xl ix-mx-auto ix-mb-3xl ix-p-sm ix-color-fill-danger-default">
                 <div className="ix-p-sm ix-text-center ix-color-fill-main-subtle ix-color-foreground-main-default">
                     Element 1
                 </div>
@@ -117,51 +104,16 @@ const ResponsivLayout: React.FC = () => {
                 </div>
             </div>
 
-            <div
-                className="
-                ix-flex
-                ix-gap-md
-                ix-justify-stretch
-                ix-max-w-2xl
-                ix-mx-auto
-                ix-mb-3xl
-                ix-p-sm
-                ix-color-fill-danger-default"
-            >
-                <div className="ix-p-sm ix-text-center ix-color-fill-main-subtle ix-color-foreground-main-default ix-flex-grow ix-lg-flex-grow-0">
-                    Element 1
-                </div>
-                <div className="ix-p-sm ix-text-center ix-color-fill-main-default ix-color-foreground-main-default-main-subtle ix-flex-grow ix-md-flex-grow-0     ix-lg-flex-grow-0 ix-xl-flex-grow">
-                    Element 2
-                </div>
-                <div className="ix-p-sm ix-text-center ix-color-fill-main-subtle ix-color-foreground-main-default ix-lg-flex-grow ix-xl-flex-grow-0">
-                    Element 3
-                </div>
-            </div>
+            <Heading as="h2" addRecommendedSpacing>
+                Responsiv display
+            </Heading>
 
-            <div
-                className="
-                ix-flex
-                ix-gap-md
-                ix-justify-around
-                ix-items-center
-                ix-md-flex-col
-                ix-lg-flex-row
-                ix-xl-flex-col                
-                ix-max-w-2xl
-                ix-mx-auto
-                ix-mb-3xl
-                ix-p-sm
-                ix-color-fill-danger-default"
-            >
-                <div className="ix-p-sm ix-text-center ix-color-fill-main-subtle ix-color-foreground-main-default">
-                    Element 1
+            <div className="ix-max-w-2xl ix-mx-auto ix-mb-3xl ix-p-sm ix-color-fill-danger-default">
+                <div className="ix-block ix-md-hidden ix-p-sm ix-color-fill-main-subtle ix-color-foreground-main-default">
+                    Vises under md
                 </div>
-                <div className="ix-p-sm ix-text-center ix-color-fill-main-default ix-color-foreground-main-default-main-subtle ix-xl-self-stretch">
-                    Element 2
-                </div>
-                <div className="ix-p-sm ix-text-center ix-color-fill-main-subtle ix-color-foreground-main-default ix-md-self-start ix-xl-self-end">
-                    Element 3
+                <div className="ix-hidden ix-md-flex ix-p-sm ix-color-fill-main-default ix-color-foreground-main-default-main-subtle">
+                    Vises fra md
                 </div>
             </div>
         </div>
