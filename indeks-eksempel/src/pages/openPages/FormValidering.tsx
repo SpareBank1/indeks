@@ -145,7 +145,7 @@ export default function FormValidering() {
     }
 
     return (
-        <div className="ix-max-w-sm ix-m-auto ix-py-xl">
+        <div className="ix-max-w-md ix-m-auto ix-py-xl">
             <Surface border="default" radius="md" className="ix-m-auto ix-mb-5xl ix-p-lg ix-color-surface-main-default">
                 <Heading as="h1" addRecommendedSpacing>
                     Form-validering

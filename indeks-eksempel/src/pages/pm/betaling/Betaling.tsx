@@ -4,7 +4,7 @@ import BetalingListelement from './BetalingListelement.tsx';
 export default function PMBetaling() {
     return (
         <div className="ix-color-background-neutral ix-pt-md">
-            <div className="ix-max-w-sm ix-m-auto">
+            <div className="ix-max-w-md ix-m-auto">
                 <Heading as="h1" addRecommendedSpacing>
                     Betaling
                 </Heading>
@@ -29,7 +29,7 @@ export default function PMBetaling() {
                 </Surface>
             </div>
             <VStack align="center" className="ix-items-center ix-p-sm">
-                <Surface border="default" radius="md" className="ix-m-sm ix-mb-xl ix-w-full ix-max-w-sm ">
+                <Surface border="default" radius="md" className="ix-m-sm ix-mb-xl ix-w-full ix-max-w-md ">
                     <BetalingListelement
                         iconName="account_balance_wallet"
                         cardName="Betal"
@@ -60,7 +60,7 @@ export default function PMBetaling() {
                         description="Betal til utenlandske mottakere"
                     />
                 </Surface>
-                <Surface border="default" radius="md" className="ix-m-sm ix-mb-xl ix-w-full ix-max-w-sm ">
+                <Surface border="default" radius="md" className="ix-m-sm ix-mb-xl ix-w-full ix-max-w-md ">
                     <BetalingListelement
                         iconName="compare_arrows"
                         cardName="Overfør"
@@ -79,7 +79,7 @@ export default function PMBetaling() {
                         description="Oversikt over dine mottakere"
                     />
                 </Surface>
-                <Surface border="default" radius="md" className="ix-m-sm ix-mb-xl ix-w-full ix-max-w-sm ">
+                <Surface border="default" radius="md" className="ix-m-sm ix-mb-xl ix-w-full ix-max-w-md ">
                     <BetalingListelement
                         iconName="event_upcoming"
                         cardName="Forfallsoversikt"
@@ -92,7 +92,7 @@ export default function PMBetaling() {
                         description="Oversikt over tidligere betalinger og overføringer"
                     />
                 </Surface>
-                <Surface border="default" radius="md" className="ix-mt-xl ix-w-full ix-items-center ix-p-xl ix-gap-lg ix-max-w-sm ">
+                <Surface border="default" radius="md" className="ix-mt-xl ix-w-full ix-items-center ix-p-xl ix-gap-lg ix-max-w-md ">
                     Hva synes du om denne siden?
                     <HStack gap="xs">
                         <Button variant="secondary">
