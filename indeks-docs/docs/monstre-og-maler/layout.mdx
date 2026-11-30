@@ -77,10 +77,10 @@ Alle spacing-verdier skalerer med `data-density` på et container-element. Stand
 
 ## Mobile first
 
-De responsive klassene er mobile first: en klasse uten prefiks gjelder alle skjermstørrelser, og en med prefiks gjelder fra det breakpointet og oppover. `ix-lg-flex` gjør elementet til flex-container fra `md` og opp, og lar mindre skjermer stå som de er.
+De responsive klassene er mobile first: en klasse uten prefiks gjelder alle skjermstørrelser, og en med prefiks gjelder fra det breakpointet og oppover. `ix-md-flex` gjør elementet til flex-container fra `md` og opp, og lar mindre skjermer stå som de er.
 
 ```html
-<div class="ix-lg-flex ix-xl-grid">
+<div class="ix-md-flex ix-lg-grid">
     Denne containeren er en flex-container på medium skjermer og oppover,
     og en grid-container på store skjermer og oppover.
 </div>
@@ -90,7 +90,8 @@ De responsive klassene er mobile first: en klasse uten prefiks gjelder alle skje
 
 Indeks bruker følgende breakpoints for å håndtere responsiv design:
 
-- `sm`: 768px og oppover
-- `md`: 1024px og oppover
-- `lg`: 1280px og oppover
-- `xl`: 1600px og oppover
+- `sm`: 640px og oppover
+- `md`: 768px og oppover
+- `lg`: 1024px og oppover
+- `xl`: 1280px og oppover
+- `2xl`: 1536px og oppover

@@ -192,6 +192,7 @@ const sidebars: SidebarsConfig = {
                         'adr/ADR-DS-009-css-only-styling',
                         'adr/ADR-DS-010-komponentutvikling-og-testing',
                         'adr/ADR-DS-011-dokumentasjon',
+                        'adr/ADR-DS-012-breakpoints',
                     ],
                 },
             ],
