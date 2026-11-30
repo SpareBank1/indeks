@@ -47,6 +47,7 @@ Hvordan skal Indeks og løsningene som bygges med Indeks, tilpasse seg skjermst�
 
 - Klassene beholder bredden og får nytt navn: `ix-sm-*` (768) blir `ix-md-*`, og så videre. `ix-sm-*` på 640 er nytt.
 - `ix-max-w-*` følger de samme navnene.
+- Bare display, flex-retning og grid-kolonner har responsive utility-klasser. Spacing, størrelser og tekstjustering har det ikke. Luft som vokser, dekker spacing-tokenene, og bredder dekkes av maksbredde.
 - Spacing-tokenene endrer seg fortsatt på 768 og 1024 ([ADR-DS-008](./ADR-DS-008-spacing-system)). Nå heter de trinnene `md` og `lg`.
 
 ### Drivere for beslutningen
@@ -55,13 +56,14 @@ Hvordan skal Indeks og løsningene som bygges med Indeks, tilpasse seg skjermst�
 - WCAG 2.1 AA krever reflow ved 320 px, og det er husets krav.
 - Samme navn betyr samme bredde i Indeks, FFE og Tailwind, så migrering fra FFE ikke krever omregning.
 - Billig nå, fordi nesten ingen bruker de responsive klassene ennå.
+- I appene våre trengs bare et fåtall av breakpointene til å endre layouten. Resten justerer luft, bredde eller justering, og det kan løses uten breakpoint.
 
 ## Konsekvenser
 
 ### Hvem påvirkes?
 
 - Alle som lager komponenter i Indeks: grunnstilen skal virke ved 320 px, og komponent-CSS bruker bare `min-width`.
-- Alle som bruker `ix-{breakpoint}-*`, `ix-max-w-*` eller Tailwind-temaet til Indeks. Navnebyttet er et brudd, og changesetet har en tabell over gamle og nye navn.
+- Alle som bruker `ix-{breakpoint}-*`, `ix-max-w-*` eller Tailwind-temaet til Indeks. Navnebyttet og de fjernede responsive klassene er brudd, og changesetet viser gamle og nye navn og hva du bruker i stedet.
 
 ### Ulemper
 
