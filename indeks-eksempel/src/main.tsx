@@ -16,7 +16,6 @@ import FormValidering from './pages/openPages/FormValidering';
 import GenererFarger from './pages/openPages/GenererFarger';
 import OpenPagesOverview from './pages/openPages/Oversikt';
 import ResponsivLayout from './pages/openPages/ResponsivLayout';
-import ResponsivSpacing from './pages/openPages/ResponsivSpacing';
 import SpacingEksempler from './pages/openPages/SpacingEksempler';
 import TypografiEksempler from './pages/openPages/TypografiEksempler';
 import PMBetaling from './pages/pm/betaling/Betaling';
@@ -68,10 +67,6 @@ const router = createHashRouter([
                     {
                         path: 'responsiv-layout',
                         element: <ResponsivLayout />,
-                    },
-                    {
-                        path: 'spacing-responsiv',
-                        element: <ResponsivSpacing />,
                     },
                     {
                         path: 'grid-komponent',

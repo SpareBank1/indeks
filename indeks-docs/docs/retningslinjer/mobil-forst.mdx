@@ -30,6 +30,17 @@ Mye av det som ellers trenger et breakpoint, løser du med layout som tilpasser 
 </ix-grid>
 ```
 
+## Prøv uten breakpoint først
+
+Mye av det som løses med et breakpoint, kan gjøres enklere. Gå gjennom lista, og bruk et breakpoint først når ingen av punktene passer:
+
+1. **Layout som tilpasser seg plassen.** Grid med `auto-fit` eller Stack som bryter til ny linje, som over.
+2. **Maksbredde.** Full bredde på mobil og fast bredde på store skjermer er det samme som full bredde med en maksbredde. Bruk `ix-w-full ix-max-w-*`, eller `width: min(100%, 400px)` i egen CSS.
+3. **Spacing som vokser selv.** `xl` til `5xl` blir større fra `md` og `lg`. Velg dem når luften skal vokse med skjermen.
+4. **Komponentens egen oppførsel.** Ikke overstyr en komponent med egne breakpoints. Oppfører den seg feil på mobil, meld fra, så retter vi det i komponenten.
+
+Det som står igjen, er som regel at layouten faktisk endrer seg: et sidepanel som legger seg ved siden av innholdet, flere kolonner eller navigasjon som bytter form.
+
 ## Legg til for større skjermer med breakpoints
 
 Et breakpoint gjelder fra den bredden og oppover. Indeks bruker de samme breakpointene som Tailwind ([ADR-DS-012](../adr/ADR-DS-012-mobil-forst-og-breakpoints)):
@@ -51,7 +62,7 @@ Sett breakpointet som prefiks på utility-klassen. Her er det én kolonne på mo
 </div>
 ```
 
-Alle responsive klasser står i [utility-oversikten](../utility-klasser/oversikt). Med Tailwind bruker du `md:`, `lg:` og så videre på vanlig måte. Se [Tailwind](../grunnleggende/tokens/tailwind).
+Bare display, flex-retning og grid-kolonner har responsive klasser. De står i [utility-oversikten](../utility-klasser/oversikt#responsive-klasser). Med Tailwind bruker du `md:`, `lg:` og så videre på vanlig måte. Se [Tailwind](../grunnleggende/tokens/tailwind).
 
 ## Vis det samme innholdet på alle skjermer
 
