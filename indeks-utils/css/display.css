@@ -6,12 +6,12 @@
         display: block;
     }
 
-    .ix-sm-inline {
-        display: inline;
+    .ix-sm-flex {
+        display: flex;
     }
 
-    .ix-sm-inline-block {
-        display: inline-block;
+    .ix-sm-grid {
+        display: grid;
     }
 
     .ix-sm-hidden {
@@ -24,12 +24,12 @@
         display: block;
     }
 
-    .ix-md-inline {
-        display: inline;
+    .ix-md-flex {
+        display: flex;
     }
 
-    .ix-md-inline-block {
-        display: inline-block;
+    .ix-md-grid {
+        display: grid;
     }
 
     .ix-md-hidden {
@@ -42,12 +42,12 @@
         display: block;
     }
 
-    .ix-lg-inline {
-        display: inline;
+    .ix-lg-flex {
+        display: flex;
     }
 
-    .ix-lg-inline-block {
-        display: inline-block;
+    .ix-lg-grid {
+        display: grid;
     }
 
     .ix-lg-hidden {
@@ -60,12 +60,12 @@
         display: block;
     }
 
-    .ix-xl-inline {
-        display: inline;
+    .ix-xl-flex {
+        display: flex;
     }
 
-    .ix-xl-inline-block {
-        display: inline-block;
+    .ix-xl-grid {
+        display: grid;
     }
 
     .ix-xl-hidden {
@@ -78,12 +78,12 @@
         display: block;
     }
 
-    .ix-2xl-inline {
-        display: inline;
+    .ix-2xl-flex {
+        display: flex;
     }
 
-    .ix-2xl-inline-block {
-        display: inline-block;
+    .ix-2xl-grid {
+        display: grid;
     }
 
     .ix-2xl-hidden {
