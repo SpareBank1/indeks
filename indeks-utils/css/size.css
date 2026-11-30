@@ -44,6 +44,10 @@
     max-width: var(--ix-breakpoint-xl);
 }
 
+.ix-max-w-2xl {
+    max-width: var(--ix-breakpoint-2xl);
+}
+
 /* Height */
 .ix-h-full {
     height: 100%;
@@ -53,7 +57,7 @@
     height: fit-content;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
     .ix-sm-w-full {
         width: 100%;
     }
@@ -92,7 +96,7 @@
     }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
     .ix-md-w-full {
         width: 100%;
     }
@@ -131,7 +135,7 @@
     }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
     .ix-lg-w-full {
         width: 100%;
     }
@@ -170,7 +174,7 @@
     }
 }
 
-@media (min-width: 1600px) {
+@media (min-width: 1280px) {
     .ix-xl-w-full {
         width: 100%;
     }
@@ -205,6 +209,45 @@
     }
 
     .ix-xl-h-fit {
+        height: fit-content;
+    }
+}
+
+@media (min-width: 1536px) {
+    .ix-2xl-w-full {
+        width: 100%;
+    }
+
+    .ix-2xl-size-full {
+        width: 100%;
+        height: 100%;
+    }
+
+    .ix-2xl-w-fit {
+        width: fit-content;
+    }
+
+    .ix-2xl-w-sm {
+        width: 20vw;
+    }
+
+    .ix-2xl-w-md {
+        width: 40vw;
+    }
+
+    .ix-2xl-w-lg {
+        width: 60vw;
+    }
+
+    .ix-2xl-w-xl {
+        width: 80vw;
+    }
+
+    .ix-2xl-h-full {
+        height: 100%;
+    }
+
+    .ix-2xl-h-fit {
         height: fit-content;
     }
 }

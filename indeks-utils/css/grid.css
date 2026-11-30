@@ -170,7 +170,7 @@
     grid-column-end: 3;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
     .ix-sm-grid {
         display: grid;
         gap: var(--ix-spacing-md);
@@ -341,7 +341,7 @@
     }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
     .ix-md-grid {
         display: grid;
         gap: var(--ix-spacing-md);
@@ -512,7 +512,7 @@
     }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
     .ix-lg-grid {
         display: grid;
         gap: var(--ix-spacing-md);
@@ -683,7 +683,7 @@
     }
 }
 
-@media (min-width: 1600px) {
+@media (min-width: 1280px) {
     .ix-xl-grid {
         display: grid;
         gap: var(--ix-spacing-md);
@@ -850,6 +850,177 @@
     }
 
     .ix-xl-col-end-3 {
+        grid-column-end: 3;
+    }
+}
+
+@media (min-width: 1536px) {
+    .ix-2xl-grid {
+        display: grid;
+        gap: var(--ix-spacing-md);
+    }
+
+    .ix-2xl-inline-grid {
+        display: inline-grid;
+    }
+
+    .ix-2xl-grid-cols-1 {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+
+    .ix-2xl-grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ix-2xl-grid-cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ix-2xl-grid-cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .ix-2xl-grid-cols-6 {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .ix-2xl-grid-cols-12 {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .ix-2xl-grid-auto-fit-xs {
+        grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+    }
+
+    .ix-2xl-grid-auto-fit-sm {
+        grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    }
+
+    .ix-2xl-grid-auto-fit-md {
+        grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    }
+
+    .ix-2xl-grid-auto-fit-lg {
+        grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    }
+
+    .ix-2xl-grid-auto-fill-xs {
+        grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+    }
+
+    .ix-2xl-grid-auto-fill-sm {
+        grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+    }
+
+    .ix-2xl-grid-auto-fill-md {
+        grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+    }
+
+    .ix-2xl-grid-auto-fill-lg {
+        grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    }
+
+    .ix-2xl-grid-stretch-middle {
+        grid-template-columns: auto 1fr auto;
+    }
+
+    .ix-2xl-grid-rows-1 {
+        grid-template-rows: repeat(1, minmax(0, 1fr));
+    }
+
+    .ix-2xl-grid-rows-2 {
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+    }
+
+    .ix-2xl-grid-rows-3 {
+        grid-template-rows: repeat(3, minmax(0, 1fr));
+    }
+
+    .ix-2xl-grid-rows-4 {
+        grid-template-rows: repeat(4, minmax(0, 1fr));
+    }
+
+    .ix-2xl-col-span-1 {
+        grid-column: span 1 / span 1;
+    }
+
+    .ix-2xl-col-span-2 {
+        grid-column: span 2 / span 2;
+    }
+
+    .ix-2xl-col-span-3 {
+        grid-column: span 3 / span 3;
+    }
+
+    .ix-2xl-col-span-4 {
+        grid-column: span 4 / span 4;
+    }
+
+    .ix-2xl-col-span-6 {
+        grid-column: span 6 / span 6;
+    }
+
+    .ix-2xl-col-span-8 {
+        grid-column: span 8 / span 8;
+    }
+
+    .ix-2xl-col-span-9 {
+        grid-column: span 9 / span 9;
+    }
+
+    .ix-2xl-col-span-10 {
+        grid-column: span 10 / span 10;
+    }
+
+    .ix-2xl-col-span-11 {
+        grid-column: span 11 / span 11;
+    }
+
+    .ix-2xl-col-span-12 {
+        grid-column: span 12 / span 12;
+    }
+
+    .ix-2xl-col-span-full {
+        grid-column: 1 / -1;
+    }
+
+    .ix-2xl-row-span-1 {
+        grid-row: span 1 / span 1;
+    }
+
+    .ix-2xl-row-span-2 {
+        grid-row: span 2 / span 2;
+    }
+
+    .ix-2xl-row-span-3 {
+        grid-row: span 3 / span 3;
+    }
+
+    .ix-2xl-row-span-full {
+        grid-row: 1 / -1;
+    }
+
+    .ix-2xl-col-start-1 {
+        grid-column-start: 1;
+    }
+
+    .ix-2xl-col-start-2 {
+        grid-column-start: 2;
+    }
+
+    .ix-2xl-col-start-3 {
+        grid-column-start: 3;
+    }
+
+    .ix-2xl-col-end-1 {
+        grid-column-end: 1;
+    }
+
+    .ix-2xl-col-end-2 {
+        grid-column-end: 2;
+    }
+
+    .ix-2xl-col-end-3 {
         grid-column-end: 3;
     }
 }

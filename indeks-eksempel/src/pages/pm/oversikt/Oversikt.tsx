@@ -9,7 +9,7 @@ export default function PMOversikt() {
             <div className="ix-max-w-full">
                 <HStack
                     gap="sm"
-                    className="ix-p-xl ix-justify-between ix-w-full ix-max-w-lg ix-m-auto"
+                    className="ix-p-xl ix-justify-between ix-w-full ix-max-w-xl ix-m-auto"
                 >
                     <Heading as="h1">Min oversikt</Heading>
                     <HStack gap="sm">
@@ -28,7 +28,7 @@ export default function PMOversikt() {
                     </HStack>
                 </HStack>
 
-                <VStack gap="sm" className="ix-px-xl ix-max-w-lg ix-m-auto">
+                <VStack gap="sm" className="ix-px-xl ix-max-w-xl ix-m-auto">
                     <Heading as="h2" size="sm">
                         Til godkjenning
                     </Heading>
@@ -55,7 +55,7 @@ export default function PMOversikt() {
                     </Surface>
                 </VStack>
 
-                <div className="ix-grid ix-col-gap-lg ix-px-xl ix-py-2xl ix-justify-center ix-grid-auto-fit-lg ix-max-w-lg ix-m-auto">
+                <div className="ix-grid ix-col-gap-lg ix-px-xl ix-py-2xl ix-justify-center ix-grid-auto-fit-lg ix-max-w-xl ix-m-auto">
                     <div>
                         <HStack
                             gap="md"
@@ -104,7 +104,7 @@ export default function PMOversikt() {
                 </div>
 
                 <div className=" ix-color-background-tinted ">
-                    <div className="ix-max-w-lg ix-m-auto ix-grid ix-col-gap-lg ix-px-xl ix-py-2xl ix-justify-center ix-grid-auto-fit-lg">
+                    <div className="ix-max-w-xl ix-m-auto ix-grid ix-col-gap-lg ix-px-xl ix-py-2xl ix-justify-center ix-grid-auto-fit-lg">
                         <div>
                             <HStack
                                 gap="md"
@@ -182,7 +182,7 @@ export default function PMOversikt() {
                     </div>
                 </div>
 
-                <div className="ix-grid ix-col-gap-lg ix-px-xl ix-pt-3xl ix-justify-center ix-grid-auto-fit-lg ix-max-w-lg ix-m-auto">
+                <div className="ix-grid ix-col-gap-lg ix-px-xl ix-pt-3xl ix-justify-center ix-grid-auto-fit-lg ix-max-w-xl ix-m-auto">
                     <div>
                         <HStack
                             gap="md"

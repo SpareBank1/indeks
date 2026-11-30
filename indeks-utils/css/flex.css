@@ -110,7 +110,7 @@
     align-self: auto;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
     .ix-sm-flex {
         display: flex;
     }
@@ -224,7 +224,7 @@
     }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
     .ix-md-flex {
         display: flex;
     }
@@ -338,7 +338,7 @@
     }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
     .ix-lg-flex {
         display: flex;
     }
@@ -452,7 +452,7 @@
     }
 }
 
-@media (min-width: 1600px) {
+@media (min-width: 1280px) {
     .ix-xl-flex {
         display: flex;
     }
@@ -562,6 +562,120 @@
     }
 
     .ix-xl-self-auto {
+        align-self: auto;
+    }
+}
+
+@media (min-width: 1536px) {
+    .ix-2xl-flex {
+        display: flex;
+    }
+
+    .ix-2xl-inline-flex {
+        display: inline-flex;
+    }
+
+    .ix-2xl-flex-row {
+        flex-direction: row;
+    }
+
+    .ix-2xl-flex-col {
+        flex-direction: column;
+    }
+
+    .ix-2xl-flex-wrap {
+        flex-wrap: wrap;
+    }
+
+    .ix-2xl-flex-nowrap {
+        flex-wrap: nowrap;
+    }
+
+    .ix-2xl-flex-grow {
+        flex-grow: 1;
+    }
+
+    .ix-2xl-flex-grow-0 {
+        flex-grow: 0;
+    }
+
+    .ix-2xl-flex-shrink {
+        flex-shrink: 1;
+    }
+
+    .ix-2xl-flex-shrink-0 {
+        flex-shrink: 0;
+    }
+
+    .ix-2xl-justify-start {
+        justify-content: flex-start;
+    }
+
+    .ix-2xl-justify-center {
+        justify-content: center;
+    }
+
+    .ix-2xl-justify-end {
+        justify-content: flex-end;
+    }
+
+    .ix-2xl-justify-between {
+        justify-content: space-between;
+    }
+
+    .ix-2xl-justify-around {
+        justify-content: space-around;
+    }
+
+    .ix-2xl-justify-evenly {
+        justify-content: space-evenly;
+    }
+
+    .ix-2xl-justify-stretch {
+        justify-content: stretch;
+    }
+
+    .ix-2xl-items-start {
+        align-items: flex-start;
+    }
+
+    .ix-2xl-items-center {
+        align-items: center;
+    }
+
+    .ix-2xl-items-end {
+        align-items: flex-end;
+    }
+
+    .ix-2xl-items-stretch {
+        align-items: stretch;
+    }
+
+    .ix-2xl-items-baseline {
+        align-items: baseline;
+    }
+
+    .ix-2xl-self-start {
+        align-self: flex-start;
+    }
+
+    .ix-2xl-self-center {
+        align-self: center;
+    }
+
+    .ix-2xl-self-end {
+        align-self: flex-end;
+    }
+
+    .ix-2xl-self-stretch {
+        align-self: stretch;
+    }
+
+    .ix-2xl-self-baseline {
+        align-self: baseline;
+    }
+
+    .ix-2xl-self-auto {
         align-self: auto;
     }
 }

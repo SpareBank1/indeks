@@ -12,7 +12,7 @@ const ResponsivSpacing: React.FC = () => {
             <div className='ix-mt-xl'>
                 <div className="ix-inline-block ix-color-fill-main-default">
                     <div 
-                        className="ix-m-xs ix-sm-m-sm ix-md-m-md ix-lg-m-lg ix-xl-m-xl ix-p-xs ix-sm-p-sm ix-md-p-md ix-lg-p-lg ix-xl-p-xl ix-color-fill-danger-default"
+                        className="ix-m-xs ix-md-m-sm ix-lg-m-md ix-xl-m-lg ix-2xl-m-xl ix-p-xs ix-md-p-sm ix-lg-p-md ix-xl-p-lg ix-2xl-p-xl ix-color-fill-danger-default"
                     >
                         <code style={{ backgroundColor: '#fff' }} className="ix-inline-block ix-p-2xs">
                             default: xs<br />
@@ -28,7 +28,7 @@ const ResponsivSpacing: React.FC = () => {
             <div className='ix-mt-xl'>  
                 <div className="ix-inline-block ix-color-fill-main-default">
                     <div 
-                        className="ix-m-0 ix-sm-m-2xs ix-md-m-xs ix-lg-m-sm ix-xl-m-md ix-p-0 ix-sm-p-2xs ix-md-p-xs ix-lg-p-sm ix-xl-p-md ix-color-fill-danger-default"
+                        className="ix-m-0 ix-md-m-2xs ix-lg-m-xs ix-xl-m-sm ix-2xl-m-md ix-p-0 ix-md-p-2xs ix-lg-p-xs ix-xl-p-sm ix-2xl-p-md ix-color-fill-danger-default"
                     >
                         <code style={{ backgroundColor: '#fff' }} className="ix-inline-block ix-p-2xs">
                             default: 0<br />
@@ -44,7 +44,7 @@ const ResponsivSpacing: React.FC = () => {
             <div className='ix-mt-xl'>  
                 <div className="ix-inline-block ix-color-fill-main-default">
                     <div 
-                        className="ix-m-2xs ix-md-m-lg ix-xl-m-3xl ix-p-2xs ix-md-p-lg ix-xl-p-3xl ix-color-fill-danger-default"
+                        className="ix-m-2xs ix-lg-m-lg ix-2xl-m-3xl ix-p-2xs ix-lg-p-lg ix-2xl-p-3xl ix-color-fill-danger-default"
                     >
                         <code style={{ backgroundColor: '#fff' }} className="ix-inline-block ix-p-2xs">
                             default: 2xs<br />
