@@ -11,9 +11,16 @@
       "summary": "Pass på DOM-rekkefølgen ved komplekse grid-oppsett",
       "details": "CSS Grid kan endre visuell rekkefølge uten å endre DOM-rekkefølgen. Skjermlesere og tastaturnavigasjon følger DOM. Sørg for at DOM-rekkefølgen gir mening uavhengig av visuell presentasjon.",
       "wcag": ["1.3.2", "2.4.3"]
+    },
+    {
+      "summary": "Faste kolonner kollapser ikke på smal skjerm",
+      "details": "cols=\"3\" eller ix-grid-cols-3 gir tre kolonner også ved 320 px. Start med én kolonne og legg til kolonner fra et breakpoint med de responsive klassene, eller bruk auto-fit.",
+      "wcag": ["1.4.10"]
     }
   ],
-  "handled": [],
+  "handled": [
+    { "id": "1.4.10", "notes": "auto-fit og auto-fill bruker minmax(min(Npx, 100%), 1fr), så en kolonne aldri blir bredere enn containeren, heller ikke ved 320 px." }
+  ],
   "issues": [],
   "notRelevant": [
     { "id": "1.1.1", "reason": "Ingen bilder eller ikke-tekstlig innhold i selve layout-elementet." },
@@ -30,7 +37,6 @@
     { "id": "1.4.3", "reason": "Ingen tekst i selve layout-elementet." },
     { "id": "1.4.4", "reason": "Ingen tekst i komponenten. Layout bruker relative enheter og skalerer korrekt." },
     { "id": "1.4.5", "reason": "Ingen bilder av tekst." },
-    { "id": "1.4.10", "reason": "Grid-layout med auto-fit/auto-fill flyter naturlig ved smal viewport." },
     { "id": "1.4.11", "reason": "Ingen UI-komponenter med krav til ikke-tekstlig kontrast." },
     { "id": "1.4.12", "reason": "Ingen tekst i selve elementet." },
     { "id": "1.4.13", "reason": "Ingen hover/fokus-innhold." },
