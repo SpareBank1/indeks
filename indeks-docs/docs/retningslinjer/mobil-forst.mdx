@@ -1,0 +1,106 @@
+# Mobil først
+
+Løsningene våre brukes på alt fra små telefoner til store skjermer. Den minste skjermen har minst plass, og der er det vanskeligst å få alt til å passe. Lag derfor løsningen for den først, og legg til mer når det blir mer plass. Indeks er bygget på samme måte: grunnstilen er for mobil, og breakpointene legger til for større skjermer.
+
+Siden gjelder både deg som designer og deg som utvikler.
+
+## Start med 320 px
+
+Design og bygg for en skjerm som er 320 px bred, med én kolonne. Det er også bredden WCAG krever at innholdet skal virke på uten sidelengs scrolling ([1.4.10 Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)). Den samme bredden får du når noen zoomer til 400 % på en vanlig laptop.
+
+I Indeks er dette standarden:
+
+- Klasser uten prefiks gjelder alle skjermer, så de er mobilstilen din.
+- Spacing har mobilverdiene som utgangspunkt. `xl` til `5xl` blir større fra `md` og `lg`, mens `2xs` til `lg` er like på alle skjermer. Se [Spacing](../grunnleggende/tokens/spacing).
+- Skriftstørrelsene er i rem og er like på alle skjermer. De følger tekststørrelsen brukeren har valgt i nettleseren.
+
+## La layouten tilpasse seg plassen
+
+Mye av det som ellers trenger et breakpoint, løser du med layout som tilpasser seg plassen den får. Den virker også når komponenten står i en smal kolonne på en stor skjerm, og det gjør ikke et breakpoint.
+
+- [Grid](../komponenter/primitives/grid) med `auto-fit` legger så mange kolonner som får plass, og går ned til én kolonne når plassen er liten.
+- [Stack](../komponenter/primitives/stack) bryter til ny linje når innholdet ikke får plass.
+
+```html
+<!-- Kort som legger seg i så mange kolonner som får plass, ned til én -->
+<ix-grid cols="auto-fit-md" gap="md">
+    <div>Kort 1</div>
+    <div>Kort 2</div>
+    <div>Kort 3</div>
+</ix-grid>
+```
+
+## Legg til for større skjermer med breakpoints
+
+Et breakpoint gjelder fra den bredden og oppover. Indeks bruker de samme breakpointene som Tailwind ([ADR-DS-012](../adr/ADR-DS-012-breakpoints)):
+
+| Breakpoint | Fra | Typisk |
+|---|---|---|
+| (ingen) | 0 px | Mobil |
+| `sm` | 640 px | Stor og liggende mobil |
+| `md` | 768 px | Nettbrett |
+| `lg` | 1024 px | Liggende nettbrett og liten laptop |
+| `xl` | 1280 px | Desktop |
+| `2xl` | 1536 px | Stor desktop |
+
+Sett breakpointet som prefiks på utility-klassen. Her er det én kolonne på mobil, to fra `md` og tre fra `lg`:
+
+```html
+<div class="ix-grid ix-grid-cols-1 ix-md-grid-cols-2 ix-lg-grid-cols-3 ix-gap-md">
+    …
+</div>
+```
+
+Alle responsive klasser står i [utility-oversikten](../utility-klasser/oversikt). Med Tailwind bruker du `md:`, `lg:` og så videre på vanlig måte. Se [Tailwind](../grunnleggende/tokens/tailwind).
+
+## Vis det samme innholdet på alle skjermer
+
+Alt brukeren trenger, skal finnes på mobil også. Du kan vise det på en annen måte, for eksempel i en [Accordion](../komponenter/accordion) i stedet for et sidepanel, men ikke ta det bort.
+
+Når noe faktisk bare skal vises på én skjermstørrelse, bruker du `ix-hidden` og display-klassene:
+
+```html
+<!-- Bare på mobil -->
+<nav class="ix-flex ix-md-hidden">…</nav>
+
+<!-- Fra md og oppover -->
+<aside class="ix-hidden ix-md-block">…</aside>
+```
+
+Begge elementene ligger i DOM-en, og skjermlesere leser det som vises. Unngå å ha den samme navigasjonen to ganger bare fordi den ser forskjellig ut.
+
+## Skriv breakpointet som tall i egen CSS
+
+`var(--ix-breakpoint-md)` virker ikke i `@media`. CSS tillater ikke custom properties i media queries. Skriv tallet, og kommenter hvilket breakpoint det er:
+
+```css
+/* --ix-breakpoint-md */
+@media (min-width: 768px) {
+    .min-side {
+        grid-template-columns: 1fr 2fr;
+    }
+}
+```
+
+Bruk `min-width`, ikke `max-width`, så grunnstilen fortsatt er mobilstilen.
+
+## Sjekk før du er ferdig
+
+1. Gjør vinduet 320 px bredt. Ingenting skal kreve sidelengs scrolling, bortsett fra innhold som tabeller og kart, som trenger to retninger.
+2. Zoom til 200 % og øk tekststørrelsen i nettleseren. Teksten skal ikke bli kuttet eller ligge oppå annen tekst.
+3. Prøv på en telefon. Knapper og lenker du trykker på, skal være minst 24 × 24 px, og helst 44 × 44 px. [`ix-hitbox`](../utility-klasser/hitbox) gir små mål større trykkflate.
+4. Bruk løsningen uten mus. Ingenting skal bare virke ved hover.
+5. Vri telefonen. Løsningen skal virke både stående og liggende.
+
+## Kommer du fra FFE
+
+FFE-navnene er de samme som i Indeks, unntatt `sm`:
+
+| FFE | Indeks |
+|---|---|
+| `@breakpoint-sm` (480 px) | Ingen. Bruk layout som tilpasser seg plassen, eller `sm` (640 px) |
+| `@breakpoint-md` (768 px) | `md` |
+| `@breakpoint-lg` (1024 px) | `lg` |
+| `@breakpoint-xl` (1280 px) | `xl` |
+
+Det meste av det som endres på 480 px i dag, er antall kolonner og retningen på en rad. Det løser Grid med `auto-fit` og Stack uten breakpoint.
