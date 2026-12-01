@@ -9,12 +9,12 @@
         },
         "size": {
             "-2": {
-                "value": "calc(var(--ii-font-base-size) * 0.7901)",
+                "value": "calc(var(--ii-font-base-size) * 0.7901234567901234)",
                 "description": "Base × 1,125^-2, bak --ix-font-size-xs.",
                 "internal": true
             },
             "-1": {
-                "value": "calc(var(--ii-font-base-size) * 0.8889)",
+                "value": "calc(var(--ii-font-base-size) * 0.8888888888888888)",
                 "description": "Base × 1,125^-1, bak --ix-font-size-sm.",
                 "internal": true
             },
@@ -29,27 +29,27 @@
                 "internal": true
             },
             "2": {
-                "value": "calc(var(--ii-font-base-size) * 1.2656)",
+                "value": "calc(var(--ii-font-base-size) * 1.265625)",
                 "description": "Base × 1,125^2, bak --ix-font-size-xl.",
                 "internal": true
             },
             "3": {
-                "value": "calc(var(--ii-font-base-size) * 1.4238)",
+                "value": "calc(var(--ii-font-base-size) * 1.423828125)",
                 "description": "Base × 1,125^3, bak --ix-font-size-2xl.",
                 "internal": true
             },
             "5": {
-                "value": "calc(var(--ii-font-base-size) * 1.802)",
+                "value": "calc(var(--ii-font-base-size) * 1.802032470703125)",
                 "description": "Base × 1,125^5, bak --ix-font-size-3xl.",
                 "internal": true
             },
             "7": {
-                "value": "calc(var(--ii-font-base-size) * 2.2807)",
+                "value": "calc(var(--ii-font-base-size) * 2.2806973457336426)",
                 "description": "Base × 1,125^7, bak --ix-font-size-4xl.",
                 "internal": true
             },
             "9": {
-                "value": "calc(var(--ii-font-base-size) * 2.8865)",
+                "value": "calc(var(--ii-font-base-size) * 2.8865075781941414)",
                 "description": "Base × 1,125^9, bak --ix-font-size-5xl.",
                 "internal": true
             }
