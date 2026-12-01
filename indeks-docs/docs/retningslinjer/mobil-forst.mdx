@@ -35,7 +35,7 @@ Mye av det som ellers trenger et breakpoint, løser du med layout som tilpasser 
 Mye av det som løses med et breakpoint, kan gjøres enklere. Gå gjennom lista, og bruk et breakpoint først når ingen av punktene passer:
 
 1. **Layout som tilpasser seg plassen.** Grid med `auto-fit` eller Stack som bryter til ny linje, som over.
-2. **Maksbredde.** Full bredde på mobil og fast bredde på store skjermer er det samme som full bredde med en maksbredde. Bruk `ix-w-full ix-max-w-*`, eller `width: min(100%, 400px)` i egen CSS.
+2. **Maksbredde.** Full bredde på mobil og fast bredde på store skjermer er det samme som full bredde med en maksbredde. Bruk `ix-w-full ix-max-w-*`, eller `width: min(100% - 2 * var(--ix-spacing-md), 400px)` i egen CSS, så det fortsatt er luft til kanten på mobil. En maksbredde som bare settes fra et breakpoint, kan som regel flyttes inn i grunnstilen, fordi skjermen uansett er smalere under breakpointet.
 3. **Spacing som vokser selv.** `xl` til `5xl` blir større fra `md` og `lg`. Velg dem når luften skal vokse med skjermen.
 4. **Komponentens egen oppførsel.** Ikke overstyr en komponent med egne breakpoints. Oppfører den seg feil på mobil, meld fra, så retter vi det i komponenten.
 
@@ -98,10 +98,11 @@ Bruk `min-width`, ikke `max-width`, så grunnstilen fortsatt er mobilstilen.
 ## Sjekk før du er ferdig
 
 1. Gjør vinduet 320 px bredt. Ingenting skal kreve sidelengs scrolling, bortsett fra innhold som tabeller og kart, som trenger to retninger.
-2. Zoom til 200 % og øk tekststørrelsen i nettleseren. Teksten skal ikke bli kuttet eller ligge oppå annen tekst.
-3. Prøv på en telefon. Knapper og lenker du trykker på, skal være minst 24 × 24 px, og helst 44 × 44 px. [`ix-hitbox`](../utility-klasser/hitbox) gir små mål større trykkflate.
-4. Bruk løsningen uten mus. Ingenting skal bare virke ved hover.
-5. Vri telefonen. Løsningen skal virke både stående og liggende.
+2. Gjør vinduet sakte bredere, og se særlig rett over hvert breakpoint du bruker. En fast bredde som gjelder fra et breakpoint, er ofte bredere enn skjermen like over det.
+3. Zoom til 200 % og øk tekststørrelsen i nettleseren. Teksten skal ikke bli kuttet eller ligge oppå annen tekst.
+4. Prøv på en telefon. Knapper og lenker du trykker på, skal være minst 24 × 24 px, og helst 44 × 44 px. [`ix-hitbox`](../utility-klasser/hitbox) gir små mål større trykkflate.
+5. Bruk løsningen uten mus. Ingenting skal bare virke ved hover.
+6. Vri telefonen. Løsningen skal virke både stående og liggende.
 
 ## Kommer du fra FFE
 
