@@ -109,6 +109,14 @@ ix-table,
     outline: none;
 }
 
+/* En meny i tabellen er fanget av isolation over, så innhold med posisjon lenger
+   ned på siden males over den. Mens menyen er åpen, får rulleområdet samme nivå
+   som menyen har utenfor en tabell. data-menu-open settes av web componenten. */
+.ix-table__scroll[data-menu-open] {
+    position: relative;
+    z-index: var(--ix-z-index-overlay);
+}
+
 /* Skygge der innhold er skjult. Sticky med negativ marg, så de står i ro mens
    tabellen ruller under dem, uten å ta plass. */
 .ix-table__scroll::before,
@@ -548,6 +556,13 @@ ix-table,
     position: sticky;
     z-index: 1;
     inset-inline-end: 0;
+}
+
+/* En fast celle er en stacking context, så en meny i den males ellers under de
+   faste cellene i radene under. Over skyggene i rulleområdet (z-index 3) også.
+   :is(th, td):not([colspan]) gir nok spesifisitet til å slå reglene over. */
+:is(ix-table, .ix-table)[data-sticky] tr > :is(th, td)[data-menu-open]:not([colspan]) {
+    z-index: 4;
 }
 
 /* Skyggen flytter fra rulleområdets kant til kanten av den faste kolonnen. */
