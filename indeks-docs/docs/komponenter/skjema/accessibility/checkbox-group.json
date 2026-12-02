@@ -1,6 +1,6 @@
 {
   "component": "CheckboxGroup",
-  "lastReviewed": "2026-06-29",
+  "lastReviewed": "2026-12-02",
   "consumerResponsibilities": [
     {
       "summary": "Skriv beskrivende legend for gruppen",
@@ -39,7 +39,7 @@
     { "id": "2.1.1", "notes": "Native input[type=\"checkbox\"] gir tastatur-tilgang gratis: Tab flytter fokus til hver checkbox, Space toggler valgt tilstand. Hver checkbox er et eget tab-stopp (ingen pil-navigasjon, i motsetning til radio)." },
     { "id": "2.1.2", "notes": "Fokus kan navigeres ut med Tab og Shift+Tab. Ingen tastaturfelle." },
     { "id": "2.4.7", "notes": ":focus-visible på input gir tydelig outline rundt boksen via CSS." },
-    { "id": "2.5.8", "notes": "Hver label har min-height som gjør klikkeflaten minst 24×24 px (WCAG 2.2 AA). Klikk på label toggler checkboxen." },
+    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: hele labelen er klikkflate, og labelen er minst 24 px høy." },
     { "id": "3.3.1", "notes": "ix-checkbox-group setter aria-invalid=\"true\" på host når errorMessage har innhold, og kobler feilmeldingen via aria-describedby." },
     { "id": "3.3.3", "notes": "errorMessage-propen brukes til å gi konkret feilmelding. Komponenten viser den, men teksten er konsumentens ansvar." },
     { "id": "4.1.2", "notes": "Native input[type=\"checkbox\"] gir rolle, navn (via label), checked-, indeterminate- og disabled-tilstand automatisk. role=\"group\" på containeren grupperer dem." },

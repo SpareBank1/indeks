@@ -1,6 +1,6 @@
 {
   "component": "Label",
-  "lastReviewed": "2026-05-12",
+  "lastReviewed": "2026-12-02",
   "consumerResponsibilities": [
     {
       "summary": "Skriv beskrivende labeltekst",
@@ -59,7 +59,7 @@
     { "id": "2.5.4" },
     { "id": "2.5.6" },
     { "id": "2.5.7" },
-    { "id": "2.5.8", "reason": "Inline-element — unntatt fra minimumskravet på 24×24 px (inline exception)." },
+    { "id": "2.5.8", "reason": "Labelen er ca. 19 px høy, men fokuserer samme felt som inputen, og inputen er minst 24×24 px (unntaket for tilsvarende kontroll)." },
     { "id": "3.1.1" },
     { "id": "3.1.2" },
     { "id": "3.2.1" },

@@ -1,6 +1,6 @@
 {
   "component": "Checkbox",
-  "lastReviewed": "2026-06-29",
+  "lastReviewed": "2026-12-02",
   "consumerResponsibilities": [
     {
       "summary": "Skriv beskrivende labeltekst",
@@ -31,7 +31,7 @@
     { "id": "2.1.2", "notes": "Fokus kan navigeres ut med Tab og Shift+Tab. Ingen tastaturfelle." },
     { "id": "2.4.3", "notes": "Følger naturlig tab-rekkefølge i DOM." },
     { "id": "2.4.7", "notes": "Tydelig fokusindikator med god kontrast." },
-    { "id": "2.5.8", "notes": "Klikkflate er minimum 44x44px." },
+    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: hele labelen er klikkflate, og labelen er minst 24 px høy." },
     { "id": "3.2.1", "notes": "Fokus trigger ingen kontekstendring." },
     { "id": "3.2.2", "notes": "Toggle trigger ingen automatisk kontekstendring." },
     { "id": "4.1.2", "notes": "Native checkbox med implisitt rolle. Tilgjengelig navn fra label. Checked, indeterminate og disabled eksponeres korrekt." }
