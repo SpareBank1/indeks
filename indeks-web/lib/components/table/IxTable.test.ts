@@ -925,6 +925,71 @@ describe('IxTable observer', () => {
     });
 });
 
+describe('IxTable menyer', () => {
+    const MENU = `
+        <ix-table class="ix-table" data-sticky="last">
+            <div class="ix-table__toolbar"><ix-dropdown></ix-dropdown></div>
+            <div class="ix-table__scroll">
+                <table aria-label="Regninger">
+                    <thead><tr><th>Mottaker</th><th><span class="ix-sr-only">Handlinger</span></th></tr></thead>
+                    <tbody>
+                        <tr><td>A</td><td><ix-dropdown></ix-dropdown></td></tr>
+                        <tr><td>B</td><td><ix-dropdown></ix-dropdown></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </ix-table>
+    `;
+
+    // Det ix-dropdown gjør: data-open settes eller fjernes før hendelsen.
+    function toggleMenu(menu: Element, open: boolean): void {
+        menu.toggleAttribute('data-open', open);
+        menu.dispatchEvent(new CustomEvent(open ? 'open' : 'close', { bubbles: true }));
+    }
+
+    it('markerer cellen og rulleområdet mens en meny i en celle er åpen', () => {
+        const el = mount(MENU);
+        const [menu] = el.querySelectorAll('tbody ix-dropdown');
+        const cell = menu.closest('td')!;
+        const scroll = el.querySelector('.ix-table__scroll')!;
+
+        toggleMenu(menu, true);
+        expect(cell.hasAttribute('data-menu-open')).toBe(true);
+        expect(scroll.hasAttribute('data-menu-open')).toBe(true);
+        expect(el.querySelectorAll('td[data-menu-open]')).toHaveLength(1);
+
+        toggleMenu(menu, false);
+        expect(cell.hasAttribute('data-menu-open')).toBe(false);
+        expect(scroll.hasAttribute('data-menu-open')).toBe(false);
+    });
+
+    it('markerer ikke rulleområdet for en meny i toolbaren', () => {
+        const el = mount(MENU);
+        toggleMenu(el.querySelector('.ix-table__toolbar ix-dropdown')!, true);
+        expect(el.querySelectorAll('[data-menu-open]')).toHaveLength(0);
+    });
+
+    it('fjerner markeringen når raden med den åpne menyen fjernes', async () => {
+        const el = mount(MENU);
+        const menu = el.querySelector('tbody ix-dropdown')!;
+        toggleMenu(menu, true);
+        menu.closest('tr')!.remove();
+        await flush();
+        expect(el.querySelectorAll('[data-menu-open]')).toHaveLength(0);
+    });
+
+    it('lytter ikke etter at tabellen er fjernet', () => {
+        const el = mount(MENU);
+        const menu = el.querySelector('tbody ix-dropdown')!;
+        const parent = el.parentElement!;
+        el.remove();
+        const sync = vi.spyOn(el as unknown as { _syncMenus: () => void }, '_syncMenus');
+        toggleMenu(menu, true);
+        expect(sync).not.toHaveBeenCalled();
+        parent.append(el);
+    });
+});
+
 describe('IxTable advarsler', () => {
     it('advarer når en valgkontroll i raden mangler value', () => {
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});

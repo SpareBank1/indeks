@@ -33,13 +33,13 @@
       "wcag": ["3.3.4", "3.3.2"]
     },
     {
-      "summary": "Fortell skjermleserbrukere hva søk, filter og sortering endret",
-      "details": "Når radene endres, ser seende brukere det med en gang. Legg en kort statusmelding i et role=\"status\"-element, f.eks. «12 treff» etter søk eller «Sortert etter forfallsdato, stigende». Tabellen leser selv opp loadingLabel mens den laster, men vet ikke hva resultatet betyr. Teksten om utvalget («3 valgt») leser tabellen opp selv når den står i data-field=\"selected-label\", som Table.Toolbar gjør med selectedLabel.",
+      "summary": "Fortell skjermleserbrukere hva søk og filter endret",
+      "details": "Når radene endres, ser seende brukere det med en gang. Legg en kort statusmelding i et eget role=\"status\"-element, f.eks. «12 treff» etter søk. Elementet må finnes fra start, og oppdater det når brukeren har tatt en pause i skrivingen, ikke for hvert tegn. Sorteringen leser tabellen opp selv med sortLabels, og det samme gjelder loadingLabel og teksten om utvalget («3 valgt») når den står i data-field=\"selected-label\", som Table.Toolbar gjør med selectedLabel.",
       "wcag": ["4.1.3"]
     },
     {
       "summary": "Sett aria-sort selv når du sorterer selv",
-      "details": "Med data-sort-controlled i HTML, for å sortere fra en tjeneste, setter tabellen verken aria-sort eller pil. Sett aria-sort=\"ascending\" eller \"descending\" på kolonnen du sorterte, og fjern det fra de andre. I React gir sort-propen aria-sort.",
+      "details": "Med data-sort-controlled i HTML, for å sortere fra en tjeneste, setter tabellen verken aria-sort eller pil. Sett aria-sort=\"ascending\" eller \"descending\" på kolonnen du sorterte, og fjern det fra de andre. Gjør det etter at de nye radene er på plass, for det er endringen i aria-sort som får tabellen til å lese opp sorteringen. I React gir sort-propen aria-sort.",
       "wcag": ["1.3.1", "4.1.2"]
     },
     {

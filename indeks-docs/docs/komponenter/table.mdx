@@ -122,10 +122,9 @@ står før tekst, og tomme celler og «–» står sist, i begge retninger.
 Alt annet sorteres som tekst, så bruk `data-sort-value` når celleteksten ikke sier nok, for
 eksempel «I går».
 
-Henter du data fra en tjeneste, setter du `data-sort-controlled` på `ix-table`. Da sorterer ikke
-tabellen selv, men sender `sort-request` med neste sortering. Du sorterer, setter `aria-sort` på
-kolonnen du sorterte og fjerner det fra de andre. I React er tabellen alltid styrt slik: du
-sorterer dataene ut fra `onSortChange`, og `sort` gir `aria-sort`.
+Sorterer tjenesten dataene, ser du hvordan under [Sortering på serveren](#sortering-på-serveren). I
+React er tabellen alltid styrt: du sorterer dataene ut fra `onSortChange`, og `sort` gir
+`aria-sort`.
 
 Rekkefølgen endres uten at fokus flytter seg, så tabellen leser opp hva som skjedde, for eksempel
 «Sortert etter Beløp, synkende» og «Sortering fjernet». Du skriver tekstene, med `{column}` der
@@ -219,6 +218,111 @@ function Transaksjoner() {
 </TabItem>
 </Tabs>
 
+### Sortering på serveren
+
+Gjelder HTML. Har tabellen flere rader enn du henter på én gang, må tjenesten sortere. Sett
+`data-sort-controlled` på `ix-table` og `data-sort-key` på hver sorterbar kolonne. Da flytter ikke
+tabellen radene selv, men sender `sort-request` med kolonnens nøkkel og neste retning. Du henter
+radene, setter dem inn og setter `aria-sort` på kolonnen du sorterte. Fra de andre kolonnene
+fjerner du det.
+
+Sett `aria-sort` etter at de nye radene er på plass. Det er endringen i `aria-sort` som får
+tabellen til å lese opp sorteringen, så meldingen kommer når radene faktisk er sortert. Feiler
+hentingen, lar du `aria-sort` stå, og ingenting leses opp.
+
+```jsx live
+<ix-table
+  class="ix-table"
+  id="server-transaksjoner"
+  data-sort-controlled
+  loading-label="Laster transaksjoner"
+  sort-ascending-label="Sortert etter {column}, stigende"
+  sort-descending-label="Sortert etter {column}, synkende"
+  sort-none-label="Sortering fjernet"
+>
+  <h3 class="ix-table__heading" id="server-tittel">Transaksjoner</h3>
+  <div class="ix-table__frame">
+    <div class="ix-table__scroll">
+      <table aria-labelledby="server-tittel">
+        <thead>
+          <tr>
+            <th scope="col" data-sort-key="dato" aria-sort="descending"><button type="button" class="ix-table__sort">Dato</button></th>
+            <th scope="col" data-sort-key="mottaker"><button type="button" class="ix-table__sort">Mottaker</button></th>
+            <th scope="col">Type</th>
+            <th scope="col" data-sort-key="belop" data-align="end"><button type="button" class="ix-table__sort">Beløp</button></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>06.11.2026</td><td>Matbutikken</td><td>Kortkjøp</td><td>-684,50</td></tr>
+          <tr><td>05.11.2026</td><td>Strømleverandør</td><td>AvtaleGiro</td><td>-1 245,00</td></tr>
+          <tr><td>04.11.2026</td><td>Kafé Torget</td><td>Kortkjøp</td><td>-89,00</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</ix-table>
+```
+
+Eksempelet over har ingen tjeneste å hente fra, så sorteringsknappene gjør ingenting. Med en
+tjeneste kobler du dem til slik:
+
+```js
+const tabell = document.getElementById('server-transaksjoner');
+const table = tabell.querySelector('table');
+const tbody = table.tBodies[0];
+const kroner = new Intl.NumberFormat('nb-NO', { minimumFractionDigits: 2 });
+// Radene som sist ble vist, så en feil kan sette dem tilbake.
+let rader = [...tbody.rows];
+let sisteForesporsel = 0;
+
+tabell.addEventListener('sort-request', async (event) => {
+  const { key, direction } = event.detail;
+  // Klikker brukeren igjen før svaret kommer, gjelder bare den siste.
+  const foresporsel = ++sisteForesporsel;
+  const params = new URLSearchParams();
+  if (direction !== 'none') params.set('sort', `${key}:${direction}`);
+
+  table.setAttribute('aria-busy', 'true');
+  tbody.replaceChildren(lasteRad());
+  try {
+    const svar = await fetch(`/api/transaksjoner?${params}`);
+    if (!svar.ok) throw new Error(`Status ${svar.status}`);
+    const transaksjoner = await svar.json();
+    if (foresporsel !== sisteForesporsel) return;
+    rader = transaksjoner.map(lagRad);
+    tbody.replaceChildren(...rader);
+    for (const th of table.tHead.rows[0].cells) {
+      if (direction !== 'none' && th.dataset.sortKey === key) th.setAttribute('aria-sort', direction);
+      else th.removeAttribute('aria-sort');
+    }
+  } catch {
+    if (foresporsel !== sisteForesporsel) return;
+    tbody.replaceChildren(...rader);
+    // Vis en feilmelding, for eksempel med Message.
+  } finally {
+    if (foresporsel === sisteForesporsel) table.removeAttribute('aria-busy');
+  }
+});
+
+function lasteRad() {
+  const tr = document.createElement('tr');
+  tr.className = 'ix-table__loading';
+  tr.innerHTML = '<td><div class="ix-spinner" aria-hidden="true">Laster</div></td>';
+  return tr;
+}
+
+function lagRad(t) {
+  const tr = document.createElement('tr');
+  for (const tekst of [t.dato, t.mottaker, t.type, kroner.format(t.belop)]) {
+    tr.insertCell().textContent = tekst;
+  }
+  return tr;
+}
+```
+
+Mens radene hentes, står [loading](#loading) i radområdet med samme høyde som radene hadde, og
+tabellen leser opp `loading-label`.
+
 ### Single select
 
 Radioen står i første kolonne, og klikk på raden velger den. Gi radioene en `name` når valget
@@ -297,7 +401,8 @@ skal sendes med et skjema.
 
 Checkboxen i headeren velger eller opphever alle rader, og viser delvis valgt når bare noen er
 valgt. Når noe er valgt, viser toolbaren antallet og handlingene for utvalget. Søk og filter
-står der hele tiden. Teksten i `data-field="selected-label"` leses opp etter hvert valg, så
+står der hele tiden. Søket her filtrerer ikke. Under [Søk](#søk) ser du hvordan du kobler det
+til radene. Teksten i `data-field="selected-label"` leses opp etter hvert valg, så
 skjermleserbrukere også får vite hvor mange rader som er valgt.
 
 Utvalget gjelder på tvers av søk, filtre og sider. En valgt rad som filtreres bort eller havner
@@ -422,6 +527,128 @@ function Godkjenning() {
         ))}
       </Table.Body>
     </Table>
+  );
+}
+```
+
+</TabItem>
+</Tabs>
+
+### Valg i et skjema
+
+Står tabellen i et `form`, sendes valget med skjemaet som vanlige checkboxer eller radioer. Gi
+kontrollene samme `name` og en `value` per rad. I React setter du `name` på `Table` og `value` på
+hver `Table.Row`. Med to rader valgt sender skjemaet `regning=mobil&regning=borett`. «Velg alle»
+har ingen `name` og sendes ikke.
+
+Skjemaet sender bare rader som finnes på siden. En rad du har skjult med `hidden` er med, men en
+rad på en annen side er ikke det, og heller ikke en rad React har filtrert bort. Kan utvalget
+gjelde slike rader, sender du det selv, fra `selection` i HTML og `onSelectionChange` i React.
+
+<Tabs groupId="variant">
+<TabItem value="html" label="HTML">
+
+```html
+<form action="/regninger/betal" method="post">
+  <ix-table class="ix-table">
+    <h3 class="ix-table__heading" id="skjema-regninger">Regninger å betale</h3>
+    <div class="ix-table__frame">
+      <div class="ix-table__scroll">
+        <table aria-labelledby="skjema-regninger">
+          <thead>
+            <tr>
+              <th scope="col" class="ix-table__control">
+                <div class="ix-checkbox">
+                  <input type="checkbox" id="skjema-alle" />
+                  <label for="skjema-alle"><span class="ix-sr-only">Velg alle regninger</span></label>
+                </div>
+              </th>
+              <th scope="col">Mottaker</th>
+              <th scope="col" data-align="end">Beløp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="ix-table__control">
+                <div class="ix-checkbox">
+                  <input type="checkbox" id="skjema-strom" name="regning" value="strom" />
+                  <label for="skjema-strom"><span class="ix-sr-only">Velg Strømleverandør</span></label>
+                </div>
+              </td>
+              <td>Strømleverandør</td>
+              <td>1 245,00</td>
+            </tr>
+            <tr>
+              <td class="ix-table__control">
+                <div class="ix-checkbox">
+                  <input type="checkbox" id="skjema-mobil" name="regning" value="mobil" />
+                  <label for="skjema-mobil"><span class="ix-sr-only">Velg Mobiloperatør</span></label>
+                </div>
+              </td>
+              <td>Mobiloperatør</td>
+              <td>399,00</td>
+            </tr>
+            <tr>
+              <td class="ix-table__control">
+                <div class="ix-checkbox">
+                  <input type="checkbox" id="skjema-borett" name="regning" value="borett" />
+                  <label for="skjema-borett"><span class="ix-sr-only">Velg Borettslaget</span></label>
+                </div>
+              </td>
+              <td>Borettslaget</td>
+              <td>4 850,00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </ix-table>
+  <button type="submit" class="ix-button">Betal valgte</button>
+</form>
+```
+
+</TabItem>
+<TabItem value="react" label="React">
+
+Eksempelet viser hva skjemaet ville sendt, i stedet for å sende det.
+
+```tsx live
+function Betaling() {
+  const [sendt, setSendt] = useState(null);
+  const regninger = [
+    { id: 'strom', mottaker: 'Strømleverandør', belop: '1 245,00' },
+    { id: 'mobil', mottaker: 'Mobiloperatør', belop: '399,00' },
+    { id: 'borett', mottaker: 'Borettslaget', belop: '4 850,00' },
+  ];
+
+  function send(event) {
+    event.preventDefault();
+    setSendt(new URLSearchParams(new FormData(event.currentTarget)).toString());
+  }
+
+  return (
+    <form onSubmit={send}>
+      <VStack gap="md" align="stretch">
+        <Table title="Regninger å betale" variant="multi-select" selectAllLabel="Velg alle regninger" name="regning">
+          <Table.Header>
+            <Table.HeaderCell>Mottaker</Table.HeaderCell>
+            <Table.HeaderCell align="end">Beløp</Table.HeaderCell>
+          </Table.Header>
+          <Table.Body>
+            {regninger.map((r) => (
+              <Table.Row key={r.id} value={r.id} selectLabel={`Velg ${r.mottaker}`}>
+                <Table.Cell>{r.mottaker}</Table.Cell>
+                <Table.Cell>{r.belop}</Table.Cell>
+              </Table.Row>
+            ))}
+          </Table.Body>
+        </Table>
+        <div>
+          <Button type="submit">Betal valgte</Button>
+        </div>
+        {sendt !== null && <p>Skjemaet sender: <code>{sendt || '(ingenting)'}</code></p>}
+      </VStack>
+    </form>
   );
 }
 ```
@@ -630,6 +857,150 @@ function MedPaginering() {
 </TabItem>
 </Tabs>
 
+### Søk
+
+Tabellen søker ikke selv. Du filtrerer radene: I HTML setter du `hidden` på radene som ikke
+passer. I React viser du bare radene som passer. «Velg alle», utvalget og ekspandert innhold
+følger radene som vises. Gir søket ingen treff, viser du raden for [ingen treff](#ingen-treff).
+
+Skjermleserbrukere ser ikke at rader forsvinner, så meld antallet treff i et element med
+`role="status"`. Elementet må finnes fra start, for tekst i et element som nettopp er satt inn,
+blir ofte ikke lest opp. Vent med å skrive til det til brukeren har tatt en pause i skrivingen,
+så ikke hvert tegn gir en ny opplesning.
+
+<Tabs groupId="variant">
+<TabItem value="html" label="HTML">
+
+```jsx live
+<ix-table class="ix-table" id="sok-tabell">
+  <h3 class="ix-table__heading" id="sok-regninger">Regninger</h3>
+  <div class="ix-table__frame">
+    <div class="ix-table__toolbar">
+      <div class="ix-table__filters">
+        <div class="ix-text-field"><input type="search" aria-label="Søk etter mottaker" /></div>
+        <span class="ix-sr-only" role="status" id="sok-status"></span>
+      </div>
+    </div>
+    <div class="ix-table__scroll">
+      <table aria-labelledby="sok-regninger">
+        <thead>
+          <tr><th scope="col">Mottaker</th><th scope="col">Forfallsdato</th><th scope="col" data-align="end">Beløp</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Fjordkraft AS</td><td>12.10.2026</td><td>1 249,00</td></tr>
+          <tr><td>Gjensidige</td><td>18.11.2026</td><td>849,00</td></tr>
+          <tr><td>Telenor Norge</td><td>25.11.2026</td><td>599,00</td></tr>
+          <tr><td>Bergen kommune</td><td>05.12.2026</td><td>3 412,00</td></tr>
+          <tr class="ix-table__empty" hidden>
+            <td>
+              <p>Ingen treff</p>
+              <p>Prøv et annet søk.</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</ix-table>
+```
+
+Markupen over filtrerer ikke av seg selv. Det gjør skriptet under:
+
+```js
+const tabell = document.getElementById('sok-tabell');
+const sok = tabell.querySelector('input[type="search"]');
+const status = document.getElementById('sok-status');
+const ingenTreff = tabell.querySelector('.ix-table__empty');
+const rader = tabell.querySelectorAll('tbody tr:not(.ix-table__empty)');
+let timer;
+
+sok.addEventListener('input', () => {
+  const tekst = sok.value.trim().toLocaleLowerCase('nb');
+  let antall = 0;
+  for (const rad of rader) {
+    const treff = rad.cells[0].textContent.toLocaleLowerCase('nb').includes(tekst);
+    rad.hidden = !treff;
+    if (treff) antall++;
+  }
+  ingenTreff.hidden = antall > 0;
+
+  // Meld antallet når brukeren har tatt en pause, ikke for hvert tegn.
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    status.textContent = antall > 0 ? `${antall} treff` : 'Ingen treff';
+  }, 500);
+});
+```
+
+Bruk en egen id på statuselementet. `ix-table` har sitt eget `role="status"` for utvalget og
+loading, og det skriver tabellen til selv.
+
+</TabItem>
+<TabItem value="react" label="React">
+
+```tsx live
+function Sok() {
+  const regninger = [
+    { id: 'fjordkraft', mottaker: 'Fjordkraft AS', forfall: '12.10.2026', belop: '1 249,00' },
+    { id: 'gjensidige', mottaker: 'Gjensidige', forfall: '18.11.2026', belop: '849,00' },
+    { id: 'telenor', mottaker: 'Telenor Norge', forfall: '25.11.2026', belop: '599,00' },
+    { id: 'kommunen', mottaker: 'Bergen kommune', forfall: '05.12.2026', belop: '3 412,00' },
+  ];
+  const [sok, setSok] = useState('');
+  const [melding, setMelding] = useState('');
+  const timer = useRef();
+  const filtrer = (tekst) =>
+    regninger.filter((r) =>
+      r.mottaker.toLocaleLowerCase('nb').includes(tekst.trim().toLocaleLowerCase('nb'))
+    );
+
+  function endreSok(event) {
+    const tekst = event.target.value;
+    setSok(tekst);
+    // Meld antallet når brukeren har tatt en pause, ikke for hvert tegn.
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => {
+      const antall = filtrer(tekst).length;
+      setMelding(antall > 0 ? `${antall} treff` : 'Ingen treff');
+    }, 500);
+  }
+
+  return (
+    <Table
+      title="Regninger"
+      toolbar={
+        <Table.Toolbar
+          filters={
+            <>
+              <TextField ariaLabel="Søk etter mottaker" type="search" value={sok} onChange={endreSok} />
+              <span className="ix-sr-only" role="status">{melding}</span>
+            </>
+          }
+        />
+      }
+    >
+      <Table.Header>
+        <Table.HeaderCell>Mottaker</Table.HeaderCell>
+        <Table.HeaderCell>Forfallsdato</Table.HeaderCell>
+        <Table.HeaderCell align="end">Beløp</Table.HeaderCell>
+      </Table.Header>
+      <Table.Body empty={<Table.Empty title="Ingen treff">Prøv et annet søk.</Table.Empty>}>
+        {filtrer(sok).map((r) => (
+          <Table.Row key={r.id}>
+            <Table.Cell>{r.mottaker}</Table.Cell>
+            <Table.Cell>{r.forfall}</Table.Cell>
+            <Table.Cell>{r.belop}</Table.Cell>
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table>
+  );
+}
+```
+
+</TabItem>
+</Tabs>
+
 ### Ingen treff
 
 Raden for ingen treff spenner over alle kolonnene. Søket, filtrene og kolonneoverskriftene står
@@ -768,7 +1139,8 @@ tabellen vil se ut. Raden er skjult for skjermlesere, og innlastingen leses opp 
 
 Med `data-sticky="first"` står første kolonne fast når tabellen ruller vannrett. Har tabellen
 valg eller ekspandering, står både kontrollkolonnen og kolonnen etter den fast. Skyggen viser
-at det finnes mer innhold. `data-sticky="last"` holder handlingskolonnen synlig i stedet.
+at det finnes mer innhold. `data-sticky="last"` holder i stedet
+[handlingskolonnen](#handlinger-per-rad) synlig.
 
 <Tabs groupId="variant">
 <TabItem value="html" label="HTML">
@@ -822,6 +1194,132 @@ at det finnes mer innhold. `data-sticky="last"` holder handlingskolonnen synlig 
     </Table.Body>
   </Table>
 </div>
+```
+
+</TabItem>
+</Tabs>
+
+### Handlinger per rad
+
+Handlingene står i siste kolonne. Har raden én handling, holder det med en
+[InteractiveIcon](./interactive-icon). Har den flere, samler du dem i en
+[DropdownMenu](./dropdown-menu) bak `more_vert`. Gi knappen et navn som sier hvilken rad den
+gjelder, som «Flere valg for Fjordkraft AS», og gi kolonnen en skjult overskrift, som
+«Handlinger».
+
+Med `data-sticky="last"` står handlingskolonnen fast når tabellen ruller vannrett, så
+handlingene kan nås uten at brukeren må rulle til enden av hver rad.
+
+<Tabs groupId="variant">
+<TabItem value="html" label="HTML">
+
+```jsx live
+<div style={{"maxWidth": "24rem"}}>
+  <ix-table class="ix-table" data-sticky="last">
+    <h3 class="ix-table__heading" id="handling-regninger">Regninger</h3>
+    <div class="ix-table__frame">
+      <div class="ix-table__scroll">
+        <table aria-labelledby="handling-regninger">
+          <thead>
+            <tr>
+              <th scope="col">Mottaker</th>
+              <th scope="col">Forfallsdato</th>
+              <th scope="col" data-align="end">Beløp</th>
+              <th scope="col" data-align="end"><span class="ix-sr-only">Handlinger</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fjordkraft AS</td>
+              <td>12.10.2026</td>
+              <td>1 249,00</td>
+              <td>
+                <ix-dropdown>
+                  <button type="button" class="ix-interactive-icon" data-size="sm" aria-label="Flere valg for Fjordkraft AS">
+                    <ix-icon name="more_vert" data-size="sm" aria-hidden="true"></ix-icon>
+                  </button>
+                  <div class="ix-dropdown__menu" role="menu">
+                    <button class="ix-dropdown__item" role="menuitem">Vis faktura</button>
+                    <button class="ix-dropdown__item" role="menuitem">Endre forfallsdato</button>
+                    <hr class="ix-dropdown__divider" role="separator" />
+                    <button class="ix-dropdown__item" role="menuitem" data-danger>Avvis</button>
+                  </div>
+                </ix-dropdown>
+              </td>
+            </tr>
+            <tr>
+              <td>Gjensidige</td>
+              <td>18.11.2026</td>
+              <td>849,00</td>
+              <td>
+                <ix-dropdown>
+                  <button type="button" class="ix-interactive-icon" data-size="sm" aria-label="Flere valg for Gjensidige">
+                    <ix-icon name="more_vert" data-size="sm" aria-hidden="true"></ix-icon>
+                  </button>
+                  <div class="ix-dropdown__menu" role="menu">
+                    <button class="ix-dropdown__item" role="menuitem">Vis faktura</button>
+                    <button class="ix-dropdown__item" role="menuitem">Endre forfallsdato</button>
+                    <hr class="ix-dropdown__divider" role="separator" />
+                    <button class="ix-dropdown__item" role="menuitem" data-danger>Avvis</button>
+                  </div>
+                </ix-dropdown>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </ix-table>
+</div>
+```
+
+</TabItem>
+<TabItem value="react" label="React">
+
+```tsx live
+function Handlinger() {
+  const regninger = [
+    { id: 'fjordkraft', mottaker: 'Fjordkraft AS', forfall: '12.10.2026', belop: '1 249,00' },
+    { id: 'gjensidige', mottaker: 'Gjensidige', forfall: '18.11.2026', belop: '849,00' },
+  ];
+
+  return (
+    <div style={{ maxWidth: '24rem' }}>
+      <Table title="Regninger" sticky="last">
+        <Table.Header>
+          <Table.HeaderCell>Mottaker</Table.HeaderCell>
+          <Table.HeaderCell>Forfallsdato</Table.HeaderCell>
+          <Table.HeaderCell align="end">Beløp</Table.HeaderCell>
+          <Table.HeaderCell align="end">
+            <span className="ix-sr-only">Handlinger</span>
+          </Table.HeaderCell>
+        </Table.Header>
+        <Table.Body>
+          {regninger.map((r) => (
+            <Table.Row key={r.id}>
+              <Table.Cell>{r.mottaker}</Table.Cell>
+              <Table.Cell>{r.forfall}</Table.Cell>
+              <Table.Cell>{r.belop}</Table.Cell>
+              <Table.Cell>
+                <DropdownMenu>
+                  <DropdownMenu.Trigger>
+                    <InteractiveIcon name="more_vert" size="sm" aria-label={`Flere valg for ${r.mottaker}`} />
+                  </DropdownMenu.Trigger>
+                  <DropdownMenu.Content>
+                    <DropdownMenu.Item onSelect={() => alert(`Vis faktura fra ${r.mottaker}`)}>Vis faktura</DropdownMenu.Item>
+                    <DropdownMenu.Item onSelect={() => alert('Endre forfallsdato')}>Endre forfallsdato</DropdownMenu.Item>
+                    <DropdownMenu.Divider />
+                    <DropdownMenu.Item danger onSelect={() => alert(`Avvis ${r.mottaker}`)}>Avvis</DropdownMenu.Item>
+                  </DropdownMenu.Content>
+                </DropdownMenu>
+              </Table.Cell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table>
+    </div>
+  );
+}
 ```
 
 </TabItem>
@@ -978,8 +1476,8 @@ egne regler for tetthet.
   detaljer for Boliglån», «Flere valg for Fjordkraft AS».
 - Gi søk og filtre i toolbaren et navn som sier hva de søker i eller filtrerer på. Placeholder
   er ingen ledetekst.
-- Fortell skjermleserbrukere hva søk, filter og sortering endret, med en statusmelding som
-  «12 treff».
+- Fortell skjermleserbrukere hva søk og filter endret, med en statusmelding som «12 treff».
+  Se [Søk](#søk). Sorteringen leser tabellen opp selv.
 - Sorterer du selv i HTML med `data-sort-controlled`, setter du `aria-sort` på kolonnen selv.
 - Send inn alle tekster på brukerens språk, også tekstene som leses opp når sorteringen endres.
   Tabellen har ingen standardtekster.
@@ -1101,6 +1599,7 @@ få samme utseende og atferd så lenge `ix-table` er lastet.
 | Teksten om utvalget, leses opp | `[data-field="selected-label"]` |
 | Rulleområde | `.ix-table__scroll` |
 | Innhold utenfor synsfeltet | `.ix-table__scroll[data-overflow-start]`, `[data-overflow-end]` |
+| Celle og rulleområde med åpen meny | `[data-menu-open]` |
 | Celler | `.ix-table th`, `.ix-table td` |
 | Justering arvet fra kolonnen | `[data-column-align="end"]` |
 | Justering satt på cellen | `[data-align]` |

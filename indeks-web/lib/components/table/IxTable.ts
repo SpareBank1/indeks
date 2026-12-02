@@ -24,6 +24,9 @@
  *   fra noe interaktivt i raden.
  * - Rulling: `data-overflow-start`/`-end` på `.ix-table__scroll`, og området
  *   blir fokuserbart bare når det faktisk ruller.
+ * - Menyer: mens en `ix-dropdown` i en celle er åpen, har cellen og
+ *   `.ix-table__scroll` `data-menu-open`, så menyen ikke havner under faste
+ *   celler eller innhold lenger ned på siden.
  * - Loading: mens tabellen har `aria-busy="true"`, står `loading-label` i et
  *   skjult `role="status"`-element. Elementet finnes hele tiden, så teksten
  *   annonseres én gang per innlasting.
@@ -179,6 +182,7 @@ export class IxTable extends HTMLElement {
     private _resizeObserver: ResizeObserver | null = null;
     private _clickListener: ((e: MouseEvent) => void) | null = null;
     private _changeListener: ((e: Event) => void) | null = null;
+    private _menuListener: ((e: Event) => void) | null = null;
     private _scrollListener: (() => void) | null = null;
     private _scrollTarget: HTMLElement | null = null;
 
@@ -218,6 +222,12 @@ export class IxTable extends HTMLElement {
         this._changeListener = (e: Event) => this._onChange(e);
         this.addEventListener('click', this._clickListener);
         this.addEventListener('change', this._changeListener);
+        // ix-dropdown sender open og close. data-open står ikke i observerfilteret.
+        this._menuListener = (e: Event) => {
+            if (e.target instanceof Element && e.target.matches('ix-dropdown')) this._syncMenus();
+        };
+        this.addEventListener('open', this._menuListener);
+        this.addEventListener('close', this._menuListener);
 
         // hidden er med, så «velg alle» og ekspandert innhold følger rader som
         // filtreres bort. data-align og disabled skriver komponenten aldri selv.
@@ -251,6 +261,11 @@ export class IxTable extends HTMLElement {
         this._clickListener = null;
         if (this._changeListener) this.removeEventListener('change', this._changeListener);
         this._changeListener = null;
+        if (this._menuListener) {
+            this.removeEventListener('open', this._menuListener);
+            this.removeEventListener('close', this._menuListener);
+        }
+        this._menuListener = null;
 
         if (this._scrollListener && this._scrollTarget) {
             this._scrollTarget.removeEventListener('scroll', this._scrollListener);
@@ -327,6 +342,7 @@ export class IxTable extends HTMLElement {
         this._syncExpanded(table);
         this._syncSelection(table, rows);
         this._syncStatus(table);
+        this._syncMenus();
         this._announcePendingSort();
         this._wireScroll();
         this._measure();
@@ -816,6 +832,34 @@ export class IxTable extends HTMLElement {
             this._warnedLoadingLabel = true;
             console.warn('[ix-table] Tabellen laster, men mangler loading-label, så skjermlesere får ikke vite det.');
         }
+    }
+
+    // ── Menyer ────────────────────────────────────────────────────────────
+
+    /**
+     * En åpen meny i en celle gir data-menu-open på cellen og rulleområdet, så CSS
+     * kan løfte dem over faste celler og innhold lenger ned på siden. Regnes ut
+     * fra DOM-en, så en meny som fjernes mens den er åpen, ikke blir hengende.
+     */
+    private _syncMenus(): void {
+        const table = this._table();
+        const open = new Set<HTMLTableCellElement>();
+        table?.querySelectorAll('ix-dropdown[data-open]').forEach((menu) => {
+            const cell = menu.closest('th, td');
+            if (cell instanceof HTMLTableCellElement) open.add(cell);
+        });
+        this.querySelectorAll<HTMLElement>('[data-menu-open]').forEach((el) => {
+            if (!(el instanceof HTMLTableCellElement && open.has(el)) && !el.matches('.ix-table__scroll')) {
+                el.removeAttribute('data-menu-open');
+            }
+        });
+        open.forEach((cell) => {
+            if (!cell.hasAttribute('data-menu-open')) cell.setAttribute('data-menu-open', '');
+        });
+        this.querySelectorAll<HTMLElement>('.ix-table__scroll').forEach((scroll) => {
+            const menuOpen = Array.from(open).some((cell) => scroll.contains(cell));
+            if (scroll.hasAttribute('data-menu-open') !== menuOpen) scroll.toggleAttribute('data-menu-open', menuOpen);
+        });
     }
 
     // ── Rulling og mål ────────────────────────────────────────────────────
