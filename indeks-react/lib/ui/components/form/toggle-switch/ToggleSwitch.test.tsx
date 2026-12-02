@@ -49,7 +49,9 @@ describe('ToggleSwitch', () => {
         const { container } = render(<ToggleSwitch label="Test" description="Vi sender SMS" className="egen" />);
         const root = container.firstElementChild;
         expect(root?.tagName.toLowerCase()).toBe('ix-field');
-        expect(root?.getAttribute('class')).toBe('egen');
+        // className skal på switchen, så f.eks. ix-w-full virker også med hjelpetekst.
+        expect(root?.hasAttribute('class')).toBe(false);
+        expect(root?.querySelector('.ix-toggle-switch')?.classList.contains('egen')).toBe(true);
         const desc = root?.querySelector('.ix-toggle-switch > [data-field="description"]');
         expect(desc?.textContent).toBe('Vi sender SMS');
     });

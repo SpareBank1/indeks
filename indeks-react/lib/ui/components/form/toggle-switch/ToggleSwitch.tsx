@@ -1,4 +1,5 @@
 import { forwardRef, useId, type ReactNode } from 'react';
+import { cn } from '../../../../cn';
 
 type ToggleSwitchName =
     | {
@@ -13,7 +14,7 @@ type ToggleSwitchName =
       };
 
 type ToggleSwitchOwnProps = {
-    /** CSS-klasse på rot-elementet (`<ix-field>` når `description` er satt). */
+    /** CSS-klasse på `.ix-toggle-switch`, også når `description` pakker den i `<ix-field>`. */
     className?: string;
     /** Hjelpetekst under labelen. */
     description?: string;
@@ -34,7 +35,7 @@ export const ToggleSwitch = forwardRef<HTMLInputElement, ToggleSwitchProps>(func
 
     const toggleSwitch = (
         <div
-            className={`ix-toggle-switch${className && !description ? ` ${className}` : ''}`}
+            className={cn('ix-toggle-switch', className)}
             data-label-placement={labelPlacement === 'right' ? 'right' : undefined}
         >
             <input
@@ -53,7 +54,7 @@ export const ToggleSwitch = forwardRef<HTMLInputElement, ToggleSwitchProps>(func
 
     if (description) {
         return (
-            <ix-field class={className} data-disabled={disabled || undefined}>
+            <ix-field data-disabled={disabled || undefined}>
                 {toggleSwitch}
             </ix-field>
         );
