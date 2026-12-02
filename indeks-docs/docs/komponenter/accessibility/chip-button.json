@@ -1,7 +1,12 @@
 {
   "component": "Button chip",
-  "lastReviewed": "2026-06-29",
+  "lastReviewed": "2026-12-02",
   "consumerResponsibilities": [
+    {
+      "summary": "Gi små chips luft i kompakt tetthet",
+      "details": "Størrelsen sm er 22 px høy i kompakt tetthet, og da er klikkflaten mindre enn 24×24 px. For å oppfylle 2.5.8 trenger den minst 2 px luft over og under til andre klikkbare elementer.",
+      "wcag": ["2.5.8"]
+    },
     {
       "summary": "Gi chipen en kort og tydelig label",
       "details": "Teksten i chipen er det tilgjengelige navnet. Den skal være kort og beskrive handlingen — f.eks. «Vis flere» eller «Sparing». Unngå lange tekster; chips er ment for raske valg, ikke forklaringer.",
@@ -52,7 +57,7 @@
     { "id": "2.4.7", "notes": "Tydelig fokusindikator via :focus-visible med outline-token." },
     { "id": "3.2.1", "notes": "Fokus trigger ingen kontekstendring." },
     { "id": "1.4.3", "notes": "Tekstfarge bruker --ix-color-foreground-main-default mot fill-main-tokens i alle interaksjonstilstander. Disabled-tilstand (opacity: 0.4) er unntatt fra kravet per WCAG. I feiltilstand står invertert forgrunn mot fill-danger-default (ca. 5,5:1), og skrivebeskyttet foreground-main-read-only mot fill-interactive-read-only (ca. 4,6:1) — begge over 4,5:1, men read-only har liten margin." },
-    { "id": "2.5.8", "notes": "Med standard tetthet er md-størrelsen 36px høy, godt over 24×24px, og sm 26px. Med kompakt tetthet faller sm til 22px, altså under minimumet; chips presenteres i grupper med gap (spacing) mellom seg, slik at avstands-unntaket i SC 2.5.8 gjelder. Konsumenten må unngå å pakke sm-chips så tett at både mål og avstand kommer under 24px." },
+    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px, unntatt sm i kompakt tetthet, der den er 22 px høy. Se konsumentansvaret." },
     { "id": "4.1.2", "notes": "Native <button> med implisitt rolle=button og navn fra tekst-innhold. Native disabled-attributt eksponeres til hjelpemidler." }
   ],
   "notRelevant": [
