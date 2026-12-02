@@ -51,3 +51,23 @@ export const Preview: Story = {
         );
     },
 };
+
+export const LangeOrd: Story = {
+    name: 'Lange ord',
+    // 320 px-viewporten: sammensatte ord skal brytes, ikke gi horisontal scroll
+    // (WCAG 1.4.10).
+    tags: ['mobile-chromium'],
+    args: { as: 'h1' },
+    render: (args) => {
+        return (
+            <>
+                <Heading {...args} as="h1">
+                    Forsikringsoversikten
+                </Heading>
+                <Heading {...args} as="h2">
+                    Pensjonssparingskalkulatoren
+                </Heading>
+            </>
+        );
+    },
+};
