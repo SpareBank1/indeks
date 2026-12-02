@@ -1,6 +1,12 @@
 .ix-heading {
     color: var(--ix-color-foreground-main-emphasis);
     line-height: 1.2;
+    /* Lange sammensatte ord brytes i stedet for å gi horisontal scroll ved
+       320 px (WCAG 1.4.10). Ord brytes bare når de ikke får plass på linja.
+       anywhere og ikke break-word: med break-word er minstebredden fortsatt
+       hele ordet, så overskriften presser en flex-rad eller grid-kolonne
+       bredere enn skjermen. Samme valg som card.css. */
+    overflow-wrap: anywhere;
 }
 
 .ix-heading:is([data-size='xl'], [data-size='lg']) {

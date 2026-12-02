@@ -37,7 +37,8 @@ const ALLOWED_STORY_TITLES: string[] = [
   'Layout/Grid',
   'Layout/HStack',
   'Layout/VStack',
-  'Layout/Surface'
+  'Layout/Surface',
+  'Typography/Overskrift'
 ];
 
 // Profilrotasjon — mobil prioritert. Hver story testes mot 1 profil (stabil via hash).

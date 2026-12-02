@@ -85,17 +85,19 @@
 
 /* Kun .ix-chip: button chip er selve boksen og må lage layouten selv. Radio- og
    checkbox-labelene har allerede inline-flex + gap fra base-reglene sine.
-   Bevisst forskjell: justify-content og white-space settes bare her — en
-   gruppe-label skal kunne brytes over linjer. Ikke «fiks» ved å flytte dem opp. */
+   Bevisst forskjell: justify-content settes bare her.
+   Lang tekst brytes over flere linjer inne i chipen, som på gruppe-labelene.
+   max-width holder chipen innenfor forelderen, så den ikke gir horisontal
+   scroll ved 320 px (WCAG 1.4.10). Korte chips ser ut som før. */
 .ix-chip {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--ix-spacing-xs);
     width: auto;
+    max-width: 100%;
     height: fit-content;
     padding: var(--ii-chip-padding-block) var(--ii-chip-padding-inline);
-    white-space: nowrap;
     cursor: pointer;
     opacity: var(--ii-chip-opacity);
 }

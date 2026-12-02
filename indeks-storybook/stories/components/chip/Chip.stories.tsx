@@ -350,3 +350,26 @@ export const CheckboxChipHTML: Story = {
         </ix-checkbox-group>
     ),
 };
+
+export const LangTekst: Story = {
+    name: 'Lang tekst',
+    // 320 px-viewporten: lange labeler skal brytes inne i chipen, ikke gi
+    // horisontal scroll (WCAG 1.4.10).
+    tags: ['mobile-chromium'],
+    render: () => (
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'var(--ix-spacing-sm)' }}>
+            <Chip>Boliglån med fast rente i ti år eller mer</Chip>
+            <RemovableChip removeLabel="fjern" onRemove={() => {}}>
+                Boliglån med fast rente i ti år eller mer
+            </RemovableChip>
+            <RadioGroup variant="chip" legend="Velg lån" name="lan-lang" defaultValue="fast">
+                <RadioButton value="fast" label="Boliglån med fast rente i ti år eller mer" />
+                <RadioButton value="flytende" label="Flytende rente" />
+            </RadioGroup>
+            <CheckboxGroup variant="chip" legend="Velg lån" name="lan-lang-cb" defaultValue={['fast']}>
+                <CheckboxButton value="fast" label="Boliglån med fast rente i ti år eller mer" />
+                <CheckboxButton value="flytende" label="Flytende rente" />
+            </CheckboxGroup>
+        </div>
+    ),
+};
