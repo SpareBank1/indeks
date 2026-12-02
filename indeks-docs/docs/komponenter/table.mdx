@@ -271,10 +271,14 @@ const tabell = document.getElementById('server-transaksjoner');
 const table = tabell.querySelector('table');
 const tbody = table.tBodies[0];
 const kroner = new Intl.NumberFormat('nb-NO', { minimumFractionDigits: 2 });
+// Radene som sist ble vist, så en feil kan sette dem tilbake.
+let rader = [...tbody.rows];
+let sisteForesporsel = 0;
 
 tabell.addEventListener('sort-request', async (event) => {
   const { key, direction } = event.detail;
-  const forrige = [...tbody.rows];
+  // Klikker brukeren igjen før svaret kommer, gjelder bare den siste.
+  const foresporsel = ++sisteForesporsel;
   const params = new URLSearchParams();
   if (direction !== 'none') params.set('sort', `${key}:${direction}`);
 
@@ -284,16 +288,19 @@ tabell.addEventListener('sort-request', async (event) => {
     const svar = await fetch(`/api/transaksjoner?${params}`);
     if (!svar.ok) throw new Error(`Status ${svar.status}`);
     const transaksjoner = await svar.json();
-    tbody.replaceChildren(...transaksjoner.map(lagRad));
+    if (foresporsel !== sisteForesporsel) return;
+    rader = transaksjoner.map(lagRad);
+    tbody.replaceChildren(...rader);
     for (const th of table.tHead.rows[0].cells) {
       if (direction !== 'none' && th.dataset.sortKey === key) th.setAttribute('aria-sort', direction);
       else th.removeAttribute('aria-sort');
     }
   } catch {
-    tbody.replaceChildren(...forrige);
+    if (foresporsel !== sisteForesporsel) return;
+    tbody.replaceChildren(...rader);
     // Vis en feilmelding, for eksempel med Message.
   } finally {
-    table.removeAttribute('aria-busy');
+    if (foresporsel === sisteForesporsel) table.removeAttribute('aria-busy');
   }
 });
 
