@@ -1,5 +1,5 @@
 {
-  "component": "ListCard (ix-list-card)",
+  "component": "ListCard",
   "lastReviewed": "2026-11-13",
   "consumerResponsibilities": [
     {
@@ -54,7 +54,7 @@
     },
     {
       "id": "2.4.7",
-      "notes": "Row tegner fokusringen innenfor raden, så den er synlig langs alle kanter selv om kortet har overflow: hidden. I de ytre hjørnene på første og siste rad klipper kortets avrunding ringen litt."
+      "notes": "Row tegner fokusringen innenfor raden, så kortet klipper den ikke selv om det har overflow: hidden. På første og siste rad følger ringen kortets avrundede hjørner."
     },
     {
       "id": "2.4.11",
