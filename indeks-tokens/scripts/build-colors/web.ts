@@ -111,7 +111,7 @@ function mergeThemeableProperties(defaults: ThemeableProperties, overrides?: The
     };
 }
 
-function buildSemanticColorsCss(semanticColors: any) {
+export function buildSemanticColorsCss(semanticColors: any) {
     const light = flattenObject<string>(semanticColors.light);
     const dark = flattenObject<string>(semanticColors.dark);
 
@@ -125,14 +125,17 @@ function buildSemanticColorsCss(semanticColors: any) {
 
     return `
 :root, :host, .ix-light-mode {
+  color-scheme: light;
 ${lightVars}
 }
 @media (prefers-color-scheme: dark) {
     .regard-color-scheme-preference {
+        color-scheme: dark;
 ${darkVars}
     }
 }
 .ix-dark-mode {
+  color-scheme: dark;
 ${darkVars}
 }`;
 }
