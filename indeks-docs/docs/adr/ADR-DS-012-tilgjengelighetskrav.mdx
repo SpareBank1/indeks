@@ -1,6 +1,6 @@
 ---
 title: ADR-DS-012 Tilgjengelighetskrav
-description: Indeks følger WCAG 2.2 nivå A og AA. Slik leser vi 2.5.8 om klikkflater, og hvorfor 44 px er vår egen retningslinje, ikke kravet.
+description: Husets krav er WCAG 2.1 AA, og Indeks legger seg over med 2.2 A og AA. Slik leser vi 2.5.8 om klikkflater, og hvorfor 44 px er vår egen retningslinje.
 ---
 
 import AdrStatusLogg from '@site/src/components/adr/AdrStatusLogg';
@@ -12,20 +12,32 @@ import AdrDeltakere from '@site/src/components/adr/AdrDeltakere';
 
 ## Bakgrunn
 
-Hver komponent har en tilgjengelighetsvurdering mot alle kriteriene i WCAG 2.2, og
-Playwright-testene kjører axe mot 2.2 A og AA. Selve kravnivået var likevel ikke skrevet ned
-som en beslutning. Derfor sa dokumentasjonen ulike ting: Table-siden sa at 2.5.8 ikke var et
-krav hos oss, og notatene om klikkflate blandet 24 px og 44 px som om begge var kravet.
+Husets krav til tilgjengelighet er WCAG 2.1 AA. [ADR-DS-010](./ADR-DS-010-komponentutvikling-og-testing)
+sier at axe kjører mot WCAG 2.2 A og AA, og hver komponent har en tilgjengelighetsvurdering
+mot alle kriteriene i 2.2. Det var likevel ikke skrevet ned at Indeks bevisst legger seg over
+husets krav, eller hvordan 2.5.8 om klikkflate skal leses. Derfor sa dokumentasjonen ulike ting:
+
+- Table-siden sa at 2.5.8 ikke var et krav hos oss.
+- Notatene om klikkflate blandet 24 px og 44 px, som om begge var kravet.
+- axe kjørte med taggene for 2.0 og 2.2, men ikke for 2.1. Reglene for fire kriterier som kom
+  i 2.1, kjørte derfor aldri.
 
 ## Problemstilling
 
-Hvilket nivå av WCAG må komponentene i Indeks oppfylle, og hvordan skal kriteriet om
-klikkflate (2.5.8) leses?
+Hvilket nivå av WCAG skal komponentene i Indeks oppfylle, når husets krav er 2.1 AA, og
+hvordan skal kriteriet om klikkflate (2.5.8) leses?
 
 ## Beslutning
 
-**Indeks følger WCAG 2.2, nivå A og AA.** Alle kriteriene på de to nivåene er krav, også de
-som kom i 2.2. Nivå AAA er ikke et krav.
+**Indeks følger WCAG 2.2, nivå A og AA, og legger seg dermed over husets krav om 2.1 AA.**
+Alle kriteriene på de to nivåene gjelder for komponentene, også de som kom i 2.2, som 2.5.8.
+Nivå AAA er ikke et krav.
+
+### axe tester alle versjonene
+
+axe tagger hver regel med WCAG-versjonen kriteriet kom i. Playwright-testene kjører derfor med
+`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa` og `wcag22aa`, så både husets krav og kriteriene
+fra 2.2 testes.
 
 ### Slik leser vi 2.5.8 Target Size (Minimum)
 
@@ -52,6 +64,8 @@ px derfor aldri stå som kravet i 2.5.8.
 
 ### Drivere for beslutningen
 
+- **Produktteamene får margin.** Komponentene alene oppfyller ikke kravet for en hel løsning.
+  Ligger komponentene over husets krav, er det lettere for teamene å nå det.
 - **Mobil først.** Kriteriene som kom i 2.2 handler mye om touch og små skjermer: klikkflate
   (2.5.8), dra-bevegelser (2.5.7) og fokus som ikke skjules (2.4.11).
 - **Bakoverkompatibelt.** Det som oppfyller 2.2 AA, oppfyller i praksis også 2.1 AA og 2.0
@@ -64,7 +78,7 @@ px derfor aldri stå som kravet i 2.5.8.
 ### Hvem påvirkes?
 
 Alle som lager eller vurderer komponenter i Indeks. For konsumentene er det ingen endring:
-komponentene var allerede vurdert mot 2.2.
+komponentene var allerede vurdert mot 2.2, og axe tester nå også reglene fra 2.1.
 
 ### Ulemper
 
@@ -80,9 +94,9 @@ luften konsumenten gir rundt dem.
 
 ## Forkastede alternativer
 
-### WCAG 2.1 AA
+### Bare husets krav, WCAG 2.1 AA
 
-Kravet som mye regelverk fortsatt viser til.
+Indeks følger samme nivå som resten av huset.
 
 **Forkastet fordi:** Det utelater kriteriene som er viktigst på mobil, og 2.2 dekker 2.1 uansett.
 
