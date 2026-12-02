@@ -184,6 +184,16 @@
     cursor: not-allowed;
 }
 
+/* ── prefers-reduced-motion ──────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+    .ix-toggle-switch label,
+    .ix-toggle-switch label::before,
+    .ix-toggle-switch label::after {
+        transition: none;
+    }
+}
+
 /* ── forced-colors (Windows høykontrast) ─────────────────────────────────────
  * Track og knott bygger på background-color, som forsvinner i forced-colors. */
 @media (forced-colors: active) {
