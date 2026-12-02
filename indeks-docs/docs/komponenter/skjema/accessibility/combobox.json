@@ -1,6 +1,6 @@
 {
   "component": "Combobox",
-  "lastReviewed": "2026-07-13",
+  "lastReviewed": "2026-12-02",
   "consumerResponsibilities": [
     {
       "summary": "Skriv beskrivende labeltekst",
@@ -43,7 +43,7 @@
     { "id": "2.1.2", "notes": "Fokus blir på inputfeltet og kan navigeres ut med Tab/Shift+Tab. Ingen tastaturfelle." },
     { "id": "2.4.3", "notes": "Ett tab-stopp på feltet; chips nås med piltast (radiogruppe-modell), ikke egne tab-stopp. Naturlig DOM-rekkefølge." },
     { "id": "2.4.7", "notes": "Tydelig fokusindikator på inputfeltet og på toggle-knappen ved tastaturfokus." },
-    { "id": "2.5.8", "notes": "Toggle-knapp og alternativer oppfyller minimum 44x44px klikkflate." },
+    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px for feltet, åpneknappen, alternativene og de valgte chipene. Åpneknappen er 44×44 px, og alternativene er minst 44 px høye. 44 px er husets touch-retningslinje." },
     { "id": "3.2.1", "notes": "Fokus alene trigger ingen kontekstendring — lista åpnes ved skriving, klikk eller piltast, ikke ved fokus." },
     { "id": "3.2.2", "notes": "Valg trigger ingen automatisk kontekstendring med mindre onChange eksplisitt gjør det." },
     { "id": "4.1.2", "notes": "APG combobox-mønster: role=combobox/listbox/option, aria-expanded, aria-controls, aria-activedescendant, aria-selected, aria-multiselectable. Chips er role=button i en role=group-wrapper (gyldig navn/rolle, ikke orphan options). Piltast-hint kobles via aria-describedby (skjult element), additivt sammen med ix-field sin describedby. Tilgjengelig navn fra label." },

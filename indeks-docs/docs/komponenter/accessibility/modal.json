@@ -1,6 +1,6 @@
 {
   "component": "Modal",
-  "lastReviewed": "2026-07-07",
+  "lastReviewed": "2026-12-02",
   "consumerResponsibilities": [
     {
       "summary": "Gi alltid dialogen en tittel",
@@ -42,7 +42,7 @@
     { "id": "2.4.3", "notes": "Fokus flyttes til selve dialogen ved åpning (ikke til lukk-knappen) slik at skjermlesere annonserer «<tittel>, dialog»; Tab går deretter til første interaktive element. Konsumenten kan overstyre med autofocus på et element inni. Fokus føres tilbake til triggerknappen ved lukking. Tab-rekkefølgen følger DOM inne i dialogen." },
     { "id": "2.4.7", "notes": "Tydelig fokusindikator på lukk-knapp og handlingsknapper (:focus-visible)." },
     { "id": "2.4.11", "notes": "Dialogen tegnes i nettleserens top-layer over alt annet innhold, så fokuserte elementer i dialogen blir ikke skjult av annet innhold." },
-    { "id": "2.5.8", "notes": "Lukk-knappen har min. 44×44px touch-mål via min-width/min-height." },
+    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px (lukkeknappen er 36×36 px, 28×28 px i kompakt tetthet)." },
     { "id": "3.2.1", "notes": "Ingen kontekstendring ved fokus. Å flytte fokus mellom elementer i dialogen laster ikke ny kontekst." },
     { "id": "3.2.2", "notes": "Ingen uventet kontekstendring ved input. Å aktivere en knapp gjør kun det forventede." },
     { "id": "4.1.2", "notes": "Native <dialog> åpnet med showModal() gir role=dialog + aria-modal=true, tilgjengelig navn via aria-labelledby (Modal.Title), valgfri beskrivelse via aria-describedby (Modal.Description), og åpen/lukket-tilstand til skjermlesere uten ekstra ARIA. Lukk-knappen har tilgjengelig navn via påkrevd label; ikonet er dekorativt (aria-hidden)." }
