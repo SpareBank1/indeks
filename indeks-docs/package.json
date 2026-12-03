@@ -6,7 +6,7 @@
     "scripts": {
         "docusaurus": "docusaurus",
         "dev": "docusaurus start",
-        "build": "docusaurus build",
+        "build": "tsc --noEmit && docusaurus build",
         "swizzle": "docusaurus swizzle",
         "deploy": "docusaurus deploy",
         "preview": "pnpm build && pnpm serve --host 127.0.0.1",
