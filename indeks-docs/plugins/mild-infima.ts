@@ -24,7 +24,10 @@ const fraPreset = createRequire(require.resolve('@docusaurus/preset-classic'));
 const fraTema = createRequire(fraPreset.resolve('@docusaurus/theme-classic'));
 const infimaFil = fraTema.resolve('infima/dist/css/default/default.css');
 
-const erElementregel = (selector: string) => !/[.#]/.test(selector);
+/* .markdown li + li har klasse, men treffer også listene inne i komponenter
+   (ListCard, Pagination) og gir luft mellom radene. Docs-teksten får sine
+   listemarger fra custom.css. */
+const erElementregel = (selector: string) => !/[.#]/.test(selector) || /^\.markdown li\b/.test(selector);
 
 function delInfima() {
     const klasser = postcss.parse(readFileSync(infimaFil, 'utf-8'));
