@@ -1,5 +1,17 @@
 # @sb1/indeks-tokens
 
+## 0.12.0
+
+### Minor Changes
+
+- 3da249b: `buildColorScaleVariables` tar nå valgfrie `options` som justerer lysstyrke per trinn, topp-chroma og chroma-faktor per trinn. `@sb1/indeks-tokens/generate` eksporterer også `DEFAULT_LIGHTNESS`, `DEFAULT_CHROMA`, `DEFAULT_STEPS` og `getOriginChroma`. Uten options blir skalaen som før.
+
+### Patch Changes
+
+- 1767e7c: `brand-himmel` genereres nå fra `#4D9ABC` i stedet for `#6C97A8`. Skalaen blir blåere og mer mettet, og trinn 200 blir `#D8EAF3`. Ingen semantiske tokens bruker skalaen ennå.
+- 25e84ed: Mørk modus setter nå `color-scheme: dark`, og lys modus `color-scheme: light`. Rullefelt, datovelger, autofyll og native kontroller tegnes dermed mørke i mørk modus, både med `.ix-dark-mode` og med `prefers-color-scheme` bak `.regard-color-scheme-preference`.
+- 4ad8a3a: Fontstørrelsene bruker ikke lenger `pow()`, som mangler i Chrome før 120 og Firefox før 118. Der falt hele typeskalaen tilbake til arvet størrelse. Faktorene er nå ferdig utregnet, og `--ii-font-base-size` kan fortsatt overstyres. De interne trinnene som ingen `--ix-font-size-*` brukte, er fjernet.
+
 ## 0.11.0
 
 ### Minor Changes
