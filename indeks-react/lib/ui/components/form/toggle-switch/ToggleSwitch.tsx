@@ -5,11 +5,12 @@ type ToggleSwitchName =
     | {
           /** Synlig label. Beskriv tilstanden som slås av eller på, f.eks. «Motta varsler». */
           label: ReactNode;
-          /** Tilgjengelig navn når labelen ikke er synlig. */
-          ariaLabel?: string;
+          /** Den synlige labelen er navnet, så `aria-label` ville overstyrt den (WCAG 2.5.3). */
+          ariaLabel?: never;
       }
     | {
           label?: never;
+          /** Tilgjengelig navn når labelen ikke er synlig. */
           ariaLabel: string;
       };
 

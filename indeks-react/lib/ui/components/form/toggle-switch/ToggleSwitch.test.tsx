@@ -1,7 +1,13 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
+import { IxField } from '@sb1/indeks-web';
 import { ToggleSwitch } from './ToggleSwitch';
+
+// ix-field kobler hjelpeteksten med aria-describedby.
+if (!customElements.get('ix-field')) {
+    customElements.define('ix-field', IxField);
+}
 
 describe('ToggleSwitch', () => {
     it('rendrer en checkbox med role="switch" og label', () => {
@@ -26,6 +32,11 @@ describe('ToggleSwitch', () => {
         render(<ToggleSwitch ariaLabel="Wifi" />);
         expect(screen.getByRole('switch', { name: 'Wifi' })).toBeDefined();
         expect(document.querySelector('label')?.textContent).toBe('');
+    });
+
+    it('godtar ikke label og ariaLabel samtidig', () => {
+        // @ts-expect-error aria-label ville overstyrt den synlige labelen
+        render(<ToggleSwitch label="Motta varsler" ariaLabel="Varsler" />);
     });
 
     it('utelater data-label-placement for standardplasseringen', () => {
@@ -54,6 +65,11 @@ describe('ToggleSwitch', () => {
         expect(root?.querySelector('.ix-toggle-switch')?.classList.contains('egen')).toBe(true);
         const desc = root?.querySelector('.ix-toggle-switch > [data-field="description"]');
         expect(desc?.textContent).toBe('Vi sender SMS');
+    });
+
+    it('kobler description til switchen med aria-describedby', () => {
+        render(<ToggleSwitch label="Motta varsler" description="Vi sender SMS" />);
+        expect(screen.getByRole('switch', { description: 'Vi sender SMS' })).toBeDefined();
     });
 
     it('setter disabled på input og data-disabled på ix-field', () => {
