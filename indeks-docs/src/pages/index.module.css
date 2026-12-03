@@ -1,43 +1,87 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
-
-.heroBanner {
-  padding: 4rem 0;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(
-    135deg,
-    var(--ifm-color-primary) 0%,
-    var(--ifm-color-primary-dark) 100%
-  );
-}
-
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
-  }
-}
-
-.buttons {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-top: 2rem;
-}
-
-@media screen and (max-width: 768px) {
-  .buttons {
+.side {
+    display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-  }
+    gap: var(--ix-spacing-3xl);
+    padding-bottom: var(--ix-spacing-4xl);
+}
 
-  .buttons .button {
-    width: 100%;
-    max-width: 280px;
-  }
+.hero {
+    padding-block: var(--ix-spacing-4xl);
+    background-color: var(--ix-color-background-tinted);
+}
+
+.heroInnhold {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+    gap: var(--ix-spacing-3xl);
+}
+
+.heroTekst {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ix-spacing-md);
+}
+
+/* Infima gir h1 og p egne marginer; avstanden styres av gap. */
+.heroTekst > * {
+    margin: 0;
+}
+
+.tagline {
+    max-width: 36rem;
+    color: var(--ix-color-foreground-main-subtle);
+}
+
+.knapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ix-spacing-sm);
+    margin-top: var(--ix-spacing-md);
+}
+
+.kollasj {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ix-spacing-sm);
+}
+
+.flis {
+    aspect-ratio: 280 / 160;
+    border-radius: var(--ix-border-radius-lg);
+    background-color: var(--ix-color-surface-main-default);
+}
+
+/* Kollasjen er pynt, så den forsvinner før den presser teksten. */
+@media screen and (max-width: 996px) {
+    .hero {
+        padding-block: var(--ix-spacing-2xl);
+    }
+
+    .heroInnhold {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .kollasj {
+        display: none;
+    }
+}
+
+.innganger {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ix-spacing-md);
+}
+
+.kortliste {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: var(--ix-spacing-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.kort {
+    height: 100%;
 }
