@@ -9,7 +9,7 @@
 .ix-toggle-switch {
     --ii-toggle-switch-track-width: 52px;
     --ii-toggle-switch-track-height: 28px;
-    --ii-toggle-switch-thumb-size: 20px;
+    --ii-toggle-switch-thumb-size: 18px;
     --ii-toggle-switch-indent: calc(var(--ii-toggle-switch-track-width) + var(--ix-spacing-xs));
     /* Padding som gir 44 px klikkflate rundt én tekstlinje. */
     --ii-toggle-switch-padding-y: calc((44px - var(--ix-font-size-md) * 1.5) / 2);
@@ -139,9 +139,10 @@
     --ii-toggle-switch-track-border: var(--ix-color-border-main-emphasis-hover);
 }
 
-.ix-toggle-switch input:not(:disabled) + label:hover::before,
-.ix-toggle-switch input:not(:disabled) + label:active::before {
-    box-shadow: inset 0 0 0 1px var(--ii-toggle-switch-track-border);
+/* Den ekstra kanten legges utenpå, så luften rundt knotten ikke krymper. */
+.ix-toggle-switch input:not(:disabled, :checked) + label:hover::before,
+.ix-toggle-switch input:not(:disabled, :checked) + label:active::before {
+    box-shadow: 0 0 0 1px var(--ii-toggle-switch-track-border);
 }
 
 /* ── Focus ───────────────────────────────────────────────────────────────── */
