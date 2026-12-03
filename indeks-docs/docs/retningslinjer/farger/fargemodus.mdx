@@ -25,6 +25,8 @@ Fargemodus styres av en klasse på et element lenger opp i DOM-en (typisk `<body
 - **`.ix-dark-mode`** — tvinger dark mode.
 - **`.regard-color-scheme-preference`** — auto: følger brukerens systempreferanse via `prefers-color-scheme`. Dark når OS/nettleser står i dark mode, ellers light.
 
+Klassene setter også `color-scheme`, så nettleserens egne elementer som rullefelt, datovelger og autofyll følger samme modus.
+
 ## Tving én modus
 
 Hvis en flate av en god grunn alltid skal være lys eller mørk, kan `.ix-light-mode` eller `.ix-dark-mode` brukes i stedet. Vær oppmerksom på at dette kan bryte forventningen til brukeren hvis andre flater følger systempreferansen.
