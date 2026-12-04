@@ -307,6 +307,7 @@ Tilgjengelige størrelser for `gap`-attributt: `none`, `2xs`, `xs`, `sm`, `md`, 
 
 - Bruk semantiske elementer når konteksten krever det. `ix-grid` er et ukjent HTML-element uten semantisk rolle. Nettleseren behandler det som generisk blokkinnhold, på samme måte som `<div>`. Bruk `as`-prop i React (f.eks. `<Grid as="section">`) eller CSS-klasser direkte på et native element når innholdet krever semantikk.
 - Pass på DOM-rekkefølgen. CSS Grid kan endre visuell rekkefølge uten å endre DOM-rekkefølgen. Skjermlesere og tastaturnavigasjon følger DOM. Sørg for at DOM-rekkefølgen gir mening uavhengig av visuell presentasjon.
+- Start med én kolonne på mobil. Faste kolonner (`cols="3"`, `ix-grid-cols-3`) gir tre kolonner også ved 320 px. Legg til kolonner fra et breakpoint med de [responsive klassene](../../retningslinjer/mobil-forst#legg-til-for-større-skjermer-med-breakpoints), eller bruk `auto-fit`, som brekker av seg selv.
 
 På native elementer (ikke `<ix-grid>`) virker **ikke** attributter — bruk modifier-klasser:
 
@@ -383,7 +384,7 @@ Alternativt kan du bruke CSS-klasser i stedet for attributter.
 | `ix-col-start-1` ... `ix-col-start-13` | Start-kolonne |
 | `ix-col-end-1` ... `ix-col-end-13` | Slutt-kolonne |
 
-Klassene og utility-klassene, også de responsive som `ix-md-col-span-6`, vinner over `colspan` og `rowspan` på samme barn. `ix-col-start-*` og `ix-col-end-*` kan kombineres med `colspan`.
+Klassene og utility-klassene, også de responsive som `ix-lg-col-span-6`, vinner over `colspan` og `rowspan` på samme barn. `ix-col-start-*` og `ix-col-end-*` kan kombineres med `colspan`.
 
 Standard gap er `md`. Bruk `gap`-attributtet på `<ix-grid>` eller `ix-gap-*` utility-klasser på andre elementer for å overstyre.
 
@@ -425,7 +426,7 @@ Wrapper for grid-barn som trenger colspan eller rowspan.
 Grid-komponentene har ingen egne CSS custom properties. Bruk utility-klasser. På containeren vinner de over attributtene og klassene, så her får gridet én kolonne under 1024px og tre fra 1024px:
 
 ```html
-<ix-grid cols="1" gap="md" class="ix-md-grid-cols-3">
+<ix-grid cols="1" gap="md" class="ix-lg-grid-cols-3">
   <div>Én</div>
   <div>To</div>
   <div>Tre</div>

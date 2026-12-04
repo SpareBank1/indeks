@@ -42,7 +42,7 @@ Bruker du bare én av delpakkene, finnes temaet der også:
 | `--radius-*` | `--ix-border-radius-*` | `rounded-md`, `rounded-pill` |
 | `--font-sans`, `--font-heading` | `--ix-font-family-*` | `font-sans`, `font-heading` |
 | `--font-weight-*` | `--ix-font-weight-*` | `font-regular`, `font-medium`, `font-button` |
-| `--breakpoint-*` | `--ix-breakpoint-*` | `sm:`, `md:`, `lg:`, `xl:` |
+| `--breakpoint-*` | `--ix-breakpoint-*` | `sm:`, `md:`, `lg:`, `xl:`, `2xl:` |
 | `--ease-default` | `--ix-transition-animation` | `ease-default` |
 
 Brødfonten ligger på `font-sans`, ikke `font-normal`. Tailwind har allerede
@@ -73,20 +73,10 @@ Tailwinds klammeform:
 
 Samme form virker for alle Indeks-variabler, også de vi ikke har tatt med i temaet.
 
-## Regn med at `sm:` betyr 768 piksler
+## Breakpointene er de samme som Tailwinds
 
-Breakpoint-navnene våre er de samme som Tailwinds, men verdiene er ikke. Tailwind bruker
-640 piksler for `sm`, Indeks bruker 768. Når du importerer temafilen, får du Indeks-verdien:
-
-| Variant | Tailwind uten Indeks | Med Indeks-temaet |
-| --- | --- | --- |
-| `sm:` | 640px | 768px |
-| `md:` | 768px | 1024px |
-| `lg:` | 1024px | 1280px |
-| `xl:` | 1280px | 1600px |
-
-Har du Tailwind-kode fra før, endrer den oppførsel. Gå gjennom `sm:`- og `md:`-klassene
-dine når du tar i bruk temaet.
+Indeks bruker Tailwinds breakpoints, så `sm:` til `2xl:` betyr det samme med og uten
+temafilen: 640, 768, 1024, 1280 og 1536 piksler. Se [ADR-DS-012](../../adr/ADR-DS-012-mobil-forst-og-breakpoints).
 
 Breakpointene er de eneste verdiene vi skriver rett inn i temafilen. Tailwind bygger media
 queries på byggetid og kan ikke slå opp en CSS-variabel der.
