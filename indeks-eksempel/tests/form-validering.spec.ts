@@ -27,9 +27,9 @@ test('tomt submit viser feilmeldinger per felt', async ({ page }) => {
     await expect(page.getByText('Velg minst én tjeneste')).toBeVisible();
     await expect(page.getByText('Velg et land')).toBeVisible();
     await expect(page.getByText('Velg en gyldig dato')).toBeVisible();
-    // PhoneNumberField er to uavhengige felt → én feilmelding per felt.
+    // PhoneNumberField viser én feil om gangen, og landkoden går foran nummeret.
     await expect(page.getByText('Velg landkode')).toBeVisible();
-    await expect(page.getByText('Telefonnummer må være 8 siffer')).toBeVisible();
+    await expect(page.getByText('Telefonnummer må være 8 siffer')).toHaveCount(0);
     await expect(page.getByText('Du må godta vilkårene')).toBeVisible();
 
     // Ingen innsendt-blokk skal vises når validering feiler.

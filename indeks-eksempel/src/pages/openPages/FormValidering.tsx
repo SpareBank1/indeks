@@ -235,7 +235,8 @@ export default function FormValidering() {
                     />
 
                     {/* To uavhengige RHF-felt: landkode + rå nummer. Hver binder via sin
-                        egen register-spread, og har sin egen feilmelding. */}
+                        egen register-spread. Komponenten viser én av feilmeldingene,
+                        landkoden først. */}
                     <PhoneNumberField
                         label="Mobilnummer"
                         className="form-validering__narrow"

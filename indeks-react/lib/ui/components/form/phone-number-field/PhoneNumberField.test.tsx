@@ -62,30 +62,70 @@ describe('PhoneNumberField', () => {
         expect(document.querySelectorAll('label').length).toBe(0);
     });
 
-    it('rendrer nummer-feilmelding i nummer-feltets eget error-felt (ikke gruppe-nivå)', () => {
+    // Gruppe-feilen ligger som direkte barn av host. De indre feltene har sitt
+    // eget (tomme) error-felt, så `:scope >` skiller dem.
+    const groupError = () => document.querySelector('ix-phone-number-field > [data-field="error"]');
+    const countryInput = () => document.querySelector('[data-field="country"] input');
+    const numberInput = () => document.querySelector('[data-field="number"] input');
+    const innerErrors = () =>
+        Array.from(document.querySelectorAll('[data-field="items"] [data-field="error"]')).map((e) => e.textContent);
+
+    it('viser nummer-feilen én gang, under begge feltene, og markerer nummeret', async () => {
         renderField({ errorMessage: 'Skriv inn et gyldig telefonnummer' });
-        const numberField = document.querySelector('[data-field="number"]')!;
-        const error = numberField.querySelector('[data-field="error"]');
-        expect(error?.textContent).toContain('Skriv inn et gyldig telefonnummer');
-        // Nummer-inputen får aria-invalid fra sitt eget ix-field.
-        const input = numberField.querySelector('input');
-        expect(input?.getAttribute('aria-invalid')).toBe('true');
+        await Promise.resolve();
+        expect(groupError()?.textContent).toBe('Skriv inn et gyldig telefonnummer');
+        expect(innerErrors()).toEqual(['', '']);
+        expect(numberInput()?.getAttribute('aria-invalid')).toBe('true');
+        expect(numberInput()?.getAttribute('aria-describedby')?.split(' ')).toContain(groupError()!.id);
+        expect(countryInput()?.hasAttribute('aria-invalid')).toBe(false);
     });
 
-    it('rendrer landkode-feilmelding i landvelgerens eget error-felt', () => {
+    it('viser landkode-feilen og markerer landvelgeren', async () => {
         renderField({ countryErrorMessage: 'Velg landkode' });
-        const country = document.querySelector('[data-field="country"]')!;
-        const error = country.querySelector('[data-field="error"]');
-        expect(error?.textContent).toContain('Velg landkode');
-        expect(country.querySelector('input')?.getAttribute('aria-invalid')).toBe('true');
+        await Promise.resolve();
+        expect(groupError()?.textContent).toBe('Velg landkode');
+        expect(countryInput()?.getAttribute('aria-invalid')).toBe('true');
+        expect(countryInput()?.getAttribute('aria-describedby')?.split(' ')).toContain(groupError()!.id);
+        expect(numberInput()?.hasAttribute('aria-invalid')).toBe(false);
     });
 
-    it('holder de to feilmeldingene uavhengige (kun landkode feiler)', () => {
-        renderField({ countryErrorMessage: 'Velg landkode' });
-        const numberError = document.querySelector('[data-field="number"] [data-field="error"]');
-        // Nummer-feltet har ingen feil → ingen aria-invalid der.
-        expect(numberError?.textContent).toBe('');
-        expect(document.querySelector('[data-field="number"] input')?.getAttribute('aria-invalid')).toBeNull();
+    it('lar landkode-feilen gå foran nummer-feilen når begge har innhold', async () => {
+        renderField({ countryErrorMessage: 'Velg landkode', errorMessage: 'Skriv inn et gyldig telefonnummer' });
+        await Promise.resolve();
+        expect(groupError()?.textContent).toBe('Velg landkode');
+        expect(document.body.textContent).not.toContain('Skriv inn et gyldig telefonnummer');
+        expect(countryInput()?.getAttribute('aria-invalid')).toBe('true');
+        expect(numberInput()?.hasAttribute('aria-invalid')).toBe(false);
+    });
+
+    it('flytter markeringen til nummeret når landkoden blir rettet', async () => {
+        const { rerender } = renderField({ countryErrorMessage: 'Velg landkode', errorMessage: 'Skriv inn et gyldig telefonnummer' });
+        await Promise.resolve();
+        rerender(
+            <PhoneNumberField
+                label="Mobilnummer"
+                countryLabel="Landkode"
+                numberLabel="Telefonnummer"
+                noHitsText="Ingen treff"
+                errorMessage="Skriv inn et gyldig telefonnummer"
+            />
+        );
+        await Promise.resolve();
+        expect(groupError()?.textContent).toBe('Skriv inn et gyldig telefonnummer');
+        expect(countryInput()?.hasAttribute('aria-invalid')).toBe(false);
+        expect(countryInput()?.getAttribute('aria-describedby') ?? '').not.toContain(groupError()!.id);
+        expect(numberInput()?.getAttribute('aria-invalid')).toBe('true');
+    });
+
+    it('rydder markeringen når feilen er borte', async () => {
+        const { rerender } = renderField({ errorMessage: 'Skriv inn et gyldig telefonnummer' });
+        await Promise.resolve();
+        rerender(<PhoneNumberField label="Mobilnummer" countryLabel="Landkode" numberLabel="Telefonnummer" noHitsText="Ingen treff" />);
+        await Promise.resolve();
+        expect(groupError()?.textContent).toBe('');
+        expect(numberInput()?.hasAttribute('aria-invalid')).toBe(false);
+        expect(numberInput()?.getAttribute('aria-describedby') ?? '').not.toContain(groupError()!.id);
+        expect(document.querySelector('ix-phone-number-field')?.hasAttribute('data-error-field')).toBe(false);
     });
 
     it('bruker innebygd landliste som default (Norge øverst, kallekode som label)', () => {
