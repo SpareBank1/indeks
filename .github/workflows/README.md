@@ -121,7 +121,7 @@ To konsekvenser av å bygge fra release-taggen:
 
 | Secret                                                  | Brukes av                                                            | Beskrivelse                                                   |
 | ------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------- |
-| `AZURE_STATIC_WEB_APPS_API_TOKEN_LIVELY_WATER_0D2FD1F03` | `pr-build-and-preview.yml`, `pr-cleanup.yml`, `deploy-docs.yml`       | Azure Static Web Apps — forhåndsvisning og produksjon.        |
+| `AZURE_STATIC_WEB_APPS_API_TOKEN_LIVELY_WATER_0D2FD1F03` | `pr-build-and-preview.yml`, `pr-cleanup.yml`, `deploy-docs.yml`       | Azure Static Web Apps — forhåndsvisning og produksjon. Ligger også som Dependabot-secret, så `pr-cleanup.yml` kan rydde når Dependabot lukker sin egen PR. |
 | `NPM_TOKEN`                                             | `security-npm-deprecate.yml`                                         | Klassisk npm-token. `deprecate` og `unpublish` dekkes ikke av Trusted Publishing. |
 | `GITHUB_TOKEN`                                          | flere                                                                | Settes automatisk av GitHub. Ingen konfigurasjon.             |
 

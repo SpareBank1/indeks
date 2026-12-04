@@ -1,16 +1,10 @@
 name: PR - Rydd opp forhåndsvisning
 
-# Bevisst pull_request_target og ikke pull_request: med pull_request kjører jobben i den
-# triggende aktørens kontekst, og når aktøren er dependabot[bot] holder GitHub tilbake vanlige
-# Actions-secrets (de ligger i et eget Dependabot-scope). Azure-tokenet ble da tomt, steget døde
-# med «deployment_token was not provided», og staging-miljøet lå igjen til Azure-kvoten var full.
-# pull_request_target kjører i base-repoets kontekst og får secrets uansett hvem som lukket PR-en.
-#
-# Trygt her fordi jobben ikke sjekker ut PR-koden i det hele tatt — ingen actions/checkout, ingen
-# kode fra PR-en kjøres, bare Azure-actionen med action: close. Legg aldri til et checkout-steg her.
+# Når dependabot[bot] selv lukker en PR, får jobben bare secrets fra Dependabot-scopet. Azure-tokenet
+# må derfor ligge både som Actions-secret og som Dependabot-secret, ellers blir forhåndsvisningen
+# liggende og fyller Azure-kvoten.
 on:
-    # zizmor: ignore[dangerous-triggers] - ingen checkout av PR-koden; trengs for secrets når dependabot lukker PR-en
-    pull_request_target:
+    pull_request:
         types: [closed]
         branches:
             - main
@@ -24,7 +18,7 @@ jobs:
         name: Slett forhåndsvisning
         # Ingen pull-requests: write. Azure-actionen kommenterer bare på PR-en når den får
         # repo_token, og det gjør den ikke her (til forskjell fra deploy-steget i
-        # pr-build-and-preview.yml). Docker-actionen ser aldri GITHUB_TOKEN på annet vis.
+        # pr-build-and-preview.yml).
         permissions:
             contents: read
         steps:
