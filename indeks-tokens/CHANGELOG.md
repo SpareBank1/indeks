@@ -1,5 +1,11 @@
 # @sb1/indeks-tokens
 
+## 0.12.1
+
+### Patch Changes
+
+- aa691d0: `--ix-color-background-tinted` i lys modus er nå brand-200 (`#d3e9ff`), som i Figma. Mørk modus er uendret.
+
 ## 0.12.0
 
 ### Minor Changes

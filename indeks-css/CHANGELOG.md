@@ -1,5 +1,11 @@
 # @sb1/indeks-css
 
+## 0.28.1
+
+### Patch Changes
+
+- a982446: `<a class="ix-button">` får ikke lenger understrek fra sidens egne lenkestiler, for eksempel `a:hover`.
+
 ## 0.28.0
 
 ### Minor Changes
