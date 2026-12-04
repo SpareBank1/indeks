@@ -42,6 +42,12 @@
     outline: var(--ix-outline-width-default) solid transparent;
     outline-offset: var(--ix-outline-offset-default);
     user-select: none;
+    text-decoration: none;
+}
+
+/* Når knappen er en <a>, slår vertens a:hover ellers .ix-button og gir understrek. */
+.ix-button:is(:hover, :focus, :visited) {
+    text-decoration: none;
 }
 
 /* Størrelser */
