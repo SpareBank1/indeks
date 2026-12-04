@@ -21,7 +21,7 @@ Formateringen er kun presentasjon. `onChange`, `ix-field.rawValue` og form-innse
 
 ### Bruk med React Hook Form
 
-Et formatert felt kobles med `{...register('felt')}` akkurat som et uformatert (Mønster A). Se [Form-validering](/docs/monstre-og-maler/form-validering#textfield-med-formatering). I formatter-modus videresender `TextField` et lite **proxy-objekt** til `ref` i stedet for den native `<input>` (siden `ix-field` eier den synlige DOM-verdien): proxyens `value` er alltid rå, og `focus()` delegerer til den synlige inputen. Det er en intern detalj. Trenger du verdien selv, les den via `onChange` (`event.target.value`) eller `ix-field.rawValue`, ikke via `ref.value` direkte.
+Et formatert felt kobles med `{...register('felt')}` akkurat som et uformatert (Mønster A). Se [Skjemavalidering](/docs/monstre-og-maler/form-validering#textfield-med-formatering). I formatter-modus videresender `TextField` et lite **proxy-objekt** til `ref` i stedet for den native `<input>` (siden `ix-field` eier den synlige DOM-verdien): proxyens `value` er alltid rå, og `focus()` delegerer til den synlige inputen. Det er en intern detalj. Trenger du verdien selv, les den via `onChange` (`event.target.value`) eller `ix-field.rawValue`, ikke via `ref.value` direkte.
 
 ## To moduser: blur (standard) og live (opt-in)
 

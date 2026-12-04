@@ -438,7 +438,8 @@ videre. Skriv hva kravet er.
 
 Komponenten validerer ingenting selv. Feiltilstanden følger innholdet i
 feilmeldingsfeltet: sett `errorMessage` i React eller `textContent` på
-`[data-field="error"]` i HTML.
+`[data-field="error"]` i HTML. Se [Skjemavalidering](../../monstre-og-maler/form-validering)
+for det anbefalte oppsettet med React Hook Form og Valibot.
 
 | Ansvar | Hvem |
 |--------|------|
@@ -678,6 +679,7 @@ Når error-span får innhold setter `ix-field` i tillegg `aria-invalid="true"` p
 ## Relatert
 
 - [Label](./label) — reglene for labeltekst, felles for alle skjemafelt
+- [Skjemavalidering](../../monstre-og-maler/form-validering) — validering med React Hook Form og Valibot
 - [Typografi](../../grunnleggende/typografi) — skriftstørrelser og fontvekter brukt i feltet
 - [Spacing](../../grunnleggende/tokens/spacing) — avstandene mellom label, input og feilmelding
 - [Farger](../../retningslinjer/farger) — fargetokens for feil, fokus og disabled-tilstander
