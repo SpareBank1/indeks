@@ -20,7 +20,7 @@
       },
       "tinted": {
         "$type": "color",
-        "$value": "{color.brand.150}",
+        "$value": "{color.brand.200}",
         "$description": "",
         "$extensions": {
           "com.figma": {
