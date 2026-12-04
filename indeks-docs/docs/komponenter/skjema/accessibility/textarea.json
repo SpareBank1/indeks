@@ -1,6 +1,6 @@
 {
   "component": "TextArea",
-  "lastReviewed": "2026-04-13",
+  "lastReviewed": "2026-12-02",
   "consumerResponsibilities": [
     {
       "summary": "Skriv beskrivende labeltekst",
@@ -28,7 +28,7 @@
     { "id": "2.1.2", "notes": "Fokus kan navigeres ut med Tab og Shift+Tab." },
     { "id": "2.4.3", "notes": "Følger naturlig tab-rekkefølge i DOM." },
     { "id": "2.4.7", "notes": "Tydelig fokusindikator med god kontrast." },
-    { "id": "2.5.8", "notes": "Tekstområdet oppfyller minimum 24x24px klikkflate." },
+    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: padding og kant alene gir 26 px i standard tetthet, og linjehøyden kommer i tillegg." },
     { "id": "3.2.1", "notes": "Fokus trigger ingen kontekstendring." },
     { "id": "3.2.2", "notes": "Input trigger ingen automatisk kontekstendring." },
     { "id": "4.1.2", "notes": "Native textarea med implisitt rolle 'textbox' (multiline). Tilgjengelig navn fra label. Tilstander eksponeres korrekt." }

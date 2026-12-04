@@ -1,6 +1,6 @@
 {
   "component": "Card",
-  "lastReviewed": "2026-10-21",
+  "lastReviewed": "2026-12-02",
   "consumerResponsibilities": [
     {
       "summary": "Skriv en tittel som forklarer hvor kortet leder",
@@ -43,7 +43,7 @@
     { "id": "2.4.7", "notes": "Fokusringen tegnes rundt hele kortet ved :focus-visible, ikke bare rundt tittelteksten." },
     { "id": "2.4.11", "notes": "Fokusringen ligger utenfor kortets kant og skjules ikke av innholdet i kortet." },
     { "id": "2.5.2", "notes": "Native lenke aktiveres ved slipp (click), ikke ved trykk ned." },
-    { "id": "2.5.8", "notes": "Hele kortet er klikkflaten (minst 16 px padding rundt innholdet), godt over 24×24 px." },
+    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: lenken dekker hele kortet." },
     { "id": "2.3.3", "notes": "Overganger på kant og fokusring slås av med prefers-reduced-motion: reduce." },
     { "id": "3.2.1", "notes": "Fokus utløser ingen kontekstendring." },
     { "id": "4.1.2", "notes": "Native <a> gir rollen lenke og navn fra tittelen. Navigasjonsikonet er aria-hidden, så det ikke forstyrrer lenkenavnet." }

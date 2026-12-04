@@ -1,6 +1,6 @@
 {
   "component": "PhoneNumberField",
-  "lastReviewed": "2026-07-15",
+  "lastReviewed": "2026-12-02",
   "consumerResponsibilities": [
     {
       "summary": "Skriv beskrivende felles label",
@@ -46,8 +46,7 @@
     { "id": "2.1.1", "notes": "Fullt tastaturopererbar: Tab når landvelger så nummerfelt, combobox har eget APG-tastaturmønster (piltast/Enter/Escape), nummerfeltet er en vanlig tekst-input." },
     { "id": "2.4.3", "notes": "Fokusrekkefølge følger DOM: landvelger før nummerfelt, som samsvarer med leserekkefølgen." },
     { "id": "2.4.7", "notes": ":focus-visible på begge feltene gir tydelig outline (arvet fra underliggende komponenter)." },
-    { "id": "2.5.5", "notes": "Toggle-knapp, alternativer og inputfelter oppfyller minimum 44×44 px klikkflate (arvet fra combobox/text-field)." },
-    { "id": "2.5.8", "notes": "Klikkeflaten på 44×44 px oppfyller WCAG 2.2 AA-kravet (24×24 px) med god margin." },
+    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: begge feltene og åpneknappen er minst 24 px høye (feltene er ca. 37 px i kompakt tetthet, åpneknappen er 44×44 px)." },
     { "id": "3.3.1", "notes": "ix-phone-number-field setter aria-invalid=\"true\" på host når errorMessage har innhold, og kobler feilmeldingen via aria-describedby." },
     { "id": "3.3.2", "notes": "Felles legend + per-felt aria-label gir instruksjoner/etiketter for begge kontrollene." },
     { "id": "3.3.3", "notes": "errorMessage brukes til å gi konkret feilmelding. Komponenten viser den, men teksten er konsumentens ansvar." },
