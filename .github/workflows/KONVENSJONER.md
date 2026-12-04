@@ -51,8 +51,9 @@ Noen PR-workflows filtrerer på `paths` for å unngå unødvendige kjøringer.
 ### Ingen `pull_request_target`
 
 GitHub blokkerer `pull_request_target` i offentlige repoer med mindre en Actions-policy tillater den,
-og Indeks bruker den ikke. Trenger en PR-workflow secrets også når `dependabot[bot]` utløser den,
-legges secreten inn både som Actions-secret og som Dependabot-secret. Se `pr-cleanup.yml`.
+og Indeks bruker den ikke. Kjøringer som `dependabot[bot]` utløser, får ikke Actions-secrets. Legg
+ikke secrets inn som Dependabot-secrets for å komme rundt det: Dependabot-PR-er kjører ny
+avhengighetskode som ingen har reviewet, og alle jobber som refererer secreten, får den da.
 
 ### Push til main
 ```yaml

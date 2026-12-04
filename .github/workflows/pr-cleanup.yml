@@ -1,8 +1,8 @@
 name: PR - Rydd opp forhåndsvisning
 
-# Når dependabot[bot] selv lukker en PR, får jobben bare secrets fra Dependabot-scopet. Azure-tokenet
-# må derfor ligge både som Actions-secret og som Dependabot-secret, ellers blir forhåndsvisningen
-# liggende og fyller Azure-kvoten.
+# Legg ikke Azure-tokenet inn som Dependabot-secret for å få dette til å virke når Dependabot lukker
+# PR-en selv: da får også byggjobben i Dependabot-PR-er tokenet, og den kjører avhengighetskode ingen
+# har reviewet. Dependabot-PR-er får aldri forhåndsvisning, så det er ingenting å rydde.
 on:
     pull_request:
         types: [closed]
@@ -11,8 +11,8 @@ on:
 
 jobs:
     cleanup:
-        # Fork-PR-er får aldri deployet et forhåndsvisningsmiljø, så det er ingenting å rydde.
-        if: ${{ !github.event.pull_request.head.repo.fork }}
+        # Fork- og Dependabot-PR-er får aldri forhåndsvisning (se pr-build-and-preview.yml).
+        if: ${{ !github.event.pull_request.head.repo.fork && github.event.pull_request.user.login != 'dependabot[bot]' }}
         runs-on: ubuntu-latest
         timeout-minutes: 5
         name: Slett forhåndsvisning

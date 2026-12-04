@@ -87,7 +87,7 @@ gitt commit eller tag i stedet for nyeste versjons-commit).
 | **PR - Eksempel e2e**                  | `pr-eksempel-e2e.yml`      | PR til `main`, ved endring i eksempelappen eller pakkene den bruker | Funksjonell e2e mot eksempelappen i Docker.                                       |
 | **PR - Rydd opp forhåndsvisning**      | `pr-cleanup.yml`           | PR lukket mot `main`                                          | Sletter Azure-forhåndsvisningen for PR-en.                                        |
 
-Forhåndsvisningsjobben hopper over PR-er fra forks, siden Azure-tokenet ikke er tilgjengelig der.
+Forhåndsvisningsjobben hopper over PR-er fra forks og fra Dependabot, siden Azure-tokenet ikke er tilgjengelig der.
 
 ### Deploy
 
@@ -121,7 +121,7 @@ To konsekvenser av å bygge fra release-taggen:
 
 | Secret                                                  | Brukes av                                                            | Beskrivelse                                                   |
 | ------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------- |
-| `AZURE_STATIC_WEB_APPS_API_TOKEN_LIVELY_WATER_0D2FD1F03` | `pr-build-and-preview.yml`, `pr-cleanup.yml`, `deploy-docs.yml`       | Azure Static Web Apps — forhåndsvisning og produksjon. Ligger også som Dependabot-secret, så `pr-cleanup.yml` kan rydde når Dependabot lukker sin egen PR. |
+| `AZURE_STATIC_WEB_APPS_API_TOKEN_LIVELY_WATER_0D2FD1F03` | `pr-build-and-preview.yml`, `pr-cleanup.yml`, `deploy-docs.yml`       | Azure Static Web Apps — forhåndsvisning og produksjon.        |
 | `NPM_TOKEN`                                             | `security-npm-deprecate.yml`                                         | Klassisk npm-token. `deprecate` og `unpublish` dekkes ikke av Trusted Publishing. |
 | `GITHUB_TOKEN`                                          | flere                                                                | Settes automatisk av GitHub. Ingen konfigurasjon.             |
 
