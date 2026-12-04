@@ -2,6 +2,7 @@
     "name": "@sb1/indeks-react",
     "version": "0.28.0",
     "type": "module",
+    "sideEffects": false,
     "description": "React components for Indeks design system",
     "homepage": "https://design.sparebank1.no",
     "repository": {
