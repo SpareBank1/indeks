@@ -1,0 +1,110 @@
+---
+title: ADR-DS-012 Tilgjengelighetskrav
+description: Husets krav er WCAG 2.1 AA, og Indeks legger seg over med 2.2 A og AA. Slik leser vi 2.5.8 om klikkflater, og hvorfor 44 px er vår egen retningslinje.
+---
+
+import AdrStatusLogg from '@site/src/components/adr/AdrStatusLogg';
+import AdrDeltakere from '@site/src/components/adr/AdrDeltakere';
+
+# ADR-DS-012: Tilgjengelighetskrav (WCAG 2.2 AA)
+
+<AdrStatusLogg historikk={[{ status: 'Besluttet', dato: '2026-12-02' }]} />
+
+## Bakgrunn
+
+Husets krav til tilgjengelighet er WCAG 2.1 AA. [ADR-DS-010](./ADR-DS-010-komponentutvikling-og-testing)
+sier at axe kjører mot WCAG 2.2 A og AA, og hver komponent har en tilgjengelighetsvurdering
+mot alle kriteriene i 2.2. Det var likevel ikke skrevet ned at Indeks bevisst legger seg over
+husets krav, eller hvordan 2.5.8 om klikkflate skal leses. Derfor sa dokumentasjonen ulike ting:
+
+- Table-siden sa at 2.5.8 ikke var et krav hos oss.
+- Notatene om klikkflate blandet 24 px og 44 px, som om begge var kravet.
+- axe kjørte med taggene for 2.0 og 2.2, men ikke for 2.1. Reglene for fire kriterier som kom
+  i 2.1, kjørte derfor aldri.
+
+## Problemstilling
+
+Hvilket nivå av WCAG skal komponentene i Indeks oppfylle, når husets krav er 2.1 AA, og
+hvordan skal kriteriet om klikkflate (2.5.8) leses?
+
+## Beslutning
+
+**Indeks følger WCAG 2.2, nivå A og AA, og legger seg dermed over husets krav om 2.1 AA.**
+Alle kriteriene på de to nivåene gjelder for komponentene, også de som kom i 2.2, som 2.5.8.
+Nivå AAA er ikke et krav.
+
+### axe tester alle versjonene
+
+axe tagger hver regel med WCAG-versjonen kriteriet kom i. Playwright-testene kjører derfor med
+`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa` og `wcag22aa`, så både husets krav og kriteriene
+fra 2.2 testes.
+
+### Slik leser vi 2.5.8 Target Size (Minimum)
+
+2.5.8 er oppfylt når klikkflaten er minst 24×24 px, **eller** når det er nok luft rundt den.
+Nok luft betyr at en sirkel på 24 px rundt midten av målet ikke krysser et annet mål eller
+sirkelen rundt et annet lite mål. Selve klikkflaten trenger altså ikke være stor.
+
+Kriteriet har også unntak for mål som står i en tekstsetning, mål som har en tilsvarende
+kontroll med stor nok flate, størrelser nettleseren bestemmer og størrelser som er
+essensielle.
+
+### 44 px er vår egen retningslinje
+
+44×44 px er 2.5.5 Target Size (Enhanced), som er nivå AAA. Der må selve flaten være 44 px,
+og luft hjelper ikke. Mange komponenter i Indeks er 44 px høye fordi det er vår egen
+retningslinje for touch, ikke fordi WCAG krever det. I tilgjengelighetsvurderingene skal 44
+px derfor aldri stå som kravet i 2.5.8.
+
+### Slik skriver vi det i tilgjengelighetsvurderingen
+
+- «Klikkflaten er minst 24×24 px», med hvordan det oppnås etter kolon eller i parentes.
+- Er flaten mindre: «Klikkflaten er X px, men har minst 24 px luft til nærmeste mål.»
+- Gjelder 44 px: en egen setning om at det er husets touch-retningslinje.
+
+### Drivere for beslutningen
+
+- **Produktteamene får margin.** Komponentene alene oppfyller ikke kravet for en hel løsning.
+  Ligger komponentene over husets krav, er det lettere for teamene å nå det.
+- **Mobil først.** Kriteriene som kom i 2.2 handler mye om touch og små skjermer: klikkflate
+  (2.5.8), dra-bevegelser (2.5.7) og fokus som ikke skjules (2.4.11).
+- **Bakoverkompatibelt.** Det som oppfyller 2.2 AA, oppfyller i praksis også 2.1 AA og 2.0
+  AA. Dermed dekker vi også krav som viser til eldre versjoner.
+- **Én fasit.** Når kravet og lesemåten står ett sted, slipper vi å diskutere det på nytt
+  for hver komponent.
+
+## Konsekvenser
+
+### Hvem påvirkes?
+
+Alle som lager eller vurderer komponenter i Indeks. For konsumentene er det ingen endring:
+komponentene var allerede vurdert mot 2.2, og axe tester nå også reglene fra 2.1.
+
+### Ulemper
+
+Noen tilgjengelighetsvurderinger oppgir feil tall eller 44 px som kravet, og to komponenter
+kan bli lavere enn 24 px i kompakt tetthet: Button `sm` og chip `sm`. Der avhenger kravet av
+luften konsumenten gir rundt dem.
+
+### Tiltak mot ulemper
+
+- Vurderingene ryddes etter denne lesemåten i
+  [issue #219](https://github.com/SpareBank1/indeks/issues/219), som også bestemmer om Button
+  `sm` og chip `sm` skal få minstehøyde.
+
+## Forkastede alternativer
+
+### Bare husets krav, WCAG 2.1 AA
+
+Indeks følger samme nivå som resten av huset.
+
+**Forkastet fordi:** Det utelater kriteriene som er viktigst på mobil, og 2.2 dekker 2.1 uansett.
+
+### 44 px (2.5.5, AAA) som krav
+
+Hver klikkflate må være minst 44×44 px.
+
+**Forkastet fordi:** Det ville utelukket kompakte kontroller som checkbox og radio på 24 px, som
+har nok luft rundt seg. Vi bruker 44 px der det passer, som egen retningslinje.
+
+<AdrDeltakere utarbeidetAv="Team Designsystem" />
