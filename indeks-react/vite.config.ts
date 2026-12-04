@@ -27,6 +27,13 @@ export default mergeConfig(sharedConfig, {
         rollupOptions: {
             // Standard library practice: externalize all React imports
             external: ['react', 'react-dom', 'react/jsx-runtime'],
+            // Én fil per modul, så bundleren i appen kan droppe komponenter som ikke
+            // importeres. Sammen med "sideEffects": false i package.json.
+            output: {
+                preserveModules: true,
+                preserveModulesRoot: 'lib',
+                entryFileNames: '[name].js',
+            },
         },
     },
     resolve: {
