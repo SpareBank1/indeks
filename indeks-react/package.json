@@ -45,7 +45,8 @@
         "build": "tsc -b ./tsconfig.json && vite build",
         "lint": "oxlint -c ../.oxlintrc.json .",
         "update-packages": "npx npm-check-updates -i --format group",
-        "test": "vitest"
+        "test": "vitest",
+        "check-treeshaking": "node scripts/check-treeshaking.js"
     },
     "author": "",
     "license": "MIT",
