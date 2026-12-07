@@ -223,7 +223,7 @@ describe('IxPhoneNumberField', () => {
             expect(number.hasAttribute('aria-invalid')).toBe(false);
         });
 
-        it('fjerner ikke aria-invalid som forfatteren har satt selv', async () => {
+        it('fjerner ikke aria-invalid som forfatteren har satt selv på et felt som ikke er målet', async () => {
             const el = scaffold('', '<input aria-invalid="true" />');
             const { error, number } = parts(el);
             error.textContent = 'Skriv inn et gyldig telefonnummer';
@@ -231,6 +231,48 @@ describe('IxPhoneNumberField', () => {
             error.textContent = '';
             await Promise.resolve();
             expect(number.getAttribute('aria-invalid')).toBe('true');
+        });
+
+        it('legger tilbake forfatterens aria-invalid på målet når feilen tømmes', async () => {
+            const el = scaffold('data-error-field="number"', '<input aria-invalid="true" />');
+            const { error, number } = parts(el);
+            error.textContent = 'Skriv inn et gyldig telefonnummer';
+            await Promise.resolve();
+            expect(number.getAttribute('aria-invalid')).toBe('true');
+
+            error.textContent = '';
+            await Promise.resolve();
+            expect(number.getAttribute('aria-invalid')).toBe('true');
+            expect(number.hasAttribute('aria-describedby')).toBe(false);
+        });
+
+        it('legger tilbake forfatterens aria-invalid="false" og aria-describedby når målet flyttes', async () => {
+            const el = scaffold('data-error-field="number"', '<input aria-invalid="false" aria-describedby="egen-hjelp" />');
+            const { error, number } = parts(el);
+            error.textContent = 'Skriv inn et gyldig telefonnummer';
+            await Promise.resolve();
+            expect(number.getAttribute('aria-invalid')).toBe('true');
+
+            el.setAttribute('data-error-field', 'country');
+            expect(number.getAttribute('aria-invalid')).toBe('false');
+            expect(number.getAttribute('aria-describedby')).toBe('egen-hjelp');
+        });
+
+        it('tar feilen ut av host sin aria-describedby når den gjelder ett felt', async () => {
+            const el = mount(SIMPLE);
+            const desc = el.querySelector('[data-field="description"]')!;
+            const { error, number } = parts(el);
+            error.textContent = 'Skriv inn et gyldig telefonnummer';
+            await Promise.resolve();
+            expect(el.getAttribute('aria-describedby')).toBe(`${desc.id} ${error.id}`);
+
+            el.setAttribute('data-error-field', 'number');
+            expect(el.getAttribute('aria-describedby')).toBe(desc.id);
+            expect(number.getAttribute('aria-describedby')).toBe(error.id);
+
+            el.removeAttribute('data-error-field');
+            expect(el.getAttribute('aria-describedby')).toBe(`${desc.id} ${error.id}`);
+            expect(number.hasAttribute('aria-describedby')).toBe(false);
         });
 
         it('virker når feilen står i markupen fra start', async () => {

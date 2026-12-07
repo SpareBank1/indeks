@@ -61,7 +61,7 @@ Du skriver minimal markup: en **tom** `<ix-combobox>` (bare input + chevron + to
 - **Fyller landlista** fra den innebygde, lokaliserbare lista (`data-locale`) eller fra din egen `data-countries`-JSON, og setter forhåndsvalg via `data-default-country-code`/`data-country-code`.
 - **Stamper nummer-feltet** med `type="tel"`, `inputmode="numeric"`, `autocomplete="tel-national"` og `data-format="phone"` når de mangler.
 - **Setter gruppe-ARIA:** `role="group"`, kobler `data-field="legend"` via `aria-labelledby`, `data-field="error"` via `aria-describedby` + `aria-live="polite"`, og propagerer `disabled`/`readonly`/`required` til begge kontrollene.
-- **Kobler feilen til feltet den gjelder:** med `data-error-field="country"` eller `"number"` får det feltet `aria-invalid="true"` og feilmeldingen i `aria-describedby`.
+- **Kobler feilen til feltet den gjelder:** med `data-error-field="country"` eller `"number"` får det feltet `aria-invalid="true"` og feilmeldingen i `aria-describedby`, og feilen tas ut av gruppens `aria-describedby`.
 
 Den rører aldri combobox-ens eller nummerfeltets egen indre ARIA, og fyller kun en `.ix-combobox__listbox` som er tom. Skriver du options selv, beholdes de.
 
@@ -360,7 +360,7 @@ Web-komponenten stamper nummerfeltet med `type="tel"`, `inputmode="numeric"` og 
 
 ### Én feilmelding, koblet til feltet den gjelder
 
-Gruppen har én feilmelding i `[data-field="error"]`. Den er koblet til gruppen med `aria-describedby`, og til feltet den gjelder (`data-error-field`), som også får `aria-invalid="true"`. Det andre feltet markeres ikke, så skjermleseren sier ikke «ugyldig» om et felt uten forklaring. Meldingen har `aria-live="polite"`, så det leses opp når den endres, for eksempel fra feilen for landkoden til feilen for nummeret, uten å avbryte brukeren.
+Gruppen har én feilmelding i `[data-field="error"]`. Med `data-error-field` er den koblet med `aria-describedby` til feltet den gjelder, som også får `aria-invalid="true"`, og ikke til gruppen. Da leses den én gang, når brukeren kommer til feltet, ikke både for gruppen og for feltet. Uten `data-error-field` gjelder feilen gruppen som helhet, og den er koblet til gruppen. Det andre feltet markeres ikke, så skjermleseren sier ikke «ugyldig» om et felt uten forklaring. Meldingen har `aria-live="polite"`, så det leses opp når den endres, for eksempel fra feilen for landkoden til feilen for nummeret, uten å avbryte brukeren.
 
 ### Fokusrekkefølge og tastatur
 
@@ -392,7 +392,7 @@ Tab flytter fokus fra landvelger til nummerfelt (samme som leserekkefølgen). La
 | `data-countries` | Nei | JSON-array som overstyrer landlista (`{value,label,description}[]`) |
 | `data-country-code` | Nei | Kontrollert forhåndsvalgt landkode (uten `+`) |
 | `data-default-country-code` | Nei | Ukontrollert start-landkode (uten `+`) |
-| `data-error-field` | Nei | Feltet feilmeldingen gjelder (`country` \| `number`). Feltets input får `aria-invalid="true"` og meldingen i `aria-describedby` |
+| `data-error-field` | Nei | Feltet feilmeldingen gjelder (`country` \| `number`). Feltets input får `aria-invalid="true"` og meldingen i `aria-describedby`, i stedet for gruppen |
 
 ### Delelementer (light DOM)
 

@@ -36,6 +36,26 @@ test('tomt submit viser feilmeldinger per felt', async ({ page }) => {
     await expect(page.getByTestId('submitted-data')).toHaveCount(0);
 });
 
+test('PhoneNumberField viser feilen for nummeret så snart landkoden er valgt', async ({ page }) => {
+    await page.getByRole('button', { name: 'Send inn' }).click();
+    const landkode = page.getByRole('combobox', { name: 'Landkode' });
+    const nummer = page.getByLabel('Telefonnummer');
+
+    await expect(page.getByText('Velg landkode')).toBeVisible();
+    await expect(landkode).toHaveAttribute('aria-invalid', 'true');
+    await expect(nummer).not.toHaveAttribute('aria-invalid', 'true');
+
+    // RHF validerer på nytt ved endring etter første innsending (reValidateMode
+    // 'onChange'), og errors.tlf er satt fra innsendingen. Ingen ny innsending.
+    await page.getByRole('button', { name: 'Vis landkoder' }).click();
+    await page.getByRole('option', { name: '+47' }).click();
+
+    await expect(page.getByText('Velg landkode')).toHaveCount(0);
+    await expect(page.getByText('Telefonnummer må være 8 siffer')).toBeVisible();
+    await expect(nummer).toHaveAttribute('aria-invalid', 'true');
+    await expect(landkode).not.toHaveAttribute('aria-invalid', 'true');
+});
+
 test('ugyldig e-post og kontonummer gir riktig melding + aria-invalid', async ({ page }) => {
     await page.getByLabel('E-post').fill('ikke-en-epost');
     await page.getByLabel('Kontonummer').fill('123');

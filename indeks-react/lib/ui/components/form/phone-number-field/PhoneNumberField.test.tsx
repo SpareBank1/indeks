@@ -78,6 +78,8 @@ describe('PhoneNumberField', () => {
         expect(numberInput()?.getAttribute('aria-invalid')).toBe('true');
         expect(numberInput()?.getAttribute('aria-describedby')?.split(' ')).toContain(groupError()!.id);
         expect(countryInput()?.hasAttribute('aria-invalid')).toBe(false);
+        // Feilen står bare på feltet, så skjermleseren ikke leser den to ganger.
+        expect(document.querySelector('ix-phone-number-field')?.getAttribute('aria-describedby') ?? '').not.toContain(groupError()!.id);
     });
 
     it('viser landkode-feilen og markerer landvelgeren', async () => {
