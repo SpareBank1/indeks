@@ -1,0 +1,10 @@
+---
+"@sb1/indeks-css": minor
+"@sb1/indeks-web": minor
+---
+
+Ny `<ix-calendar>`: en månedsvisning der brukeren velger én dato. Den har piltaster og Page Up/Down, måned- og årsliste, `min`/`max` og `data-disabled-dates`, og sender `change` med valgt dato som ISO i `detail.value`.
+
+Knapp- og listenavnene er innebygde på bokmål, nynorsk og engelsk. Språket kommer fra `data-locale`, ellers nærmeste `lang`. `data-prev-label`, `data-next-label`, `data-month-label` og `data-year-label` overstyrer dem.
+
+DateField bruker ikke kalenderen ennå.
