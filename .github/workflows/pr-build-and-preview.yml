@@ -113,8 +113,30 @@ jobs:
             - name: Bygg Storybook
               run: pnpm build-storybook
 
+            # Endringer bare i .github/ og .changeset/ vises ikke på nettstedet. Uten dette tar
+            # slike PR-er plass i Azure-kvoten, og den påkrevde sjekken feiler når kvoten er full.
+            # paths-ignore går ikke: da starter aldri den påkrevde sjekken.
+            - name: Trenger PR-en forhåndsvisning?
+              id: behov
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  PR_NUMBER: ${{ github.event.pull_request.number }}
+              run: |
+                  FILER=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" --paginate --jq '.[].filename')
+                  DEPLOY=false
+                  while IFS= read -r fil; do
+                      case "$fil" in
+                          .github/* | .changeset/*) ;;
+                          *) DEPLOY=true; break ;;
+                      esac
+                  done <<< "$FILER"
+                  echo "deploy=$DEPLOY" >> "$GITHUB_OUTPUT"
+                  if [ "$DEPLOY" = false ]; then
+                      echo "Ingen forhåndsvisning: PR-en endrer bare \`.github/\` og \`.changeset/\`." >> "$GITHUB_STEP_SUMMARY"
+                  fi
+
             - name: Flytt til dist
-              if: ${{ !startsWith(github.head_ref, 'release/') }}
+              if: ${{ steps.behov.outputs.deploy == 'true' && !startsWith(github.head_ref, 'release/') }}
               run: |
                   mkdir -p ./dist
                   mkdir -p ./dist/storybook
@@ -126,7 +148,7 @@ jobs:
             # Aldri for Dependabot-PR-er, heller ikke når et menneske pusher eller kjører på nytt:
             # da lukker Dependabot PR-en selv, og pr-cleanup.yml får ikke Azure-tokenet.
             - name: Deploy forhåndsvisning
-              if: ${{ !github.event.pull_request.head.repo.fork && !startsWith(github.head_ref, 'release/') && github.actor != 'dependabot[bot]' && github.event.pull_request.user.login != 'dependabot[bot]' }}
+              if: ${{ steps.behov.outputs.deploy == 'true' && !github.event.pull_request.head.repo.fork && !startsWith(github.head_ref, 'release/') && github.actor != 'dependabot[bot]' && github.event.pull_request.user.login != 'dependabot[bot]' }}
               uses: Azure/static-web-apps-deploy@1a947af9992250f3bc2e68ad0754c0b0c11566c9 # v1
               with:
                   azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_LIVELY_WATER_0D2FD1F03 }}
