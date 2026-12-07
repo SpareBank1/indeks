@@ -170,6 +170,129 @@ describe('IxPhoneNumberField', () => {
         });
     });
 
+    describe('data-error-field', () => {
+        const parts = (el: IxPhoneNumberField) => ({
+            error: el.querySelector<HTMLElement>(':scope > [data-field="error"]')!,
+            country: el.querySelector<HTMLInputElement>('ix-combobox input')!,
+            number: el.querySelector<HTMLInputElement>('[data-field="number"] input')!,
+        });
+
+        it('markerer bare feltet feilen gjelder, og legger feilen sist i aria-describedby', async () => {
+            const el = scaffold('data-error-field="number"', '<input aria-describedby="egen-hjelp" />');
+            const { error, country, number } = parts(el);
+            error.textContent = 'Skriv inn et gyldig telefonnummer';
+            await Promise.resolve();
+
+            expect(number.getAttribute('aria-invalid')).toBe('true');
+            expect(number.getAttribute('aria-describedby')).toBe(`egen-hjelp ${error.id}`);
+            expect(country.hasAttribute('aria-invalid')).toBe(false);
+            expect(country.hasAttribute('aria-describedby')).toBe(false);
+        });
+
+        it('flytter markeringen når data-error-field endres', async () => {
+            const el = scaffold('data-error-field="country"');
+            const { error, country, number } = parts(el);
+            error.textContent = 'Velg landkode';
+            await Promise.resolve();
+            expect(country.getAttribute('aria-invalid')).toBe('true');
+
+            el.setAttribute('data-error-field', 'number');
+            expect(country.hasAttribute('aria-invalid')).toBe(false);
+            expect(country.hasAttribute('aria-describedby')).toBe(false);
+            expect(number.getAttribute('aria-invalid')).toBe('true');
+        });
+
+        it('rydder når feilteksten tømmes', async () => {
+            const el = scaffold('data-error-field="number"');
+            const { error, number } = parts(el);
+            error.textContent = 'Skriv inn et gyldig telefonnummer';
+            await Promise.resolve();
+            error.textContent = '';
+            await Promise.resolve();
+            expect(number.hasAttribute('aria-invalid')).toBe(false);
+            expect(number.hasAttribute('aria-describedby')).toBe(false);
+        });
+
+        it('markerer ingen felt uten data-error-field', async () => {
+            const el = scaffold();
+            const { error, country, number } = parts(el);
+            error.textContent = 'Noe er galt';
+            await Promise.resolve();
+            expect(el.getAttribute('aria-invalid')).toBe('true');
+            expect(country.hasAttribute('aria-invalid')).toBe(false);
+            expect(number.hasAttribute('aria-invalid')).toBe(false);
+        });
+
+        it('fjerner ikke aria-invalid som forfatteren har satt selv på et felt som ikke er målet', async () => {
+            const el = scaffold('', '<input aria-invalid="true" />');
+            const { error, number } = parts(el);
+            error.textContent = 'Skriv inn et gyldig telefonnummer';
+            await Promise.resolve();
+            error.textContent = '';
+            await Promise.resolve();
+            expect(number.getAttribute('aria-invalid')).toBe('true');
+        });
+
+        it('legger tilbake forfatterens aria-invalid på målet når feilen tømmes', async () => {
+            const el = scaffold('data-error-field="number"', '<input aria-invalid="true" />');
+            const { error, number } = parts(el);
+            error.textContent = 'Skriv inn et gyldig telefonnummer';
+            await Promise.resolve();
+            expect(number.getAttribute('aria-invalid')).toBe('true');
+
+            error.textContent = '';
+            await Promise.resolve();
+            expect(number.getAttribute('aria-invalid')).toBe('true');
+            expect(number.hasAttribute('aria-describedby')).toBe(false);
+        });
+
+        it('legger tilbake forfatterens aria-invalid="false" og aria-describedby når målet flyttes', async () => {
+            const el = scaffold('data-error-field="number"', '<input aria-invalid="false" aria-describedby="egen-hjelp" />');
+            const { error, number } = parts(el);
+            error.textContent = 'Skriv inn et gyldig telefonnummer';
+            await Promise.resolve();
+            expect(number.getAttribute('aria-invalid')).toBe('true');
+
+            el.setAttribute('data-error-field', 'country');
+            expect(number.getAttribute('aria-invalid')).toBe('false');
+            expect(number.getAttribute('aria-describedby')).toBe('egen-hjelp');
+        });
+
+        it('tar feilen ut av host sin aria-describedby når den gjelder ett felt', async () => {
+            const el = mount(SIMPLE);
+            const desc = el.querySelector('[data-field="description"]')!;
+            const { error, number } = parts(el);
+            error.textContent = 'Skriv inn et gyldig telefonnummer';
+            await Promise.resolve();
+            expect(el.getAttribute('aria-describedby')).toBe(`${desc.id} ${error.id}`);
+
+            el.setAttribute('data-error-field', 'number');
+            expect(el.getAttribute('aria-describedby')).toBe(desc.id);
+            expect(number.getAttribute('aria-describedby')).toBe(error.id);
+
+            el.removeAttribute('data-error-field');
+            expect(el.getAttribute('aria-describedby')).toBe(`${desc.id} ${error.id}`);
+            expect(number.hasAttribute('aria-describedby')).toBe(false);
+        });
+
+        it('virker når feilen står i markupen fra start', async () => {
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = `
+                <ix-phone-number-field data-error-field="country">
+                  <span data-field="legend">Mobilnummer</span>
+                  <div data-field="items">
+                    <ix-combobox><input /></ix-combobox>
+                    <div data-field="number"><input /></div>
+                  </div>
+                  <span data-field="error">Velg landkode</span>
+                </ix-phone-number-field>`;
+            document.body.appendChild(wrapper);
+            await Promise.resolve();
+            const country = wrapper.querySelector('ix-combobox input')!;
+            expect(country.getAttribute('aria-invalid')).toBe('true');
+        });
+    });
+
     describe('disabled-propagering', () => {
         it('propagerer disabled til combobox (attributt) og nummer-input (property)', () => {
             const el = mount(SIMPLE);

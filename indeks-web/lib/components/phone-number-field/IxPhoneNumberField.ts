@@ -7,9 +7,9 @@ import { type CountryOption, getDefaultCountries, normalizeLocale } from './coun
  *
  * Komponenten er en sammensatt gruppe: den binder sammen en <ix-combobox>
  * (landkode) og et <ix-field>-tekstfelt (nummer) under én felles label og én
- * felles valideringsmelding. Den reimplementerer verken combobox- eller
- * formaterings-oppførsel — <ix-combobox> og <ix-field> gjør fortsatt sin egen
- * interne ARIA-kabling.
+ * felles valideringsmelding. Gruppen viser aldri mer enn én feil om gangen.
+ * Den reimplementerer verken combobox- eller formaterings-oppførsel —
+ * <ix-combobox> og <ix-field> gjør fortsatt sin egen interne ARIA-kabling.
  *
  * HTML/WC er primærkilden: forfatteren skriver minimal markup (en TOM
  * <ix-combobox> holder), og komponenten fyller landlista, setter forhåndsvalg
@@ -30,12 +30,19 @@ import { type CountryOption, getDefaultCountries, normalizeLocale } from './coun
  *    om nødvendig og peker host til den.
  *
  * 3. Setter aria-describedby på host med IDer til description og error
- *    (description alltid først). Hopper over elementer som mangler.
+ *    (description alltid først). Hopper over elementer som mangler. Gjelder
+ *    feilen ett felt (data-error-field, se 4b), står den bare på det feltet,
+ *    så skjermleseren ikke leser den to ganger.
  *
  * 4. Setter aria-live="polite" på [data-field="error"] og observerer
  *    textContent-endringer: ikke-tomt innhold → aria-invalid="true" på host;
  *    tomt → aria-invalid fjernes. aria-invalid settes kun på host — det er
  *    gruppens validitet som telles.
+ *
+ * 4b. Kobler gruppe-feilen til feltet den gjelder: `data-error-field="country"`
+ *    eller `"number"` på host gir det feltets input aria-invalid="true" og
+ *    feilmeldingen i aria-describedby. Når feilen er borte eller flyttet,
+ *    får inputen tilbake det forfatteren hadde satt selv.
  *
  * 5. Propagerer disabled/readonly/required til begge kontrollene. Egne
  *    (per-kontroll) verdier bevares via WeakMaps slik at group-toggle ikke
@@ -80,9 +87,19 @@ import { type CountryOption, getDefaultCountries, normalizeLocale } from './coun
  *   </div>
  *   <span data-field="error"></span>
  * </ix-phone-number-field>
+ *
+ * Med feil på nummeret: `data-error-field="number"` på host og meldingen i
+ * `[data-field="error"]`.
  */
 
 let phoneNumberFieldCounter = 0;
+
+const splitIds = (value: string | null): string[] => (value ?? '').split(/\s+/).filter(Boolean);
+
+const setIds = (el: Element, ids: string[]): void => {
+    if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+    else el.removeAttribute('aria-describedby');
+};
 
 export class IxPhoneNumberField extends HTMLElement {
     private _errorObserver: MutationObserver | null = null;
@@ -97,9 +114,14 @@ export class IxPhoneNumberField extends HTMLElement {
     private _ownDisabled: WeakMap<Element, boolean> = new WeakMap();
     private _ownReadonly: WeakMap<Element, boolean> = new WeakMap();
     private _ownRequired: WeakMap<Element, boolean> = new WeakMap();
+    // Inputene vi har markert via data-error-field: ID-en til feilmeldingen vi
+    // la i aria-describedby, og det forfatteren selv hadde satt, så det kan
+    // legges tilbake når markeringen fjernes.
+    private _markedInvalid: WeakMap<HTMLInputElement, { id: string; ownInvalid: string | null; ownDescribedBy: boolean }> =
+        new WeakMap();
 
     static get observedAttributes(): string[] {
-        return ['disabled', 'readonly', 'required', 'data-locale', 'data-countries', 'data-country-code', 'data-default-country-code'];
+        return ['disabled', 'readonly', 'required', 'data-locale', 'data-countries', 'data-country-code', 'data-default-country-code', 'data-error-field'];
     }
 
     connectedCallback(): void {
@@ -126,6 +148,8 @@ export class IxPhoneNumberField extends HTMLElement {
         } else if (attr === 'data-country-code' || attr === 'data-default-country-code') {
             // Kun forhåndsvalget endret seg → flytt aria-selected, ikke rebuild.
             this._applyPreselection();
+        } else if (attr === 'data-error-field') {
+            this._syncErrorField();
         }
     }
 
@@ -181,6 +205,9 @@ export class IxPhoneNumberField extends HTMLElement {
                 this._stampNumberDefaults();
                 this._syncHostStateToControls();
                 this._syncRequired();
+                // Et nytt indre felt kobler sin egen ARIA i connectedCallback og
+                // overskriver aria-describedby. Vent til det er gjort.
+                queueMicrotask(() => this._syncErrorField());
             }
 
             const hasGroupFieldChange = mutations.some((m) =>
@@ -192,6 +219,13 @@ export class IxPhoneNumberField extends HTMLElement {
             }
         });
         this._childObserver.observe(this, { childList: true, subtree: true });
+
+        // ── 8. Koble gruppe-feilen til feltet den gjelder ────────────────────
+        // Venter én mikrotask: de indre <ix-field>-ene kobles i sin egen
+        // connectedCallback, som kjører ETTER vår (foreldre først), og de
+        // overskriver aria-describedby og fjerner aria-invalid når deres egen
+        // feilmelding er tom.
+        queueMicrotask(() => this._syncErrorField());
     }
 
     // Kobler description + error til host via aria-describedby (description først).
@@ -216,7 +250,17 @@ export class IxPhoneNumberField extends HTMLElement {
         if (error) {
             if (!error.id) error.id = `ix-phone-number-field-error-${this._instanceId}`;
             describedBy.push(error.id);
+        }
 
+        // Settes før _syncInvalid under, som tar feil-ID-en ut igjen når feilen
+        // gjelder ett felt (data-error-field).
+        if (describedBy.length > 0) {
+            this.setAttribute('aria-describedby', describedBy.join(' '));
+        } else {
+            this.removeAttribute('aria-describedby');
+        }
+
+        if (error) {
             // aria-live="polite" settes av komponenten — ikke av forfatteren.
             // "polite" venter til skjermleseren er ferdig med å lese, i motsetning
             // til role="alert" som impliserer "assertive" og avbryter brukeren.
@@ -236,12 +280,7 @@ export class IxPhoneNumberField extends HTMLElement {
         } else {
             // Ingen error lenger → gruppa kan ikke være ugyldig.
             this.removeAttribute('aria-invalid');
-        }
-
-        if (describedBy.length > 0) {
-            this.setAttribute('aria-describedby', describedBy.join(' '));
-        } else {
-            this.removeAttribute('aria-describedby');
+            this._syncErrorField();
         }
     }
 
@@ -292,6 +331,52 @@ export class IxPhoneNumberField extends HTMLElement {
             this.removeAttribute('aria-invalid');
         }
         this._syncDataState();
+        this._syncErrorField();
+    }
+
+    // Markerer feltet gruppe-feilen gjelder (data-error-field="country"|"number"):
+    // aria-invalid="true" og feil-ID-en sist i aria-describedby på feltets input.
+    // Feil-ID-en tas da ut av host sin aria-describedby, ellers leser
+    // skjermleseren meldingen både for gruppen og for feltet. Uten
+    // data-error-field gjelder feilen gruppen som helhet: den står på host, og
+    // ingen input markeres.
+    private _syncErrorField(): void {
+        if (!this.isConnected) return;
+        const error = this.querySelector<HTMLElement>(':scope > [data-field="error"]');
+        const inputs: Record<'country' | 'number', HTMLInputElement | null> = {
+            country: this._combobox()?.querySelector<HTMLInputElement>('input') ?? null,
+            number: this._numberInput(),
+        };
+        const attr = this.getAttribute('data-error-field');
+        const fieldOwnsError = (attr === 'country' || attr === 'number') && !!inputs[attr];
+        const target = fieldOwnsError && this._hasError(error) ? attr : null;
+
+        for (const [field, input] of Object.entries(inputs) as ['country' | 'number', HTMLInputElement | null][]) {
+            if (!input) continue;
+            const tokens = splitIds(input.getAttribute('aria-describedby'));
+            const marked = this._markedInvalid.get(input);
+            if (field === target && error) {
+                const own = marked ?? {
+                    id: error.id,
+                    ownInvalid: input.getAttribute('aria-invalid'),
+                    ownDescribedBy: tokens.includes(error.id),
+                };
+                const rest = tokens.filter((t) => t !== error.id && (own.ownDescribedBy || t !== own.id));
+                input.setAttribute('aria-invalid', 'true');
+                input.setAttribute('aria-describedby', [...rest, error.id].join(' '));
+                this._markedInvalid.set(input, { ...own, id: error.id });
+            } else if (marked) {
+                if (marked.ownInvalid === null) input.removeAttribute('aria-invalid');
+                else input.setAttribute('aria-invalid', marked.ownInvalid);
+                setIds(input, marked.ownDescribedBy ? tokens : tokens.filter((t) => t !== marked.id));
+                this._markedInvalid.delete(input);
+            }
+        }
+
+        if (error) {
+            const hostIds = splitIds(this.getAttribute('aria-describedby')).filter((t) => t !== error.id);
+            setIds(this, fieldOwnsError ? hostIds : [...hostIds, error.id]);
+        }
     }
 
     // Utleder data-state for CSS fra feiltekst + disabled/readonly på host.
