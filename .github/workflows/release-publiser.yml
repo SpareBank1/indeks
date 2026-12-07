@@ -28,15 +28,18 @@ jobs:
     publiser:
         runs-on: ubuntu-latest
         timeout-minutes: 30
+        # Environmentet slipper bare main gjennom, og npm krever det. Da kan ikke en
+        # endret kopi av denne fila på en annen branch publisere.
+        environment: npm-release
         permissions:
-            contents: write # git push --tags + gh release create
+            contents: write # gh release create
             id-token: write # npm Trusted Publishing (OIDC)
         steps:
             - name: Checkout code
-              # zizmor: ignore[artipacked] - persist-credentials trengs for git push av tags
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   fetch-depth: 0
+                  persist-credentials: false
 
             # Publiser fra versjons-commiten, ikke main HEAD: da er @sb1/indeks-css@X på npm
             # nøyaktig koden i den commiten. Publiserte vi fra HEAD noen timer senere, ville
@@ -47,11 +50,17 @@ jobs:
                   INPUT_REF: ${{ inputs.ref }}
               run: |
                   if [ -n "$INPUT_REF" ]; then
-                      SHA="$INPUT_REF"
+                      SHA=$(git rev-parse --verify "$INPUT_REF^{commit}")
                   else
                       SHA=$(git rev-list -1 --grep='^chore: version packages' origin/main)
                   fi
                   [ -n "$SHA" ] || { echo "::error::Fant ingen versjons-commit"; exit 1; }
+                  # Gjelder også `ref`: en release kan bare lages fra en versjons-commit på main.
+                  # Teksten sjekkes, ikke emnelinja, fordi en merge-commit har den i teksten.
+                  git merge-base --is-ancestor "$SHA" origin/main \
+                      || { echo "::error::$SHA finnes ikke på main"; exit 1; }
+                  git log -1 --format=%B "$SHA" | grep -q '^chore: version packages' \
+                      || { echo "::error::$SHA er ikke en versjons-commit"; exit 1; }
                   echo "Publiserer fra $SHA"
                   echo "sha=$SHA" >> "$GITHUB_OUTPUT"
 
@@ -87,23 +96,15 @@ jobs:
                   # npm-auth via Trusted Publishing (id-token + setup-node registry-url)
                   NPM_CONFIG_PROVENANCE: 'true'
 
-            # changeset publish tagger bare lokalt — det var changesets/action som pushet før.
-            # changeset git-tag er registry-uavhengig og idempotent, så en tag som feilet å
-            # pushe kan reparteres senere. Uten taggen kan CDN-kjeden ikke klone versjonen.
-            - name: Sørg for git-tags
-              if: ${{ !inputs.dry_run }}
-              run: |
-                  git config user.name "github-actions[bot]"
-                  git config user.email "github-actions[bot]@users.noreply.github.com"
-                  pnpm changeset git-tag
-                  git push origin --tags
-
-            # sb1-indeks finner nye versjoner via Releases-API-et, ikke via tags. Publiserer vi
-            # uten release, oppdateres CDN-en aldri — og synken exit'er 0, så ingen merker det.
-            - name: Opprett GitHub-releaser
+            # Taggen lages av gh release create sammen med releasen, ikke pushet først. Med
+            # immutable releases er taggen da låst fra første øyeblikk, og navnet kan aldri
+            # gjenbrukes. sb1-indeks finner nye versjoner via Releases-API-et, så uten release
+            # oppdateres CDN-en aldri.
+            - name: Opprett tags og GitHub-releaser
               if: ${{ !inputs.dry_run }}
               env:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  SHA: ${{ steps.finn.outputs.sha }}
               run: |
                   for pkg in indeks-tokens indeks-utils indeks-css indeks-react indeks-web; do
                       V=$(node -p "require('./$pkg/package.json').version")
@@ -112,6 +113,12 @@ jobs:
                           echo "⏭️  $TAG finnes allerede"
                           continue
                       fi
+                      # En tag uten release er ikke låst. Peker den et annet sted, er noe galt.
+                      EKSISTERENDE=$(git ls-remote origin "refs/tags/$TAG" "refs/tags/$TAG^{}" | tail -1 | cut -f1)
+                      if [ -n "$EKSISTERENDE" ] && [ "$EKSISTERENDE" != "$SHA" ]; then
+                          echo "::error::$TAG peker på $EKSISTERENDE, ikke versjons-commiten $SHA"
+                          exit 1
+                      fi
                       NOTES=$(awk -v h="## $V" 'index($0,h)==1{f=1;next} f&&/^## /{exit} f' "$pkg/CHANGELOG.md")
-                      gh release create "$TAG" --verify-tag --title "$TAG" --notes "${NOTES:-Se $pkg/CHANGELOG.md}"
+                      gh release create "$TAG" --target "$SHA" --title "$TAG" --notes "${NOTES:-Se $pkg/CHANGELOG.md}"
                   done
