@@ -1,0 +1,55 @@
+---
+title: Språk i komponentene
+description: Komponentene har innebygde tekster på bokmål, nynorsk og engelsk. Setter du lang riktig, trenger du ikke gjøre noe mer.
+---
+
+# Språk i komponentene
+
+Noen komponenter har egne tekster, som «Forrige måned» på en kalenderknapp. Mange av dem leses bare av skjermleseren. Indeks har disse tekstene på bokmål, nynorsk og engelsk, og velger språk ut fra siden. Beslutningen står i [ADR-DS-014](/docs/adr/ADR-DS-014-sprak-i-komponentene).
+
+## Sett `lang` riktig, så er du ferdig
+
+Komponentene leser nærmeste `lang` i dokumentet. Står det riktig på `<html>`, trenger du ikke gjøre noe mer:
+
+```html
+<html lang="nn">
+```
+
+| `lang` | Språk i komponentene |
+|---|---|
+| `nb`, `nb-NO`, `no`, `no-nb` | Bokmål |
+| `nn`, `nn-NO`, `no-nn` | Nynorsk |
+| `en`, `en-GB`, `en-US` | Engelsk |
+| Alt annet, eller ingen `lang` | Bokmål |
+
+Har en del av siden et annet språk, setter du `lang` på den delen. Da får komponentene der det språket, og skjermleseren uttaler teksten riktig (WCAG 3.1.2).
+
+```html
+<section lang="en">
+  <!-- komponentene her får engelske tekster -->
+</section>
+```
+
+Sjekk `lang` i malen appen er laget fra. Mange maler har `lang="en"`, og da får brukerne engelske knappetekster i en norsk app.
+
+## Sett språket på komponenten når `lang` ikke holder
+
+Kan du ikke styre `lang`, setter du `data-locale="nn"` (eller `nb`, `en`) på komponenten. Det vinner over `lang`.
+
+I React heter propen `locale`, med verdiene `'nb'`, `'nn'` og `'en'`.
+
+## Overstyr en tekst
+
+Du kan alltid bytte ut én og én tekst, for eksempel for å bruke et annet ord eller et språk Indeks ikke har. Teksten du sender inn, vinner over både `data-locale` og `lang`. Attributtene heter `data-<tekst>-label`, og komponentsiden lister hvilke tekster komponenten har.
+
+Tekster om innholdet sender du alltid inn selv: labelen på et felt, `aria-label` på et ikon, navnet på en tabell. Indeks kan ikke vite hva feltet ditt heter.
+
+## Komponenter som ennå krever tekster
+
+Disse komponentene er laget før regelen kom, og bruker fortsatt bare tekstene du sender inn. De flyttes over én og én:
+
+- **Combobox:** `data-remove-chip-label` og `data-chips-label`
+- **DateField:** `data-open-label`
+- **Field:** `tooltip-label`
+- **Table:** `sort-ascending-label`, `sort-descending-label`, `sort-none-label` og `loading-label`
+- **PhoneNumberField:** landnavnene er innebygde, men følger bare `data-locale`, ikke `lang`
