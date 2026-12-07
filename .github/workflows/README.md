@@ -87,7 +87,7 @@ gitt commit eller tag i stedet for nyeste versjons-commit).
 | **PR - Eksempel e2e**                  | `pr-eksempel-e2e.yml`      | PR til `main`, ved endring i eksempelappen eller pakkene den bruker | Funksjonell e2e mot eksempelappen i Docker.                                       |
 | **PR - Rydd opp forhåndsvisning**      | `pr-cleanup.yml`           | PR lukket mot `main`                                          | Sletter Azure-forhåndsvisningen for PR-en.                                        |
 
-Forhåndsvisningsjobben hopper over PR-er fra forks og fra Dependabot, siden Azure-tokenet ikke er tilgjengelig der.
+Forhåndsvisningsjobben hopper over PR-er fra forks og fra Dependabot, siden Azure-tokenet ikke er tilgjengelig der. Den hopper også over PR-er som bare endrer `.github/` og `.changeset/`, siden ingenting av det vises på nettstedet. Bygg og tester kjører likevel, så den påkrevde sjekken rapporterer.
 
 ### Deploy
 
