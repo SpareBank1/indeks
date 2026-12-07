@@ -40,7 +40,7 @@
         "@docusaurus/types": "^3.10.2",
         "@signalwire/docusaurus-plugin-llms-txt": "1.2.2",
         "@types/react": "^19.3.0",
-        "postcss": "^8.5.33",
+        "postcss": "^8.5.34",
         "search-insights": "^2.17.3",
         "typescript": "~6.0.3",
         "vitest": "^5.0.5"
