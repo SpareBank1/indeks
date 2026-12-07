@@ -28,9 +28,6 @@ jobs:
     publiser:
         runs-on: ubuntu-latest
         timeout-minutes: 30
-        # Environmentet slipper bare main gjennom, og npm krever det. Da kan ikke en
-        # endret kopi av denne fila på en annen branch publisere.
-        environment: npm-release
         permissions:
             contents: write # gh release create
             id-token: write # npm Trusted Publishing (OIDC)

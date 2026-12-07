@@ -129,10 +129,6 @@ To konsekvenser av å bygge fra release-taggen:
 er bundet til filstien `.github/workflows/release-publiser.yml`. Endrer du navnet på den fila, må
 trusted publisher oppdateres for alle fem pakkene før neste release — ellers feiler publiseringen.
 
-Jobben kjører i environmentet `npm-release`, som bare tillater `main`, og trusted publisher krever
-det environmentet. Uten kravet hos npm kunne en endret kopi av workflowen på en annen branch
-publisere, fordi npm ellers bare sjekker filstien.
-
 ## Regler for `main`
 
 Rulesettet `main` (id 13322104) krever:
