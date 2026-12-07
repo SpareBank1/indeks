@@ -1,14 +1,19 @@
 import Link from '@docusaurus/Link';
 import { Card, RadioGroup } from '@sb1/indeks-react';
-import React, { useState } from 'react';
+import React, { useState, type ComponentType } from 'react';
 import { kategorier, komponenter, type KomponentOppføring } from '../data/komponenter';
 import styles from './KomponentOversikt.module.css';
 
 type Visning = 'alfabetisk' | 'kategori';
 
-const alfabetisk = [...komponenter].sort((a, b) => a.navn.localeCompare(b.navn, 'nb'));
+type Ferdig = KomponentOppføring & { href: string; illustrasjon: ComponentType };
 
-function Kortliste({ oppføringer, titleAs }: { oppføringer: KomponentOppføring[]; titleAs: 'h2' | 'h3' }) {
+// Planlagte komponenter og de som mangler illustrasjon, kommer med når oversikten får søk.
+const alfabetisk = komponenter
+    .filter((k): k is Ferdig => !!k.href && !!k.illustrasjon)
+    .sort((a, b) => a.navn.localeCompare(b.navn, 'nb'));
+
+function Kortliste({ oppføringer, titleAs }: { oppføringer: Ferdig[]; titleAs: 'h2' | 'h3' }) {
     return (
         <ul className={styles.liste}>
             {oppføringer.map((k) => (
