@@ -14,6 +14,7 @@ import {
     IconIllustrasjon,
     InteractiveIconIllustrasjon,
     LabelIllustrasjon,
+    ListCardIllustrasjon,
     MessageIllustrasjon,
     ModalIllustrasjon,
     PaginationIllustrasjon,
@@ -22,6 +23,7 @@ import {
     ProgressBarIllustrasjon,
     RadioGroupIllustrasjon,
     ReadMoreIllustrasjon,
+    RowIllustrasjon,
     SelectIllustrasjon,
     SpinnerIllustrasjon,
     StackIllustrasjon,
@@ -31,6 +33,7 @@ import {
     TagIllustrasjon,
     TextAreaIllustrasjon,
     TextFieldIllustrasjon,
+    ToggleSwitchIllustrasjon,
     TooltipIllustrasjon,
     TypografiIllustrasjon,
     ValidationMessageIllustrasjon,
@@ -389,6 +392,7 @@ export const komponenter: KomponentOppføring[] = [
     {
         navn: 'ListCard',
         href: '/docs/komponenter/list-card',
+        illustrasjon: ListCardIllustrasjon,
         kategori: 'Innhold',
         beskrivelse: 'Samler rader som hører sammen i ett kort, for eksempel kontoene til en kunde.',
         synonymer: ['listekort', 'gruppekort', 'liste', 'kontoliste', 'group card'],
@@ -397,6 +401,7 @@ export const komponenter: KomponentOppføring[] = [
     {
         navn: 'Row',
         href: '/docs/komponenter/row',
+        illustrasjon: RowIllustrasjon,
         kategori: 'Innhold',
         beskrivelse: 'En rad for informasjon, navigasjon og handlinger i lister.',
         synonymer: ['rad', 'listerad', 'listeelement', 'list item'],
@@ -406,6 +411,7 @@ export const komponenter: KomponentOppføring[] = [
     {
         navn: 'ToggleSwitch',
         href: '/docs/komponenter/skjema/toggle-switch',
+        illustrasjon: ToggleSwitchIllustrasjon,
         kategori: 'Skjema',
         beskrivelse: 'Slår en innstilling av eller på.',
         synonymer: ['bryter', 'av/på', 'vippebryter', 'switch', 'toggle'],

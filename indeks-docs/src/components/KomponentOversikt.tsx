@@ -8,7 +8,7 @@ type Visning = 'alfabetisk' | 'kategori';
 
 type Ferdig = KomponentOppføring & { href: string; illustrasjon: ComponentType };
 
-// Planlagte komponenter og de som mangler illustrasjon, kommer med når oversikten får søk.
+// Planlagte komponenter har verken side eller illustrasjon, og kommer med når oversikten får søk.
 const alfabetisk = komponenter
     .filter((k): k is Ferdig => !!k.href && !!k.illustrasjon)
     .sort((a, b) => a.navn.localeCompare(b.navn, 'nb'));
