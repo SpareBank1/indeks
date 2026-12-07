@@ -81,6 +81,14 @@ ix-calendar,
     &:focus-visible {
         outline-color: var(--ix-color-border-focus-default);
     }
+
+    /* aria-disabled, ikke disabled: knappen skal ikke miste fokus når grensen nås. */
+    &[aria-disabled='true'] {
+        background-color: transparent;
+        color: var(--ix-color-foreground-main-disabled);
+        /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+        cursor: not-allowed;
+    }
 }
 
 /* stylelint-disable plugin/no-unsupported-browser-features */
@@ -95,13 +103,13 @@ ix-calendar,
 }
 /* stylelint-enable plugin/no-unsupported-browser-features */
 
-.ix-calendar table {
+:is(ix-calendar, .ix-calendar) table {
     width: 100%;
     table-layout: fixed;
     border-collapse: collapse;
 }
 
-.ix-calendar th {
+:is(ix-calendar, .ix-calendar) th {
     padding-block: var(--ix-spacing-2xs);
     font-size: var(--ix-font-size-sm);
     font-weight: var(--ix-font-weight-regular);
@@ -109,12 +117,12 @@ ix-calendar,
     text-align: center;
 }
 
-.ix-calendar td {
+:is(ix-calendar, .ix-calendar) td {
     padding: 0;
     text-align: center;
 }
 
-.ix-calendar td > button {
+:is(ix-calendar, .ix-calendar) td > button {
     all: unset;
     box-sizing: border-box;
     display: inline-flex;
@@ -139,46 +147,46 @@ ix-calendar,
     cursor: pointer;
 }
 
-.ix-calendar td > button:hover:not([aria-pressed='true'], [aria-disabled='true']) {
+:is(ix-calendar, .ix-calendar) td > button:hover:not([aria-pressed='true'], [aria-disabled='true']) {
     background-color: var(--ix-color-component-button-tertiary-fill-default-hover);
 }
 
-.ix-calendar td > button:active:not([aria-pressed='true'], [aria-disabled='true']) {
+:is(ix-calendar, .ix-calendar) td > button:active:not([aria-pressed='true'], [aria-disabled='true']) {
     background-color: var(--ix-color-component-button-tertiary-fill-default-active);
 }
 
-.ix-calendar td > button:focus-visible {
+:is(ix-calendar, .ix-calendar) td > button:focus-visible {
     outline-color: var(--ix-color-border-focus-default);
 }
 
 /* Tynn grå ring, så i dag ikke forveksles med fokusringen. */
-.ix-calendar td > button[aria-current='date'] {
+:is(ix-calendar, .ix-calendar) td > button[aria-current='date'] {
     font-weight: var(--ix-font-weight-medium);
     box-shadow: inset 0 0 0 var(--ix-border-width-default) var(--ix-color-border-main-emphasis);
 }
 
-.ix-calendar td > button[aria-pressed='true'] {
+:is(ix-calendar, .ix-calendar) td > button[aria-pressed='true'] {
     background-color: var(--ix-color-component-button-primary-fill-default);
     color: var(--ix-color-component-button-primary-foreground-default);
 }
 
-.ix-calendar td > button[aria-pressed='true']:hover {
+:is(ix-calendar, .ix-calendar) td > button[aria-pressed='true']:hover {
     background-color: var(--ix-color-component-button-primary-fill-default-hover);
 }
 
-.ix-calendar td > button[aria-pressed='true']:active {
+:is(ix-calendar, .ix-calendar) td > button[aria-pressed='true']:active {
     background-color: var(--ix-color-component-button-primary-fill-default-active);
 }
 
 /* Ringen for i dag må synes oppå fyllet når dagen også er valgt. */
-.ix-calendar td > button[aria-current='date'][aria-pressed='true'] {
+:is(ix-calendar, .ix-calendar) td > button[aria-current='date'][aria-pressed='true'] {
     box-shadow:
         inset 0 0 0 var(--ix-border-width-bold) var(--ix-color-component-button-primary-fill-default),
         inset 0 0 0 calc(var(--ix-border-width-bold) + var(--ix-border-width-default)) var(--ix-color-component-button-primary-foreground-default);
 }
 
 /* Sperrede dager kan få fokus, så piltastene kan gå forbi dem, men de kan ikke velges. */
-.ix-calendar td > button[aria-disabled='true'] {
+:is(ix-calendar, .ix-calendar) td > button[aria-disabled='true'] {
     color: var(--ix-color-foreground-main-disabled);
     text-decoration: line-through;
     /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
