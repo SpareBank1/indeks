@@ -1,3 +1,4 @@
+import { IxCalendar } from './lib/components/calendar/IxCalendar.js';
 import { IxCheckboxGroup } from './lib/components/checkbox-group/IxCheckboxGroup.js';
 import { IxCombobox } from './lib/components/combobox/IxCombobox.js';
 import { IxDateField } from './lib/components/date-field/IxDateField.js';
@@ -19,6 +20,7 @@ customElements.define('ix-field', IxField);
 customElements.define('ix-icon', IxIcon);
 customElements.define('ix-radio-group', IxRadioGroup);
 customElements.define('ix-checkbox-group', IxCheckboxGroup);
+customElements.define('ix-calendar', IxCalendar);
 customElements.define('ix-combobox', IxCombobox);
 customElements.define('ix-date-field', IxDateField);
 customElements.define('ix-dropdown', IxDropdown);
@@ -39,6 +41,7 @@ export { IxField };
 export { IxIcon };
 export { IxRadioGroup };
 export { IxCheckboxGroup };
+export { IxCalendar };
 export { IxCombobox };
 export { IxDateField };
 export { IxDropdown };
@@ -74,6 +77,7 @@ declare global {
         'ix-icon': IxIcon;
         'ix-radio-group': IxRadioGroup;
         'ix-checkbox-group': IxCheckboxGroup;
+        'ix-calendar': IxCalendar;
         'ix-combobox': IxCombobox;
         'ix-date-field': IxDateField;
         'ix-dropdown': IxDropdown;
@@ -120,6 +124,17 @@ declare global {
                 'data-default-country-code'?: string;
                 class?: string;
                 children?: unknown;
+            };
+            'ix-calendar': {
+                value?: string;
+                min?: string;
+                max?: string;
+                'data-disabled-dates'?: string;
+                'data-prev-label'?: string;
+                'data-next-label'?: string;
+                'data-month-label'?: string;
+                'data-year-label'?: string;
+                class?: string;
             };
             'ix-combobox': {
                 name?: string;
