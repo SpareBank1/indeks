@@ -67,7 +67,7 @@ CheckboxGroup samler flere relaterte checkboxer i én gruppe der brukeren kan ve
 
 For enkle lister er `options`-propen den raskeste veien, på samme måte som `Select`. Hver option har `value` og `label`.
 
-I praksis vil du som regel holde valgte verdier i state og koble dem via `value`/`onChange`. Merk at `value` er et **array**: flere kan være valgt samtidig. `onChange` er event-basert (verdien ligger i `event.target.value`, av/på i `event.target.checked`), slik at et `{...register('felt')}` fra React Hook Form kan spres rett på komponenten. Se [Form-validering](../../monstre-og-maler/form-validering).
+I praksis vil du som regel holde valgte verdier i state og koble dem via `value`/`onChange`. Merk at `value` er et **array**: flere kan være valgt samtidig. `onChange` er event-basert (verdien ligger i `event.target.value`, av/på i `event.target.checked`), slik at et `{...register('felt')}` fra React Hook Form kan spres rett på komponenten. Se [Skjemavalidering](../../monstre-og-maler/form-validering).
 
 Bruker du **ikke** React Hook Form, gir `useCheckboxGroup`-hooken deg kontrollert array-state uten at du selv må bygge neste array. Den returnerer `{ value, onChange }` klar til å spres på komponenten, og `value` er `string[]` du kan bruke til å vise/skjule avhengige seksjoner:
 
