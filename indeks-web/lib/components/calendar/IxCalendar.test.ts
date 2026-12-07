@@ -117,13 +117,46 @@ describe('IxCalendar', () => {
             expect(el.querySelector('.ix-calendar__year select')?.getAttribute('aria-label')).toBe('År');
         });
 
-        it('advarer i DEV når etiketter mangler', () => {
-            const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+        it('har innebygde etiketter på bokmål når ingenting er satt', () => {
             const wrapper = document.createElement('div');
             wrapper.innerHTML = '<ix-calendar></ix-calendar>';
             document.body.append(wrapper);
-            expect(spy).toHaveBeenCalledWith(expect.stringContaining('data-prev-label'));
-            spy.mockRestore();
+            const el = wrapper.querySelector('ix-calendar')!;
+            expect(el.querySelector('.ix-calendar__prev')?.getAttribute('aria-label')).toBe('Forrige måned');
+            expect(el.querySelector('.ix-calendar__year select')?.getAttribute('aria-label')).toBe('År');
+        });
+    });
+
+    describe('språk', () => {
+        function mountBare(html: string): IxCalendar {
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = html;
+            document.body.append(wrapper);
+            return wrapper.querySelector('ix-calendar')!;
+        }
+
+        it('bruker nynorsk fra nærmeste lang', () => {
+            const el = mountBare('<div lang="nn"><ix-calendar></ix-calendar></div>');
+            expect(el.querySelector('.ix-calendar__prev')?.getAttribute('aria-label')).toBe('Førre månad');
+            expect(el.querySelector('.ix-calendar__month select')?.getAttribute('aria-label')).toBe('Månad');
+        });
+
+        it('data-locale vinner over lang, også for måneds- og dagsnavn', () => {
+            const el = mountBare('<div lang="nb"><ix-calendar data-locale="en"></ix-calendar></div>');
+            expect(el.querySelector('.ix-calendar__next')?.getAttribute('aria-label')).toBe('Next month');
+            expect(el.querySelector('table caption')?.textContent).toBe('December 2026');
+        });
+
+        it('egne attributter overstyrer de innebygde tekstene', () => {
+            const el = mountBare('<ix-calendar data-locale="en" data-prev-label="Back"></ix-calendar>');
+            expect(el.querySelector('.ix-calendar__prev')?.getAttribute('aria-label')).toBe('Back');
+            expect(el.querySelector('.ix-calendar__next')?.getAttribute('aria-label')).toBe('Next month');
+        });
+
+        it('bytter språk når data-locale endres', () => {
+            const el = mountBare('<ix-calendar></ix-calendar>');
+            el.setAttribute('data-locale', 'nn');
+            expect(el.querySelector('.ix-calendar__prev')?.getAttribute('aria-label')).toBe('Førre månad');
         });
     });
 

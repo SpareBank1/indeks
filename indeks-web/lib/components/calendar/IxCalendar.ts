@@ -13,14 +13,25 @@
  * - `value`, `min`, `max`: ISO-datoer (`åååå-mm-dd`).
  * - `data-disabled-dates`: kommaseparerte ISO-datoer som ikke kan velges. De kan
  *   fortsatt få fokus, så tastaturet kan gå forbi dem.
- * - Tekstene på knapper og lister kommer fra `data-prev-label`, `data-next-label`,
- *   `data-month-label` og `data-year-label`. Måneds- og dagsnavn hentes fra `Intl`
- *   med nærmeste `lang`.
+ * - Språk: `data-locale` (`nb`, `nn`, `en`), ellers nærmeste `lang`, ellers bokmål.
+ *   Knapp- og listenavn er innebygde per språk, og `data-prev-label`,
+ *   `data-next-label`, `data-month-label` og `data-year-label` overstyrer dem.
+ *   Måneds- og dagsnavn hentes fra `Intl` på samme språk.
  *
  * Valg setter `value` og sender `change` med `detail.value`. `change` fra de
  * indre listene stoppes før den når host-elementet, så konsumenten bare ser
  * kalenderens egen.
  */
+
+import { localizedText, resolveLocale, type Translations } from '../../utils/locale.js';
+
+type TextKey = 'prev' | 'next' | 'month' | 'year';
+
+const TEXTS: Translations<TextKey> = {
+    nb: { prev: 'Forrige måned', next: 'Neste måned', month: 'Måned', year: 'År' },
+    nn: { prev: 'Førre månad', next: 'Neste månad', month: 'Månad', year: 'År' },
+    en: { prev: 'Previous month', next: 'Next month', month: 'Month', year: 'Year' },
+};
 
 interface Ymd {
     y: number;
@@ -111,6 +122,7 @@ export class IxCalendar extends HTMLElement {
             'min',
             'max',
             'lang',
+            'data-locale',
             'data-disabled-dates',
             'data-prev-label',
             'data-next-label',
@@ -136,7 +148,6 @@ export class IxCalendar extends HTMLElement {
         this.addEventListener('keydown', this._onKeydown);
         this._month!.addEventListener('change', this._onSelectChange);
         this._year!.addEventListener('change', this._onSelectChange);
-        this._warnMissingLabels();
         this._render();
     }
 
@@ -208,10 +219,6 @@ export class IxCalendar extends HTMLElement {
         return select;
     }
 
-    private _locale(): string {
-        return this.closest('[lang]')?.getAttribute('lang') || 'nb';
-    }
-
     private _min(): Ymd | null {
         return parseIso(this.getAttribute('min'));
     }
@@ -246,7 +253,7 @@ export class IxCalendar extends HTMLElement {
 
     private _render(): void {
         if (!this._body) return;
-        const locale = this._locale();
+        const locale = resolveLocale(this);
         const { y, m } = this._focused;
         const monthTitle = capitalize(
             new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(toUtc({ y, m, d: 1 })),
@@ -263,10 +270,10 @@ export class IxCalendar extends HTMLElement {
         const min = this._min();
         const max = this._max();
 
-        this._setLabel(this._prev!, 'aria-label', this.getAttribute('data-prev-label'));
-        this._setLabel(this._next!, 'aria-label', this.getAttribute('data-next-label'));
-        this._setLabel(this._month!, 'aria-label', this.getAttribute('data-month-label'));
-        this._setLabel(this._year!, 'aria-label', this.getAttribute('data-year-label'));
+        this._prev!.setAttribute('aria-label', localizedText(this, 'data-prev-label', TEXTS, 'prev'));
+        this._next!.setAttribute('aria-label', localizedText(this, 'data-next-label', TEXTS, 'next'));
+        this._month!.setAttribute('aria-label', localizedText(this, 'data-month-label', TEXTS, 'month'));
+        this._year!.setAttribute('aria-label', localizedText(this, 'data-year-label', TEXTS, 'year'));
 
         const lastOfPrevMonth = withMonth({ y, m, d: 31 }, y, m - 1);
         const firstOfNextMonth = withMonth({ y, m, d: 1 }, y, m + 1);
@@ -363,21 +370,6 @@ export class IxCalendar extends HTMLElement {
         body.replaceChildren(...rows);
 
         if (hadFocus) this.focus();
-    }
-
-    private _setLabel(element: HTMLElement, attribute: string, text: string | null): void {
-        if (text) element.setAttribute(attribute, text);
-        else element.removeAttribute(attribute);
-    }
-
-    private _warnMissingLabels(): void {
-        if (!import.meta.env.DEV) return;
-        const missing = ['data-prev-label', 'data-next-label', 'data-month-label', 'data-year-label'].filter(
-            (name) => !this.getAttribute(name),
-        );
-        if (missing.length > 0) {
-            console.warn(`[ix-calendar] Mangler ${missing.join(', ')}. Knappene og listene får ikke tilgjengelig navn.`);
-        }
     }
 
     private _moveTo(date: Ymd, announce = false): void {
