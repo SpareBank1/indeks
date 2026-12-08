@@ -47,8 +47,8 @@ type TextFieldOwnProps = {
      */
     formatLive?: boolean;
     /**
-     * Justering av teksten i feltet. `'end'` høyrejusterer, for eksempel et beløp
-     * med `suffix="kr"`. Standard er `'start'`.
+     * Justering av teksten i feltet. `'end'` høyrejusterer beløp og andre tall,
+     * for eksempel med `suffix="kr"` eller kroner og øre i egne felt. Standard er `'start'`.
      */
     align?: 'start' | 'end';
 };

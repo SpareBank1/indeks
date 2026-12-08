@@ -205,7 +205,7 @@ Norsk standard er beløp først, enhet etter: `1 500 kr`. Bruk `suffix="kr"` for
 
 ### Høyrejustert
 
-Et beløp med enhet i suffix kan høyrejusteres, så tallet står rett ved enheten. I React setter du `align="end"`, og i HTML `data-align="end"` på `.ix-text-field`.
+Beløp og andre tall kan høyrejusteres, for eksempel et beløp med enheten i suffix, eller kroner og øre i hvert sitt felt med egen label. I React setter du `align="end"`, og i HTML `data-align="end"` på `.ix-text-field`.
 
 <Tabs groupId="variant">
 <TabItem value="html" label="HTML">
@@ -498,10 +498,13 @@ passer verdien blir et hint om at noe er feil.
 
 ### Høyrejuster bare smale tallfelt
 
-Høyrejuster beløp og andre tall der enheten står i suffix, så tallet står ved enheten og
-på linje med beløp i tabeller. Hold feltet smalt. I et bredt felt havner teksten langt fra
+Høyrejuster beløp og andre tall, så de står på linje med beløp i tabeller. Det gjelder
+både et beløp med enheten i suffix, der tallet da står ved enheten, og skjemaer der kroner
+og øre er egne felt med hver sin label. Hold feltet smalt. I et bredt felt havner teksten langt fra
 labelen, og med skjermforstørrelse ser brukeren ofte bare venstre del av feltet. Tekst som
 navn og adresse skal alltid stå venstrejustert.
+
+Ikke høyrejuster felter der enheten står i prefix, da tallet og enheten ikke lenger står på linje med hverandre.
 
 ### Gjenta prefix og suffix i labelen
 
@@ -634,7 +637,7 @@ Disabled og read-only styres kun via native attributter på input. `ix-field` h�
 | `errorMessage` | `string` | Nei | | Feilmelding som vises under input. Trigger `aria-invalid` når den har innhold |
 | `prefix` | `ReactNode \| string` | Nei | | Vises foran inputfeltet. Skjult fra skjermlesere med aria-hidden. Husk å speile innholdet i `label` når konteksten ikke er åpenbar |
 | `suffix` | `ReactNode \| string` | Nei | | Vises etter inputfeltet. Skjult fra skjermlesere med aria-hidden. Husk å speile innholdet i `label` når konteksten ikke er åpenbar |
-| `align` | `'start' \| 'end'` | Nei | `'start'` | Justering av teksten i feltet. `'end'` høyrejusterer, for eksempel et beløp med `suffix="kr"` |
+| `align` | `'start' \| 'end'` | Nei | `'start'` | Justering av teksten i feltet. `'end'` høyrejusterer, for eksempel et beløp med `suffix="kr"` eller kroner og øre i egne felt |
 | `className` | `string` | Nei | | CSS-klasse på ytterste wrapper (`.ix-field`) |
 | `ref` | `Ref<HTMLInputElement>` | Nei | | Ref videresendes til `<input>`-elementet. Nyttig for fokusstyring og validering |
 
