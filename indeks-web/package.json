@@ -27,6 +27,10 @@
         ".": {
             "import": "./dist/npm/index.js",
             "types": "./dist/npm/index.d.ts"
+        },
+        "./formatters": {
+            "import": "./dist/npm/formatters.js",
+            "types": "./dist/npm/lib/formatters/index.d.ts"
         }
     },
     "files": [
