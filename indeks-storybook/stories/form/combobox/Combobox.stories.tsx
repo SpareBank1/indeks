@@ -62,8 +62,8 @@ export const OpenDark: Story = {
 };
 
 /**
- * Søket gir 0 treff: lista er åpen, ingen alternativer vises, og `noHitsText`
- * står i en `role="status"`-region, så skjermleseren leser den opp.
+ * Søket gir 0 treff: lista er skjult, og `noHitsText` står i et panel der lista
+ * ellers står. Skjermleseren får teksten fra den skjulte statusregionen.
  */
 export const IngenTreff: Story = {
     name: 'Ingen treff',
@@ -77,6 +77,28 @@ export const IngenTreff: Story = {
     ],
     play: async ({ canvas, userEvent }) => {
         await userEvent.type(canvas.getByRole('combobox'), 'Spania');
+    },
+};
+
+/**
+ * Søket treffer bare et deaktivert alternativ. Det vises som deaktivert, uten
+ * «Ingen treff», fordi alternativet finnes selv om det ikke kan velges.
+ */
+export const BareDeaktiverteTreff: Story = {
+    name: 'Bare deaktiverte treff',
+    tags: ['desktop-chromium', 'scheme-light'],
+    args: {
+        options: landOptions.map((option) => (option.value === '46' ? { ...option, disabled: true } : option)),
+    },
+    decorators: [
+        (Story) => (
+            <div style={{ minHeight: '200px' }}>
+                <Story />
+            </div>
+        ),
+    ],
+    play: async ({ canvas, userEvent }) => {
+        await userEvent.type(canvas.getByRole('combobox'), 'Sve');
     },
 };
 

@@ -47,7 +47,7 @@
     { "id": "3.2.1", "notes": "Fokus alene trigger ingen kontekstendring — lista åpnes ved skriving, klikk eller piltast, ikke ved fokus." },
     { "id": "3.2.2", "notes": "Valg trigger ingen automatisk kontekstendring med mindre onChange eksplisitt gjør det." },
     { "id": "4.1.2", "notes": "APG combobox-mønster: role=combobox/listbox/option, aria-expanded, aria-controls, aria-activedescendant, aria-selected, aria-multiselectable. Chips er role=button i en role=group-wrapper (gyldig navn/rolle, ikke orphan options). Piltast-hint kobles via aria-describedby (skjult element), additivt sammen med ix-field sin describedby. Tilgjengelig navn fra label." },
-    { "id": "4.1.3", "notes": "To role=status live-regioner: synlig no-hits-melding ved 0 treff, og en skjult (sr-only) region som annonserer antall treff (resultsText, {n}) ved filtrering — debounced og kun når antallet endres, så skjermleseren ikke oversvømmes. Feilmelding annonseres via ix-field sin aria-live=polite." }
+    { "id": "4.1.3", "notes": "Én skjult (sr-only) role=status-region annonserer antall treff (resultsText, {n}) og no-hits-teksten ved 0 treff. Den venter 1400 ms og annonserer bare når antallet endres, så VoiceOver ikke avbryter meldingen med ordekkoet, og «Ingen treff» ikke gjentas for hvert tegn. Den synlige no-hits-meldingen er aria-hidden. Feilmelding annonseres via ix-field sin aria-live=polite." }
   ],
   "notRelevant": [
     { "id": "1.1.1", "reason": "Hake, checkbox og chevron er dekorative CSS-masker med aria-hidden; ingen informasjonsbærende bilder." },
@@ -97,7 +97,7 @@
     "Ved skriving: aktivt alternativ annonseres via aria-activedescendant: \"[alternativ], [posisjon] av [total]\" (single leser \"valgt\" kun på det valgte, ikke \"ikke valgt\" på hvert)",
     "Ved filtrering: antall treff annonseres via en skjult role=status (resultsText), f.eks. \"5 alternativer\"",
     "Flervalg: \"[label], kombinasjonsboks\" + skjult aria-describedby-hint som forklarer chip-navigasjon",
-    "Ved 0 treff: no-hits-teksten annonseres via role=status",
+    "Ved 0 treff: aria-expanded blir false, og no-hits-teksten annonseres fra den skjulte statusregionen",
     "Valgt chip: \"[alternativ], [fjern-tekst], knapp\" i gruppen [chipsLabel]",
     "Ved feil: \"[label], ugyldig, kombinasjonsboks, [feilmelding]\""
   ]
