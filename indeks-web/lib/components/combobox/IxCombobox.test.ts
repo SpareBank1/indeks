@@ -377,6 +377,16 @@ describe('IxCombobox', () => {
             expect(sel.value).toBe('47');
         });
 
+        it('nullstiller filteret etter valg, så lista er hel ved neste åpning', () => {
+            const el = single();
+            type(el, 'sver');
+            expect(options(el).filter((o) => !o.hidden)).toHaveLength(1);
+            options(el)[1].click();
+            expect(input(el).value).toBe('Sverige');
+            press(el, 'ArrowDown');
+            expect(options(el).every((o) => !o.hidden)).toBe(true);
+        });
+
         it('focus() delegerer til den synlige inputen', () => {
             const el = single();
             el.focus();
@@ -394,6 +404,26 @@ describe('IxCombobox', () => {
             expect(chips[0].getAttribute('value')).toBe('47');
             expect(listbox(el).hidden).toBe(false);
             expect(input(el).value).toBe('');
+        });
+
+        it('lar søket stå etter valg, så flere treff kan velges etter hverandre', () => {
+            const el = multi();
+            type(el, 'sver');
+            const treff = options(el).filter((o) => !o.hidden);
+            expect(treff).toHaveLength(1);
+            treff[0].click();
+            expect(input(el).value).toBe('sver');
+            expect(options(el).filter((o) => !o.hidden)).toEqual(treff);
+            expect(listbox(el).hidden).toBe(false);
+        });
+
+        it('tømmer søket og viser alle når lista lukkes', () => {
+            const el = multi();
+            type(el, 'sver');
+            options(el).find((o) => !o.hidden)!.click();
+            press(el, 'Escape');
+            expect(input(el).value).toBe('');
+            expect(options(el).every((o) => !o.hidden)).toBe(true);
         });
 
         it('chip har removable-attributt, role=button og i18n aria-label', () => {
