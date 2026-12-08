@@ -88,6 +88,7 @@ const sidebars: SidebarsConfig = {
                 'monstre-og-maler/spacing',
                 'monstre-og-maler/deaktiverte-tilstander',
                 'monstre-og-maler/form-validering',
+                'monstre-og-maler/formatering',
             ],
         },
         {
