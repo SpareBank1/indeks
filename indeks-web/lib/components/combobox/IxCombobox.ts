@@ -541,7 +541,6 @@ export class IxCombobox extends HTMLElement {
         // Åpne før filtrering: _updateNoHits() krever at lista er åpen for å vise
         // no-hits-teksten, ellers annonseres den aldri ved 0 treff.
         if (!this._isOpen) this._open();
-        else this._position();
         this._filter(query);
         // Aktivt element til første synlige treff.
         this._setActive(this._visibleOptions[0] ?? null);
@@ -558,6 +557,9 @@ export class IxCombobox extends HTMLElement {
             }
         }
         this._updateNoHits();
+        // Plasser etter filtreringen: høyden på lista avhenger av treffene, og
+        // ved 0 treff er den skjult (data-empty) mens meldingen tar plassen.
+        if (this._isOpen) this._position();
         this._announceResults();
     }
 
@@ -588,7 +590,6 @@ export class IxCombobox extends HTMLElement {
         this._noHits.textContent = show ? this._noHitsText : '';
         // Den tomme lista er bare en ramme. Skjul den, og la meldingen ta plassen.
         this._listbox?.toggleAttribute('data-empty', show);
-        if (show) this._position();
     }
 
     private _optionLabelText(option: HTMLElement): string {

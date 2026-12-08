@@ -241,6 +241,28 @@ describe('IxCombobox', () => {
             expect(listbox.hidden).toBe(true);
             expect(listbox.hasAttribute('data-empty')).toBe(false);
         });
+
+        it('måler lista på nytt når treffene kommer tilbake, så den vises over feltet', () => {
+            const innerHeight = window.innerHeight;
+            Object.defineProperty(window, 'innerHeight', { value: 800, configurable: true });
+            try {
+                const el = single();
+                const field = el.querySelector<HTMLElement>('.ix-text-field')!;
+                const listbox = el.querySelector<HTMLElement>('.ix-combobox__listbox')!;
+                // Feltet står nær bunnen. Lista er 200 px høy, men 0 px mens data-empty skjuler den.
+                field.getBoundingClientRect = () => ({ top: 700, bottom: 740, left: 0, right: 300, width: 300, height: 40, x: 0, y: 700, toJSON: () => ({}) });
+                Object.defineProperty(listbox, 'offsetHeight', {
+                    configurable: true,
+                    get: () => (listbox.hasAttribute('data-empty') ? 0 : 200),
+                });
+
+                type(el, 'zzzzz');
+                type(el, 'nor');
+                expect(listbox.style.top).toBe(`${700 - 200 - 4}px`);
+            } finally {
+                Object.defineProperty(window, 'innerHeight', { value: innerHeight, configurable: true });
+            }
+        });
     });
 
     describe('single-valg', () => {
