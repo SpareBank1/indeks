@@ -29,11 +29,11 @@ const tilOptions = (liste: Konto[]) =>
 type KontovelgerProps = Omit<ComboboxProps, 'options' | 'value' | 'onChange'> & { kontoer: Konto[] };
 
 function Kontovelger({ kontoer: liste, ...props }: KontovelgerProps) {
-    const [valgt, setValgt] = useState('');
-    const konto = liste.find((k) => k.nummer === valgt);
+    const [valgt, setValgt] = useState<string | string[]>(props.multiple ? [] : '');
+    const konto = typeof valgt === 'string' ? liste.find((k) => k.nummer === valgt) : undefined;
     return (
         <div style={{ maxWidth: '24rem', minHeight: '380px' }}>
-            <Combobox {...props} options={tilOptions(liste)} value={valgt} onChange={(e) => setValgt(e.target.value as string)} />
+            <Combobox {...props} options={tilOptions(liste)} value={valgt} onChange={(e) => setValgt(e.target.value)} />
             {konto && (
                 <p className="ix-text" data-size="sm" style={{ display: 'flex', justifyContent: 'space-between', marginTop: '0.25rem' }}>
                     <span>{formatAccountNumber(konto.nummer)}</span>
@@ -74,5 +74,15 @@ export const MedFeilmelding: Story = {
     args: {
         errorMessage: 'Velg en konto',
         required: true,
+    },
+};
+
+export const Flervalg: Story = {
+    args: {
+        label: 'Kontoer i rapporten',
+        multiple: true,
+        removeChipLabel: 'fjern',
+        chipsLabel: 'Valgte kontoer',
+        arrowHintText: 'Bruk piltastene for å flytte mellom valgte kontoer',
     },
 };
