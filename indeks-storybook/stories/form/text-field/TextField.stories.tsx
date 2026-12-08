@@ -113,6 +113,20 @@ export const FormatBelop: Story = {
   render: (args) => <TextField {...args} />,
 };
 
+/**
+ * `align="end"` høyrejusterer teksten, så beløpet står ved enheten i suffix.
+ * I HTML: `data-align="end"` på `.ix-text-field`.
+ */
+export const Hoyrejustert: Story = {
+  name: 'Høyrejustert',
+  args: { label: 'Beløp i kroner', format: 'amount', defaultValue: '1234567', suffix: 'kr', inputMode: 'decimal', align: 'end' },
+  render: (args) => (
+    <div style={{ maxWidth: '16rem' }}>
+      <TextField {...args} />
+    </div>
+  ),
+};
+
 export const FormatFodselsnummer: Story = {
   args: { label: 'Fødselsnummer', description: '11 siffer, f.eks. 010190 12345', format: 'ssn', defaultValue: '01019012345', inputMode: 'numeric' },
   render: (args) => <TextField {...args} />,

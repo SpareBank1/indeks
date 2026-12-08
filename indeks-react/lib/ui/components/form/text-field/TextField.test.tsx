@@ -100,6 +100,24 @@ describe('TextField', () => {
         expect(screen.getByText(',00')).toBeDefined();
     });
 
+    it('setter data-align="end" på ix-text-field når align="end"', () => {
+        const { container } = render(<TextField label="Beløp" align="end" />);
+        expect(container.querySelector('.ix-text-field')?.getAttribute('data-align')).toBe('end');
+        expect(screen.getByRole('textbox').hasAttribute('align')).toBe(false);
+    });
+
+    it('setter ikke data-align uten align eller med align="start"', () => {
+        const { container } = render(
+            <>
+                <TextField label="Navn" />
+                <TextField label="Etternavn" align="start" />
+            </>
+        );
+        container.querySelectorAll('.ix-text-field').forEach((wrapper) => {
+            expect(wrapper.hasAttribute('data-align')).toBe(false);
+        });
+    });
+
     it('setter autocomplete paa input via spread', () => {
         render(<TextField label="E-post" type="email" autoComplete="email" />);
         const input = screen.getByRole('textbox');
