@@ -6,3 +6,4 @@ export * from './ui/layout/index';
 export * from './ui/typography/index';
 export { cn } from './cn';
 export type { ClassValue, ClassDictionary } from './cn';
+export * from './formatters';
