@@ -61,6 +61,25 @@ export const OpenDark: Story = {
     ],
 };
 
+/**
+ * Søket gir 0 treff: lista er åpen, ingen alternativer vises, og `noHitsText`
+ * står i en `role="status"`-region, så skjermleseren leser den opp.
+ */
+export const IngenTreff: Story = {
+    name: 'Ingen treff',
+    tags: ['desktop-chromium', 'scheme-light'],
+    decorators: [
+        (Story) => (
+            <div style={{ minHeight: '150px' }}>
+                <Story />
+            </div>
+        ),
+    ],
+    play: async ({ canvas, userEvent }) => {
+        await userEvent.type(canvas.getByRole('combobox'), 'Spania');
+    },
+};
+
 export const MedForhåndsvalgtVerdi: Story = {
     args: {
         defaultValue: '47',

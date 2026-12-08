@@ -490,23 +490,29 @@ export class IxCombobox extends HTMLElement {
         if (!listbox || !field) return;
 
         const r = field.getBoundingClientRect();
+        this._placePanel(listbox, r);
+        // Ved 0 treff er lista skjult (data-empty), og meldingen står der lista ellers ville stått.
+        if (this._noHits?.textContent) this._placePanel(this._noHits, r);
+    }
+
+    private _placePanel(panel: HTMLElement, r: DOMRect): void {
         const vh = window.innerHeight || 0;
         const gap = 4;
 
         // Match bredde til feltet.
-        listbox.style.width = `${r.width}px`;
-        listbox.style.left = `${Math.max(8, r.left)}px`;
+        panel.style.width = `${r.width}px`;
+        panel.style.left = `${Math.max(8, r.left)}px`;
 
         // Mål panelet for flip-avgjørelse.
-        const ph = listbox.offsetHeight;
+        const ph = panel.offsetHeight;
         const spaceBelow = vh - r.bottom;
         const spaceAbove = r.top;
         const flipUp = ph > spaceBelow && spaceAbove > spaceBelow;
 
         if (flipUp) {
-            listbox.style.top = `${Math.max(8, r.top - ph - gap)}px`;
+            panel.style.top = `${Math.max(8, r.top - ph - gap)}px`;
         } else {
-            listbox.style.top = `${r.bottom + gap}px`;
+            panel.style.top = `${r.bottom + gap}px`;
         }
     }
 
@@ -580,6 +586,9 @@ export class IxCombobox extends HTMLElement {
         // synlighet, så live-regionen annonseres når teksten dukker opp.
         const show = this._isOpen && this._visibleOptions.length === 0;
         this._noHits.textContent = show ? this._noHitsText : '';
+        // Den tomme lista er bare en ramme. Skjul den, og la meldingen ta plassen.
+        this._listbox?.toggleAttribute('data-empty', show);
+        if (show) this._position();
     }
 
     private _optionLabelText(option: HTMLElement): string {

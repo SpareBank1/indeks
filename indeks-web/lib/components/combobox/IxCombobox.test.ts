@@ -218,6 +218,29 @@ describe('IxCombobox', () => {
             const noHits = el.querySelector<HTMLElement>('.ix-combobox__no-hits')!;
             expect(noHits.textContent).toBe('');
         });
+
+        it('skjuler den tomme lista og plasserer meldingen der lista står', () => {
+            const el = single();
+            const listbox = el.querySelector<HTMLElement>('.ix-combobox__listbox')!;
+            const noHits = el.querySelector<HTMLElement>('.ix-combobox__no-hits')!;
+            type(el, 'zzzzz');
+            expect(listbox.hasAttribute('data-empty')).toBe(true);
+            expect(noHits.style.top).not.toBe('');
+            expect(noHits.style.width).toBe(listbox.style.width);
+        });
+
+        it('viser lista igjen når søket gir treff, og når den lukkes', () => {
+            const el = single();
+            const listbox = el.querySelector<HTMLElement>('.ix-combobox__listbox')!;
+            type(el, 'zzzzz');
+            type(el, 'nor');
+            expect(listbox.hasAttribute('data-empty')).toBe(false);
+
+            type(el, 'zzzzz');
+            press(el, 'Escape');
+            expect(listbox.hidden).toBe(true);
+            expect(listbox.hasAttribute('data-empty')).toBe(false);
+        });
     });
 
     describe('single-valg', () => {
