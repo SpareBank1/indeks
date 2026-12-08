@@ -1032,9 +1032,11 @@ export class IxCombobox extends HTMLElement {
         if (!el) return;
         const count = this._shownOptions.length;
         if (!this._isOpen) return;
-        if (count === this._lastAnnouncedCount) return;
+        // Stopp en ventende melding først, også når antallet er det samme som sist.
+        // Ellers leses «Ingen treff» opp etter at en skrivefeil er rettet.
         if (this._announceTimer) clearTimeout(this._announceTimer);
         this._announceTimer = null;
+        if (count === this._lastAnnouncedCount) return;
         const template = this.getAttribute('data-results-text');
         // Ingen hardkodet fallback (i18n): uten tekst er dette en stille no-op.
         const text = count === 0 ? this._noHitsText : (template?.replace('{n}', String(count)) ?? '');

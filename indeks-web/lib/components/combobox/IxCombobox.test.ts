@@ -570,6 +570,20 @@ describe('IxCombobox', () => {
             vi.useRealTimers();
         });
 
+        it('annonserer ikke «Ingen treff» etter at en skrivefeil er rettet', () => {
+            vi.useFakeTimers();
+            const el = withResults();
+            type(el, 'nor');
+            vi.advanceTimersByTime(1500);
+            expect(resultsEl(el).textContent).toBe('1 alternativer');
+            type(el, 'norx');
+            vi.advanceTimersByTime(500);
+            type(el, 'nor');
+            vi.advanceTimersByTime(1500);
+            expect(resultsEl(el).textContent).toBe('1 alternativer');
+            vi.useRealTimers();
+        });
+
         it('annonserer «Ingen treff» igjen etter treff, også uten data-results-text', () => {
             vi.useFakeTimers();
             const el = single(); // ingen data-results-text
