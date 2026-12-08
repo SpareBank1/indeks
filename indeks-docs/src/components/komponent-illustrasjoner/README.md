@@ -113,6 +113,10 @@ du beskrivelsen også. Lager du en ny, skriver du beskrivelsen først.
 - **InteractiveIcon**: lys prikk (radius 24) med en mørk `pluss` i midten.
 - **Label**: mørk tekststrek over et hvitt felt med lys kant. Ledeteksten er
   poenget, så feltet er lyst.
+- **ListCard**: hvitt panel med lys kant. Øverst en header med mørk tittel
+  til venstre og en kort mørk strek til høyre (summen), over en lys
+  skillelinje. Under, tre rader delt av lyse skillelinjer, hver med en lys
+  prikk (ikonet), en lys tekststrek og `chevron-høyre`.
 - **Message**: lys flate med mørk kant. Mørk prikk med lys strek oppe til
   venstre (statusikonet), en mørk overskriftsstrek og to hvite tekststreker
   ved siden av.
@@ -134,6 +138,9 @@ du beskrivelsen også. Lager du en ny, skriver du beskrivelsen først.
   kortere lys tekststrek.
 - **ReadMore**: `chevron-ned` og en mørk tekststrek med mørk understrek. Under,
   to lyse tekststreker.
+- **Row**: én rad i et hvitt panel med lys kant: lys prikk (radius 12, ikonet),
+  mørk tittel med en kortere lys tekststrek under, en kort mørk strek til
+  høyre (beløpet) og `chevron-høyre`.
 - **Select**: mørk ledetekst, hvitt felt med mørk kant med lys tekststrek og
   `chevron-ned`.
 - **Spinner**: lys `Ring` (radius 32) med en mørk `Bue` fra 0 til 100 grader.
@@ -155,6 +162,8 @@ du beskrivelsen også. Lager du en ny, skriver du beskrivelsen først.
   og tre lyse tekststreker.
 - **TextField**: mørk ledetekst, hvitt felt med mørk kant, lys verdi og en mørk
   markør i feltet, og en lys hjelpetekst under.
+- **ToggleSwitch**: mørk tekststrek (ledeteksten) og en mørk pille (52 × 32,
+  radius 16) med en hvit prikk til høyre. Bryteren står på.
 - **Tooltip**: mørk flate med to hvite tekststreker og en mørk `Trekant` som
   peker ned mot en lys prikk med mørk strek (info-knappen).
 - **Typografi**: mørk overskrift (`Flate` med høyde 16 og radius 8, det eneste
