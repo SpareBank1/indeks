@@ -203,6 +203,43 @@ Prefix og suffix gir ekstra kontekst om hva som skal fylles inn. `prefix` må li
 
 Norsk standard er beløp først, enhet etter: `1 500 kr`. Bruk `suffix="kr"` for NOK, ikke `prefix`. `prefix` brukes for valutasymboler som plasseres foran beløpet (f.eks. `€`, `$`).
 
+### Høyrejustert
+
+Beløp og andre tall kan høyrejusteres, for eksempel et beløp med enheten i suffix, eller kroner og øre i hvert sitt felt med egen label. I React setter du `align="end"`, og i HTML `data-align="end"` på `.ix-text-field`.
+
+<Tabs groupId="variant">
+<TabItem value="html" label="HTML">
+
+```jsx live
+<ix-field style={{ maxWidth: '16rem' }}>
+  <label>Beløp i kroner</label>
+  <div class="ix-text-field" data-align="end">
+    <input inputmode="decimal" data-format="amount" value="1234567" />
+    <div data-field="suffix">kr</div>
+  </div>
+  <span data-field="error"></span>
+</ix-field>
+```
+
+</TabItem>
+<TabItem value="react" label="React">
+
+```tsx live
+<div style={{ maxWidth: '16rem' }}>
+  <TextField
+    label="Beløp i kroner"
+    suffix="kr"
+    inputMode="decimal"
+    format="amount"
+    defaultValue="1234567"
+    align="end"
+  />
+</div>
+```
+
+</TabItem>
+</Tabs>
+
 ### Formatering av verdien
 
 TextField kan formatere innholdet automatisk. Sett `format` til en innebygd variant (`"phone"`, `"amount"`, `"account"`, `"orgnr"`, `"ssn"`, `"date"`), eller bruk `formatPattern` for enkle mønstre. De innebygde variantene formaterer **live**: separatorene dukker opp mens brukeren skriver. Egne pattern-strenger og `{format,parse}`-objekter formateres på blur (viser rå verdi ved fokus) med mindre de setter `live: true`. Uansett vises alt brukeren skriver. Feil fanges av validering, ikke ved å droppe tegn.
@@ -459,6 +496,16 @@ La bredden si noe om hvor lang verdien er: et smalt felt til postnummer, et bred
 adresse. Da kan brukeren skanne skjemaet uten å lese hver label, og et felt som ikke
 passer verdien blir et hint om at noe er feil.
 
+### Høyrejuster bare smale tallfelt
+
+Høyrejuster beløp og andre tall, så de står på linje med beløp i tabeller. Det gjelder
+både et beløp med enheten i suffix, der tallet da står ved enheten, og skjemaer der kroner
+og øre er egne felt med hver sin label. Hold feltet smalt. I et bredt felt havner teksten langt fra
+labelen, og med skjermforstørrelse ser brukeren ofte bare venstre del av feltet. Tekst som
+navn og adresse skal alltid stå venstrejustert.
+
+Ikke høyrejuster felter der enheten står i prefix, da tallet og enheten ikke lenger står på linje med hverandre.
+
 ### Gjenta prefix og suffix i labelen
 
 Prefix og suffix er visuell kontekst, og skjermlesere leser dem ikke nødvendigvis opp. Et
@@ -548,7 +595,7 @@ Eksempelet under bruker `placeholder` som visuelt hint. Det er unntaket fra råd
 | `<ix-field>` | Ja | Wrapper. Kobler ARIA mellom label, input, description og error automatisk |
 | `<label>` | Ja | Labeltekst. Kobles til input via `for`/`id`. ID genereres om den mangler |
 | `<span data-field="description">` | Nei | Hjelpetekst. Kobles til input via `aria-describedby` |
-| `<div class="ix-text-field">` | Ja | Container for input med eventuell prefix/suffix |
+| `<div class="ix-text-field">` | Ja | Container for input med eventuell prefix/suffix. `data-align="end"` høyrejusterer teksten i inputen |
 | `<div data-field="prefix">` | Nei | Visuell prefix. Skjules automatisk fra skjermlesere av `<ix-field>`. Husk å speile innholdet i label når konteksten ikke er åpenbar |
 | `<input>` | Ja | Inputfeltet. Alle native attributter (`type`, `inputmode`, `name`, `disabled`, `readonly`) settes her |
 | `<div data-field="suffix">` | Nei | Visuell suffix. Skjules automatisk fra skjermlesere av `<ix-field>`. Husk å speile innholdet i label når konteksten ikke er åpenbar |
@@ -590,6 +637,7 @@ Disabled og read-only styres kun via native attributter på input. `ix-field` h�
 | `errorMessage` | `string` | Nei | | Feilmelding som vises under input. Trigger `aria-invalid` når den har innhold |
 | `prefix` | `ReactNode \| string` | Nei | | Vises foran inputfeltet. Skjult fra skjermlesere med aria-hidden. Husk å speile innholdet i `label` når konteksten ikke er åpenbar |
 | `suffix` | `ReactNode \| string` | Nei | | Vises etter inputfeltet. Skjult fra skjermlesere med aria-hidden. Husk å speile innholdet i `label` når konteksten ikke er åpenbar |
+| `align` | `'start' \| 'end'` | Nei | `'start'` | Justering av teksten i feltet. `'end'` høyrejusterer, for eksempel et beløp med `suffix="kr"` eller kroner og øre i egne felt |
 | `className` | `string` | Nei | | CSS-klasse på ytterste wrapper (`.ix-field`) |
 | `ref` | `Ref<HTMLInputElement>` | Nei | | Ref videresendes til `<input>`-elementet. Nyttig for fokusstyring og validering |
 
@@ -611,6 +659,7 @@ React-komponenten eller `<ix-field>`, kan du bruke klassene direkte på elemente
 | Inputfelt | `.ix-text-field > input` |
 | Prefix | `.ix-text-field > [data-field="prefix"]` |
 | Suffix | `.ix-text-field > [data-field="suffix"]` |
+| Høyrejustert inputfelt | `.ix-text-field[data-align="end"] > input` |
 | Label | `ix-field > label`, eller `.ix-label` utenfor `ix-field` |
 | Hjelpetekst | `[data-field="description"]` |
 | Feilmelding | `[data-field="error"]` |
