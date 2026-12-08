@@ -139,9 +139,10 @@
     --ii-toggle-switch-track-border: var(--ix-color-border-main-emphasis-hover);
 }
 
-/* Den ekstra kanten legges utenpå, så luften rundt knotten ikke krymper. */
-.ix-toggle-switch input:not(:disabled, :checked) + label:hover::before,
-.ix-toggle-switch input:not(:disabled, :checked) + label:active::before {
+/* Den ekstra kanten legges utenpå, så luften rundt knotten ikke krymper.
+ * Gjelder også på, ellers krymper tracken 1 px når den klikkes på. */
+.ix-toggle-switch input:not(:disabled) + label:hover::before,
+.ix-toggle-switch input:not(:disabled) + label:active::before {
     box-shadow: 0 0 0 1px var(--ii-toggle-switch-track-border);
 }
 
