@@ -456,6 +456,11 @@ export class IxCombobox extends HTMLElement {
         this.removeAttribute('data-open');
         this._setActive(null);
         this._removeRepositionListeners();
+        // Ved flervalg er teksten i feltet bare et søk. Det forkastes når lista lukkes.
+        if (this.multiple && this._input?.value) {
+            this._input.value = '';
+            this._filter('');
+        }
         this._updateNoHits(); // tøm live-regionen når lista lukkes
         this._resetResults(); // nullstill treff-annonsering så neste åpning re-annonserer
     }
@@ -764,9 +769,7 @@ export class IxCombobox extends HTMLElement {
                 this._syncSelect();
                 this._emitChange();
             }
-            // Hold lista åpen, tøm input, la brukeren søke videre.
-            if (this._input) this._input.value = '';
-            this._filter('');
+            // Søket står, så brukeren kan velge flere treff etter hverandre.
             this._setActive(option);
         } else {
             // Single (APG): marker denne, fjern aria-selected på øvrige (ikke
@@ -776,6 +779,8 @@ export class IxCombobox extends HTMLElement {
                 else o.removeAttribute('aria-selected');
             }
             if (this._input) this._input.value = label;
+            // Feltet viser nå valget, ikke søket, så lista skal være hel.
+            this._filter('');
             this._syncSelect();
             this._emitChange();
             this._close();

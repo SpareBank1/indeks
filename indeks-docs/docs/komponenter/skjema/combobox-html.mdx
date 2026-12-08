@@ -52,7 +52,7 @@ Legg merke til at alternativet **ikke** er et `<option>`-element, men en `<div c
 Når brukeren velger et alternativ (klikk eller Enter), gjør komponenten alt dette for deg:
 
 1. Setter `aria-selected="true"` på den valgte `.ix-combobox__option`. **Dette er sannhetskilden for hva som er valgt.**
-2. I single: skriver alternativets label inn i inputfeltet. I flervalg: lager en chip i `[data-field="chips"]` og tømmer inputfeltet.
+2. I single: skriver alternativets label inn i inputfeltet og viser alle alternativene igjen. I flervalg: lager en chip i `[data-field="chips"]` og lar søket stå. Søket tømmes når lista lukkes.
 3. Bygger det skjulte `<select>` på nytt fra alle options som har `aria-selected="true"`. Hver blir en `<option value="<data-value>" selected>`.
 4. Fyrer en `change`-hendelse på `<ix-combobox>`.
 
