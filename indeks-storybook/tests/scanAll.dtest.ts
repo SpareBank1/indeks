@@ -63,8 +63,8 @@ function stableProfileIndex(storyId: string): number {
 
 // Språkrotasjon. Storyene får språk etter plassen sin i komponenten, ikke etter hash,
 // så hver komponent med minst tre stories blir testet på alle språkene.
-// Tag `lang-nb`, `lang-nn` eller `lang-en` overstyrer.
-const LANG_ROTATION = ['nb', 'nn', 'en'];
+// Tag `lang-nb-NO`, `lang-nn-NO` eller `lang-en-GB` overstyrer.
+const LANG_ROTATION = ['nb-NO', 'nn-NO', 'en-GB'];
 
 function getAssignedLang(story: StoryEntry, index: number): string {
     const tagOverride = LANG_ROTATION.find((lang) => story.tags?.includes(`lang-${lang}`));

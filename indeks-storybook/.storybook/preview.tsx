@@ -55,7 +55,7 @@ const preview: Preview = {
             // Iframen har `lang="en"`. Komponenter som henter tekst fra nærmeste `lang`,
             // skal vise språket som er valgt i verktøylinja, standard bokmål.
             return (
-                <div id="stories-container" lang={lang ?? 'nb'}>
+                <div id="stories-container" lang={lang ?? 'nb-NO'}>
                     {(scheme === 'both' || scheme === 'light') && (
                         <div className={`storybook-docs-content-container ${classname}`}>
                             <h3>Light mode</h3>
@@ -98,13 +98,13 @@ const preview: Preview = {
         lang: {
             name: 'Språk',
             description: 'Språket komponentene henter innebygde tekster fra',
-            defaultValue: 'nb',
+            defaultValue: 'nb-NO',
             toolbar: {
                 icon: 'globe',
                 items: [
-                    { value: 'nb', title: 'Bokmål' },
-                    { value: 'nn', title: 'Nynorsk' },
-                    { value: 'en', title: 'Engelsk' },
+                    { value: 'nb-NO', title: 'Bokmål' },
+                    { value: 'nn-NO', title: 'Nynorsk' },
+                    { value: 'en-GB', title: 'Engelsk' },
                 ],
                 dynamicTitle: true,
             },
