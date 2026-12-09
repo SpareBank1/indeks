@@ -711,6 +711,16 @@ describe('IxCombobox', () => {
             expect(onChange).not.toHaveBeenCalled();
         });
 
+        it('single: setter nullstiller filteret, så lista stemmer med feltet', () => {
+            const el = single();
+            type(el, 'sver');
+            press(el, 'Escape');
+            el.value = '47';
+            press(el, 'ArrowDown');
+            expect(input(el).value).toBe('Norge');
+            expect(options(el).every((o) => !o.hidden)).toBe(true);
+        });
+
         it('single: ukjent eller tom verdi tømmer valget', () => {
             const el = single();
             el.value = '47';

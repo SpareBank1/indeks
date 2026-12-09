@@ -240,6 +240,8 @@ export class IxCombobox extends HTMLElement {
             }
         } else if (this._input) {
             this._input.value = matched ? this._optionLabelText(matched) : '';
+            // Feltet viser nå verdien, ikke et søk, så lista skal være hel.
+            this._filter('');
         }
         this._syncFromInitialSelection();
     }
