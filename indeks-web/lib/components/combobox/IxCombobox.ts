@@ -26,8 +26,9 @@
  *
  * `multiple` (attributt på host) bytter oppførsel — ikke to komponenter:
  *   - Single: valg setter input.value = label, lukker lista, synker én <option>.
- *   - Multi:  valg legges i et sett, lista holdes åpen, input tømmes, og en
- *             <data class="ix-chip" data-removable> rendres i chips-wrapperen.
+ *   - Multi:  valg legges i et sett, lista holdes åpen, søket står til lista
+ *             lukkes, og en <data class="ix-chip" data-removable> rendres i
+ *             chips-wrapperen.
  *             Chips nås med piltast (radiogruppe-modell), ikke egne tab-stopp.
  *
  * ## Posisjonering
@@ -865,12 +866,15 @@ export class IxCombobox extends HTMLElement {
         chip.textContent = label;
         chip.setAttribute('aria-label', this._chipLabel(label));
         this._chips.appendChild(chip);
+        // Chips står over feltet, så en ny chip (eller linjeskift) flytter feltet.
+        if (this._isOpen) this._position();
     }
 
     private _removeChip(value: string): void {
         this._chipElements()
             .find((c) => c.getAttribute('value') === value)
             ?.remove();
+        if (this._isOpen) this._position();
     }
 
     private _chipLabel(label: string): string {

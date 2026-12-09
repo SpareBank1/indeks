@@ -426,6 +426,22 @@ describe('IxCombobox', () => {
             expect(options(el).every((o) => !o.hidden)).toBe(true);
         });
 
+        it('plasserer lista på nytt når en chip legges til eller fjernes, så den ikke dekker feltet', () => {
+            const el = multi();
+            const field = el.querySelector<HTMLElement>('.ix-text-field')!;
+            // Feltet flyttes ned når den første chipen står over det.
+            field.getBoundingClientRect = () => {
+                const top = el.querySelector('data.ix-chip') ? 183 : 139;
+                return { top, bottom: top + 45, left: 0, right: 300, width: 300, height: 45, x: 0, y: top, toJSON: () => ({}) };
+            };
+            type(el, 'sver');
+            expect(listbox(el).style.top).toBe(`${139 + 45 + 4}px`);
+            options(el).find((o) => !o.hidden)!.click();
+            expect(listbox(el).style.top).toBe(`${183 + 45 + 4}px`);
+            el.querySelector<HTMLElement>('data.ix-chip')!.click();
+            expect(listbox(el).style.top).toBe(`${139 + 45 + 4}px`);
+        });
+
         it('chip har removable-attributt, role=button og i18n aria-label', () => {
             const el = multi();
             press(el, 'ArrowDown');
