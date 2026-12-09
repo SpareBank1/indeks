@@ -1,3 +1,7 @@
+---
+description: Combobox lar brukeren søke i og velge ett eller flere alternativer fra en liste, med enkeltvalg eller flervalg som chips.
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import AccessibilityTable, { KeyboardAndScreenReader } from '@site/src/components/AccessibilityTable';
@@ -182,7 +186,7 @@ function KontrollertLand() {
 ```
 
 :::info Filtrering er ikke konfigurerbar
-Søk/filtrering skjer inne i web-komponenten (locale-bevisst, treffer label, verdi og beskrivelse) og kan ikke overstyres med en prop fra React. Ved 0 treff vises `noHitsText` i en `role="status"`-region.
+Søk/filtrering skjer inne i web-komponenten (locale-bevisst, treffer label, verdi og beskrivelse) og kan ikke overstyres med en prop fra React. Ved 0 treff vises `noHitsText` under feltet, der lista ellers står. Skjermleseren får teksten fra den samme skjulte statusregionen som leser opp antall treff, litt over ett sekund etter at brukeren har sluttet å skrive.
 :::
 
 ### Flervalg med chips
@@ -515,7 +519,7 @@ I utviklingsbygg (`import.meta.env.DEV`) varsler web-komponenten med `console.wa
 | `.ix-combobox__option[data-value]` | Ja | Ett alternativ. Label i `.ix-combobox__option-label`. Sett `aria-selected="true"` for forhåndsvalg, `aria-disabled="true"` for å deaktivere |
 | `.ix-combobox__option-check` | Nei | Hake når valgt i enkeltvalg, checkbox i flervalg |
 | `.ix-combobox__option-description` | Nei | Valgfri andrelinje |
-| `.ix-combobox__no-hits` | Nei | Melding ved 0 treff (`role="status"`) |
+| `.ix-combobox__no-hits` | Nei | Synlig melding ved 0 treff. Web-komponenten setter `aria-hidden="true"`, fordi skjermleseren får teksten fra den skjulte statusregionen |
 | `[data-field="chips"]` | Kun multi | Tom wrapper du skriver selv. Komponenten fyller den med chips — ikke skriv `<data class="ix-chip">` for hånd |
 | `select[data-field="native"]` | Nei | Skjult select for form-synk. Opprettes automatisk om den mangler |
 

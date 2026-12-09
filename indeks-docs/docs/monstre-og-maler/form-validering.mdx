@@ -1,11 +1,17 @@
+---
+title: Skjemavalidering
+description: Skjemavalidering (form validation) i Indeks med React Hook Form og Valibot. Komponentene viser en ferdig errorMessage og setter aria-invalid; reglene ligger i et Valibot-schema, og feltene kobles med register() eller Controller.
+keywords: [skjemavalidering, validering, form validation, skjema, React Hook Form, Valibot, errorMessage, register]
+---
+
 import EksempelLink from '@site/src/components/EksempelLink';
 
-# Form-validering
+# Skjemavalidering
 
-Indeks sine form-komponenter er **bring-your-own-validation**: hver komponent tar en ferdig `errorMessage`-streng og viser den (og setter `aria-invalid` selv). Reglene og feilmeldingene overlater vi til et form-rammeverk og et skjema. Denne siden viser det anbefalte oppsettet med [React Hook Form](https://react-hook-form.com/) (RHF) og [Valibot](https://valibot.dev/).
+Indeks sine skjemakomponenter er **bring-your-own-validation**: hver komponent tar en ferdig `errorMessage`-streng og viser den (og setter `aria-invalid` selv). Reglene og feilmeldingene overlater vi til et skjemarammeverk og et Valibot-schema. Denne siden viser det anbefalte oppsettet med [React Hook Form](https://react-hook-form.com/) (RHF) og [Valibot](https://valibot.dev/).
 
 :::info Se det i praksis
-Et fullstendig, kjørbart eksempel med alle felttyper ligger i eksempelappen: <EksempelLink to="internTesting/form-validering">åpne Form-validering</EksempelLink>. Kildekoden: [`indeks-eksempel/src/pages/openPages/FormValidering.tsx`](https://github.com/SpareBank1/indeks/blob/main/indeks-eksempel/src/pages/openPages/FormValidering.tsx). Eksemplet dekkes også av en funksjonell Playwright-e2e-test ([`indeks-eksempel/tests/form-validering.spec.ts`](https://github.com/SpareBank1/indeks/blob/main/indeks-eksempel/tests/form-validering.spec.ts)).
+Et fullstendig, kjørbart eksempel med alle felttyper ligger i eksempelappen: <EksempelLink to="internTesting/form-validering">åpne skjemavalidering</EksempelLink>. Kildekoden: [`indeks-eksempel/src/pages/openPages/FormValidering.tsx`](https://github.com/SpareBank1/indeks/blob/main/indeks-eksempel/src/pages/openPages/FormValidering.tsx). Eksemplet dekkes også av en funksjonell Playwright-e2e-test ([`indeks-eksempel/tests/form-validering.spec.ts`](https://github.com/SpareBank1/indeks/blob/main/indeks-eksempel/tests/form-validering.spec.ts)).
 :::
 
 ## Oppsett
@@ -14,7 +20,7 @@ Et fullstendig, kjørbart eksempel med alle felttyper ligger i eksempelappen: <E
 pnpm add react-hook-form @hookform/resolvers valibot
 ```
 
-Definér et Valibot-skjema med norske feilmeldinger, og koble det til RHF via `valibotResolver`:
+Definér et Valibot-schema med norske feilmeldinger, og koble det til RHF via `valibotResolver`:
 
 ```tsx
 import { valibotResolver } from '@hookform/resolvers/valibot';

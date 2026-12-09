@@ -57,22 +57,22 @@ det finnes ingen varsling.
 | Workflow                        | Fil                       | Trigger                                     | Beskrivelse                                                                                        |
 | ------------------------------- | ------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | **Release - Opprett versjons-PR** | `release-versjons-pr.yml` | Push til `main`                             | Kjører `changeset version` og oppretter/oppdaterer PR-en «chore: version packages». Publiserer ikke. |
-| **Release - Publiser til npm**    | `release-publiser.yml`    | `cron: '5 7-14 * * 1-5'` + manuell kjøring  | Publiserer fra nyeste versjons-commit, pusher git-tags og oppretter én GitHub-release per pakke.     |
+| **Release - Publiser til npm**    | `release-publiser.yml`    | `cron: '5 7-14 * * 1-5'` + manuell kjøring  | Publiserer fra nyeste versjons-commit og oppretter én tag og GitHub-release per pakke.              |
 
-Publiseringen gjør fire ting fordi `changeset publish` bare gjør det første:
+Publiseringen gjør tre ting fordi `changeset publish` bare gjør de to første:
 
 1. **Publiserer fra versjons-commiten**, ikke `main` HEAD — ellers ville feature-PR-er som har landet
    siden bli publisert under et versjonsnummer changeloggen deres ikke står i.
 2. **Publiserer til npm** med provenance.
-3. **Pusher git-tags** (`changeset git-tag`). `changeset publish` tagger bare lokalt, og en tag som
-   aldri ble pushet kan ikke repareres av en senere publisering — `getUnpublishedPackages()` hopper
-   over alt som alt finnes på npm. CDN-kjeden kloner *by tag*, så en manglende tag betyr at versjonen
-   aldri kommer på CDN.
-4. **Oppretter GitHub-releaser.** `sb1-indeks` finner nye versjoner via Releases-API-et, ikke via
-   tags. Uten release oppdateres CDN-en aldri, og synken avslutter med kode 0 — ingen merker det.
+3. **Oppretter tag og GitHub-release i samme operasjon** (`gh release create --target <sha>`).
+   `changeset publish` tagger bare lokalt, og de lokale taggene pushes ikke. Med immutable releases
+   er taggen låst fra den lages: den kan ikke flyttes eller slettes så lenge releasen finnes, og
+   navnet kan aldri gjenbrukes. Finnes taggen fra før uten release, må den peke på versjons-commiten,
+   ellers stopper jobben. `sb1-indeks` finner nye versjoner via Releases-API-et, så uten release
+   oppdateres CDN-en aldri.
 
 Manuell kjøring tar `dry_run` (viser publiseringsplanen uten å publisere) og `ref` (publiser fra en
-gitt commit eller tag i stedet for nyeste versjons-commit).
+gitt commit eller tag i stedet for nyeste versjons-commit). `ref` må være en versjons-commit på `main`.
 
 > Versjons-PR-en lages av `changesets/action` med `GITHUB_TOKEN`. Events fra den tokenen trigger ikke
 > workflows, så PR-en får **null statussjekker** og kan bare merges av en admin med bypass. Merge-gaten
@@ -87,7 +87,9 @@ gitt commit eller tag i stedet for nyeste versjons-commit).
 | **PR - Eksempel e2e**                  | `pr-eksempel-e2e.yml`      | PR til `main`, ved endring i eksempelappen eller pakkene den bruker | Funksjonell e2e mot eksempelappen i Docker.                                       |
 | **PR - Rydd opp forhåndsvisning**      | `pr-cleanup.yml`           | PR lukket mot `main`                                          | Sletter Azure-forhåndsvisningen for PR-en.                                        |
 
-Forhåndsvisningsjobben hopper over PR-er fra forks og fra Dependabot, siden Azure-tokenet ikke er tilgjengelig der.
+Forhåndsvisningsjobben hopper over PR-er fra forks og fra Dependabot, siden Azure-tokenet ikke er tilgjengelig der. Den hopper også over PR-er som bare endrer `.github/` og `.changeset/`, siden ingenting av det vises på nettstedet. Bygg og tester kjører likevel, så den påkrevde sjekken rapporterer.
+
+Sett etiketten `no-preview` på en PR som ikke trenger forhåndsvisning ennå, for eksempel en draft. Den sparer plass i Azure-kvoten. Jobben leser etiketten når den kommer til steget, så det holder å sette den mens bygget pågår. Fjern etiketten og kjør jobben på nytt (eller push) for å få forhåndsvisning. Er PR-en allerede deployet, blir forhåndsvisningen liggende til PR-en lukkes.
 
 ### Deploy
 
@@ -142,5 +144,6 @@ Rulesettet `main` (id 13322104) krever:
 Repo-admin har alltid bypass. `PR - Eksempel e2e` er *ikke* en påkrevd sjekk, siden den bare kjører
 ved endringer i utvalgte mapper og en påkrevd sjekk som ikke starter blokkerer merge for alltid.
 
-Tag-rulesettet `Release tags` (id 13323012) er **disabled**. Det er grunnen til at publiseringsjobben
-kan pushe `@sb1/<pakke>@<versjon>`-tags direkte uten bypass.
+Tag-rulesettet `Release tags` (id 13323012) gjelder `@sb1/**` og `docs/**` og forbyr å flytte eller
+slette tags, uten bypass. Workflowene lager bare nye tags, så de trenger ingen bypass. Rulesettet
+stopper uhell. Det som holder også mot en admin, er immutable releases, som er slått på i repoet.

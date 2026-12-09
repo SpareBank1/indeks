@@ -25,6 +25,7 @@ const sidebars: SidebarsConfig = {
                 'kom-i-gang/utvikler',
                 'kom-i-gang/testing',
                 'kom-i-gang/nettleserstotte',
+                'kom-i-gang/sprak',
                 {
                     type: 'category',
                     label: 'Migrering fra FFE',
@@ -204,6 +205,7 @@ const sidebars: SidebarsConfig = {
                         'adr/ADR-DS-009-css-only-styling',
                         'adr/ADR-DS-010-komponentutvikling-og-testing',
                         'adr/ADR-DS-011-dokumentasjon',
+                        'adr/ADR-DS-014-sprak-i-komponentene',
                     ],
                 },
             ],

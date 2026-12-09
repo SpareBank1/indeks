@@ -1,5 +1,6 @@
 ---
 title: PhoneNumberField
+description: PhoneNumberField lar brukeren oppgi et telefonnummer med landkode og nummerfelt under én felles label.
 ---
 
 import Tabs from '@theme/Tabs';
@@ -9,7 +10,7 @@ import a11yData from './accessibility/phone-number-field.json';
 
 # PhoneNumberField
 
-PhoneNumberField lar brukeren oppgi et telefonnummer med landkode. Komponenten setter sammen en søkbar **landvelger** (der brukeren velger _land_, ikke skriver tallkode) og et **nummerfelt** som formateres mens brukeren skriver, under én felles label. De to er uavhengige felt: hver kan ha sin egen feilmelding, og i React bindes de som to separate React Hook Form-felt.
+PhoneNumberField lar brukeren oppgi et telefonnummer med landkode. Komponenten setter sammen en søkbar **landvelger** (der brukeren velger _land_, ikke skriver tallkode) og et **nummerfelt** som formateres mens brukeren skriver, under én felles label og én felles feilmelding. I React bindes de som to separate React Hook Form-felt.
 
 :::info Sammensatt komponent
 PhoneNumberField reimplementerer ingenting selv: den grupperer en [Combobox](./combobox) (landkode) og et [TextField](./textfield) med [formatering](./textfield-formatering) (nummer). All filtrering, virtual focus, formatering og form-synk kommer uendret fra de to.
@@ -61,6 +62,7 @@ Du skriver minimal markup: en **tom** `<ix-combobox>` (bare input + chevron + to
 - **Fyller landlista** fra den innebygde, lokaliserbare lista (`data-locale`) eller fra din egen `data-countries`-JSON, og setter forhåndsvalg via `data-default-country-code`/`data-country-code`.
 - **Stamper nummer-feltet** med `type="tel"`, `inputmode="numeric"`, `autocomplete="tel-national"` og `data-format="phone"` når de mangler.
 - **Setter gruppe-ARIA:** `role="group"`, kobler `data-field="legend"` via `aria-labelledby`, `data-field="error"` via `aria-describedby` + `aria-live="polite"`, og propagerer `disabled`/`readonly`/`required` til begge kontrollene.
+- **Kobler feilen til feltet den gjelder:** med `data-error-field="country"` eller `"number"` får det feltet `aria-invalid="true"` og feilmeldingen i `aria-describedby`, og feilen tas ut av gruppens `aria-describedby`.
 
 Den rører aldri combobox-ens eller nummerfeltets egen indre ARIA, og fyller kun en `.ix-combobox__listbox` som er tom. Skriver du options selv, beholdes de.
 
@@ -142,7 +144,7 @@ Komponenten er **to uavhengige felt**: landkode og nummer. I React binder du dem
 - **`countryField={register('landkode')}`:** `onChange` får landkoden (uten `+`) i `event.target.value`.
 - **`numberField={register('tlf')}`:** `onChange` får den **rå** nummer-verdien (uten separatorer) i `event.target.value`.
 
-Feilmeldinger er per felt: `errorMessage` vises under nummeret, `countryErrorMessage` under landvelgeren. `defaultCountryCode` gir et forhåndsvalgt land når registreringen ikke selv seeder verdien.
+Hvert felt har sin egen prop for feilmelding, `countryErrorMessage` og `errorMessage`, men komponenten viser bare én av dem, under begge feltene. Se [Med feilmelding](#med-feilmelding). `defaultCountryCode` gir et forhåndsvalgt land når registreringen ikke selv seeder verdien.
 
 ```tsx
 function Skjema() {
@@ -210,7 +212,7 @@ Utelates `countries` fyller web-komponenten inn den innebygde standardlista i sp
 <TabItem value="html" label="HTML">
 
 ```jsx live
-<ix-phone-number-field class="ix-phone-number-field" data-locale="nb" data-default-country-code="47">
+<ix-phone-number-field class="ix-phone-number-field" data-locale="nb" data-default-country-code="47" data-error-field="number">
   <span data-field="legend" id="tlf-error-legend">Mobilnummer</span>
   <div data-field="items">
     <div data-field="country">
@@ -225,7 +227,7 @@ Utelates `countries` fyller web-komponenten inn den innebygde standardlista i sp
     <div data-field="number">
       <ix-field class="ix-field">
         <div class="ix-text-field">
-          <input aria-label="Telefonnummer" name="tlf" aria-invalid="true" />
+          <input aria-label="Telefonnummer" name="tlf" />
         </div>
       </ix-field>
     </div>
@@ -237,7 +239,7 @@ Utelates `countries` fyller web-komponenten inn den innebygde standardlista i sp
 </ix-phone-number-field>
 ```
 
-Ikke-tomt innhold i `data-field="error"` setter automatisk `aria-invalid="true"` på host og annonseres polite.
+Skriv én melding i `data-field="error"`, og sett `data-error-field` til feltet den gjelder (`country` eller `number`). Da får det feltet `aria-invalid="true"` og meldingen i `aria-describedby`, og meldingen leses opp polite når den endres. Har begge feltene feil, viser du feilen for landkoden.
 
 </TabItem>
 <TabItem value="react" label="React">
@@ -255,7 +257,7 @@ Ikke-tomt innhold i `data-field="error"` setter automatisk `aria-invalid="true"`
 />
 ```
 
-Feilene er uavhengige: `errorMessage` vises under nummeret, `countryErrorMessage` under landvelgeren. Utelat den ene for å vise feil kun på det andre feltet.
+Her har begge feltene feil, men bare «Velg landkode» vises, og bare landvelgeren er markert. Når landkoden er i orden, vises feilen for nummeret. Meldingen står under begge feltene, så den får hele bredden.
 
 </TabItem>
 </Tabs>
@@ -333,6 +335,14 @@ som tekst oppfører seg likt i alle tjenester.
 Er de to feltene like brede, ser de ut som to like felt, og brukeren begynner å skrive
 nummeret i det første. Bredden er det som viser hvilket felt som er hovedfeltet.
 
+### Vis én feil om gangen, landkoden først
+
+To meldinger under to felt på samme rad er vanskelige å lese, og den under landvelgeren
+får bare plass til et par ord per linje. Komponenten viser derfor én melding, under begge
+feltene. Har begge feltene feil, vinner landkoden: den står først, og et nummer kan ikke
+vurderes uten land. Skriv meldingen så den sier hva brukeren skal gjøre, for eksempel
+«Velg landkode» eller «Skriv inn 8 siffer».
+
 ### Send eget format for andre land enn Norge
 
 Standarden er norsk 8-sifret (`123 45 678`) uansett hvilket land som er valgt. Andre
@@ -349,9 +359,9 @@ bare visuell: verdien som sendes, er alltid rå og uten mellomrom.
 
 Web-komponenten stamper nummerfeltet med `type="tel"`, `inputmode="numeric"` og `autocomplete="tel-national"` (når de mangler) slik at mobilt tastatur viser tall, og nettleser/hjelpemidler kan autofylle telefonnummer.
 
-### Feilmelding per felt annonseres
+### Én feilmelding, koblet til feltet den gjelder
 
-Hvert felt eier sin egen feilmelding. I React setter `errorMessage` feil på nummerfeltet og `countryErrorMessage` på landvelgeren. Hvert indre `ix-field`/`ix-combobox` kobler meldingen via `aria-describedby`, setter `aria-invalid="true"` på sin egen input, og annonserer `polite` via `aria-live` (avbryter ikke brukeren). I ren HTML kan du fortsatt legge en felles gruppe-feil i `[data-field="error"]` direkte på host.
+Gruppen har én feilmelding i `[data-field="error"]`. Med `data-error-field` er den koblet med `aria-describedby` til feltet den gjelder, som også får `aria-invalid="true"`, og ikke til gruppen. Da leses den én gang, når brukeren kommer til feltet, ikke både for gruppen og for feltet. Uten `data-error-field` gjelder feilen gruppen som helhet, og den er koblet til gruppen. Det andre feltet markeres ikke, så skjermleseren sier ikke «ugyldig» om et felt uten forklaring. Meldingen har `aria-live="polite"`, så det leses opp når den endres, for eksempel fra feilen for landkoden til feilen for nummeret, uten å avbryte brukeren.
 
 ### Fokusrekkefølge og tastatur
 
@@ -383,6 +393,7 @@ Tab flytter fokus fra landvelger til nummerfelt (samme som leserekkefølgen). La
 | `data-countries` | Nei | JSON-array som overstyrer landlista (`{value,label,description}[]`) |
 | `data-country-code` | Nei | Kontrollert forhåndsvalgt landkode (uten `+`) |
 | `data-default-country-code` | Nei | Ukontrollert start-landkode (uten `+`) |
+| `data-error-field` | Nei | Feltet feilmeldingen gjelder (`country` \| `number`). Feltets input får `aria-invalid="true"` og meldingen i `aria-describedby`, i stedet for gruppen |
 
 ### Delelementer (light DOM)
 
@@ -393,7 +404,7 @@ Tab flytter fokus fra landvelger til nummerfelt (samme som leserekkefølgen). La
 | `[data-field="items"]` | Ja | Wrapper for de to feltene (styrer side-ved-side-layout) |
 | `[data-field="country"] > ix-combobox` | Ja | Landvelgeren. Skriv den **tom** (input + chevron + tom `.ix-combobox__listbox`) — web-komponenten fyller lista. Gi input `aria-label` og et `name` (ikke egen `<label>`) |
 | `[data-field="number"] > ix-field` | Ja | Nummerfeltet. Et bart `<input>` holder — web-komponenten stamper `type="tel"`, `inputmode="numeric"`, `autocomplete="tel-national"` og `data-format="phone"`. Gi input `aria-label` |
-| `[data-field="error"]` | Nei | Felles feilmelding. Ikke-tomt innhold → `aria-invalid` på host + polite annonsering |
+| `[data-field="error"]` | Nei | Felles feilmelding, én om gangen. Ikke-tomt innhold → `aria-invalid` på host + polite annonsering |
 
 </TabItem>
 <TabItem value="react" label="React">
@@ -407,8 +418,8 @@ Tab flytter fokus fra landvelger til nummerfelt (samme som leserekkefølgen). La
 | `numberLabel` | `string` | Ja | | aria-label på nummerfeltet (i18n) |
 | `noHitsText` | `string` | Ja | | Tekst i landlista ved 0 treff (i18n) |
 | `description` | `string` | Nei | | Felles hjelpetekst under label |
-| `errorMessage` | `string` | Nei | | Feilmelding for **nummer**-feltet. Setter `aria-invalid` på nummer-inputen når den har innhold |
-| `countryErrorMessage` | `string` | Nei | | Feilmelding for **landkode**-feltet. Uavhengig av `errorMessage` |
+| `errorMessage` | `string` | Nei | | Feilmelding for **nummer**-feltet. Vises under begge feltene, og nummeret får `aria-invalid`, så lenge `countryErrorMessage` er tom |
+| `countryErrorMessage` | `string` | Nei | | Feilmelding for **landkode**-feltet. Går foran `errorMessage` når begge har innhold |
 | `placeholder` | `string` | Nei | | **Frarådes** — placeholder er et a11y-antimønster. Bruk `description` for hjelpetekst/format-hint i stedet |
 | `toggleLabel` | `string` | Nei | | aria-label på landvelgerens chevron-knapp (i18n) |
 | `resultsText` | `string` | Nei | | Mal for annonsering av antall treff i landlista, `{n}` = antall (i18n) |

@@ -2,6 +2,7 @@ import { forwardRef, useId, type Ref } from 'react';
 import type { IxPhoneNumberField as IxPhoneNumberFieldElement } from '@sb1/indeks-web';
 import { Combobox } from '../combobox/Combobox';
 import { TextField, type FieldFormatter } from '../text-field/TextField';
+import { ValidationMessage } from '../validation-message/ValidationMessage';
 
 /**
  * Én React Hook Form-registrering (`{...register('felt')}`). Struktur-type — pakka
@@ -47,15 +48,15 @@ type PhoneNumberFieldOwnProps = {
     /** Felles hjelpetekst under label. */
     description?: string;
     /**
-     * Valideringsmelding for NUMMER-feltet. Tom → ingen feil. De to delfeltene er
-     * uavhengige RHF-felt, så feil vises per felt: `errorMessage` under nummeret,
-     * `countryErrorMessage` under landvelgeren. Bruk `errors.tlf?.message` her.
+     * Valideringsmelding for NUMMER-feltet. Tom → ingen feil. Bruk
+     * `errors.tlf?.message` her. Gruppen viser én melding under begge feltene:
+     * har `countryErrorMessage` innhold, vises den i stedet.
      */
     errorMessage?: string;
     /**
-     * Valideringsmelding for LANDKODE-feltet. Tom → ingen feil. Vises under
-     * landvelgeren, uavhengig av nummer-feltets `errorMessage`. Bruk
-     * `errors.landkode?.message` her.
+     * Valideringsmelding for LANDKODE-feltet. Tom → ingen feil. Bruk
+     * `errors.landkode?.message` her. Går foran `errorMessage` når begge har
+     * innhold, og nummerfeltet markeres ikke som ugyldig før landkoden er i orden.
      */
     countryErrorMessage?: string;
 
@@ -134,7 +135,8 @@ export type PhoneNumberFieldProps = PhoneNumberFieldOwnProps &
     Omit<React.HTMLAttributes<HTMLElement>, keyof PhoneNumberFieldOwnProps | 'children'>;
 
 // React-laget er tynt: <ix-phone-number-field> (WC) eier alt innholds-relatert —
-// gruppe-ARIA (role=group, aria-labelledby/describedby, aria-invalid), propagering
+// gruppe-ARIA (role=group, aria-labelledby/describedby, aria-invalid), feilen på
+// feltet den gjelder (data-error-field), propagering
 // av disabled/readonly/required, landlista (injiseres i den tomme <Combobox>),
 // forhåndsvalg, nummer-feltets standardattributter (type=tel, inputmode, autocomplete,
 // data-format) og data-state. React videresender kun config: i18n-tekster, verdier og
@@ -174,6 +176,13 @@ export const PhoneNumberField = forwardRef<IxPhoneNumberFieldElement, PhoneNumbe
     const groupId = id ?? generatedId;
     const legendId = `${groupId}-legend`;
 
+    // Én feil om gangen, og landkoden først: den står først i feltet, og et
+    // nummer kan ikke vurderes uten land. Web-komponenten markerer feltet
+    // meldingen gjelder (data-error-field), så det andre ikke blir rødt uten
+    // en forklaring.
+    const errorField = countryErrorMessage?.trim() ? 'country' : errorMessage?.trim() ? 'number' : undefined;
+    const shownError = errorField === 'country' ? countryErrorMessage : errorField === 'number' ? errorMessage : undefined;
+
     return (
         <ix-phone-number-field
             {...restProps}
@@ -186,6 +195,7 @@ export const PhoneNumberField = forwardRef<IxPhoneNumberFieldElement, PhoneNumbe
             data-locale={locale}
             data-default-country-code={defaultCountryCode}
             data-countries={countries ? JSON.stringify(countries) : undefined}
+            data-error-field={errorField}
         >
             <span data-field="legend" id={legendId}>
                 {label}
@@ -202,7 +212,6 @@ export const PhoneNumberField = forwardRef<IxPhoneNumberFieldElement, PhoneNumbe
                         options={[]}
                         defaultValue={defaultCountryCode}
                         {...countryField}
-                        errorMessage={countryErrorMessage}
                         noHitsText={noHitsText}
                         toggleLabel={toggleLabel}
                         resultsText={resultsText}
@@ -220,7 +229,6 @@ export const PhoneNumberField = forwardRef<IxPhoneNumberFieldElement, PhoneNumbe
                         placeholder={placeholder}
                         defaultValue={defaultValue}
                         {...numberField}
-                        errorMessage={errorMessage}
                         format={numberFormat}
                         formatPattern={numberFormatPattern}
                         formatLive={numberFormatLive}
@@ -229,6 +237,7 @@ export const PhoneNumberField = forwardRef<IxPhoneNumberFieldElement, PhoneNumbe
                     />
                 </div>
             </div>
+            <ValidationMessage>{shownError}</ValidationMessage>
         </ix-phone-number-field>
     );
 });

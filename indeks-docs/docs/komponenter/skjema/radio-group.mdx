@@ -1,3 +1,7 @@
+---
+description: RadioGroup lar brukeren velge ett alternativ fra en liste av gjensidig utelukkende valg.
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import AccessibilityTable, { KeyboardAndScreenReader } from '@site/src/components/AccessibilityTable';
@@ -67,7 +71,7 @@ RadioGroup lar brukeren velge ett alternativ fra en liste av gjensidig utelukken
 
 For enkle lister er `options`-propen den raskeste veien, på samme måte som `Select`. Hver option har `value` og `label`.
 
-I praksis vil du som regel holde valgt verdi i state og koble den via `value`/`onChange`. `onChange` er event-basert (verdien ligger i `event.target.value`), slik at et `{...register('felt')}` fra React Hook Form kan spres rett på komponenten, se [Form-validering](../../monstre-og-maler/form-validering):
+I praksis vil du som regel holde valgt verdi i state og koble den via `value`/`onChange`. `onChange` er event-basert (verdien ligger i `event.target.value`), slik at et `{...register('felt')}` fra React Hook Form kan spres rett på komponenten, se [Skjemavalidering](../../monstre-og-maler/form-validering):
 
 ```tsx
 const [kundetype, setKundetype] = useState<string>('privat');

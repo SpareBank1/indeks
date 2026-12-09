@@ -48,6 +48,11 @@
     border-bottom-right-radius: 0;
 }
 
+/* Høyrejustert, for eksempel beløp med suffix, så tallet står ved enheten. */
+.ix-text-field[data-align='end'] > input {
+    text-align: end;
+}
+
 .ix-text-field > input:disabled {
     color: var(--ix-color-foreground-main-disabled);
     /* stylelint-disable-next-line plugin/no-unsupported-browser-features */

@@ -142,12 +142,12 @@ permissions:
 ### npm-publisering med provenance
 ```yaml
 permissions:
-    contents: write # git push --tags + gh release create
+    contents: write # gh release create
     id-token: write # Trusted Publishing (OIDC)
 ```
 
 Publiseringsjobben har `contents: write` fordi `changeset publish` bare tagger lokalt — tags og
-GitHub-releaser må lages av jobben selv. Den skal **ikke** ha `pull-requests: write`.
+GitHub-releaser må lages av jobben selv, med `gh release create`. Den skal **ikke** ha `pull-requests: write`.
 
 ### Tom permissions (topnivå, overstyres per job)
 ```yaml

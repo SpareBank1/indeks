@@ -46,13 +46,18 @@ type TextFieldOwnProps = {
      * (formateres når feltet mister fokus).
      */
     formatLive?: boolean;
+    /**
+     * Justering av teksten i feltet. `'end'` høyrejusterer beløp og andre tall,
+     * for eksempel med `suffix="kr"` eller kroner og øre i egne felt. Standard er `'start'`.
+     */
+    align?: 'start' | 'end';
 };
 
 export type TextFieldProps = TextFieldOwnProps &
     Omit<React.InputHTMLAttributes<HTMLInputElement>, keyof TextFieldOwnProps | 'size'>;
 
 export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextField(
-    { label, ariaLabel, className, id, name, prefix, suffix, description, errorMessage, tooltip, tooltipLabel, tooltipPlacement, disabled, readOnly, format, formatPattern, formatLive, value, defaultValue, onChange, onBlur, ...inputAttrs },
+    { label, ariaLabel, className, id, name, prefix, suffix, description, errorMessage, tooltip, tooltipLabel, tooltipPlacement, disabled, readOnly, format, formatPattern, formatLive, align, value, defaultValue, onChange, onBlur, ...inputAttrs },
     ref
 ) {
     const generatedId = useId();
@@ -197,7 +202,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
             disabled={disabled}
             readOnly={readOnly}
         >
-            <div className="ix-text-field">
+            <div className="ix-text-field" data-align={align === 'end' ? 'end' : undefined}>
                 {prefix && <div data-field="prefix">{prefix}</div>}
                 <input
                     ref={setInputRef}

@@ -48,12 +48,14 @@ const preview: Preview = {
         // - `noValidate` + `preventDefault` nøytraliserer utilsiktet submit fra en <button>
         //   uten `type` som nå havner inni en form.
         (Story, context) => {
-            const { scheme, device } = context.globals;
+            const { scheme, device, lang } = context.globals;
 
             const classname = `${device === 'mobile' ? 'indeks-mobile' : 'indeks-desktop'}`;
 
+            // Iframen har `lang="en"`. Komponenter som henter tekst fra nærmeste `lang`,
+            // skal vise språket som er valgt i verktøylinja, standard bokmål.
             return (
-                <div id="stories-container">
+                <div id="stories-container" lang={lang ?? 'nb-NO'}>
                     {(scheme === 'both' || scheme === 'light') && (
                         <div className={`storybook-docs-content-container ${classname}`}>
                             <h3>Light mode</h3>
@@ -89,6 +91,20 @@ const preview: Preview = {
                     { icon: 'sun', value: 'light', title: 'Lys' },
                     { icon: 'moon', value: 'dark', title: 'Mørk' },
                     { icon: 'stacked', value: 'both', title: 'Begge moduser' },
+                ],
+                dynamicTitle: true,
+            },
+        },
+        lang: {
+            name: 'Språk',
+            description: 'Språket komponentene henter innebygde tekster fra',
+            defaultValue: 'nb-NO',
+            toolbar: {
+                icon: 'globe',
+                items: [
+                    { value: 'nb-NO', title: 'Bokmål' },
+                    { value: 'nn-NO', title: 'Nynorsk' },
+                    { value: 'en-GB', title: 'Engelsk' },
                 ],
                 dynamicTitle: true,
             },
