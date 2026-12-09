@@ -14,6 +14,7 @@ import {
     IconIllustrasjon,
     InteractiveIconIllustrasjon,
     LabelIllustrasjon,
+    ListCardIllustrasjon,
     MessageIllustrasjon,
     ModalIllustrasjon,
     PaginationIllustrasjon,
@@ -22,6 +23,7 @@ import {
     ProgressBarIllustrasjon,
     RadioGroupIllustrasjon,
     ReadMoreIllustrasjon,
+    RowIllustrasjon,
     SelectIllustrasjon,
     SpinnerIllustrasjon,
     StackIllustrasjon,
@@ -31,6 +33,7 @@ import {
     TagIllustrasjon,
     TextAreaIllustrasjon,
     TextFieldIllustrasjon,
+    ToggleSwitchIllustrasjon,
     TooltipIllustrasjon,
     TypografiIllustrasjon,
     ValidationMessageIllustrasjon,
@@ -41,13 +44,31 @@ export const kategorier = ['Primitiver', 'Layout', 'Innhold', 'Overlay', 'Naviga
 
 export type Kategori = (typeof kategorier)[number];
 
+/** Komponenter som ikke er ferdige. Ferdige komponenter har ingen status. */
+export type Status = 'nå' | 'neste' | 'etterhvert';
+
+export const statusTekst: Record<Status, string> = {
+    nå: 'Nå',
+    neste: 'Neste',
+    etterhvert: 'Etterhvert',
+};
+
 export interface KomponentOppføring {
     navn: string;
-    href: string;
     kategori: Kategori;
     beskrivelse: string;
+    /** Andre ord folk søker med: norsk, engelsk og navn fra andre designsystemer. FFE-navn ligger i migrering.tsx. */
+    synonymer: string[];
+    /** Planlagte komponenter har status og ingen side ennå. */
+    status?: Status;
+    href?: string;
     /** Stilisert SVG, se components/komponent-illustrasjoner/README.md. */
-    illustrasjon: ComponentType;
+    illustrasjon?: ComponentType;
+    /** React-navnene, når de ikke er det samme som `navn`. */
+    reactNavn?: string[];
+    klasser?: string[];
+    /** Står under «Nytt i Indeks» på migreringssiden: ingen FFE-forgjenger. */
+    nyIIndeks?: boolean;
 }
 
 export const komponenter: KomponentOppføring[] = [
@@ -57,6 +78,8 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Innhold',
         beskrivelse: 'Viser og skjuler innhold i seksjoner.',
         illustrasjon: AccordionIllustrasjon,
+        synonymer: ['trekkspill', 'ekspander', 'expand', 'collapse', 'sammenleggbar', 'disclosure', 'utvidbar'],
+        klasser: ['ix-accordion'],
     },
     {
         navn: 'Button',
@@ -64,6 +87,8 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Primitiver',
         beskrivelse: 'Lar brukeren utføre en handling, som å sende inn et skjema eller gå videre.',
         illustrasjon: ButtonIllustrasjon,
+        synonymer: ['knapp', 'handlingsknapp', 'cta', 'call to action', 'primærknapp', 'sekundærknapp'],
+        klasser: ['ix-button'],
     },
     {
         navn: 'Card',
@@ -71,6 +96,8 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Innhold',
         beskrivelse: 'Én klikkbar flate som leder videre, med tittel og eventuelt bilde eller ikon.',
         illustrasjon: CardIllustrasjon,
+        synonymer: ['kort', 'lenkekort', 'flis', 'tile', 'teaser'],
+        klasser: ['ix-card'],
     },
     {
         navn: 'Checkbox',
@@ -78,6 +105,8 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Skjema',
         beskrivelse: 'Ett enkelt ja/nei-valg, for eksempel å godta vilkår.',
         illustrasjon: CheckboxIllustrasjon,
+        synonymer: ['avkrysningsboks', 'avkryssing', 'sjekkboks', 'avhuking', 'godta vilkår'],
+        klasser: ['ix-checkbox'],
     },
     {
         navn: 'CheckboxGroup',
@@ -85,6 +114,9 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Skjema',
         beskrivelse: 'Flere relaterte valg der brukeren kan velge ett eller flere.',
         illustrasjon: CheckboxGroupIllustrasjon,
+        synonymer: ['avkrysningsbokser', 'flervalg', 'checkboxer', 'multiselect'],
+        klasser: ['ix-checkbox-group'],
+        nyIIndeks: true,
     },
     {
         navn: 'Chip',
@@ -92,6 +124,9 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Skjema',
         beskrivelse: 'Små, interaktive elementer for raske valg, filtrering eller handlinger.',
         illustrasjon: ChipIllustrasjon,
+        synonymer: ['brikke', 'filter', 'filterknapp', 'pille', 'pill', 'token'],
+        reactNavn: ['Chip', 'RemovableChip'],
+        klasser: ['ix-chip'],
     },
     {
         navn: 'Combobox',
@@ -99,6 +134,8 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Skjema',
         beskrivelse: 'Lar brukeren søke etter og velge fra en liste.',
         illustrasjon: ComboboxIllustrasjon,
+        synonymer: ['autocomplete', 'autofullfør', 'typeahead', 'søkbar nedtrekksliste', 'nedtrekksliste', 'søkefelt med forslag', 'searchable dropdown'],
+        klasser: ['ix-combobox'],
     },
     {
         navn: 'DateField',
@@ -106,6 +143,8 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Skjema',
         beskrivelse: 'Dato i norsk format, med enhetens innebygde kalender.',
         illustrasjon: DateFieldIllustrasjon,
+        synonymer: ['dato', 'datofelt', 'datovelger', 'date input', 'date picker', 'kalender'],
+        klasser: ['ix-date-field'],
     },
     {
         navn: 'Divider',
@@ -113,6 +152,8 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Layout',
         beskrivelse: 'En horisontal strek som deler opp innhold i en flate.',
         illustrasjon: DividerIllustrasjon,
+        synonymer: ['skillelinje', 'linje', 'strek', 'separator', 'hr'],
+        klasser: ['ix-divider'],
     },
     {
         navn: 'DropdownMenu',
@@ -120,6 +161,9 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Overlay',
         beskrivelse: 'Nedtrekksmeny for handlinger eller navigasjon.',
         illustrasjon: DropdownMenuIllustrasjon,
+        synonymer: ['nedtrekksmeny', 'meny', 'handlingsmeny', 'kontekstmeny', 'dropdown', 'menu', 'kebab-meny'],
+        klasser: ['ix-dropdown'],
+        nyIIndeks: true,
     },
     {
         navn: 'Grid',
@@ -127,6 +171,8 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Layout',
         beskrivelse: 'Layout-primitiv som legger innhold i rader og kolonner.',
         illustrasjon: GridIllustrasjon,
+        synonymer: ['rutenett', 'kolonner', 'layout', 'grid layout'],
+        klasser: ['ix-grid'],
     },
     {
         navn: 'Icon',
@@ -134,6 +180,8 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Primitiver',
         beskrivelse: 'SVG-ikoner fra SpareBank 1s ikonsett.',
         illustrasjon: IconIllustrasjon,
+        synonymer: ['ikon', 'symbol', 'svg'],
+        klasser: ['ix-icon'],
     },
     {
         navn: 'InteractiveIcon',
@@ -141,6 +189,9 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Primitiver',
         beskrivelse: 'En kompakt knapp som bare viser et ikon.',
         illustrasjon: InteractiveIconIllustrasjon,
+        synonymer: ['ikonknapp', 'icon button', 'lukkeknapp', 'klikkbart ikon'],
+        klasser: ['ix-interactive-icon'],
+        nyIIndeks: true,
     },
     {
         navn: 'Label',
@@ -148,6 +199,8 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Skjema',
         beskrivelse: 'Ledeteksten til et skjemafelt.',
         illustrasjon: LabelIllustrasjon,
+        synonymer: ['ledetekst', 'etikett', 'feltnavn'],
+        klasser: ['ix-label'],
     },
     {
         navn: 'Message',
@@ -155,6 +208,9 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Varsling',
         beskrivelse: 'Formidler status eller resultatet av en handling uten å avbryte flyten.',
         illustrasjon: MessageIllustrasjon,
+        synonymer: ['melding', 'varsel', 'alert', 'varselboks', 'notification', 'banner', 'infoboks', 'feilmelding', 'toast', 'callout'],
+        reactNavn: ['Message', 'MessageRegion'],
+        klasser: ['ix-message'],
     },
     {
         navn: 'Modal',
@@ -162,6 +218,8 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Overlay',
         beskrivelse: 'Innhold oppå siden som brukeren må forholde seg til før hen går videre.',
         illustrasjon: ModalIllustrasjon,
+        synonymer: ['dialog', 'popup', 'modalvindu', 'overlay', 'lightbox'],
+        klasser: ['ix-modal'],
     },
     {
         navn: 'Pagination',
@@ -169,6 +227,8 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Navigasjon',
         beskrivelse: 'Deler store mengder innhold i sider.',
         illustrasjon: PaginationIllustrasjon,
+        synonymer: ['paginering', 'sidevelger', 'sidenummer', 'bla i sider', 'pager'],
+        klasser: ['ix-pagination'],
     },
     {
         navn: 'PhoneNumberField',
@@ -176,6 +236,8 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Skjema',
         beskrivelse: 'Telefonnummer med landkode.',
         illustrasjon: PhoneNumberFieldIllustrasjon,
+        synonymer: ['telefonnummer', 'mobilnummer', 'landkode', 'phone'],
+        klasser: ['ix-phone-number-field'],
     },
     {
         navn: 'Popover',
@@ -183,6 +245,9 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Overlay',
         beskrivelse: 'Kontekstuell informasjon eller handlinger knyttet til et element.',
         illustrasjon: PopoverIllustrasjon,
+        synonymer: ['sprettboks', 'boble', 'flyout', 'hjelpetekst', 'info-boble'],
+        klasser: ['ix-popover'],
+        nyIIndeks: true,
     },
     {
         navn: 'ProgressBar',
@@ -190,6 +255,8 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Primitiver',
         beskrivelse: 'Viser fremdriften i én sammenhengende prosess.',
         illustrasjon: ProgressBarIllustrasjon,
+        synonymer: ['fremdriftslinje', 'fremdrift', 'progresjon', 'progress', 'lastelinje'],
+        klasser: ['ix-progress-bar'],
     },
     {
         navn: 'RadioGroup',
@@ -197,6 +264,9 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Skjema',
         beskrivelse: 'Ett valg fra en liste av gjensidig utelukkende alternativer.',
         illustrasjon: RadioGroupIllustrasjon,
+        synonymer: ['radioknapp', 'radioknapper', 'alternativknapper', 'enkeltvalg', 'radio button'],
+        reactNavn: ['RadioGroup', 'RadioButton'],
+        klasser: ['ix-radio-group', 'ix-radio'],
     },
     {
         navn: 'ReadMore',
@@ -204,6 +274,9 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Innhold',
         beskrivelse: 'Viser og skjuler én frittstående tekstblokk.',
         illustrasjon: ReadMoreIllustrasjon,
+        synonymer: ['les mer', 'vis mer', 'ekspander tekst', 'expand', 'collapse'],
+        klasser: ['ix-read-more'],
+        nyIIndeks: true,
     },
     {
         navn: 'Select',
@@ -211,6 +284,8 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Skjema',
         beskrivelse: 'Ett valg fra en nedtrekksliste.',
         illustrasjon: SelectIllustrasjon,
+        synonymer: ['nedtrekksliste', 'nedtrekk', 'dropdown', 'rullgardin', 'velger', 'picker'],
+        klasser: ['ix-select'],
     },
     {
         navn: 'Spinner',
@@ -218,6 +293,8 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Primitiver',
         beskrivelse: 'Viser at noe lastes inn.',
         illustrasjon: SpinnerIllustrasjon,
+        synonymer: ['laster', 'lasteindikator', 'loader', 'loading', 'venter'],
+        klasser: ['ix-spinner'],
     },
     {
         navn: 'Stack',
@@ -225,6 +302,10 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Layout',
         beskrivelse: 'Layout-primitiv som stabler innhold vertikalt eller horisontalt.',
         illustrasjon: StackIllustrasjon,
+        synonymer: ['stabel', 'avstand', 'flex', 'layout'],
+        reactNavn: ['HStack', 'VStack'],
+        klasser: ['ix-stack', 'ix-stack-horizontal', 'ix-stack-vertical'],
+        nyIIndeks: true,
     },
     {
         navn: 'Surface',
@@ -232,6 +313,9 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Layout',
         beskrivelse: 'En flate som samler beslektede elementer og skiller dem fra resten av siden.',
         illustrasjon: SurfaceIllustrasjon,
+        synonymer: ['flate', 'boks', 'container', 'panel', 'bakgrunn', 'kort'],
+        klasser: ['ix-surface'],
+        nyIIndeks: true,
     },
     {
         navn: 'Table',
@@ -239,6 +323,8 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Innhold',
         beskrivelse: 'Viser strukturerte data i rader og kolonner, så brukeren kan sammenligne og finne verdier.',
         illustrasjon: TableIllustrasjon,
+        synonymer: ['tabell', 'datatabell', 'data table', 'rader og kolonner', 'sortering'],
+        klasser: ['ix-table'],
     },
     {
         navn: 'Tabs',
@@ -246,6 +332,8 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Navigasjon',
         beskrivelse: 'Veksler mellom likeverdige innholdsseksjoner på samme side.',
         illustrasjon: TabsIllustrasjon,
+        synonymer: ['faner', 'fane', 'arkfaner', 'tab'],
+        klasser: ['ix-tabs'],
     },
     {
         navn: 'Tag',
@@ -253,6 +341,8 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Innhold',
         beskrivelse: 'Ikke-interaktiv etikett som merker eller kategoriserer innhold.',
         illustrasjon: TagIllustrasjon,
+        synonymer: ['etikett', 'merkelapp', 'label', 'status', 'badge'],
+        klasser: ['ix-tag'],
     },
     {
         navn: 'TextArea',
@@ -260,6 +350,8 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Skjema',
         beskrivelse: 'Lengre fritekst over flere linjer.',
         illustrasjon: TextAreaIllustrasjon,
+        synonymer: ['tekstområde', 'fritekst', 'kommentarfelt', 'flere linjer', 'textarea'],
+        klasser: ['ix-text-area'],
     },
     {
         navn: 'TextField',
@@ -267,6 +359,8 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Skjema',
         beskrivelse: 'Kortere tekst eller tall, som kontonummer eller beløp.',
         illustrasjon: TextFieldIllustrasjon,
+        synonymer: ['tekstfelt', 'inputfelt', 'input', 'skjemafelt', 'beløp', 'kontonummer', 'formatering'],
+        klasser: ['ix-text-field'],
     },
     {
         navn: 'Tooltip',
@@ -274,6 +368,8 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Skjema',
         beskrivelse: 'Liten informasjonsboks knyttet til et skjemafelt.',
         illustrasjon: TooltipIllustrasjon,
+        synonymer: ['hjelpetekst', 'verktøytips', 'hint', 'infoikon'],
+        klasser: ['ix-tooltip'],
     },
     {
         navn: 'Typografi',
@@ -281,6 +377,9 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Primitiver',
         beskrivelse: 'Overskrifter, brødtekst og lenketekst.',
         illustrasjon: TypografiIllustrasjon,
+        synonymer: ['overskrift', 'tekst', 'brødtekst', 'lenke', 'heading', 'font', 'typography'],
+        reactNavn: ['Heading', 'Text', 'LinkText'],
+        klasser: ['ix-heading', 'ix-text', 'ix-link-text'],
     },
     {
         navn: 'ValidationMessage',
@@ -288,5 +387,109 @@ export const komponenter: KomponentOppføring[] = [
         kategori: 'Skjema',
         beskrivelse: 'Feilmelding knyttet til et skjemafelt eller en feltgruppe.',
         illustrasjon: ValidationMessageIllustrasjon,
+        synonymer: ['feilmelding', 'valideringsfeil', 'error message', 'skjemafeil'],
+    },
+    {
+        navn: 'ListCard',
+        href: '/docs/komponenter/list-card',
+        illustrasjon: ListCardIllustrasjon,
+        kategori: 'Innhold',
+        beskrivelse: 'Samler rader som hører sammen i ett kort, for eksempel kontoene til en kunde.',
+        synonymer: ['listekort', 'gruppekort', 'liste', 'kontoliste', 'group card'],
+        klasser: ['ix-list-card'],
+    },
+    {
+        navn: 'Row',
+        href: '/docs/komponenter/row',
+        illustrasjon: RowIllustrasjon,
+        kategori: 'Innhold',
+        beskrivelse: 'En rad for informasjon, navigasjon og handlinger i lister.',
+        synonymer: ['rad', 'listerad', 'listeelement', 'list item'],
+        klasser: ['ix-row'],
+        nyIIndeks: true,
+    },
+    {
+        navn: 'ToggleSwitch',
+        href: '/docs/komponenter/skjema/toggle-switch',
+        illustrasjon: ToggleSwitchIllustrasjon,
+        kategori: 'Skjema',
+        beskrivelse: 'Slår en innstilling av eller på.',
+        synonymer: ['bryter', 'av/på', 'vippebryter', 'switch', 'toggle'],
+        klasser: ['ix-toggle-switch'],
+    },
+    {
+        navn: 'Badge',
+        status: 'neste',
+        kategori: 'Innhold',
+        beskrivelse: 'Liten markør som viser et antall eller en status.',
+        synonymer: ['merke', 'teller', 'antall', 'prikk', 'notification badge'],
+    },
+    {
+        navn: 'Skeleton',
+        status: 'neste',
+        kategori: 'Primitiver',
+        beskrivelse: 'Plassholder som viser formen på innhold som lastes.',
+        synonymer: ['skjelett', 'plassholder', 'placeholder', 'laster', 'loading'],
+    },
+    {
+        navn: 'RadioBlock',
+        status: 'etterhvert',
+        kategori: 'Skjema',
+        beskrivelse: 'Radioknapp med innhold som vises når den er valgt.',
+        synonymer: ['radioblokk', 'radioknapp med innhold', 'radio card'],
+    },
+    {
+        navn: 'Datepicker',
+        status: 'etterhvert',
+        kategori: 'Skjema',
+        beskrivelse: 'Dato valgt fra en kalender.',
+        synonymer: ['datovelger', 'kalender', 'date picker', 'calendar'],
+    },
+    {
+        navn: 'FileUpload',
+        status: 'etterhvert',
+        kategori: 'Skjema',
+        beskrivelse: 'Lar brukeren laste opp filer.',
+        synonymer: ['filopplasting', 'last opp', 'vedlegg', 'upload', 'dropzone'],
+    },
+    {
+        navn: 'AccountSelector',
+        status: 'etterhvert',
+        kategori: 'Skjema',
+        beskrivelse: 'Velg én eller flere kontoer.',
+        synonymer: ['kontovelger', 'velg konto', 'konto', 'account picker'],
+    },
+    {
+        navn: 'List',
+        status: 'etterhvert',
+        kategori: 'Innhold',
+        beskrivelse: 'Punktlister, nummererte lister og sjekklister.',
+        synonymer: ['liste', 'punktliste', 'nummerert liste', 'sjekkliste', 'bullet list', 'ul', 'ol'],
+    },
+    {
+        navn: 'DescriptionList',
+        status: 'etterhvert',
+        kategori: 'Innhold',
+        beskrivelse: 'Par av ledetekst og verdi, for eksempel kontodetaljer.',
+        synonymer: ['beskrivelsesliste', 'nøkkel og verdi', 'detaljer', 'dl', 'key value'],
+    },
+    {
+        navn: 'Feedback',
+        status: 'etterhvert',
+        kategori: 'Varsling',
+        beskrivelse: 'Spør brukeren hva hen synes om en side eller tjeneste.',
+        synonymer: ['tilbakemelding', 'var dette nyttig', 'vurdering', 'rating'],
+    },
+    {
+        navn: 'ToggleGroup',
+        status: 'etterhvert',
+        kategori: 'Navigasjon',
+        beskrivelse: 'Veksler mellom visninger av det samme innholdet.',
+        synonymer: ['segmentert kontroll', 'segmented control', 'visningsvelger', 'button group'],
     },
 ];
+
+/** Slår opp på navn eller React-navn, så `HStack` gir Stack. */
+export function finnKomponent(navn: string): KomponentOppføring | undefined {
+    return komponenter.find((k) => k.navn === navn) ?? komponenter.find((k) => k.reactNavn?.includes(navn));
+}
