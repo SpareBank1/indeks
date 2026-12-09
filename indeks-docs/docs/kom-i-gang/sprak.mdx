@@ -12,35 +12,31 @@ Noen komponenter har egne tekster, som «Forrige måned» på en kalenderknapp. 
 Komponentene leser nærmeste `lang` i dokumentet. Står det riktig på `<html>`, trenger du ikke gjøre noe mer:
 
 ```html
-<html lang="nn">
+<html lang="nn-NO">
 ```
 
 | `lang` | Språk i komponentene |
 |---|---|
-| `nb`, `nb-NO`, `no`, `no-nb` | Bokmål |
-| `nn`, `nn-NO`, `no-nn` | Nynorsk |
-| `en`, `en-GB`, `en-US` | Engelsk |
+| `nb-NO`, `nb`, `no`, `no-nb` | Bokmål |
+| `nn-NO`, `nn`, `no-nn` | Nynorsk |
+| `en-GB`, `en`, `en-US` | Engelsk |
 | Alt annet, eller ingen `lang` | Bokmål |
 
 Har en del av siden et annet språk, setter du `lang` på den delen. Da får komponentene der det språket, og skjermleseren uttaler teksten riktig (WCAG 3.1.2).
 
 ```html
-<section lang="en">
+<section lang="en-GB">
   <!-- komponentene her får engelske tekster -->
 </section>
 ```
 
+Det samme gjelder én komponent: `lang="nn-NO"` på komponenten gir den nynorsk, uansett hva som står lenger opp. I React setter du den vanlige `lang`-propen.
+
 Sjekk `lang` i malen appen er laget fra. Mange maler har `lang="en"`, og da får brukerne engelske knappetekster i en norsk app.
-
-## Sett språket på komponenten når `lang` ikke holder
-
-Kan du ikke styre `lang`, setter du `data-locale="nn"` (eller `nb`, `en`) på komponenten. Det vinner over `lang`.
-
-I React heter propen `locale`, med verdiene `'nb'`, `'nn'` og `'en'`.
 
 ## Overstyr en tekst
 
-Du kan alltid bytte ut én og én tekst, for eksempel for å bruke et annet ord eller et språk Indeks ikke har. Teksten du sender inn, vinner over både `data-locale` og `lang`. Attributtene heter `data-<tekst>-label`, og komponentsiden lister hvilke tekster komponenten har.
+Du kan alltid bytte ut én og én tekst, for eksempel for å bruke et annet ord eller et språk Indeks ikke har. Teksten du sender inn, vinner over `lang`. Attributtene heter `data-<tekst>-label`, og komponentsiden lister hvilke tekster komponenten har.
 
 Tekster om innholdet sender du alltid inn selv: labelen på et felt, `aria-label` på et ikon, navnet på en tabell. Indeks kan ikke vite hva feltet ditt heter.
 
@@ -52,4 +48,4 @@ Disse komponentene er laget før regelen kom, og bruker fortsatt bare tekstene d
 - **DateField:** `data-open-label`
 - **Field:** `tooltip-label`
 - **Table:** `sort-ascending-label`, `sort-descending-label`, `sort-none-label` og `loading-label`
-- **PhoneNumberField:** landnavnene er innebygde, men følger bare `data-locale`, ikke `lang`
+- **PhoneNumberField:** landnavnene er innebygde, men velges med `data-locale`, ikke `lang`

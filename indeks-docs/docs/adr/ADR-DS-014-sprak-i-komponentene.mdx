@@ -1,6 +1,6 @@
 ---
 title: ADR-DS-014 Språk i komponentene
-description: Komponentene har innebygde tekster på bokmål, nynorsk og engelsk, valgt ut fra sidens språk. Konsumenten kan overstyre én og én tekst.
+description: Komponentene har innebygde tekster på bokmål, nynorsk og engelsk, valgt ut fra lang. Konsumenten kan overstyre én og én tekst.
 ---
 
 import AdrStatusLogg from '@site/src/components/adr/AdrStatusLogg';
@@ -24,11 +24,9 @@ Hvordan får komponentene riktige tekster på riktig språk uten at hver konsume
 
 ## Beslutning
 
-Komponentene har innebygde tekster på **bokmål, nynorsk og engelsk**. Språket velges slik:
+Komponentene har innebygde tekster på **bokmål, nynorsk og engelsk**. Språket kommer fra `lang` på komponenten eller nærmeste forelder, med de samme verdiene som på `<html>`. Har koden `nn` eller `nyn` som en av delene, blir det nynorsk (`nn-NO`, `nn`, `no-nn`). Begynner den med `en`, blir det engelsk (`en-GB`, `en`). Alt annet, og ingen `lang`, blir bokmål (`nb-NO`, `no`).
 
-1. `data-locale` på komponenten (`nb`, `nn` eller `en`). I React heter propen `locale`.
-2. Ellers nærmeste `lang` i dokumentet. Har koden `nn` eller `nyn` som en av delene, blir det nynorsk (`nn`, `nn-NO`, `no-nn`). Begynner den med `en`, blir det engelsk. Alt annet blir bokmål.
-3. Ellers bokmål.
+Det finnes ikke noe eget attributt for språk. Skal én komponent ha et annet språk enn siden, setter du `lang` på den, som i vanlig HTML. I React er det den vanlige `lang`-propen.
 
 Konsumenten kan alltid **overstyre én og én tekst** med et attributt (`data-<tekst>-label`) eller en prop. Overstyringen vinner over språket.
 
@@ -79,10 +77,10 @@ Alle tekstene samlet i én fil, som en oversettelsesfil i en app.
 
 **Forkastet fordi:** Alle komponentene ville tatt med alle tekstene, og teksten ville stått langt fra koden som bruker den. Det er få tekster per komponent, så en egen fil gir lite.
 
-### Bare `data-locale`, ikke `lang`
+### Eget attributt for språk (`data-locale`)
 
-Komponenten bruker bokmål til konsumenten setter `data-locale`, slik PhoneNumberField gjør.
+Komponenten får språket fra et eget attributt med korte koder (`nb`, `nn`, `en`), slik PhoneNumberField gjør, eventuelt med `lang` som reserve.
 
-**Forkastet fordi:** En nynorsk app må da sette språket to steder: `lang` for nettleseren og skjermleseren, og `data-locale` på hver komponent. `lang` er allerede kilden til sannhet for språket på siden.
+**Forkastet fordi:** Det gir to måter å si det samme på, med ulike verdier. `lang` på komponenten gjør det samme, bruker verdiene appen allerede har på `<html>`, og gir i tillegg skjermleseren riktig uttale.
 
 <AdrDeltakere utarbeidetAv="Team Designsystem" />

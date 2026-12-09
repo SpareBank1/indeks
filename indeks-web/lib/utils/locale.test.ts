@@ -41,12 +41,12 @@ describe('resolveLocale', () => {
         expect(resolveLocale(element('<span data-test></span>'))).toBe('nb');
     });
 
-    it('data-locale vinner over lang', () => {
-        expect(resolveLocale(element('<div lang="en"><span data-test data-locale="nn"></span></div>'))).toBe('nn');
+    it('lang på elementet vinner over lang lenger opp', () => {
+        expect(resolveLocale(element('<div lang="en-GB"><span data-test lang="nn-NO"></span></div>'))).toBe('nn');
     });
 
-    it('ignorerer ugyldig data-locale', () => {
-        expect(resolveLocale(element('<div lang="en"><span data-test data-locale="de"></span></div>'))).toBe('en');
+    it('ignorerer data-locale', () => {
+        expect(resolveLocale(element('<div lang="en-GB"><span data-test data-locale="nn"></span></div>'))).toBe('en');
     });
 });
 
@@ -56,6 +56,6 @@ describe('localizedText', () => {
     });
 
     it('bruker innebygd tekst for språket ellers', () => {
-        expect(localizedText(element('<span data-test data-locale="en"></span>'), 'data-close-label', TEXTS, 'close')).toBe('Close');
+        expect(localizedText(element('<span data-test lang="en-GB"></span>'), 'data-close-label', TEXTS, 'close')).toBe('Close');
     });
 });
