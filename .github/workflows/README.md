@@ -89,6 +89,8 @@ gitt commit eller tag i stedet for nyeste versjons-commit). `ref` må være en v
 
 Forhåndsvisningsjobben hopper over PR-er fra forks og fra Dependabot, siden Azure-tokenet ikke er tilgjengelig der. Den hopper også over PR-er som bare endrer `.github/` og `.changeset/`, siden ingenting av det vises på nettstedet. Bygg og tester kjører likevel, så den påkrevde sjekken rapporterer.
 
+Sett etiketten `no-preview` på en PR som ikke trenger forhåndsvisning ennå, for eksempel en draft. Den sparer plass i Azure-kvoten. Jobben leser etiketten når den kommer til steget, så det holder å sette den mens bygget pågår. Fjern etiketten og kjør jobben på nytt (eller push) for å få forhåndsvisning. Er PR-en allerede deployet, blir forhåndsvisningen liggende til PR-en lukkes.
+
 ### Deploy
 
 | Workflow                   | Fil               | Trigger                                      | Beskrivelse                                                                 |
