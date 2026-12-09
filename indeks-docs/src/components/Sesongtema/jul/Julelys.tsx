@@ -13,20 +13,18 @@ export default function Julelys() {
     const [topp, setTopp] = useState(0);
     const [skrudd, setSkrudd] = useState<'løs' | 'skrur' | 'inne'>('løs');
 
-    // Navbaren er sticky under announcement-baren, så kanten flytter seg når man scroller.
+    // Kanten flytter seg når man scroller, når announcement-baren lukkes og
+    // når Docusaurus bytter ut navbaren ved navigering. Måles hver frame, så
+    // ingen av dem kan gå glipp; React oppdateres bare når verdien endres.
     useEffect(() => {
-        const navbar = document.querySelector('.navbar');
-        const oppdater = () => {
+        let ramme = 0;
+        const mål = () => {
             setBredde(window.innerWidth);
-            setTopp(navbar?.getBoundingClientRect().bottom ?? 0);
+            setTopp(Math.max(0, document.querySelector('.navbar')?.getBoundingClientRect().bottom ?? 0));
+            ramme = requestAnimationFrame(mål);
         };
-        oppdater();
-        window.addEventListener('resize', oppdater);
-        window.addEventListener('scroll', oppdater, { passive: true });
-        return () => {
-            window.removeEventListener('resize', oppdater);
-            window.removeEventListener('scroll', oppdater);
-        };
+        mål();
+        return () => cancelAnimationFrame(ramme);
     }, []);
 
     if (!bredde) return null;
