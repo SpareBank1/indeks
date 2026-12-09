@@ -1,6 +1,6 @@
 {
   "component": "Tooltip",
-  "lastReviewed": "2026-05-15",
+  "lastReviewed": "2026-12-02",
   "consumerResponsibilities": [
     {
       "summary": "Send alltid inn tooltipLabel på riktig språk",
@@ -34,7 +34,7 @@
     { "id": "2.1.2", "notes": "Tooltip lukkes med Escape uten å flytte fokus." },
     { "id": "2.4.3", "notes": "Info-knappen er en <button> som følger naturlig tab-rekkefølge." },
     { "id": "2.4.7", "notes": "Tydelig focus-visible-ring på info-knappen." },
-    { "id": "2.5.8", "notes": "Info-knappen har min-width/height 44px — oppfyller touch-målkrav." },
+    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: ikonet er 20 px, men knappen har en usynlig klikkflate på 44×44 px.." },
     { "id": "3.2.1", "notes": "Fokus på trigger åpner tooltip, men trigger ingen navigasjon eller kontekstendring." },
     { "id": "4.1.2", "notes": "Info-knappen er en native <button> med aria-label. role=\"tooltip\" på panel. aria-describedby kobler trigger til panel." }
   ],

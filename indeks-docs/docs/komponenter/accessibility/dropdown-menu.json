@@ -1,6 +1,6 @@
 {
   "component": "DropdownMenu",
-  "lastReviewed": "2026-07-28",
+  "lastReviewed": "2026-12-02",
   "consumerResponsibilities": [
     {
       "summary": "Bruk en tydelig trigger-knapp",
@@ -42,7 +42,7 @@
     { "id": "2.4.3", "notes": "Fokus flyttes til første menyelement ved apning. Ved lukking returneres fokus til triggeren. Tab-rekkefølge folger DOM inne i menyen. Roving tabindex gjor at kun ett element har tabindex=\"0\" om gangen." },
     { "id": "2.4.7", "notes": "Tydelig fokusindikator pa alle menyelementer via data-active. Fokus er visuelt distinkt fra hover-tilstand." },
     { "id": "2.4.11", "notes": "Menyen har z-index-overlay og posisjoneres med getBoundingClientRect slik at den aldri dekkes av annet innhold. Fokuserte elementer i menyen er alltid synlige." },
-    { "id": "2.5.8", "notes": "Alle menyelementer har minimum 32px høyde for touch-mal (WCAG 2.5.8 AA). Full bredde gjor hele elementet klikkbart." },
+    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: menyelementene er full bredde og minst 32 px høye." },
     { "id": "3.2.1", "notes": "Ingen kontekstendring ved fokus. A navigere mellom menyelementer trigger ingen handling — kun aktivering (Enter/Space/klikk) gjor det." },
     { "id": "3.2.2", "notes": "Ingen uventet kontekstendring ved input. Menyen lukkes og handlingen utføres ved eksplisitt aktivering, ikke ved navigasjon." },
     { "id": "4.1.2", "notes": "Trigger har aria-haspopup=\"menu\", aria-expanded og aria-controls. Menu har role=\"menu\". Items har role=\"menuitem\" med disabled-state via aria-disabled. Submenytriggere har aria-haspopup=\"menu\" og aria-expanded." }

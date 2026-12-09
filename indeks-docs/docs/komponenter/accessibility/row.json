@@ -1,6 +1,6 @@
 {
   "component": "Row (ix-row)",
-  "lastReviewed": "2026-11-10",
+  "lastReviewed": "2026-12-02",
   "consumerResponsibilities": [
     {
       "summary": "Skriv en tittel som forklarer hvor raden leder",
@@ -115,7 +115,7 @@
     },
     {
       "id": "2.5.8",
-      "notes": "Hele raden er klikkflate, minst 44 px høy."
+      "notes": "Klikkflaten er minst 24×24 px: hele raden er klikkflate."
     },
     {
       "id": "3.2.1",
