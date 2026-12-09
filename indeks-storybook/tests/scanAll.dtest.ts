@@ -61,6 +61,16 @@ function stableProfileIndex(storyId: string): number {
     return Math.abs(hash) % PROFILE_ROTATION.length;
 }
 
+// Språkrotasjon. Storyene får språk etter plassen sin i komponenten, ikke etter hash,
+// så hver komponent med minst tre stories blir testet på alle språkene.
+// Tag `lang-nb-NO`, `lang-nn-NO` eller `lang-en-GB` overstyrer.
+const LANG_ROTATION = ['nb-NO', 'nn-NO', 'en-GB'];
+
+function getAssignedLang(story: StoryEntry, index: number): string {
+    const tagOverride = LANG_ROTATION.find((lang) => story.tags?.includes(`lang-${lang}`));
+    return tagOverride ?? LANG_ROTATION[index % LANG_ROTATION.length];
+}
+
 console.log('Fetching stories');
 
 let stories;
@@ -110,7 +120,7 @@ function getAssignedProfiles(story: StoryEntry): string[] {
 test.describe('Test all components', () => {
     Object.entries(componentStories).forEach(([title, stories]) => {
         test.describe(title, () => {
-            stories.forEach((story) => {
+            stories.forEach((story, index) => {
                 test(story.name, async ({ page }, testInfo) => {
                     const assignedProfiles = getAssignedProfiles(story);
                     if (!assignedProfiles.includes(testInfo.project.name)) {
@@ -122,9 +132,10 @@ test.describe('Test all components', () => {
                     const device = isMobile ? 'mobile' : 'desktop';
                     const tags = story.tags ?? [];
                     const scheme = tags.includes('scheme-light') ? 'light' : tags.includes('scheme-dark') ? 'dark' : 'both';
-                    console.log(`Testing story: ${story.name} (${device}, ${scheme})`);
+                    const lang = getAssignedLang(story, index);
+                    console.log(`Testing story: ${story.name} (${device}, ${scheme}, ${lang})`);
                     await page.goto(
-                        `http://localhost:9009/iframe.html?globals=scheme%3A${scheme}%3Bdevice%3A${device}&args=&id=${story.id}&viewMode=story`,
+                        `http://localhost:9009/iframe.html?globals=scheme%3A${scheme}%3Bdevice%3A${device}%3Blang%3A${lang}&args=&id=${story.id}&viewMode=story`,
                         {
                             timeout: 10000,
                         }
