@@ -1,6 +1,6 @@
 ---
 title: ADR-DS-012 Tilgjengelighetskrav
-description: Husets krav er WCAG 2.1 AA, og Indeks legger seg over med 2.2 A og AA. Slik leser vi 2.5.8 om klikkflater, og hvorfor 44 px er vår egen retningslinje.
+description: Husets krav er WCAG 2.1 AA, og Indeks legger seg over med 2.2 A og AA. Klikkflaten skal være minst 24 px, flate og luft regnet sammen. 44 px er ikke et krav.
 ---
 
 import AdrStatusLogg from '@site/src/components/adr/AdrStatusLogg';
@@ -49,18 +49,23 @@ Kriteriet har også unntak for mål som står i en tekstsetning, mål som har en
 kontroll med stor nok flate, størrelser nettleseren bestemmer og størrelser som er
 essensielle.
 
-### 44 px er vår egen retningslinje
+Kravet til klikkflate i Indeks er altså at flaten og luften rundt den til sammen gir minst
+24 px. En komponent med mindre flate enn det er ikke en feil hvis luften rundt dekker
+resten.
+
+### 44 px er ikke et krav
 
 44×44 px er 2.5.5 Target Size (Enhanced), som er nivå AAA. Der må selve flaten være 44 px,
-og luft hjelper ikke. Mange komponenter i Indeks er 44 px høye fordi det er vår egen
-retningslinje for touch, ikke fordi WCAG krever det. I tilgjengelighetsvurderingene skal 44
-px derfor aldri stå som kravet i 2.5.8.
+og luft hjelper ikke. Vi følger ikke 2.5.5, og 44 px er verken et krav eller en retningslinje
+i Indeks. At en komponent er mindre enn 44 px, er derfor ikke et funn i en
+tilgjengelighetsvurdering eller en review, så lenge 2.5.8 er oppfylt.
 
 ### Slik skriver vi det i tilgjengelighetsvurderingen
 
 - «Klikkflaten er minst 24×24 px», med hvordan det oppnås etter kolon eller i parentes.
 - Er flaten mindre: «Klikkflaten er X px, men har minst 24 px luft til nærmeste mål.»
-- Gjelder 44 px: en egen setning om at det er husets touch-retningslinje.
+- Ikke nevn 44 px. Det er ikke kravet, og det får det til å se ut som om mindre flater er
+  en feil.
 
 ### Drivere for beslutningen
 
@@ -82,15 +87,16 @@ komponentene var allerede vurdert mot 2.2, og axe tester nå også reglene fra 2
 
 ### Ulemper
 
-Noen tilgjengelighetsvurderinger oppgir feil tall eller 44 px som kravet, og to komponenter
+Flere tilgjengelighetsvurderinger oppgir feil tall eller 44 px som kravet, og to komponenter
 kan bli lavere enn 24 px i kompakt tetthet: Button `sm` og chip `sm`. Der avhenger kravet av
 luften konsumenten gir rundt dem.
 
 ### Tiltak mot ulemper
 
 - Vurderingene ryddes etter denne lesemåten i
-  [issue #219](https://github.com/SpareBank1/indeks/issues/219), som også bestemmer om Button
-  `sm` og chip `sm` skal få minstehøyde.
+  [issue #219](https://github.com/SpareBank1/indeks/issues/219).
+- Om Button `sm` og chip `sm` skal få minstehøyde, avgjøres i
+  [issue #428](https://github.com/SpareBank1/indeks/issues/428).
 
 ## Forkastede alternativer
 
@@ -105,6 +111,7 @@ Indeks følger samme nivå som resten av huset.
 Hver klikkflate må være minst 44×44 px.
 
 **Forkastet fordi:** Det ville utelukket kompakte kontroller som checkbox og radio på 24 px, som
-har nok luft rundt seg. Vi bruker 44 px der det passer, som egen retningslinje.
+har nok luft rundt seg. Mange komponenter er likevel 44 px høye, men det er et designvalg og
+ikke et krav.
 
 <AdrDeltakere utarbeidetAv="Team Designsystem" />
