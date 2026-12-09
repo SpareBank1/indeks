@@ -38,7 +38,7 @@
     { "id": "2.1.2", "notes": "Fokus kan navigeres ut med Tab og Shift+Tab. Ingen tastaturfelle." },
     { "id": "2.4.3", "notes": "Følger naturlig tab-rekkefølge i DOM." },
     { "id": "2.4.7", "notes": "Tydelig fokusindikator med god kontrast." },
-    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: selectfeltet er minst 44 px høyt. 44 px er husets touch-retningslinje." },
+    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: selectfeltet er minst 44 px høyt.." },
     { "id": "3.2.1", "notes": "Fokus trigger ingen kontekstendring." },
     { "id": "3.2.2", "notes": "Valg trigger ingen automatisk kontekstendring med mindre onChange eksplisitt gjør det." },
     { "id": "4.1.2", "notes": "Native select med implisitt combobox-rolle. Tilgjengelig navn fra label. Tilstander (valgt alternativ, disabled) eksponeres korrekt." }

@@ -36,7 +36,7 @@
     { "id": "2.4.3", "notes": "Roving tabindex gir én tab-stopp for hele tablisten; fokusrekkefølgen følger DOM: tablist før panel." },
     { "id": "2.4.7", "notes": "Tydelig fokusindikator rundt hele fanen (`:focus-visible`); tablisten reserverer vertikal plass (`padding-block`) så ringen ikke klippes av scroll-containeren." },
     { "id": "2.3.3", "notes": "Overgangen på aktiv-indikatoren respekterer `prefers-reduced-motion: reduce` — transition settes til `none`." },
-    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: hver fane er minst 44×44 px (min-height og min-width). 44 px er husets touch-retningslinje." },
+    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: hver fane er minst 44×44 px (min-height og min-width).." },
     { "id": "3.2.1", "notes": "Ingen kontekstendring ved fokus. Manuell aktivering: å flytte fokus mellom faner med piltast bytter ikke panel før brukeren trykker Enter/Mellomrom." },
     { "id": "3.2.2", "notes": "Å aktivere en fane gjør kun det forventede (viser tilhørende panel) — ingen automatisk kontekstendring eller navigasjon." },
     { "id": "4.1.2", "notes": "Roller, navn og tilstand (`aria-selected`) eksponeres korrekt via ARIA satt av web componenten. Aktiv/valgt fane annonseres til skjermlesere." }

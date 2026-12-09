@@ -31,7 +31,7 @@
     { "id": "2.1.2", "notes": "Ingen tastaturfeller — fokus navigeres fritt ut med Tab/Shift+Tab." },
     { "id": "2.4.3", "notes": "Følger naturlig tab-rekkefølge i DOM: header etter header." },
     { "id": "2.4.7", "notes": "Tydelig fokusindikator på header (:focus-visible)." },
-    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: headeren er minst 44 px høy, og hele headeren er klikkflate. 44 px er husets touch-retningslinje." },
+    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: headeren er minst 44 px høy, og hele headeren er klikkflate.." },
     { "id": "3.2.1", "notes": "Ingen kontekstendring ved fokus. Å åpne/lukke en seksjon flytter ikke fokus og laster ikke ny kontekst." },
     { "id": "3.2.2", "notes": "Å aktivere en header gjør kun det forventede (viser/skjuler innhold) — ingen automatisk kontekstendring." },
     { "id": "4.1.2", "notes": "Native <details>/<summary> gir korrekt rolle og åpne/lukke-tilstand til skjermlesere uten ekstra ARIA. Komponenten er ren CSS og setter ingen ARIA." }
