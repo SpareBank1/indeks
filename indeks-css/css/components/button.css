@@ -128,7 +128,7 @@
 
 .ix-button[data-variant='secondary'][data-danger='true'] {
     --ii-button-border-color: var(--ix-color-component-button-secondary-border-danger);
-    background-color: var(--ix-color-component-button-secondary-fill-danger);
+    background: transparent;
     color: var(--ix-color-component-button-secondary-foreground-danger);
 }
 
@@ -143,7 +143,7 @@
 }
 
 .ix-button[data-variant='tertiary'][data-danger='true'] {
-    background-color: var(--ix-color-component-button-tertiary-fill-danger);
+    background: transparent; 
     color: var(--ix-color-component-button-tertiary-foreground-danger);
 }
 
