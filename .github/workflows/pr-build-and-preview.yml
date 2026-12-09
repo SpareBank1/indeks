@@ -122,6 +122,14 @@ jobs:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
                   PR_NUMBER: ${{ github.event.pull_request.number }}
               run: |
+                  # Etiketten hentes fra API-et og ikke fra github.event, som er fryst da kjøringen
+                  # startet. Da virker det å sette etiketten mens jobben bygger, og å fjerne den og
+                  # kjøre jobben på nytt.
+                  if gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/labels" --jq '.[].name' | grep -qx 'no-preview'; then
+                      echo "deploy=false" >> "$GITHUB_OUTPUT"
+                      echo "Ingen forhåndsvisning: PR-en har etiketten \`no-preview\`. Fjern den og kjør jobben på nytt for å få forhåndsvisning." >> "$GITHUB_STEP_SUMMARY"
+                      exit 0
+                  fi
                   FILER=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" --paginate --jq '.[].filename')
                   DEPLOY=false
                   while IFS= read -r fil; do
