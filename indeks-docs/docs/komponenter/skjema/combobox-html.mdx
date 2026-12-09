@@ -42,7 +42,7 @@ Et fullstendig combobox-markup ser slik ut. Hver del har en fast rolle:
 | `.ix-combobox__option[data-value]` | Ett alternativ. **`data-value` er verdien** |
 | `.ix-combobox__option-label` | Den synlige teksten for alternativet |
 | `.ix-combobox__option-description` | Valgfri andrelinje under label |
-| `.ix-combobox__no-hits` | Melding når filteret gir 0 treff (`role="status"`) |
+| `.ix-combobox__no-hits` | Synlig melding når filteret gir 0 treff. Web-komponenten setter `aria-hidden="true"`, og skjermleseren får teksten fra en skjult statusregion |
 | `select[data-field="native"]` | Skjult `<select>` som faktisk sendes med skjemaet. Kan utelates — opprettes da automatisk |
 
 Legg merke til at alternativet **ikke** er et `<option>`-element, men en `<div class="ix-combobox__option">`. Verdien ligger i `data-value`, ikke i tekstinnholdet. Det er dette som lar et alternativ ha to linjer (label + beskrivelse) og en hake eller checkbox, noe et native `<option>` ikke kan.

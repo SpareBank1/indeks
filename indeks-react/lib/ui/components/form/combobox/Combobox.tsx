@@ -288,9 +288,9 @@ export const Combobox = forwardRef<IxCombobox, ComboboxProps>(function Combobox(
                     ))}
                 </div>
                 {/*
-                    role="status" er en live region og må BLI i tilgjengelighetstreet.
-                    Den starter tom (skjult av CSS :empty) — WC-en fyller inn teksten
-                    fra data-no-hits-text når filteret gir 0 treff, ikke via hidden.
+                    Synlig melding ved 0 treff. Den starter tom (skjult av CSS :empty),
+                    og WC-en fyller inn teksten fra data-no-hits-text og setter
+                    aria-hidden. Skjermleseren får teksten fra den skjulte treff-regionen.
                 */}
                 <div className="ix-combobox__no-hits" role="status" />
                 <select data-field="native" name={name} hidden />

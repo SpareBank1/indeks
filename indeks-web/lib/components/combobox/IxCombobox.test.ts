@@ -77,6 +77,7 @@ describe('IxCombobox', () => {
             expect(inp.getAttribute('role')).toBe('combobox');
             expect(inp.getAttribute('aria-autocomplete')).toBe('list');
             expect(inp.getAttribute('autocomplete')).toBe('off');
+            expect(inp.getAttribute('spellcheck')).toBe('false');
             expect(inp.getAttribute('aria-expanded')).toBe('false');
             expect(inp.getAttribute('aria-controls')).toBe(listbox(el).id);
         });
@@ -217,6 +218,111 @@ describe('IxCombobox', () => {
             expect(options(el).every((o) => !o.hidden)).toBe(true);
             const noHits = el.querySelector<HTMLElement>('.ix-combobox__no-hits')!;
             expect(noHits.textContent).toBe('');
+        });
+
+        it('skjuler den tomme lista og plasserer meldingen der lista står', () => {
+            const el = single();
+            const listbox = el.querySelector<HTMLElement>('.ix-combobox__listbox')!;
+            const noHits = el.querySelector<HTMLElement>('.ix-combobox__no-hits')!;
+            type(el, 'zzzzz');
+            expect(listbox.hasAttribute('data-empty')).toBe(true);
+            expect(noHits.style.top).not.toBe('');
+            expect(noHits.style.width).toBe(listbox.style.width);
+        });
+
+        it('viser lista igjen når søket gir treff, og når den lukkes', () => {
+            const el = single();
+            const listbox = el.querySelector<HTMLElement>('.ix-combobox__listbox')!;
+            type(el, 'zzzzz');
+            type(el, 'nor');
+            expect(listbox.hasAttribute('data-empty')).toBe(false);
+
+            type(el, 'zzzzz');
+            press(el, 'Escape');
+            expect(listbox.hidden).toBe(true);
+            expect(listbox.hasAttribute('data-empty')).toBe(false);
+        });
+
+        it('måler lista på nytt når treffene kommer tilbake, så den vises over feltet', () => {
+            const innerHeight = window.innerHeight;
+            Object.defineProperty(window, 'innerHeight', { value: 800, configurable: true });
+            try {
+                const el = single();
+                const field = el.querySelector<HTMLElement>('.ix-text-field')!;
+                const listbox = el.querySelector<HTMLElement>('.ix-combobox__listbox')!;
+                // Feltet står nær bunnen. Lista er 200 px høy, men 0 px mens data-empty skjuler den.
+                field.getBoundingClientRect = () => ({ top: 700, bottom: 740, left: 0, right: 300, width: 300, height: 40, x: 0, y: 700, toJSON: () => ({}) });
+                Object.defineProperty(listbox, 'offsetHeight', {
+                    configurable: true,
+                    get: () => (listbox.hasAttribute('data-empty') ? 0 : 200),
+                });
+
+                type(el, 'zzzzz');
+                type(el, 'nor');
+                expect(listbox.style.top).toBe(`${700 - 200 - 4}px`);
+            } finally {
+                Object.defineProperty(window, 'innerHeight', { value: innerHeight, configurable: true });
+            }
+        });
+
+        it('setter aria-expanded="false" ved 0 treff og "true" når treffene kommer tilbake', () => {
+            const el = single();
+            type(el, 'zzzzz');
+            expect(input(el).getAttribute('aria-expanded')).toBe('false');
+            expect(input(el).hasAttribute('aria-activedescendant')).toBe(false);
+            type(el, 'nor');
+            expect(input(el).getAttribute('aria-expanded')).toBe('true');
+        });
+
+        it('viser «Ingen treff» igjen når lista åpnes på nytt etter Escape', () => {
+            vi.useFakeTimers();
+            const el = single('data-results-text="{n} alternativer"');
+            const region = el.querySelector<HTMLElement>('.ix-sr-only[role="status"]')!;
+            type(el, 'zzzzz');
+            press(el, 'Escape');
+            el.querySelector<HTMLButtonElement>('.ix-combobox__toggle')!.click();
+
+            expect(listbox(el).hidden).toBe(false);
+            expect(listbox(el).hasAttribute('data-empty')).toBe(true);
+            expect(el.querySelector('.ix-combobox__no-hits')!.textContent).toBe('Ingen treff');
+            expect(input(el).getAttribute('aria-expanded')).toBe('false');
+            vi.advanceTimersByTime(1500);
+            expect(region.textContent).toBe('Ingen treff');
+            vi.useRealTimers();
+        });
+
+        it('viser deaktiverte treff og ikke «Ingen treff» når bare de treffer', () => {
+            vi.useFakeTimers();
+            const el = mount(`
+              <ix-combobox data-no-hits-text="Ingen treff" data-results-text="{n} alternativer">
+                <div class="ix-text-field"><input aria-label="Land" /></div>
+                <div class="ix-combobox__listbox">
+                  <div class="ix-combobox__option" data-value="47"><span class="ix-combobox__option-label">Norge</span></div>
+                  <div class="ix-combobox__option" data-value="46" aria-disabled="true"><span class="ix-combobox__option-label">Sverige</span></div>
+                </div>
+                <div class="ix-combobox__no-hits" role="status" hidden>Ingen treff</div>
+                <select data-field="native" hidden></select>
+              </ix-combobox>`);
+            type(el, 'sve');
+            vi.advanceTimersByTime(1500);
+            expect(options(el).filter((o) => !o.hidden).map((o) => o.getAttribute('data-value'))).toEqual(['46']);
+            expect(listbox(el).hasAttribute('data-empty')).toBe(false);
+            expect(el.querySelector('.ix-combobox__no-hits')!.textContent).toBe('');
+            expect(input(el).getAttribute('aria-expanded')).toBe('true');
+            expect(el.querySelector('.ix-sr-only[role="status"]')!.textContent).toBe('1 alternativer');
+            vi.useRealTimers();
+        });
+
+        it('plasserer meldingen når teksten byttes mens lista er åpen med 0 treff', () => {
+            const el = single();
+            const noHits = el.querySelector<HTMLElement>('.ix-combobox__no-hits')!;
+            el.setAttribute('data-no-hits-text', '');
+            type(el, 'zzzzz');
+            expect(noHits.style.top).toBe('');
+
+            el.setAttribute('data-no-hits-text', 'No matches');
+            expect(noHits.textContent).toBe('No matches');
+            expect(noHits.style.top).not.toBe('');
         });
     });
 
@@ -416,7 +522,7 @@ describe('IxCombobox', () => {
             vi.useFakeTimers();
             const el = withResults();
             type(el, 'nor'); // treffer kun Norge
-            vi.advanceTimersByTime(300);
+            vi.advanceTimersByTime(1500);
             expect(resultsEl(el).textContent).toBe('1 alternativer');
             vi.useRealTimers();
         });
@@ -425,22 +531,72 @@ describe('IxCombobox', () => {
             vi.useFakeTimers();
             const el = withResults();
             type(el, 'a'); // et visst antall
-            vi.advanceTimersByTime(300);
+            vi.advanceTimersByTime(1500);
             const first = resultsEl(el).textContent;
             resultsEl(el).textContent = 'SENTINEL';
             type(el, 'a'); // samme query → samme antall, skal ikke re-annonsere
-            vi.advanceTimersByTime(300);
+            vi.advanceTimersByTime(1500);
             expect(resultsEl(el).textContent).toBe('SENTINEL');
             expect(first).toMatch(/alternativer$/);
             vi.useRealTimers();
         });
 
-        it('annonserer ikke ved 0 treff (no-hits eier det)', () => {
+        it('annonserer no-hits-teksten ved 0 treff etter 1400 ms, ikke før', () => {
             vi.useFakeTimers();
             const el = withResults();
             type(el, 'zzzzz');
-            vi.advanceTimersByTime(300);
+            // 1000 ms er for tidlig: da avbryter VoiceOver meldingen med «misspelled».
+            vi.advanceTimersByTime(1000);
             expect(resultsEl(el).textContent).toBe('');
+            vi.advanceTimersByTime(500);
+            expect(resultsEl(el).textContent).toBe('Ingen treff');
+            vi.useRealTimers();
+        });
+
+        it('den synlige meldingen er skjult for skjermleseren, så den ikke leses to ganger', () => {
+            const el = withResults();
+            expect(el.querySelector('.ix-combobox__no-hits')!.getAttribute('aria-hidden')).toBe('true');
+        });
+
+        it('gjentar ikke «Ingen treff» for hvert tegn som fortsatt gir 0 treff', () => {
+            vi.useFakeTimers();
+            const el = withResults();
+            type(el, 'zz');
+            vi.advanceTimersByTime(1500);
+            resultsEl(el).textContent = '';
+            type(el, 'zzz');
+            vi.advanceTimersByTime(1500);
+            expect(resultsEl(el).textContent).toBe('');
+            vi.useRealTimers();
+        });
+
+        it('annonserer ikke «Ingen treff» etter at en skrivefeil er rettet', () => {
+            vi.useFakeTimers();
+            const el = withResults();
+            type(el, 'nor');
+            vi.advanceTimersByTime(1500);
+            expect(resultsEl(el).textContent).toBe('1 alternativer');
+            type(el, 'norx');
+            vi.advanceTimersByTime(500);
+            type(el, 'nor');
+            vi.advanceTimersByTime(1500);
+            expect(resultsEl(el).textContent).toBe('1 alternativer');
+            vi.useRealTimers();
+        });
+
+        it('annonserer «Ingen treff» igjen etter treff, også uten data-results-text', () => {
+            vi.useFakeTimers();
+            const el = single(); // ingen data-results-text
+            const region = el.querySelector<HTMLElement>('.ix-sr-only[role="status"]')!;
+            type(el, 'zz');
+            vi.advanceTimersByTime(1500);
+            expect(region.textContent).toBe('Ingen treff');
+            region.textContent = '';
+            type(el, 'nor');
+            vi.advanceTimersByTime(1500);
+            type(el, 'zz');
+            vi.advanceTimersByTime(1500);
+            expect(region.textContent).toBe('Ingen treff');
             vi.useRealTimers();
         });
 
@@ -448,7 +604,7 @@ describe('IxCombobox', () => {
             vi.useFakeTimers();
             const el = single(); // ingen data-results-text
             type(el, 'nor');
-            vi.advanceTimersByTime(300);
+            vi.advanceTimersByTime(1500);
             const results = el.querySelector<HTMLElement>('.ix-sr-only[role="status"]');
             expect(results?.textContent ?? '').toBe('');
             vi.useRealTimers();
