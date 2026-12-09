@@ -21,9 +21,13 @@ export default defineConfig(({ mode }) => {
               ],
         build: {
             lib: {
-                entry: resolve(__dirname, 'index.ts'),
+                // CDN: én modul som også eksporterer formatterne. npm: egen inngang
+                // for formatterne, som ikke registrerer elementer når den importeres.
+                entry: isCdn
+                    ? resolve(__dirname, 'index.ts')
+                    : { index: resolve(__dirname, 'index.ts'), formatters: resolve(__dirname, 'lib/formatters/index.ts') },
                 formats: ['es'],
-                fileName: 'index',
+                fileName: (_format: string, name: string) => `${name}.js`,
             },
             outDir: isCdn ? 'dist/cdn' : 'dist/npm',
             minify: isCdn,

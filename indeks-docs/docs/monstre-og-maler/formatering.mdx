@@ -1,0 +1,79 @@
+---
+title: Formatering ved visning
+description: Formater kontonummer, beløp, tall, telefonnummer, organisasjonsnummer, fødselsnummer og dato i tabeller, kort og tekst med de samme reglene som TextField.
+keywords: [formatering, formatters, kontonummer, beløp, valuta, tall, dato, telefonnummer, orgnr, fødselsnummer, ffe-formatters]
+---
+
+# Formatering ved visning
+
+Bruk formatterne når du viser et kontonummer, et beløp eller en dato i en tabell, et kort eller vanlig tekst. De følger de samme reglene som [formatering i TextField](../komponenter/skjema/textfield-formatering), så et kontonummer ser likt ut i feltet og i tabellen.
+
+Formatterne erstatter `ffe-formatters`.
+
+## Bruk
+
+```tsx title="React"
+import { formatAccountNumber, formatAmount } from '@sb1/indeks-react';
+
+<td>{formatAccountNumber(konto.nummer)}</td>
+<td>{formatAmount(konto.saldo)}</td>
+```
+
+```js title="Web, fra CDN"
+import { formatAmount } from 'https://cdn.sparebank1.no/indeks/web/<versjon>/index.js';
+```
+
+```js title="Web, fra npm"
+import { formatAmount } from '@sb1/indeks-web/formatters';
+```
+
+`@sb1/indeks-web/formatters` registrerer ingen elementer, så du kan bruke den i Node og ved server-rendering. Det samme gjelder formatterne i `@sb1/indeks-react`.
+
+## Funksjonene
+
+| Funksjon | Inn | Ut |
+|---|---|---|
+| `formatAccountNumber` | `'12345678903'` | `1234 56 78903` |
+| `formatAmount` | `1500` | `1 500 kr` |
+| `formatAmount` | `1234.5` | `1 234,50 kr` |
+| `formatNumber` | `1234567.8` | `1 234 567,8` |
+| `formatPhone` | `'12345678'` | `123 45 678` |
+| `formatOrgnr` | `'123456789'` | `123 456 789` |
+| `formatSsn` | `'01017012345'` | `010170 12345` |
+| `formatDate` | `new Date(2026, 11, 24)` eller `'2026-12-24'` | `24.12.2026` |
+
+### Valg for tall og beløp
+
+| Valg | Gjelder | Standard | Beskrivelse |
+|---|---|---|---|
+| `decimals` | `formatNumber`, `formatAmount` | se under | Fast antall desimaler |
+| `locale` | `formatNumber`, `formatAmount` | `'nb'` | `'nb'`, `'nn'` eller `'en'`. Engelsk gir `1,234.50` |
+| `unit` | `formatAmount` | `'kr'` | Enheten. Tom streng gir beløpet uten enhet |
+| `unitPosition` | `formatAmount` | `'suffix'` | `'prefix'` setter enheten foran: `€ 1 500` |
+
+```ts
+formatAmount(1234, { decimals: 2 }); // 1 234,00 kr
+formatAmount(1500, { unit: '€', unitPosition: 'prefix' }); // € 1 500
+formatAmount(1500, { unit: '' }); // 1 500
+```
+
+## Reglene
+
+- **Tusenskille** er hardt mellomrom, så tallet aldri deles over to linjer.
+- **Beløp** skrives med beløpet først og enheten etter: `1 500 kr`.
+- **Desimaler:** `formatAmount` viser hele kroner uten desimaler og ellers to. `formatNumber` viser så mange desimaler verdien har. `decimals` overstyrer begge.
+- **Negative beløp** får minustegn: `−1 500 kr`.
+- **Tall som tekst** godtas: `'1234,5'`, `'1 234.5'` og `'-1234'`.
+- **Nummer med fast lengde** formateres bare når antall siffer stemmer. Mellomrom og punktum i verdien godtas, så `'1234.56.78903'` blir `1234 56 78903`.
+- **En ISO-dato** (`'2026-12-24'`) leses som lokal dato, så den ikke flytter seg en dag i andre tidssoner.
+- **En verdi formatteren ikke kjenner igjen,** returneres uendret som tekst, og `null` og `undefined` gir tom tekst. Formatterne kaster aldri, så én rar verdi knekker ikke en tabell.
+
+## Tall i kolonner
+
+`Table` og `Row` bruker tabulære sifre, så tall i samme kolonne står under hverandre. Viser du beløp i en egen liste eller et eget rutenett, setter du det samme selv:
+
+```css
+.saldo {
+    font-variant-numeric: tabular-nums;
+}
+```

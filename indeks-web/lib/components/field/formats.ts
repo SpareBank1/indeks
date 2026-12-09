@@ -35,6 +35,8 @@
  * Alle tre gir samme `FieldFormatter`-kontrakt.
  */
 
+import { FORMAT_PATTERNS } from '../../formatters/index.js';
+
 export interface FieldFormatter {
     /** Rå verdi → visningsstreng. */
     format(raw: string): string;
@@ -347,9 +349,9 @@ export type BuiltInFormatName = (typeof BUILTIN_FORMAT_NAMES)[number];
 // live: true — de innebygde variantene formaterer mens brukeren skriver. Flagget
 // settes på registreringen (ikke i factoryene, som deles med egne pattern-strenger
 // som skal være blur som standard). Spread beholder format/parse uendret.
-registerFormat('phone', { ...createPatternFormatter('000 00 000'), live: true }); // norsk 8-sifret nummer
-registerFormat('ssn', { ...createPatternFormatter('000000 00000'), live: true }); // fødselsnummer DDMMÅÅ NNNNN
+registerFormat('phone', { ...createPatternFormatter(FORMAT_PATTERNS.phone), live: true }); // norsk 8-sifret nummer
+registerFormat('ssn', { ...createPatternFormatter(FORMAT_PATTERNS.ssn), live: true }); // fødselsnummer DDMMÅÅ NNNNN
 registerFormat('date', createDateFormatter()); // dd.mm.åååå — blur, skilletegn-bevisst (godtar 1.1.2026)
-registerFormat('account', { ...createPatternFormatter('0000 00 00000'), live: true }); // kontonummer 1234 56 78903
-registerFormat('orgnr', { ...createPatternFormatter('000 000 000'), live: true }); // organisasjonsnummer 123 456 789
+registerFormat('account', { ...createPatternFormatter(FORMAT_PATTERNS.account), live: true }); // kontonummer 1234 56 78903
+registerFormat('orgnr', { ...createPatternFormatter(FORMAT_PATTERNS.orgnr), live: true }); // organisasjonsnummer 123 456 789
 registerFormat('amount', { ...createAmountFormatter({ groupSeparator: ' ', decimalSeparator: ',' }), live: true });
