@@ -1,0 +1,92 @@
+/* Responsiv display. Ligger etter flex.css og grid.css, så ix-md-hidden og
+   ix-md-block vinner over ix-flex og ix-grid på samme element. */
+
+@media (min-width: 640px) {
+    .ix-sm-block {
+        display: block;
+    }
+
+    .ix-sm-flex {
+        display: flex;
+    }
+
+    .ix-sm-grid {
+        display: grid;
+    }
+
+    .ix-sm-hidden {
+        display: none;
+    }
+}
+
+@media (min-width: 768px) {
+    .ix-md-block {
+        display: block;
+    }
+
+    .ix-md-flex {
+        display: flex;
+    }
+
+    .ix-md-grid {
+        display: grid;
+    }
+
+    .ix-md-hidden {
+        display: none;
+    }
+}
+
+@media (min-width: 1024px) {
+    .ix-lg-block {
+        display: block;
+    }
+
+    .ix-lg-flex {
+        display: flex;
+    }
+
+    .ix-lg-grid {
+        display: grid;
+    }
+
+    .ix-lg-hidden {
+        display: none;
+    }
+}
+
+@media (min-width: 1280px) {
+    .ix-xl-block {
+        display: block;
+    }
+
+    .ix-xl-flex {
+        display: flex;
+    }
+
+    .ix-xl-grid {
+        display: grid;
+    }
+
+    .ix-xl-hidden {
+        display: none;
+    }
+}
+
+@media (min-width: 1536px) {
+    .ix-2xl-block {
+        display: block;
+    }
+
+    .ix-2xl-flex {
+        display: flex;
+    }
+
+    .ix-2xl-grid {
+        display: grid;
+    }
+
+    .ix-2xl-hidden {
+        display: none;
+    }
+}

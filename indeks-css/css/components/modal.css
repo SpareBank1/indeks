@@ -70,7 +70,7 @@
  * På mobil er dialogen alltid nær full bredde (regelen over). Fra tablet og opp
  * begrenses bredden av data-size. Standard (ingen attributt / "medium") = 640px. */
 
-/* matches --ix-breakpoint-sm */
+/* matches --ix-breakpoint-md */
 @media (min-width: 768px) {
     .ix-modal {
         max-width: 640px;

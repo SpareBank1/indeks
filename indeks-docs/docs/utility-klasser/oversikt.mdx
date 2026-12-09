@@ -233,194 +233,6 @@ når du trenger ulike verdier i de to retningene.
 | `.ix-col-gap-4xl` | `column-gap: var(--ix-spacing-4xl);` |
 | `.ix-col-gap-5xl` | `column-gap: var(--ix-spacing-5xl);` |
 
-### Responsiv spacing
-
-Alle spacing-utilities har også responsive varianter for `sm`, `md`, `lg` og `xl` skjermstørrelser. Disse klassene fungerer på samme måte som standard-variantene, men aktiveres kun ved angitt skjermstørrelse og oppover.
-
-Skjermstørrelse legges til i klassenavnet som prefix, rett etter det globale `ix`-prefixet. Klassenavn for responsiv spacing bygges opp på denne måten:
-
-`.ix-<skjermstørrelse>-<property>-<verdi>`
-
-For eksempel gir klassen `.ix-md-p-2xl` padding med verdien av 2xl på medium (`md`) skjermstørrelser og oppover.
-
-#### Responsiv margin
-
-| CSS-klasse                     | Verdi                                   |
-| ------------------------------ | --------------------------------------- |
-| `.ix-<skjermstørrelse>-m-0`    | `margin: 0;`                            |
-| `.ix-<skjermstørrelse>-m-2xs`  | `margin: var(--ix-spacing-2xs);`        |
-| `.ix-<skjermstørrelse>-m-xs`   | `margin: var(--ix-spacing-xs);`         |
-| `.ix-<skjermstørrelse>-m-sm`   | `margin: var(--ix-spacing-sm);`         |
-| `.ix-<skjermstørrelse>-m-md`   | `margin: var(--ix-spacing-md);`         |
-| `.ix-<skjermstørrelse>-m-lg`   | `margin: var(--ix-spacing-lg);`         |
-| `.ix-<skjermstørrelse>-m-xl`   | `margin: var(--ix-spacing-xl);`         |
-| `.ix-<skjermstørrelse>-m-2xl`  | `margin: var(--ix-spacing-2xl);`        |
-| `.ix-<skjermstørrelse>-m-3xl`  | `margin: var(--ix-spacing-3xl);`        |
-| `.ix-<skjermstørrelse>-m-4xl`  | `margin: var(--ix-spacing-4xl);`        |
-| `.ix-<skjermstørrelse>-m-5xl`  | `margin: var(--ix-spacing-5xl);`        |
-| `.ix-<skjermstørrelse>-m-auto` | `margin: auto;`                         |
-| `.ix-<skjermstørrelse>-mt-0`   | `margin-top: 0;`                        |
-| `.ix-<skjermstørrelse>-mt-2xs` | `margin-top: var(--ix-spacing-2xs);`    |
-| `.ix-<skjermstørrelse>-mt-xs`  | `margin-top: var(--ix-spacing-xs);`     |
-| `.ix-<skjermstørrelse>-mt-sm`  | `margin-top: var(--ix-spacing-sm);`     |
-| `.ix-<skjermstørrelse>-mt-md`  | `margin-top: var(--ix-spacing-md);`     |
-| `.ix-<skjermstørrelse>-mt-lg`  | `margin-top: var(--ix-spacing-lg);`     |
-| `.ix-<skjermstørrelse>-mt-xl`  | `margin-top: var(--ix-spacing-xl);`     |
-| `.ix-<skjermstørrelse>-mt-2xl` | `margin-top: var(--ix-spacing-2xl);`    |
-| `.ix-<skjermstørrelse>-mt-3xl` | `margin-top: var(--ix-spacing-3xl);`    |
-| `.ix-<skjermstørrelse>-mt-4xl` | `margin-top: var(--ix-spacing-4xl);`    |
-| `.ix-<skjermstørrelse>-mt-5xl` | `margin-top: var(--ix-spacing-5xl);`    |
-| `.ix-<skjermstørrelse>-mb-0`   | `margin-bottom: 0;`                     |
-| `.ix-<skjermstørrelse>-mb-2xs` | `margin-bottom: var(--ix-spacing-2xs);` |
-| `.ix-<skjermstørrelse>-mb-xs`  | `margin-bottom: var(--ix-spacing-xs);`  |
-| `.ix-<skjermstørrelse>-mb-sm`  | `margin-bottom: var(--ix-spacing-sm);`  |
-| `.ix-<skjermstørrelse>-mb-md`  | `margin-bottom: var(--ix-spacing-md);`  |
-| `.ix-<skjermstørrelse>-mb-lg`  | `margin-bottom: var(--ix-spacing-lg);`  |
-| `.ix-<skjermstørrelse>-mb-xl`  | `margin-bottom: var(--ix-spacing-xl);`  |
-| `.ix-<skjermstørrelse>-mb-2xl` | `margin-bottom: var(--ix-spacing-2xl);` |
-| `.ix-<skjermstørrelse>-mb-3xl` | `margin-bottom: var(--ix-spacing-3xl);` |
-| `.ix-<skjermstørrelse>-mb-4xl` | `margin-bottom: var(--ix-spacing-4xl);` |
-| `.ix-<skjermstørrelse>-mb-5xl` | `margin-bottom: var(--ix-spacing-5xl);` |
-| `.ix-<skjermstørrelse>-mr-0`   | `margin-right: 0;`                      |
-| `.ix-<skjermstørrelse>-mr-2xs` | `margin-right: var(--ix-spacing-2xs);`  |
-| `.ix-<skjermstørrelse>-mr-xs`  | `margin-right: var(--ix-spacing-xs);`   |
-| `.ix-<skjermstørrelse>-mr-sm`  | `margin-right: var(--ix-spacing-sm);`   |
-| `.ix-<skjermstørrelse>-mr-md`  | `margin-right: var(--ix-spacing-md);`   |
-| `.ix-<skjermstørrelse>-mr-lg`  | `margin-right: var(--ix-spacing-lg);`   |
-| `.ix-<skjermstørrelse>-mr-xl`  | `margin-right: var(--ix-spacing-xl);`   |
-| `.ix-<skjermstørrelse>-mr-2xl` | `margin-right: var(--ix-spacing-2xl);`  |
-| `.ix-<skjermstørrelse>-mr-3xl` | `margin-right: var(--ix-spacing-3xl);`  |
-| `.ix-<skjermstørrelse>-mr-4xl` | `margin-right: var(--ix-spacing-4xl);`  |
-| `.ix-<skjermstørrelse>-mr-5xl` | `margin-right: var(--ix-spacing-5xl);`  |
-| `.ix-<skjermstørrelse>-ml-0`   | `margin-left: 0;`                       |
-| `.ix-<skjermstørrelse>-ml-2xs` | `margin-left: var(--ix-spacing-2xs);`   |
-| `.ix-<skjermstørrelse>-ml-xs`  | `margin-left: var(--ix-spacing-xs);`    |
-| `.ix-<skjermstørrelse>-ml-sm`  | `margin-left: var(--ix-spacing-sm);`    |
-| `.ix-<skjermstørrelse>-ml-md`  | `margin-left: var(--ix-spacing-md);`    |
-| `.ix-<skjermstørrelse>-ml-lg`  | `margin-left: var(--ix-spacing-lg);`    |
-| `.ix-<skjermstørrelse>-ml-xl`  | `margin-left: var(--ix-spacing-xl);`    |
-| `.ix-<skjermstørrelse>-ml-2xl` | `margin-left: var(--ix-spacing-2xl);`   |
-| `.ix-<skjermstørrelse>-ml-3xl` | `margin-left: var(--ix-spacing-3xl);`   |
-| `.ix-<skjermstørrelse>-ml-4xl` | `margin-left: var(--ix-spacing-4xl);`   |
-| `.ix-<skjermstørrelse>-ml-5xl` | `margin-left: var(--ix-spacing-5xl);`   |
-| `.ix-<skjermstørrelse>-my-2xs` | `margin-block: var(--ix-spacing-2xs);`  |
-| `.ix-<skjermstørrelse>-my-xs`  | `margin-block: var(--ix-spacing-xs);`   |
-| `.ix-<skjermstørrelse>-my-sm`  | `margin-block: var(--ix-spacing-sm);`   |
-| `.ix-<skjermstørrelse>-my-md`  | `margin-block: var(--ix-spacing-md);`   |
-| `.ix-<skjermstørrelse>-my-lg`  | `margin-block: var(--ix-spacing-lg);`   |
-| `.ix-<skjermstørrelse>-my-xl`  | `margin-block: var(--ix-spacing-xl);`   |
-| `.ix-<skjermstørrelse>-my-2xl` | `margin-block: var(--ix-spacing-2xl);`  |
-| `.ix-<skjermstørrelse>-my-3xl` | `margin-block: var(--ix-spacing-3xl);`  |
-| `.ix-<skjermstørrelse>-my-4xl` | `margin-block: var(--ix-spacing-4xl);`  |
-| `.ix-<skjermstørrelse>-my-5xl` | `margin-block: var(--ix-spacing-5xl);`  |
-| `.ix-<skjermstørrelse>-mx-2xs` | `margin-inline: var(--ix-spacing-2xs);` |
-| `.ix-<skjermstørrelse>-mx-xs`  | `margin-inline: var(--ix-spacing-xs);`  |
-| `.ix-<skjermstørrelse>-mx-sm`  | `margin-inline: var(--ix-spacing-sm);`  |
-| `.ix-<skjermstørrelse>-mx-md`  | `margin-inline: var(--ix-spacing-md);`  |
-| `.ix-<skjermstørrelse>-mx-lg`  | `margin-inline: var(--ix-spacing-lg);`  |
-| `.ix-<skjermstørrelse>-mx-xl`  | `margin-inline: var(--ix-spacing-xl);`  |
-| `.ix-<skjermstørrelse>-mx-2xl` | `margin-inline: var(--ix-spacing-2xl);` |
-| `.ix-<skjermstørrelse>-mx-3xl` | `margin-inline: var(--ix-spacing-3xl);` |
-| `.ix-<skjermstørrelse>-mx-4xl` | `margin-inline: var(--ix-spacing-4xl);` |
-| `.ix-<skjermstørrelse>-mx-5xl` | `margin-inline: var(--ix-spacing-5xl);` |
-
-Responsiv padding og gap følger samme mønster som responsiv margin.
-
-#### Responsiv padding
-
-| CSS-klasse                     | Verdi                                                                               |
-| ------------------------------ | ----------------------------------------------------------------------------------- |
-| `.ix-<skjermstørrelse>-p-0`    | `padding: 0;`                                                                       |
-| `.ix-<skjermstørrelse>-p-2xs`  | `padding: var(--ix-spacing-2xs);`                                                   |
-| `.ix-<skjermstørrelse>-p-xs`   | `padding: var(--ix-spacing-xs);`                                                    |
-| `.ix-<skjermstørrelse>-p-sm`   | `padding: var(--ix-spacing-sm);`                                                    |
-| `.ix-<skjermstørrelse>-p-md`   | `padding: var(--ix-spacing-md);`                                                    |
-| `.ix-<skjermstørrelse>-p-lg`   | `padding: var(--ix-spacing-lg);`                                                    |
-| `.ix-<skjermstørrelse>-p-xl`   | `padding: var(--ix-spacing-xl);`                                                    |
-| `.ix-<skjermstørrelse>-p-2xl`  | `padding: var(--ix-spacing-2xl);`                                                   |
-| `.ix-<skjermstørrelse>-p-3xl`  | `padding: var(--ix-spacing-3xl);`                                                   |
-| `.ix-<skjermstørrelse>-p-4xl`  | `padding: var(--ix-spacing-4xl);`                                                   |
-| `.ix-<skjermstørrelse>-p-5xl`  | `padding: var(--ix-spacing-5xl);`                                                   |
-| `.ix-<skjermstørrelse>-pt-0`   | `padding-top: 0;`                                                                   |
-| `.ix-<skjermstørrelse>-pt-2xs` | `padding-top: var(--ix-spacing-2xs);`                                               |
-| `.ix-<skjermstørrelse>-pt-xs`  | `padding-top: var(--ix-spacing-xs);`                                                |
-| `.ix-<skjermstørrelse>-pt-sm`  | `padding-top: var(--ix-spacing-sm);`                                                |
-| `.ix-<skjermstørrelse>-pt-md`  | `padding-top: var(--ix-spacing-md);`                                                |
-| `.ix-<skjermstørrelse>-pt-lg`  | `padding-top: var(--ix-spacing-lg);`                                                |
-| `.ix-<skjermstørrelse>-pt-xl`  | `padding-top: var(--ix-spacing-xl);`                                                |
-| `.ix-<skjermstørrelse>-pt-2xl` | `padding-top: var(--ix-spacing-2xl);`                                               |
-| `.ix-<skjermstørrelse>-pt-3xl` | `padding-top: var(--ix-spacing-3xl);`                                               |
-| `.ix-<skjermstørrelse>-pt-4xl` | `padding-top: var(--ix-spacing-4xl);`                                               |
-| `.ix-<skjermstørrelse>-pt-5xl` | `padding-top: var(--ix-spacing-5xl);`                                               |
-| `.ix-<skjermstørrelse>-pb-0`   | `padding-bottom: 0;`                                                                |
-| `.ix-<skjermstørrelse>-pb-2xs` | `padding-bottom: var(--ix-spacing-2xs);`                                            |
-| `.ix-<skjermstørrelse>-pb-xs`  | `padding-bottom: var(--ix-spacing-xs);`                                             |
-| `.ix-<skjermstørrelse>-pb-sm`  | `padding-bottom: var(--ix-spacing-sm);`                                             |
-| `.ix-<skjermstørrelse>-pb-md`  | `padding-bottom: var(--ix-spacing-md);`                                             |
-| `.ix-<skjermstørrelse>-pb-lg`  | `padding-bottom: var(--ix-spacing-lg);`                                             |
-| `.ix-<skjermstørrelse>-pb-xl`  | `padding-bottom: var(--ix-spacing-xl);`                                             |
-| `.ix-<skjermstørrelse>-pb-2xl` | `padding-bottom: var(--ix-spacing-2xl);`                                            |
-| `.ix-<skjermstørrelse>-pb-3xl` | `padding-bottom: var(--ix-spacing-3xl);`                                            |
-| `.ix-<skjermstørrelse>-pb-4xl` | `padding-bottom: var(--ix-spacing-4xl);`                                            |
-| `.ix-<skjermstørrelse>-pb-5xl` | `padding-bottom: var(--ix-spacing-5xl);`                                            |
-| `.ix-<skjermstørrelse>-pr-0`   | `padding-right: 0;`                                                                 |
-| `.ix-<skjermstørrelse>-pr-2xs` | `padding-right: var(--ix-spacing-2xs);`                                             |
-| `.ix-<skjermstørrelse>-pr-xs`  | `padding-right: var(--ix-spacing-xs);`                                              |
-| `.ix-<skjermstørrelse>-pr-sm`  | `padding-right: var(--ix-spacing-sm);`                                              |
-| `.ix-<skjermstørrelse>-pr-md`  | `padding-right: var(--ix-spacing-md);`                                              |
-| `.ix-<skjermstørrelse>-pr-lg`  | `padding-right: var(--ix-spacing-lg);`                                              |
-| `.ix-<skjermstørrelse>-pr-xl`  | `padding-right: var(--ix-spacing-xl);`                                              |
-| `.ix-<skjermstørrelse>-pr-2xl` | `padding-right: var(--ix-spacing-2xl);`                                             |
-| `.ix-<skjermstørrelse>-pr-3xl` | `padding-right: var(--ix-spacing-3xl);`                                             |
-| `.ix-<skjermstørrelse>-pr-4xl` | `padding-right: var(--ix-spacing-4xl);`                                             |
-| `.ix-<skjermstørrelse>-pr-5xl` | `padding-right: var(--ix-spacing-5xl);`                                             |
-| `.ix-<skjermstørrelse>-pl-0`   | `padding-left: 0;`                                                                  |
-| `.ix-<skjermstørrelse>-pl-2xs` | `padding-left: var(--ix-spacing-2xs);`                                              |
-| `.ix-<skjermstørrelse>-pl-xs`  | `padding-left: var(--ix-spacing-xs);`                                               |
-| `.ix-<skjermstørrelse>-pl-sm`  | `padding-left: var(--ix-spacing-sm);`                                               |
-| `.ix-<skjermstørrelse>-pl-md`  | `padding-left: var(--ix-spacing-md);`                                               |
-| `.ix-<skjermstørrelse>-pl-lg`  | `padding-left: var(--ix-spacing-lg);`                                               |
-| `.ix-<skjermstørrelse>-pl-xl`  | `padding-left: var(--ix-spacing-xl);`                                               |
-| `.ix-<skjermstørrelse>-pl-2xl` | `padding-left: var(--ix-spacing-2xl);`                                              |
-| `.ix-<skjermstørrelse>-pl-3xl` | `padding-left: var(--ix-spacing-3xl);`                                              |
-| `.ix-<skjermstørrelse>-pl-4xl` | `padding-left: var(--ix-spacing-4xl);`                                              |
-| `.ix-<skjermstørrelse>-pl-5xl` | `padding-left: var(--ix-spacing-5xl);`                                              |
-| `.ix-<skjermstørrelse>-py-2xs` | `padding-block: var(--ix-spacing-2xs);`  |
-| `.ix-<skjermstørrelse>-py-xs`  | `padding-block: var(--ix-spacing-xs);`   |
-| `.ix-<skjermstørrelse>-py-sm`  | `padding-block: var(--ix-spacing-sm);`   |
-| `.ix-<skjermstørrelse>-py-md`  | `padding-block: var(--ix-spacing-md);`   |
-| `.ix-<skjermstørrelse>-py-lg`  | `padding-block: var(--ix-spacing-lg);`   |
-| `.ix-<skjermstørrelse>-py-xl`  | `padding-block: var(--ix-spacing-xl);`   |
-| `.ix-<skjermstørrelse>-py-2xl` | `padding-block: var(--ix-spacing-2xl);`  |
-| `.ix-<skjermstørrelse>-py-3xl` | `padding-block: var(--ix-spacing-3xl);`  |
-| `.ix-<skjermstørrelse>-py-4xl` | `padding-block: var(--ix-spacing-4xl);`  |
-| `.ix-<skjermstørrelse>-py-5xl` | `padding-block: var(--ix-spacing-5xl);`  |
-| `.ix-<skjermstørrelse>-px-2xs` | `padding-inline: var(--ix-spacing-2xs);` |
-| `.ix-<skjermstørrelse>-px-xs`  | `padding-inline: var(--ix-spacing-xs);`  |
-| `.ix-<skjermstørrelse>-px-sm`  | `padding-inline: var(--ix-spacing-sm);`  |
-| `.ix-<skjermstørrelse>-px-md`  | `padding-inline: var(--ix-spacing-md);`  |
-| `.ix-<skjermstørrelse>-px-lg`  | `padding-inline: var(--ix-spacing-lg);`  |
-| `.ix-<skjermstørrelse>-px-xl`  | `padding-inline: var(--ix-spacing-xl);`  |
-| `.ix-<skjermstørrelse>-px-2xl` | `padding-inline: var(--ix-spacing-2xl);` |
-| `.ix-<skjermstørrelse>-px-3xl` | `padding-inline: var(--ix-spacing-3xl);` |
-| `.ix-<skjermstørrelse>-px-4xl` | `padding-inline: var(--ix-spacing-4xl);` |
-| `.ix-<skjermstørrelse>-px-5xl` | `padding-inline: var(--ix-spacing-5xl);` |
-
-#### Responsiv gap
-
-| CSS-klasse                      | Verdi                         |
-| ------------------------------- | ----------------------------- |
-| `.ix-<skjermstørrelse>-gap-2xs` | `gap: var(--ix-spacing-2xs);` |
-| `.ix-<skjermstørrelse>-gap-xs`  | `gap: var(--ix-spacing-xs);`  |
-| `.ix-<skjermstørrelse>-gap-sm`  | `gap: var(--ix-spacing-sm);`  |
-| `.ix-<skjermstørrelse>-gap-md`  | `gap: var(--ix-spacing-md);`  |
-| `.ix-<skjermstørrelse>-gap-lg`  | `gap: var(--ix-spacing-lg);`  |
-| `.ix-<skjermstørrelse>-gap-xl`  | `gap: var(--ix-spacing-xl);`  |
-| `.ix-<skjermstørrelse>-gap-2xl` | `gap: var(--ix-spacing-2xl);` |
-| `.ix-<skjermstørrelse>-gap-3xl` | `gap: var(--ix-spacing-3xl);` |
-| `.ix-<skjermstørrelse>-gap-4xl` | `gap: var(--ix-spacing-4xl);` |
-| `.ix-<skjermstørrelse>-gap-5xl` | `gap: var(--ix-spacing-5xl);` |
-
 ## Density modifiers
 
 | Attributt                      | Beskrivelse                                                       |
@@ -454,16 +266,6 @@ Responsiv padding og gap følger samme mønster som responsiv margin.
 | `.ix-items-stretch`   | `align-items: stretch;`           |
 | `.ix-items-baseline`  | `align-items: baseline;`          |
 | `.ix-self-auto`       | `align-self: auto;`               |
-
-### Responsiv flex
-
-Flex-klassene har også responsive varianter for `sm`, `md`, `lg` og `xl` skjermstørrelser. Disse fungerer på samme måte som standard-variantene, men aktiveres kun ved angitt skjermstørrelse og oppover.
-
-Skjermstørrelse legges til i klassenavnet som prefix, rett etter det globale `ix`-prefixet. Klassenavn for responsiv flex bygges opp på denne måten:
-
-`.ix-<skjermstørrelse>-<property>`
-
-For eksempel kan klassen `.ix-md-flex` brukes for å sette `display: flex` på medium (`md`) skjermstørrelser og oppover.
 
 ## Grid
 
@@ -512,41 +314,20 @@ For eksempel kan klassen `.ix-md-flex` brukes for å sette `display: flex` på m
 | `.ix-col-end-2`           | `grid-column-end: 2;`                                           |
 | `.ix-col-end-3`           | `grid-column-end: 3;`                                           |
 
-### Responsiv grid
-
-Grid-klassene har også responsive varianter for `sm`, `md`, `lg` og `xl` skjermstørrelser. Disse fungerer på samme måte som standard-variantene, men aktiveres kun ved angitt skjermstørrelse og oppover.
-
-Skjermstørrelse legges til i klassenavnet som prefix, rett etter det globale `ix`-prefixet. Klassenavn for responsiv grid bygges opp på denne måten:
-
-`.ix-<skjermstørrelse>-<property>`
-
-For eksempel kan klassen `.ix-md-grid` brukes for å sette `display: grid` på medium (`md`) skjermstørrelser og oppover.
-
 ## Størrelser
 
 | CSS-klasse      | Verdi                        |
 | --------------- | ---------------------------- |
 | `.ix-w-full`    | `width: 100%;`               |
 | `.ix-w-fit`     | `width: fit-content;`        |
-| `.ix-max-w-sm`  | `max-width: 768px;`          |
-| `.ix-max-w-md`  | `max-width: 1024px;`         |
-| `.ix-max-w-lg`  | `max-width: 1280px;`         |
-| `.ix-max-w-xl`  | `max-width: 1600px;`         |
+| `.ix-max-w-sm`  | `max-width: 640px;`          |
+| `.ix-max-w-md`  | `max-width: 768px;`          |
+| `.ix-max-w-lg`  | `max-width: 1024px;`         |
+| `.ix-max-w-xl`  | `max-width: 1280px;`         |
+| `.ix-max-w-2xl` | `max-width: 1536px;`         |
 | `.ix-h-full`    | `height: 100%;`              |
 | `.ix-h-fit`     | `height: fit-content;`       |
 | `.ix-size-full` | `width: 100%; height: 100%;` |
-
-### Responsive størrelser
-
-Utility-klassene for størrelser har også responsive varianter for `sm`, `md`, `lg` og `xl` skjermstørrelser. Disse klassene fungerer på samme måte som standard-variantene, men aktiveres kun ved angitt skjermstørrelse og oppover.
-
-| CSS-klasse                        | Verdi                        |
-| --------------------------------- | ---------------------------- |
-| `.ix-<skjermstørrelse>-w-full`    | `width: 100%;`               |
-| `.ix-<skjermstørrelse>-w-fit`     | `width: fit-content;`        |
-| `.ix-<skjermstørrelse>-h-full`    | `height: 100%;`              |
-| `.ix-<skjermstørrelse>-h-fit`     | `height: fit-content;`       |
-| `.ix-<skjermstørrelse>-size-full` | `width: 100%; height: 100%;` |
 
 ## Display
 
@@ -556,6 +337,41 @@ Utility-klassene for størrelser har også responsive varianter for `sm`, `md`, 
 | `.ix-inline`       | `display: inline;`       |
 | `.ix-inline-block` | `display: inline-block;` |
 | `.ix-hidden`       | `display: none;`         |
+
+## Responsive klasser
+
+Bare klassene som endrer selve layouten, har responsive varianter. Prefikset står rett etter `ix`, og klassen gjelder fra den bredden og oppover: `.ix-<breakpoint>-<klasse>`. Breakpointene er `sm` (640 px), `md` (768 px), `lg` (1024 px), `xl` (1280 px) og `2xl` (1536 px).
+
+| CSS-klasse | Endrer |
+| --- | --- |
+| `.ix-<breakpoint>-block`, `-flex`, `-grid`, `-hidden` | `display` |
+| `.ix-<breakpoint>-flex-row`, `-flex-col` | `flex-direction` |
+| `.ix-<breakpoint>-grid-cols-1` til `-4`, `-6` og `-12` | antall kolonner |
+| `.ix-<breakpoint>-col-span-1` til `-4`, `-6`, `-8` til `-12` og `-full` | hvor mange kolonner elementet tar |
+
+```html
+<!-- Én kolonne på mobil, innhold og sidepanel fra lg -->
+<div class="ix-grid ix-grid-cols-1 ix-lg-grid-cols-12 ix-gap-md">
+    <main class="ix-lg-col-span-8">…</main>
+    <aside class="ix-lg-col-span-4">…</aside>
+</div>
+
+<!-- Bare på mobil -->
+<nav class="ix-flex ix-md-hidden">…</nav>
+
+<!-- Fra md og oppover -->
+<aside class="ix-hidden ix-md-block">…</aside>
+```
+
+De responsive display-klassene vinner over `ix-flex`, `ix-grid` og `ix-hidden` på samme element. Skjul ikke innhold brukeren trenger. Vis det heller på en annen måte på mobil.
+
+Spacing, størrelser og tekstjustering har ikke responsive varianter, fordi du sjelden trenger dem:
+
+- Skal luften vokse på store skjermer, velger du `xl` eller større. De verdiene vokser selv fra `md` og `lg`. Se [Spacing](../grunnleggende/tokens/spacing).
+- Skal noe ha full bredde på mobil og en fast bredde på store skjermer, bruker du `ix-w-full` sammen med `ix-max-w-*`.
+- Skal like elementer ligge i kolonner, bruker du `ix-grid-auto-fit-*`. Den går ned til én kolonne når plassen er liten.
+
+Trenger du likevel et breakpoint i egen CSS, se [Mobil først](../retningslinjer/mobil-forst).
 
 ## Position
 
@@ -678,7 +494,7 @@ Du kan også bruke en forhåndsdefinert utility-klasse som bruker disse verdiene
 
 ## Typografi-variabler
 
-Tekststørrelser i Indeks er basert på en skala med verdier regnet ut fra en baseverdi. Baseverdien er responsiv og varierer mellom 1rem og 1.125rem basert på skjermstørrelse. Alle font-sizer beregnes som multipler av baseverdien.
+Tekststørrelser i Indeks er basert på en skala med verdier regnet ut fra en baseverdi. Baseverdien er 1rem og er den samme på alle skjermstørrelser. Alle font-sizer beregnes som multipler av baseverdien.
 
 | CSS-variabel         | Beskrivelse                                       |
 | -------------------- | ------------------------------------------------- |
