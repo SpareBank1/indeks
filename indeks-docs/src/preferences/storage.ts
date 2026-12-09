@@ -9,6 +9,7 @@ export type Preferences = {
     showCodeByDefault: boolean;
     mobilbank: boolean;
     onboarded: boolean;
+    sesongtema: boolean;
 };
 
 export const defaultPreferences: Preferences = {
@@ -16,6 +17,7 @@ export const defaultPreferences: Preferences = {
     showCodeByDefault: false,
     mobilbank: false,
     onboarded: false,
+    sesongtema: true,
 };
 
 // Ukjente/ugyldige felter faller tilbake til defaults — tåler skjema-utvidelser senere.
@@ -27,6 +29,7 @@ function normalize(raw: unknown): Preferences {
         showCodeByDefault: typeof obj.showCodeByDefault === 'boolean' ? obj.showCodeByDefault : defaultPreferences.showCodeByDefault,
         mobilbank: typeof obj.mobilbank === 'boolean' ? obj.mobilbank : defaultPreferences.mobilbank,
         onboarded: typeof obj.onboarded === 'boolean' ? obj.onboarded : defaultPreferences.onboarded,
+        sesongtema: typeof obj.sesongtema === 'boolean' ? obj.sesongtema : defaultPreferences.sesongtema,
     };
 }
 
