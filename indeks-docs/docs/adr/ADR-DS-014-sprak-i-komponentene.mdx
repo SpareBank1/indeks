@@ -1,0 +1,86 @@
+---
+title: ADR-DS-014 Språk i komponentene
+description: Komponentene har innebygde tekster på bokmål, nynorsk og engelsk, valgt ut fra lang. Konsumenten kan overstyre én og én tekst.
+---
+
+import AdrStatusLogg from '@site/src/components/adr/AdrStatusLogg';
+import AdrDeltakere from '@site/src/components/adr/AdrDeltakere';
+
+# ADR-DS-014: Språk i komponentene
+
+<AdrStatusLogg historikk={[{ status: 'Forslag', dato: '2026-12-07' }]} />
+
+## Bakgrunn
+
+Noen komponenter har tekster som ikke handler om innholdet på siden, men om selve komponenten: «Forrige måned» på en kalenderknapp, «Fjern» på en chip, «Sorter stigende» i en tabell. Mange av dem ser du ikke, men skjermleseren leser dem opp.
+
+Til nå har regelen vært at Indeks ikke har noen tekster selv. Konsumenten sender inn hver tekst som attributt eller prop, på sitt eget språk. Det holdt så lenge en komponent hadde én eller to slike tekster. DateField med kalender ville trengt fem, og de samme fem må skrives inn i hvert eneste datofelt i hver app. Glemmer du én, får skjermleseren en knapp uten navn.
+
+Indeks brukes på bokmål, nynorsk og engelsk. PhoneNumberField hadde allerede innebygde landnavn på de tre språkene, valgt med `data-locale`.
+
+## Problemstilling
+
+Hvordan får komponentene riktige tekster på riktig språk uten at hver konsument må skrive dem inn?
+
+## Beslutning
+
+Komponentene har innebygde tekster på **bokmål, nynorsk og engelsk**. Språket kommer fra `lang` på komponenten eller nærmeste forelder, med de samme verdiene som på `<html>`. Har koden `nn` eller `nyn` som en av delene, blir det nynorsk (`nn-NO`, `nn`, `no-nn`). Begynner den med `en`, blir det engelsk (`en-GB`, `en`). Alt annet, og ingen `lang`, blir bokmål (`nb-NO`, `no`).
+
+Det finnes ikke noe eget attributt for språk. Skal én komponent ha et annet språk enn siden, setter du `lang` på den, som i vanlig HTML. I React er det den vanlige `lang`-propen.
+
+Konsumenten kan alltid **overstyre én og én tekst** med et attributt (`data-<tekst>-label`) eller en prop. Overstyringen vinner over språket.
+
+Regelen gjelder tekster som handler om komponenten. Tekster som handler om innholdet, som label på et felt, `aria-label` på et ikon eller navnet på en tabell, sender konsumenten fortsatt inn selv. Indeks kan ikke vite hva feltet ditt heter.
+
+Mekanismen er delt (`resolveLocale` og `localizedText` i `indeks-web`), men tekstene ligger i komponentfila. Da står teksten ved koden som bruker den, og en komponent som ikke lastes, tar ikke med seg tekstene sine.
+
+Eksisterende komponenter som krever tekster i dag, flyttes over én og én. Til de er flyttet, gjelder den gamle regelen for dem.
+
+### Drivere for beslutningen
+
+- Færre påkrevde props. En komponent skal virke riktig uten oppsett når `lang` er satt.
+- Universell utforming. En glemt tekst gir en knapp uten navn for skjermleseren. Innebygde tekster fjerner den feilen.
+- `lang` på siden er allerede påkrevd av WCAG 3.1.1, så de fleste apper har satt den.
+- Ingen nye avhengigheter. Måneds- og dagsnavn kommer fra `Intl`, resten er noen få strenger per komponent.
+
+## Konsekvenser
+
+### Hvem påvirkes?
+
+- **Produktteamene** slipper å skrive inn tekster for bokmål, nynorsk og engelsk. Har appen et annet språk, overstyrer de tekstene som før.
+- **Team Designsystem** må skrive og vedlikeholde tekstene på tre språk, og få dem lest av noen som kan nynorsk.
+- **Komponenter som allerede har påkrevde tekster** (Combobox, DateField, Field med tooltip, Table) får tekstene som valgfrie overstyringer når de flyttes over. Det er ikke breaking, fordi tekster som sendes inn, fortsatt vinner.
+
+### Ulemper
+
+- Står `lang` feil, for eksempel `lang="en"` fra en mal i en norsk app, får brukeren engelske knappetekster uten at noen merker det.
+- Bundelen blir litt større, med tre språk per komponent.
+- Språk utenfor de tre får bokmål, ikke det konsumenten ville hatt.
+
+### Tiltak mot ulemper
+
+- Docs-siden [Språk i komponentene](/docs/kom-i-gang/sprak) sier først at `lang` må stå riktig.
+- Storybook og Playwright tester hver komponent på alle tre språkene, så feil i nynorsk eller engelsk blir sett før release.
+- Andre språk dekkes ved å overstyre tekstene.
+
+## Forkastede alternativer
+
+### Konsumenten sender inn all tekst
+
+Regelen vi hadde. Komponenten har ingen tekster selv.
+
+**Forkastet fordi:** Det gir mange påkrevde props per felt, og en glemt tekst er en feil for skjermleserbrukere som ingen ser.
+
+### Én felles tekstfil for alle komponenter
+
+Alle tekstene samlet i én fil, som en oversettelsesfil i en app.
+
+**Forkastet fordi:** Alle komponentene ville tatt med alle tekstene, og teksten ville stått langt fra koden som bruker den. Det er få tekster per komponent, så en egen fil gir lite.
+
+### Eget attributt for språk (`data-locale`)
+
+Komponenten får språket fra et eget attributt med korte koder (`nb`, `nn`, `en`), slik PhoneNumberField gjør, eventuelt med `lang` som reserve.
+
+**Forkastet fordi:** Det gir to måter å si det samme på, med ulike verdier. `lang` på komponenten gjør det samme, bruker verdiene appen allerede har på `<html>`, og gir i tillegg skjermleseren riktig uttale.
+
+<AdrDeltakere utarbeidetAv="Team Designsystem" />
