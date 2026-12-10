@@ -1,0 +1,52 @@
+.boks {
+    margin-block-end: var(--ix-spacing-lg);
+}
+
+.boks p,
+.boks ul {
+    margin-block: 0 var(--ix-spacing-xs);
+}
+
+.detaljer {
+    margin-block-end: var(--ix-spacing-xs);
+}
+
+.detaljer summary {
+    cursor: pointer;
+    font-weight: var(--ix-font-weight-medium);
+}
+
+.detaljer ul {
+    margin-block: var(--ix-spacing-xs) 0;
+}
+
+.boks p:last-child {
+    margin-block-end: 0;
+}
+
+/* Lenkene, også de i «hva endres», får lenkefargen til Indeks. Docusaurus-fargen har for lav
+   kontrast mot info-flaten i mørkt tema. */
+.boks a,
+.lenkeknapp {
+    color: var(--ix-color-foreground-link-default);
+    text-decoration: underline;
+}
+
+.boks a:hover,
+.lenkeknapp:hover {
+    color: var(--ix-color-foreground-link-hover);
+}
+
+/* Ser ut som en lenke, men åpner innstillingene på siden. */
+.lenkeknapp {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+.lenkeknapp:focus-visible {
+    outline: var(--ix-outline-width-default) solid var(--ix-color-border-focus-default);
+    outline-offset: var(--ix-outline-offset-default);
+}

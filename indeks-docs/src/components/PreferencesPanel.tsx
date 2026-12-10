@@ -12,7 +12,7 @@ export function PreferencesPanel({ showHeading = true }: Props) {
 
     // Enhver endring i panelet markerer brukeren som "onboarded" slik at
     // banneret på komponentsider forsvinner etter første valg.
-    const update = <K extends 'variant' | 'showCodeByDefault' | 'mobilbank'>(
+    const update = <K extends 'variant' | 'showCodeByDefault' | 'mobilbank' | 'ffeMigrering'>(
         key: K,
         value: (typeof preferences)[K]
     ) => setPreferences({ [key]: value, onboarded: true } as Partial<typeof preferences>);
@@ -44,6 +44,13 @@ export function PreferencesPanel({ showHeading = true }: Props) {
                 description="Slå på hvis du utvikler for mobilbanken eller andre MBC-apper."
                 checked={preferences.mobilbank}
                 onChange={(checked) => update('mobilbank', checked)}
+            />
+
+            <ToggleRow
+                title="Jeg migrerer fra FFE"
+                description="Viser hvilke FFE-komponenter siden erstatter, og hva som endres."
+                checked={preferences.ffeMigrering}
+                onChange={(checked) => update('ffeMigrering', checked)}
             />
         </div>
     );
