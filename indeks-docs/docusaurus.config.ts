@@ -149,6 +149,10 @@ const config: Config = {
                     label: 'Dokumentasjon',
                 },
                 {
+                    type: 'custom-search',
+                    position: 'right',
+                },
+                {
                     href: 'https://github.com/SpareBank1/indeks',
                     label: 'GitHub',
                     position: 'right',
