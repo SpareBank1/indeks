@@ -71,7 +71,7 @@ describe('IxCalendar', () => {
         it('henter ukedager fra Intl, kort uten punktum og fullt i abbr', () => {
             const el = mount();
             const first = el.querySelector('thead th')!;
-            expect(first.textContent).toBe('man');
+            expect(first.textContent).toBe('Man');
             expect(first.getAttribute('abbr')).toBe('mandag');
             expect(first.getAttribute('scope')).toBe('col');
         });
@@ -245,6 +245,38 @@ describe('IxCalendar', () => {
             const el = mount('value="2026-02-30"');
             expect(el.value).toBe('');
             expect(focusedDay(el).dataset.date).toBe('2026-12-07');
+        });
+    });
+
+    describe('I dag-knappen', () => {
+        function todayButton(el: IxCalendar): HTMLButtonElement {
+            return el.querySelector<HTMLButtonElement>('.ix-calendar__footer > button')!;
+        }
+
+        it('har innebygd tekst per språk og kan overstyres', () => {
+            expect(todayButton(mount()).textContent).toBe('I dag');
+            expect(todayButton(mount('', 'en-GB')).textContent).toBe('Today');
+            expect(todayButton(mount('data-today-label="Idag"')).textContent).toBe('Idag');
+        });
+
+        it('velger dagens dato og viser måneden', () => {
+            const el = mount('value="2025-03-14"');
+            const listener = vi.fn();
+            el.addEventListener('change', listener);
+            todayButton(el).click();
+            expect(el.value).toBe('2026-12-07');
+            expect(listener.mock.calls[0][0].detail).toEqual({ value: '2026-12-07' });
+            expect(day(el, '2026-12-07').getAttribute('aria-pressed')).toBe('true');
+        });
+
+        it('er sperret når dagens dato ikke kan velges', () => {
+            const el = mount('data-disabled-dates="2026-12-07"');
+            const listener = vi.fn();
+            el.addEventListener('change', listener);
+            expect(todayButton(el).getAttribute('aria-disabled')).toBe('true');
+            todayButton(el).click();
+            expect(listener).not.toHaveBeenCalled();
+            expect(todayButton(mount('max="2026-12-01"')).getAttribute('aria-disabled')).toBe('true');
         });
     });
 

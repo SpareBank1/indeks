@@ -59,6 +59,7 @@ export const MedEgneTekster: Story = {
             data-next-label="Gå til neste måned"
             data-month-label="Velg måned"
             data-year-label="Velg år"
+            data-today-label="Velg dagens dato"
         ></ix-calendar>
     ),
 };

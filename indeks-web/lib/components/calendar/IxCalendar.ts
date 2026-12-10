@@ -3,7 +3,7 @@
  *
  * DOM-generator: forfatteren skriver bare `<ix-calendar>` med attributter. Web
  * componenten lager hodet (forrige/neste og måned/år-`<select>`) og en tabell
- * med én `<button>` per dag.
+ * med én `<button>` per dag, og under den en «I dag»-knapp som velger dagens dato.
  *
  * Tabell med knapper, ikke `role="grid"`. Skjermlesere leser knapper i tabell
  * stabilt, mens grid-mønsteret krever at de bytter modus. Samme valg som
@@ -15,7 +15,7 @@
  *   fortsatt få fokus, så tastaturet kan gå forbi dem.
  * - Språk: `data-locale` (`nb`, `nn`, `en`), ellers nærmeste `lang`, ellers bokmål.
  *   Knapp- og listenavn er innebygde per språk, og `data-prev-label`,
- *   `data-next-label`, `data-month-label` og `data-year-label` overstyrer dem.
+ *   `data-next-label`, `data-month-label`, `data-year-label` og `data-today-label` overstyrer dem.
  *   Måneds- og dagsnavn hentes fra `Intl` på samme språk.
  *
  * Valg setter `value` og sender `change` med `detail.value`. `change` fra de
@@ -25,12 +25,12 @@
 
 import { localizedText, resolveLocale, type Translations } from '../../utils/locale.js';
 
-type TextKey = 'prev' | 'next' | 'month' | 'year';
+type TextKey = 'prev' | 'next' | 'month' | 'year' | 'today';
 
 const TEXTS: Translations<TextKey> = {
-    nb: { prev: 'Forrige måned', next: 'Neste måned', month: 'Måned', year: 'År' },
-    nn: { prev: 'Førre månad', next: 'Neste månad', month: 'Månad', year: 'År' },
-    en: { prev: 'Previous month', next: 'Next month', month: 'Month', year: 'Year' },
+    nb: { prev: 'Forrige måned', next: 'Neste måned', month: 'Måned', year: 'År', today: 'I dag' },
+    nn: { prev: 'Førre månad', next: 'Neste månad', month: 'Månad', year: 'År', today: 'I dag' },
+    en: { prev: 'Previous month', next: 'Next month', month: 'Month', year: 'Year', today: 'Today' },
 };
 
 interface Ymd {
@@ -108,6 +108,7 @@ export class IxCalendar extends HTMLElement {
     private _weekdays: HTMLTableRowElement | null = null;
     private _body: HTMLTableSectionElement | null = null;
     private _live: HTMLDivElement | null = null;
+    private _today: HTMLButtonElement | null = null;
 
     /** Datoen som har tabstoppet, og som bestemmer hvilken måned som vises. */
     private _focused: Ymd = today();
@@ -128,6 +129,7 @@ export class IxCalendar extends HTMLElement {
             'data-next-label',
             'data-month-label',
             'data-year-label',
+            'data-today-label',
         ];
     }
 
@@ -200,7 +202,13 @@ export class IxCalendar extends HTMLElement {
         this._live.className = 'ix-sr-only';
         this._live.setAttribute('aria-live', 'polite');
 
-        this.append(header, table, this._live);
+        const footer = document.createElement('div');
+        footer.className = 'ix-calendar__footer';
+        this._today = document.createElement('button');
+        this._today.type = 'button';
+        footer.append(this._today);
+
+        this.append(header, table, footer, this._live);
     }
 
     private _createNavButton(className: string): HTMLButtonElement {
@@ -263,6 +271,14 @@ export class IxCalendar extends HTMLElement {
         this._renderHeader(locale);
         this._renderWeekdays(locale);
         this._renderDays(locale);
+        this._renderToday();
+    }
+
+    private _renderToday(): void {
+        const now = today();
+        const unavailable = this._disabledDates().has(toIso(now)) || this._isOutOfRange(now);
+        this._today!.textContent = localizedText(this, 'data-today-label', TEXTS, 'today');
+        this._today!.setAttribute('aria-disabled', String(unavailable));
     }
 
     private _renderHeader(locale: string): void {
@@ -315,7 +331,7 @@ export class IxCalendar extends HTMLElement {
             const th = document.createElement('th');
             th.scope = 'col';
             th.abbr = long.format(date);
-            th.textContent = short.format(date).replace(/\.$/, '');
+            th.textContent = capitalize(short.format(date).replace(/\.$/, ''));
             return th;
         });
         this._weekdays!.replaceChildren(...cells);
@@ -391,9 +407,17 @@ export class IxCalendar extends HTMLElement {
             return;
         }
 
+        if (this._today && target.closest('button') === this._today) {
+            if (this._today.getAttribute('aria-disabled') !== 'true') this._select(toIso(today()));
+            return;
+        }
+
         const day = target.closest<HTMLButtonElement>('button[data-date]');
         if (!day || !this._body?.contains(day) || day.getAttribute('aria-disabled') === 'true') return;
-        const iso = day.dataset.date!;
+        this._select(day.dataset.date!);
+    }
+
+    private _select(iso: string): void {
         this._focused = parseIso(iso)!;
         this.setAttribute('value', iso);
         this.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { value: iso } }));

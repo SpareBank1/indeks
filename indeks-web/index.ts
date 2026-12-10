@@ -137,6 +137,7 @@ declare global {
                 'data-next-label'?: string;
                 'data-month-label'?: string;
                 'data-year-label'?: string;
+                'data-today-label'?: string;
                 class?: string;
             };
             'ix-combobox': {
