@@ -19,9 +19,9 @@ export type Område = (typeof områder)[number];
 
 /**
  * Navnet på en komponent i komponenter.tsx (også React-navn som `HStack`), eller et navn uten
- * side, som `Field`. `href` overstyrer lenken, for eksempel til en underside.
+ * side, som `Field`. `href` overstyrer lenken, for eksempel til en underside, og `tittel` er
+ * sidetittelen den har (Radio chip). Søket viser tittelen.
  */
-/** `tittel` er sidetittelen når `href` peker på en underside, for eksempel Radio chip. Søket viser den. */
 export type KomponentRef = string | { navn: string; href: string; tittel?: string };
 
 export type Til =
