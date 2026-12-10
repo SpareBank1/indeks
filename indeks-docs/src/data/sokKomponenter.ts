@@ -6,35 +6,49 @@ export interface KomponentTreff {
     /** Ordet som traff, når det ikke er navnet. Vises som «treff på …». */
     treffPå?: string;
     /** Hvor ordet kommer fra. Et FFE-navn står ikke på komponentsiden, så det må sies i trefflista. */
-    treffKilde?: Exclude<Kilde, 'navn'>;
+    treffKilde?: Exclude<Kilde, 'navn' | 'side'>;
+    /** Undersiden migreringsraden lenker til, som Radio chip for RadioSwitch. Gå hit i stedet for komponentsiden. */
+    href?: string;
+    tittel?: string;
     poeng: number;
 }
 
-type Kilde = 'navn' | 'synonym' | 'klasse' | 'ffe';
+// `side` er tittelen på en underside, som Radio chip. Den teller som et navn.
+type Kilde = 'navn' | 'side' | 'synonym' | 'klasse' | 'ffe';
 
 const normaliser = (s: string) => s.normalize('NFC').toLowerCase().trim();
-const refNavn = (r: KomponentRef) => (typeof r === 'string' ? r : r.navn);
-
-// FFE-navnene hentes fra migreringsradene og kobles til komponentene raden peker på.
-const ffeNavn = new Map<string, string[]>();
-for (const rad of migrering) {
-    const til = rad.til;
-    const mål =
-        til.type === 'planlagt'
-            ? [til.komponent]
-            : til.type === 'fasesUt'
-              ? (til.bruk ?? [])
-              : til.komponenter.map(refNavn);
-    for (const navn of mål) {
-        const k = finnKomponent(navn);
-        if (!k) continue;
-        ffeNavn.set(k.navn, [...(ffeNavn.get(k.navn) ?? []), ...rad.ffe.map((f) => f.navn)]);
-    }
-}
+type Ref = { navn: string; href?: string; tittel?: string };
+const somObjekt = (r: KomponentRef): Ref => (typeof r === 'string' ? { navn: r } : r);
 
 interface Felt {
     tekst: string;
     kilde: Kilde;
+    href?: string;
+    tittel?: string;
+}
+
+// FFE-navnene hentes fra migreringsradene og kobles til komponentene raden peker på,
+// med undersiden når raden lenker til en.
+const ffeFelter = new Map<string, Felt[]>();
+for (const rad of migrering) {
+    const til = rad.til;
+    const mål: Ref[] =
+        til.type === 'planlagt'
+            ? [{ navn: til.komponent }]
+            : til.type === 'fasesUt'
+              ? (til.bruk ?? []).map(somObjekt)
+              : til.komponenter.map(somObjekt);
+    for (const ref of mål) {
+        const k = finnKomponent(ref.navn);
+        if (!k) continue;
+        const eksisterende = ffeFelter.get(k.navn) ?? [];
+        const nySide = ref.tittel && !eksisterende.some((f) => f.kilde === 'side' && f.href === ref.href);
+        ffeFelter.set(k.navn, [
+            ...eksisterende,
+            ...(nySide ? [{ tekst: ref.tittel!, kilde: 'side' as const, href: ref.href, tittel: ref.tittel }] : []),
+            ...rad.ffe.map((f) => ({ tekst: f.navn, kilde: 'ffe' as const, href: ref.href, tittel: ref.tittel })),
+        ]);
+    }
 }
 
 const felter = new Map(
@@ -44,14 +58,14 @@ const felter = new Map(
             ...[k.navn, ...(k.reactNavn ?? [])].map((tekst) => ({ tekst, kilde: 'navn' as const })),
             ...k.synonymer.map((tekst) => ({ tekst, kilde: 'synonym' as const })),
             ...(k.klasser ?? []).map((tekst) => ({ tekst, kilde: 'klasse' as const })),
-            ...(ffeNavn.get(k.navn) ?? []).map((tekst) => ({ tekst, kilde: 'ffe' as const })),
+            ...(ffeFelter.get(k.navn) ?? []),
         ] satisfies Felt[],
     ]),
 );
 
 function poengFor(ord: string, felt: Felt): number {
     const tekst = normaliser(felt.tekst);
-    const navn = felt.kilde === 'navn';
+    const navn = felt.kilde === 'navn' || felt.kilde === 'side';
     if (tekst === ord) return navn ? 100 : 70;
     if (tekst.startsWith(ord)) return navn ? 80 : 50;
     // Starten på et ord inni frasen: «nedtrekk» treffer «søkbar nedtrekksliste».
@@ -89,7 +103,9 @@ export function sokKomponenter(query: string): KomponentTreff[] {
         treff.push(
             !felt || felt.kilde === 'navn'
                 ? { komponent: k, poeng }
-                : { komponent: k, poeng, treffPå: felt.tekst, treffKilde: felt.kilde },
+                : felt.kilde === 'side'
+                  ? { komponent: k, poeng, href: felt.href, tittel: felt.tittel }
+                  : { komponent: k, poeng, treffPå: felt.tekst, treffKilde: felt.kilde, href: felt.href, tittel: felt.tittel },
         );
     }
 

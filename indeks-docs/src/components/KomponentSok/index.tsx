@@ -59,7 +59,7 @@ export default function KomponentSok({ mobile = false }: { mobile?: boolean }) {
     }, [mobile]);
 
     const gåTil = (t: KomponentTreff) => {
-        history.push(t.komponent.href ?? migrering);
+        history.push(t.href ?? t.komponent.href ?? migrering);
         setQuery('');
         setÅpen(false);
         inputRef.current?.blur();
@@ -116,7 +116,7 @@ export default function KomponentSok({ mobile = false }: { mobile?: boolean }) {
             <ul id={listeId} role="listbox" aria-label="Komponenter" className={styles.liste} hidden={!visListe || !treff.length}>
                 {treff.map((t, i) => (
                     <li
-                        key={t.komponent.navn}
+                        key={t.komponent.navn + (t.href ?? '')}
                         id={`${id}-${i}`}
                         role="option"
                         aria-selected={i === aktiv}
@@ -129,7 +129,7 @@ export default function KomponentSok({ mobile = false }: { mobile?: boolean }) {
                         }}
                         onMouseMove={() => setAktiv(i)}
                     >
-                        <span className={styles.navn}>{t.komponent.navn}</span>
+                        <span className={styles.navn}>{t.tittel ?? t.komponent.navn}</span>
                         {undertekst(t) && <span className={styles.undertekst}>{undertekst(t)}</span>}
                     </li>
                 ))}

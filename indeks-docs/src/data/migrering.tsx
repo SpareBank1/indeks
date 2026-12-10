@@ -21,7 +21,8 @@ export type Område = (typeof områder)[number];
  * Navnet på en komponent i komponenter.tsx (også React-navn som `HStack`), eller et navn uten
  * side, som `Field`. `href` overstyrer lenken, for eksempel til en underside.
  */
-export type KomponentRef = string | { navn: string; href: string };
+/** `tittel` er sidetittelen når `href` peker på en underside, for eksempel Radio chip. Søket viser den. */
+export type KomponentRef = string | { navn: string; href: string; tittel?: string };
 
 export type Til =
     | { type: 'komponent'; komponenter: KomponentRef[]; skille?: 'og' | 'eller' }
@@ -185,7 +186,7 @@ export const migrering: MigreringsRad[] = [
         ffe: [
             { navn: 'RadioSwitch', url: 'https://sparebank1.github.io/designsystem/?path=/docs/komponenter-form-radioswitch--docs' },
         ],
-        til: { type: 'erstattesAv', komponenter: [{ navn: 'RadioGroup', href: '/docs/komponenter/chip/radio' }], merknad: <> med <code>variant="chip"</code></> },
+        til: { type: 'erstattesAv', komponenter: [{ navn: 'RadioGroup', href: '/docs/komponenter/chip/radio', tittel: 'Radio chip' }], merknad: <> med <code>variant="chip"</code></> },
         hvaEndres: <>Sett sammen to eller flere valg selv.</>,
     },
     {
@@ -545,7 +546,7 @@ export const migrering: MigreringsRad[] = [
         ffe: [
             { navn: 'ChipRemovable', url: 'https://sparebank1.github.io/designsystem/?path=/docs/komponenter-chips--docs' },
         ],
-        til: { type: 'komponent', komponenter: [{ navn: 'RemovableChip', href: '/docs/komponenter/chip/removable' }] },
+        til: { type: 'komponent', komponenter: [{ navn: 'RemovableChip', href: '/docs/komponenter/chip/removable', tittel: 'Removable chip' }] },
         hvaEndres: <><code>removeLabel</code> er påkrevd.</>,
     },
     {
@@ -553,7 +554,7 @@ export const migrering: MigreringsRad[] = [
         ffe: [
             { navn: 'ChipSelectable', url: 'https://sparebank1.github.io/designsystem/?path=/docs/komponenter-chips--docs' },
         ],
-        til: { type: 'komponent', komponenter: [{ navn: 'CheckboxGroup', href: '/docs/komponenter/chip/checkbox' }, { navn: 'RadioGroup', href: '/docs/komponenter/chip/radio' }], skille: 'eller' },
+        til: { type: 'komponent', komponenter: [{ navn: 'CheckboxGroup', href: '/docs/komponenter/chip/checkbox', tittel: 'Checkbox chip' }, { navn: 'RadioGroup', href: '/docs/komponenter/chip/radio', tittel: 'Radio chip' }], skille: 'eller' },
         hvaEndres: <>Bruk <code>variant="chip"</code> på gruppen.</>,
     },
     {
