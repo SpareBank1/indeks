@@ -26,8 +26,9 @@
  *
  * `multiple` (attributt på host) bytter oppførsel — ikke to komponenter:
  *   - Single: valg setter input.value = label, lukker lista, synker én <option>.
- *   - Multi:  valg legges i et sett, lista holdes åpen, input tømmes, og en
- *             <data class="ix-chip" data-removable> rendres i chips-wrapperen.
+ *   - Multi:  valg legges i et sett, lista holdes åpen, søket står til lista
+ *             lukkes, og en <data class="ix-chip" data-removable> rendres i
+ *             chips-wrapperen.
  *             Chips nås med piltast (radiogruppe-modell), ikke egne tab-stopp.
  *
  * ## Posisjonering
@@ -475,6 +476,11 @@ export class IxCombobox extends HTMLElement {
         this.removeAttribute('data-open');
         this._setActive(null);
         this._removeRepositionListeners();
+        // Ved flervalg er teksten i feltet bare et søk. Det forkastes når lista lukkes.
+        if (this.multiple && this._input?.value) {
+            this._input.value = '';
+            this._filter('');
+        }
         this._updateNoHits(); // tøm meldingen når lista lukkes
         this._resetResults(); // nullstill treff-annonsering så neste åpning re-annonserer
     }
@@ -796,9 +802,7 @@ export class IxCombobox extends HTMLElement {
                 this._syncSelect();
                 this._emitChange();
             }
-            // Hold lista åpen, tøm input, la brukeren søke videre.
-            if (this._input) this._input.value = '';
-            this._filter('');
+            // Søket står, så brukeren kan velge flere treff etter hverandre.
             this._setActive(option);
         } else {
             // Single (APG): marker denne, fjern aria-selected på øvrige (ikke
@@ -808,6 +812,8 @@ export class IxCombobox extends HTMLElement {
                 else o.removeAttribute('aria-selected');
             }
             if (this._input) this._input.value = label;
+            // Feltet viser nå valget, ikke søket, så lista skal være hel.
+            this._filter('');
             this._syncSelect();
             this._emitChange();
             this._close();
@@ -860,12 +866,15 @@ export class IxCombobox extends HTMLElement {
         chip.textContent = label;
         chip.setAttribute('aria-label', this._chipLabel(label));
         this._chips.appendChild(chip);
+        // Chips står over feltet, så en ny chip (eller linjeskift) flytter feltet.
+        if (this._isOpen) this._position();
     }
 
     private _removeChip(value: string): void {
         this._chipElements()
             .find((c) => c.getAttribute('value') === value)
             ?.remove();
+        if (this._isOpen) this._position();
     }
 
     private _chipLabel(label: string): string {
