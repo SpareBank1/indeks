@@ -7,7 +7,7 @@ if (!customElements.get('ix-calendar')) {
 
 const LABELS = 'data-prev-label="Forrige måned" data-next-label="Neste måned" data-month-label="Måned" data-year-label="År"';
 
-function mount(attributes = '', lang = 'nb'): IxCalendar {
+function mount(attributes = '', lang = 'nb-NO'): IxCalendar {
     const wrapper = document.createElement('div');
     wrapper.lang = lang;
     wrapper.innerHTML = `<ix-calendar ${LABELS} ${attributes}></ix-calendar>`;
@@ -77,7 +77,7 @@ describe('IxCalendar', () => {
         });
 
         it('følger språket fra nærmeste lang', () => {
-            const el = mount('', 'en');
+            const el = mount('', 'en-GB');
             expect(el.querySelector('table caption')?.textContent).toBe('December 2026');
             expect(el.querySelector('thead th')?.textContent).toBe('Mon');
         });
@@ -136,26 +136,38 @@ describe('IxCalendar', () => {
         }
 
         it('bruker nynorsk fra nærmeste lang', () => {
-            const el = mountBare('<div lang="nn"><ix-calendar></ix-calendar></div>');
+            const el = mountBare('<div lang="nn-NO"><ix-calendar></ix-calendar></div>');
             expect(el.querySelector('.ix-calendar__prev')?.getAttribute('aria-label')).toBe('Førre månad');
             expect(el.querySelector('.ix-calendar__month select')?.getAttribute('aria-label')).toBe('Månad');
         });
 
-        it('data-locale vinner over lang, også for måneds- og dagsnavn', () => {
-            const el = mountBare('<div lang="nb"><ix-calendar data-locale="en"></ix-calendar></div>');
+        it('lang på kalenderen vinner over lang lenger opp, også for måneds- og dagsnavn', () => {
+            const el = mountBare('<div lang="nb-NO"><ix-calendar lang="en-GB"></ix-calendar></div>');
             expect(el.querySelector('.ix-calendar__next')?.getAttribute('aria-label')).toBe('Next month');
             expect(el.querySelector('table caption')?.textContent).toBe('December 2026');
         });
 
+        it('gir Intl hele den engelske lang-verdien', () => {
+            const gb = mountBare('<ix-calendar lang="en-GB" value="2026-12-07"></ix-calendar>');
+            const us = mountBare('<ix-calendar lang="en-US" value="2026-12-07"></ix-calendar>');
+            expect(day(gb, '2026-12-07').getAttribute('aria-label')).toContain('7 December 2026');
+            expect(day(us, '2026-12-07').getAttribute('aria-label')).toContain('December 7, 2026');
+        });
+
+        it('bruker bokmål også i Intl når lang er et annet språk', () => {
+            const el = mountBare('<ix-calendar lang="sv-SE"></ix-calendar>');
+            expect(el.querySelector('table caption')?.textContent).toBe('Desember 2026');
+        });
+
         it('egne attributter overstyrer de innebygde tekstene', () => {
-            const el = mountBare('<ix-calendar data-locale="en" data-prev-label="Back"></ix-calendar>');
+            const el = mountBare('<ix-calendar lang="en-GB" data-prev-label="Back"></ix-calendar>');
             expect(el.querySelector('.ix-calendar__prev')?.getAttribute('aria-label')).toBe('Back');
             expect(el.querySelector('.ix-calendar__next')?.getAttribute('aria-label')).toBe('Next month');
         });
 
-        it('bytter språk når data-locale endres', () => {
+        it('bytter språk når lang endres', () => {
             const el = mountBare('<ix-calendar></ix-calendar>');
-            el.setAttribute('data-locale', 'nn');
+            el.setAttribute('lang', 'nn-NO');
             expect(el.querySelector('.ix-calendar__prev')?.getAttribute('aria-label')).toBe('Førre månad');
         });
     });

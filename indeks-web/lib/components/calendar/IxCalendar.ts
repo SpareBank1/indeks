@@ -13,7 +13,7 @@
  * - `value`, `min`, `max`: ISO-datoer (`åååå-mm-dd`).
  * - `data-disabled-dates`: kommaseparerte ISO-datoer som ikke kan velges. De kan
  *   fortsatt få fokus, så tastaturet kan gå forbi dem.
- * - Språk: `data-locale` (`nb`, `nn`, `en`), ellers nærmeste `lang`, ellers bokmål.
+ * - Språk: `lang` på kalenderen eller nærmeste forelder, ellers bokmål.
  *   Knapp- og listenavn er innebygde per språk, og `data-prev-label`,
  *   `data-next-label`, `data-month-label`, `data-year-label` og `data-today-label` overstyrer dem.
  *   Måneds- og dagsnavn hentes fra `Intl` på samme språk.
@@ -94,6 +94,23 @@ function today(): Ymd {
     return { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
 }
 
+/**
+ * Språket `Intl` skal formatere måneds- og dagsnavn på. Det følger tekstene, så
+ * `lang="sv"` gir bokmål overalt. Engelsk beholder hele `lang`-verdien, så
+ * `en-GB` og `en-US` får hver sin formatering.
+ */
+function intlLocale(element: Element): string {
+    const locale = resolveLocale(element);
+    if (locale === 'nb') return 'nb-NO';
+    if (locale === 'nn') return 'nn-NO';
+    const lang = element.closest('[lang]')?.getAttribute('lang')?.replace('_', '-') ?? '';
+    try {
+        return Intl.getCanonicalLocales(lang)[0] ?? 'en-GB';
+    } catch {
+        return 'en-GB';
+    }
+}
+
 function capitalize(text: string): string {
     return text.charAt(0).toLocaleUpperCase() + text.slice(1);
 }
@@ -123,7 +140,6 @@ export class IxCalendar extends HTMLElement {
             'min',
             'max',
             'lang',
-            'data-locale',
             'data-disabled-dates',
             'data-prev-label',
             'data-next-label',
@@ -261,7 +277,7 @@ export class IxCalendar extends HTMLElement {
 
     private _render(): void {
         if (!this._body) return;
-        const locale = resolveLocale(this);
+        const locale = intlLocale(this);
         const { y, m } = this._focused;
         const monthTitle = capitalize(
             new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(toUtc({ y, m, d: 1 })),

@@ -5,20 +5,12 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
  * storyene viser web componenten direkte.
  *
  * Alle storyene viser mai 2026, en måned som har vært. Uten `value` viser
- * kalenderen måneden med dagens dato og markerer den, og da ville
- * skjermbildene endret seg fra dag til dag.
+ * kalenderen måneden med dagens dato, og da ville skjermbildene endret seg
+ * fra måned til måned.
  */
 const meta = {
     title: 'Form/Calendar',
     tags: ['autodocs'],
-    // Storybook-iframen har lang="en", og kalenderen følger nærmeste lang.
-    decorators: [
-        (Story) => (
-            <div lang="nb">
-                <Story />
-            </div>
-        ),
-    ],
 } satisfies Meta;
 
 export default meta;
@@ -41,14 +33,14 @@ export const MedSperredeDatoer: Story = {
 
 export const Nynorsk: Story = {
     render: () => (
-        <div lang="nn">
+        <div lang="nn-NO">
             <ix-calendar value="2026-05-15"></ix-calendar>
         </div>
     ),
 };
 
 export const Engelsk: Story = {
-    render: () => <ix-calendar value="2026-05-15" data-locale="en"></ix-calendar>,
+    render: () => <ix-calendar value="2026-05-15" lang="en-GB"></ix-calendar>,
 };
 
 export const MedEgneTekster: Story = {

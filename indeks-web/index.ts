@@ -64,8 +64,6 @@ export type { IconName, CommonIconName } from './lib/components/icon/IxIcon.js';
 export { createPatternFormatter, createAmountFormatter, amountFormatterForLocale, registerFormat, resolveFormat, BUILTIN_FORMAT_NAMES } from './lib/components/field/formats.js';
 export type { FieldFormatter, BuiltInFormatName } from './lib/components/field/formats.js';
 
-export type { IndeksLocale } from './lib/utils/locale.js';
-
 export { cn } from './lib/utils/cn.js';
 export type { ClassValue, ClassDictionary } from './lib/utils/cn.js';
 
@@ -129,7 +127,6 @@ declare global {
             };
             'ix-calendar': {
                 value?: string;
-                'data-locale'?: 'nb' | 'nn' | 'en';
                 min?: string;
                 max?: string;
                 'data-disabled-dates'?: string;
