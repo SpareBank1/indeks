@@ -52,6 +52,13 @@ describe('sokKomponenter', () => {
         expect(sokKomponenter('Accordion')[0].treffPå).toBeUndefined();
     });
 
+    it('sier hvor ordet kommer fra', () => {
+        expect(sokKomponenter('ActionButton')[0]).toMatchObject({ treffPå: 'ActionButton', treffKilde: 'ffe' });
+        expect(sokKomponenter('ix-button')[0].treffKilde).toBe('klasse');
+        expect(sokKomponenter('trekkspill')[0].treffKilde).toBe('synonym');
+        expect(sokKomponenter('Button')[0].treffKilde).toBeUndefined();
+    });
+
     it('bryr seg ikke om store bokstaver og mellomrom', () => {
         expect(første('  COMBOBOX ')).toBe('Combobox');
     });

@@ -5,8 +5,12 @@ export interface KomponentTreff {
     komponent: KomponentOppføring;
     /** Ordet som traff, når det ikke er navnet. Vises som «treff på …». */
     treffPå?: string;
+    /** Hvor ordet kommer fra. Et FFE-navn står ikke på komponentsiden, så det må sies i trefflista. */
+    treffKilde?: Exclude<Kilde, 'navn'>;
     poeng: number;
 }
+
+type Kilde = 'navn' | 'synonym' | 'klasse' | 'ffe';
 
 const normaliser = (s: string) => s.normalize('NFC').toLowerCase().trim();
 const refNavn = (r: KomponentRef) => (typeof r === 'string' ? r : r.navn);
@@ -30,29 +34,29 @@ for (const rad of migrering) {
 
 interface Felt {
     tekst: string;
-    navn: boolean;
+    kilde: Kilde;
 }
 
 const felter = new Map(
     komponenter.map((k) => [
         k,
         [
-            ...[k.navn, ...(k.reactNavn ?? [])].map((tekst) => ({ tekst, navn: true })),
-            ...[...k.synonymer, ...(k.klasser ?? []), ...(ffeNavn.get(k.navn) ?? [])].map((tekst) => ({
-                tekst,
-                navn: false,
-            })),
+            ...[k.navn, ...(k.reactNavn ?? [])].map((tekst) => ({ tekst, kilde: 'navn' as const })),
+            ...k.synonymer.map((tekst) => ({ tekst, kilde: 'synonym' as const })),
+            ...(k.klasser ?? []).map((tekst) => ({ tekst, kilde: 'klasse' as const })),
+            ...(ffeNavn.get(k.navn) ?? []).map((tekst) => ({ tekst, kilde: 'ffe' as const })),
         ] satisfies Felt[],
     ]),
 );
 
 function poengFor(ord: string, felt: Felt): number {
     const tekst = normaliser(felt.tekst);
-    if (tekst === ord) return felt.navn ? 100 : 70;
-    if (tekst.startsWith(ord)) return felt.navn ? 80 : 50;
+    const navn = felt.kilde === 'navn';
+    if (tekst === ord) return navn ? 100 : 70;
+    if (tekst.startsWith(ord)) return navn ? 80 : 50;
     // Starten på et ord inni frasen: «nedtrekk» treffer «søkbar nedtrekksliste».
     if (tekst.split(/[\s/-]+/).some((del) => del.startsWith(ord))) return 45;
-    if (ord.length >= 3 && tekst.includes(ord)) return felt.navn ? 40 : 20;
+    if (ord.length >= 3 && tekst.includes(ord)) return navn ? 40 : 20;
     return 0;
 }
 
@@ -81,7 +85,12 @@ export function sokKomponenter(query: string): KomponentTreff[] {
                 felt = perOrd[0].felt;
             }
         }
-        if (poeng > 0) treff.push({ komponent: k, poeng, treffPå: felt?.navn ? undefined : felt?.tekst });
+        if (poeng === 0) continue;
+        treff.push(
+            !felt || felt.kilde === 'navn'
+                ? { komponent: k, poeng }
+                : { komponent: k, poeng, treffPå: felt.tekst, treffKilde: felt.kilde },
+        );
     }
 
     return treff.sort(

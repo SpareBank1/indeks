@@ -15,9 +15,17 @@ function skriverIFelt(target: EventTarget | null): boolean {
     return target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName);
 }
 
-function undertekst({ komponent, treffPå }: KomponentTreff): string | undefined {
-    if (komponent.status) return `Kommer: ${statusTekst[komponent.status]}`;
-    return treffPå ? `Treff på ${treffPå}` : undefined;
+// Et FFE-navn står ikke på komponentsiden, så lista sier hvorfor komponenten traff.
+function hvorfor({ treffPå, treffKilde }: KomponentTreff): string | undefined {
+    if (!treffPå) return undefined;
+    if (treffKilde === 'ffe') return `Erstatter ${treffPå} fra FFE`;
+    if (treffKilde === 'klasse') return `Klassen ${treffPå}`;
+    return `Treff på ${treffPå}`;
+}
+
+function undertekst(t: KomponentTreff): string | undefined {
+    const kommer = t.komponent.status && `Kommer: ${statusTekst[t.komponent.status]}`;
+    return [kommer, hvorfor(t)].filter(Boolean).join(' · ') || undefined;
 }
 
 /**
