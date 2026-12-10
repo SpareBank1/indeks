@@ -172,7 +172,7 @@ function KontrollertLand() {
         noHitsText="Ingen treff"
         toggleLabel="Vis alternativer"
         value={land}
-        onChange={setLand}
+        onChange={(event) => setLand(event.target.value as string)}
         options={[
           { value: '47', label: 'Norge', description: '+47' },
           { value: '46', label: 'Sverige', description: '+46' },

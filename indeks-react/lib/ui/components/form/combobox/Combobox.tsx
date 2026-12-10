@@ -160,27 +160,17 @@ export const Combobox = forwardRef<IxCombobox, ComboboxProps>(function Combobox(
     // eslint-disable-next-line react-hooks/exhaustive-deps -- defaultOpen gjelder bare ved mount
     }, []);
 
-    // Kontrollert modus: speil `value` inn i options' aria-selected når den endres.
+    // Kontrollert modus: setteren til ix-combobox oppdaterer aria-selected, feltet,
+    // chips, den skjulte <select> og filteret. Å sette aria-selected alene endrer
+    // ikke feltet eller det skjemaet sender. Setteren fyrer ikke change.
     useEffect(() => {
         if (!isControlled) return;
         const host = hostRef.current;
-        if (!host) return;
-        const selected = new Set(toValueArray(controlledValue));
-        for (const option of host.querySelectorAll<HTMLElement>('.ix-combobox__option')) {
-            const optValue = option.getAttribute('data-value') ?? '';
-            if (selected.has(optValue)) {
-                option.setAttribute('aria-selected', 'true');
-            } else if (multiple) {
-                // Multi: listbox er aria-multiselectable, options beholder "false".
-                option.setAttribute('aria-selected', 'false');
-            } else {
-                // Single (APG): fjern attributtet på uvalgte i stedet for "false".
-                option.removeAttribute('aria-selected');
-            }
-        }
-        // WC-en re-synker chips/input/skjult select via sin MutationObserver +
-        // interne synk når aria-selected endres ved neste interaksjon; for
-        // kontrollert visning holder det å sette attributtet før WC leser det.
+        // Før ix-combobox er registrert, ville value blitt en vanlig egenskap som
+        // skygger for setteren etter oppgradering. Da leser WC-en aria-selected
+        // fra markupen når den kobles til.
+        if (!host || !customElements.get('ix-combobox')) return;
+        host.value = controlledValue;
     }, [isControlled, controlledValue, multiple]);
 
     // Lytt på WC-ens change-event og rapporter ny verdi til konsumenten.
