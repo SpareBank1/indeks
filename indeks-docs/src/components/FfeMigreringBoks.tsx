@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 import Link from '@docusaurus/Link';
 import { useLocation } from '@docusaurus/router';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import { Message } from '@sb1/indeks-react';
+import { ReadMore } from '@sb1/indeks-react';
 import type { MigreringsRad } from '@site/src/data/migrering';
 import { migreringForSide, type FfeForSide } from '@site/src/data/migreringForSide';
 import { usePreferences } from '@site/src/preferences/PreferencesContext';
@@ -51,9 +51,7 @@ function Oppsummering({ rader }: { rader: FfeForSide[] }) {
     return (
         <p>
             {erstatter.length > 0 && (
-                <>
-                    Erstatter {liste(erstatter.map((r) => <FfeNavn key={r.rad.ffe[0].navn} rad={r.rad} />))} fra FFE.
-                </>
+                <>Erstatter {liste(erstatter.map((r) => <FfeNavn key={r.rad.ffe[0].navn} rad={r.rad} />))} fra FFE.</>
             )}
             {erstatter.length > 0 && fasesUt.length > 0 && ' '}
             {fasesUt.length > 0 && (
@@ -66,7 +64,7 @@ function Oppsummering({ rader }: { rader: FfeForSide[] }) {
     );
 }
 
-/** Infoboks øverst på komponentsider: hvilke FFE-komponenter siden erstatter, og hva som endres. */
+/** Lukket «les mer» under tittelen på komponentsider: hvilke FFE-komponenter siden erstatter, og hva som endres. */
 export default function FfeMigreringBoks() {
     const { preferences } = usePreferences();
     const { pathname } = useLocation();
@@ -78,21 +76,18 @@ export default function FfeMigreringBoks() {
     if (!rader.length) return null;
 
     return (
-        <Message status="info" title="Migrering fra FFE" fullWidth announce={false} className={styles.boks}>
+        <ReadMore label="Migrering fra FFE" className={styles.boks}>
             <Oppsummering rader={rader} />
             {rader.some((r) => r.rad.hvaEndres) && (
-                <details className={styles.detaljer}>
-                    <summary>Hva endres</summary>
-                    <ul>
-                        {rader
-                            .filter((r) => r.rad.hvaEndres)
-                            .map((r) => (
-                                <li key={r.rad.ffe[0].navn}>
-                                    <FfeNavn rad={r.rad} />: {r.rad.hvaEndres}
-                                </li>
-                            ))}
-                    </ul>
-                </details>
+                <ul>
+                    {rader
+                        .filter((r) => r.rad.hvaEndres)
+                        .map((r) => (
+                            <li key={r.rad.ffe[0].navn}>
+                                <FfeNavn rad={r.rad} />: {r.rad.hvaEndres}
+                            </li>
+                        ))}
+                </ul>
             )}
             <p>
                 <Link to={migreringsside}>Se hele oversikten over migrering</Link>. Migrerer du ikke fra FFE, kan du{' '}
@@ -101,10 +96,10 @@ export default function FfeMigreringBoks() {
                     className={styles.lenkeknapp}
                     onClick={() => window.dispatchEvent(new CustomEvent(OPEN_PREFERENCES_EVENT))}
                 >
-                    skru av boksen i innstillingene
+                    skru av dette i innstillingene
                 </button>
                 .
             </p>
-        </Message>
+        </ReadMore>
     );
 }

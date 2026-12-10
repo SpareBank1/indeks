@@ -1,31 +1,14 @@
 .boks {
-    margin-block-end: var(--ix-spacing-lg);
+    margin-block: calc(var(--ix-spacing-md) * -1) var(--ix-spacing-md);
 }
 
-.boks p,
-.boks ul {
+.boks ul,
+.boks p {
     margin-block: 0 var(--ix-spacing-xs);
 }
 
-.detaljer {
-    margin-block-end: var(--ix-spacing-xs);
-}
-
-.detaljer summary {
-    cursor: pointer;
-    font-weight: var(--ix-font-weight-medium);
-}
-
-.detaljer ul {
-    margin-block: var(--ix-spacing-xs) 0;
-}
-
-.boks p:last-child {
-    margin-block-end: 0;
-}
-
-/* Lenkene, også de i «hva endres», får lenkefargen til Indeks. Docusaurus-fargen har for lav
-   kontrast mot info-flaten i mørkt tema. */
+/* Lenkene står midt i teksten og må skilles fra den på mer enn farge. Lenkefargen til Indeks
+   holder kontrasten mot kodeflaten også i mørkt tema, det gjør ikke den til Docusaurus. */
 .boks a,
 .lenkeknapp {
     color: var(--ix-color-foreground-link-default);
