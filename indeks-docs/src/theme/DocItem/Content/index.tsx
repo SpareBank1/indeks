@@ -12,7 +12,7 @@ const DOC_MARKDOWN_CLASS = 'theme-doc-markdown';
 // Swizzle av DocItem/Content — alle docs i dette repoet har H1 i markdown,
 // så vi dropper Docusaurus' "syntetiske tittel"-logikk (som trengte useDoc).
 // Legger inn ChoosePreferencesBanner rett før innholdet; komponenten
-// rendrer kun seg selv på komponentsider når preferences ikke er satt.
+// rendrer kun seg selv på komponentoversikten når preferences ikke er satt.
 // FfeMigreringBoks vises på sider som erstatter en FFE-komponent.
 export default function DocItemContent({ children }: Props): ReactNode {
     return (
