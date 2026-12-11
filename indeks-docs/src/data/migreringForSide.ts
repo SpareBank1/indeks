@@ -18,9 +18,10 @@ export function migreringForSide(sti: string): FfeForSide[] {
     const side = utenSkråstrek(sti);
     return migrering.flatMap((rad): FfeForSide[] => {
         const til = rad.til;
+        // Uten «eller» er komponentene en kombinasjon («Button og Icon»), og raden hører til den første.
         const hrefs =
             til.type === 'komponent' || til.type === 'erstattesAv'
-                ? til.komponenter.map(hrefFor)
+                ? (til.skille === 'eller' ? til.komponenter : til.komponenter.slice(0, 1)).map(hrefFor)
                 : til.type === 'fasesUt'
                   ? (til.bruk ?? []).map(hrefFor)
                   : [];

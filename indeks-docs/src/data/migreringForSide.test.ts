@@ -15,6 +15,16 @@ describe('migreringForSide', () => {
         expect(ffeNavn('/docs/komponenter/skjema/radio-group')).not.toContain('RadioSwitch');
     });
 
+    it('viser en kombinasjon bare på siden til den første komponenten', () => {
+        expect(ffeNavn('/docs/komponenter/button')).toContain('BackButton');
+        expect(ffeNavn('/docs/komponenter/icon')).not.toContain('BackButton');
+    });
+
+    it('viser alternativer på siden til hver av dem', () => {
+        expect(ffeNavn('/docs/komponenter/read-more')).toContain('ExpandButton');
+        expect(ffeNavn('/docs/komponenter/accordion')).toContain('ExpandButton');
+    });
+
     it('sier fra når FFE-komponenten fases ut', () => {
         const rad = migreringForSide('/docs/komponenter/button').find((r) => r.fasesUt);
         expect(rad).toBeDefined();
