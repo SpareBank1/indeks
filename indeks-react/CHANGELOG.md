@@ -1,5 +1,21 @@
 # @sb1/indeks-react
 
+## 0.29.0
+
+### Minor Changes
+
+- 2c3f445: PhoneNumberField viser én feilmelding om gangen, under begge feltene. Har både `countryErrorMessage` og `errorMessage` innhold, vises bare feilen for landkoden, og bare landvelgeren markeres som ugyldig. Meldingene sto før under hvert sitt felt, og den for landkoden fikk bare plass til et par ord per linje i den smale kolonnen. Propene er de samme, men meldingen ligger nå i gruppens `[data-field="error"]`, ikke i de indre feltene.
+  
+  I HTML angir `data-error-field="country"` eller `"number"` på `<ix-phone-number-field>` hvilket felt gruppefeilen gjelder. Det feltet får `aria-invalid="true"` og meldingen i `aria-describedby`.
+- 470197c: Apper får nå bare med seg komponentene de importerer. Før fulgte rundt 80 % av biblioteket med selv om appen bare brukte `Button`. Pakken bygges nå med én fil per modul og har `"sideEffects": false`. Importene er de samme som før.
+- b97bb72: TextField kan høyrejustere teksten i feltet, for eksempel et beløp med `suffix="kr"`, eller kroner og øre i hvert sitt felt. I React setter du `align="end"`, og i HTML `data-align="end"` på `.ix-text-field`.
+- 4c0e9c9: Ny komponent: ToggleSwitch slår en innstilling av eller på med en gang. I HTML er det `.ix-toggle-switch` med `<input type="checkbox" role="switch">` og en label. I React er det `<ToggleSwitch>`. Labelen kan stå til venstre eller høyre, eller være skjult med `aria-label`, og hjelpetekst støttes.
+
+### Patch Changes
+
+- c81fdfd: Combobox: når `value` endres i kontrollert modus, oppdateres nå feltet, chipene og verdien skjemaet sender. Før ble bare alternativene i lista markert, så feltet viste det forrige valget og skjemaet sendte den gamle verdien. Et søk som står i feltet, nullstilles også.
+- 0ef581d: `types` i `package.json` peker nå på `dist/main.d.ts`, der typefila faktisk ligger. Før pekte den på `dist/lib/main.d.ts`, som ikke finnes, og TypeScript fant typene bare fordi den falt tilbake til fila ved siden av `dist/main.js`.
+
 ## 0.28.0
 
 ### Minor Changes

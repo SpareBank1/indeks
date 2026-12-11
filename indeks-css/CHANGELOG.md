@@ -1,5 +1,25 @@
 # @sb1/indeks-css
 
+## 0.29.0
+
+### Minor Changes
+
+- b97bb72: TextField kan høyrejustere teksten i feltet, for eksempel et beløp med `suffix="kr"`, eller kroner og øre i hvert sitt felt. I React setter du `align="end"`, og i HTML `data-align="end"` på `.ix-text-field`.
+- 4c0e9c9: Ny komponent: ToggleSwitch slår en innstilling av eller på med en gang. I HTML er det `.ix-toggle-switch` med `<input type="checkbox" role="switch">` og en label. I React er det `<ToggleSwitch>`. Labelen kan stå til venstre eller høyre, eller være skjult med `aria-label`, og hjelpetekst støttes.
+
+### Patch Changes
+
+- 5b26734: Secondary- og tertiary-knapper med `data-danger="true"` har fått transparent bakgrunn, som de vanlige variantene. Før hadde de en lys rødtone (`danger-0`) som skilte seg ut på farget bakgrunn. Hover og active er uendret.
+- a982446: `<a class="ix-button">` får ikke lenger understrek fra sidens egne lenkestiler, for eksempel `a:hover`.
+- 11a7b21: Combobox viser «Ingen treff» i et panel under feltet, der lista ellers står. Før ble den tomme lista liggende som en smal ramme oppå meldingen. Ved 0 treff setter `<ix-combobox>` nå `data-empty` på `.ix-combobox__listbox`, og plasserer `.ix-combobox__no-hits` med `position: fixed` på samme måte som lista.
+  
+  Skjermlesere får nå med seg «Ingen treff». Teksten annonseres fra den samme skjulte statusregionen som antall treff, og den synlige meldingen har `aria-hidden="true"`. Ved 0 treff blir `aria-expanded` `false`, som i APG-eksempelet. Annonseringen venter 1400 ms i stedet for 250 ms, fordi VoiceOver ellers avbryter meldingen med ekkoet av ordet brukeren skrev, og «Ingen treff» gjentas ikke for hvert tegn. Søkefeltet har fått `spellcheck="false"`.
+  
+  Treffer søket bare deaktiverte alternativer, vises de som deaktiverte, uten «Ingen treff». Antall treff som annonseres, teller også deaktiverte alternativer, så det stemmer med det som vises.
+  
+  Åpnes lista igjen med et søk som ikke gir treff, for eksempel etter Escape, vises «Ingen treff» i stedet for en tom ramme. Når lista åpnes, annonseres også antall treff, eller «Ingen treff».
+- c640605: Row: ikonet i `Row.Leading` med `variant="icon"` er nå 24 × 24 px, som i Figma. Før var det 20 × 20. Ikonet på flaten i `icon-background` er fortsatt 20 × 20.
+
 ## 0.28.0
 
 ### Minor Changes
