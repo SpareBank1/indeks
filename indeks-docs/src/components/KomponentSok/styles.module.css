@@ -1,13 +1,13 @@
 .sok {
     position: relative;
-    width: 16rem;
+    width: 18rem;
     margin-inline: var(--ix-spacing-sm);
 }
 
 /* Navbaren er lavere enn et skjemafelt. */
 .sok :global(.ix-text-field) > input {
     padding-block: var(--ix-spacing-2xs);
-    padding-inline-end: 2rem;
+    padding-inline-end: 4.5rem;
     width: 100%;
 }
 
@@ -16,7 +16,8 @@
     display: none;
 }
 
-.hint {
+.hint,
+.modus {
     position: absolute;
     inset-block: 0;
     inset-inline-end: var(--ix-spacing-xs);
@@ -30,12 +31,20 @@
     display: none;
 }
 
+/* Modusen står i feltet så lenge `>` står først. */
+.modus {
+    font-size: var(--ix-font-size-sm);
+    color: var(--ix-color-foreground-main-subtle);
+}
+
 .liste,
 .ingen {
     position: absolute;
     inset-inline: 0;
     top: calc(100% + var(--ix-spacing-2xs));
     margin: 0;
+    max-height: 70vh;
+    overflow-y: auto;
     padding: var(--ix-spacing-xs);
     list-style: none;
     box-sizing: border-box;
@@ -45,8 +54,25 @@
     z-index: var(--ix-z-index-overlay);
 }
 
+/* Utdragene trenger mer plass enn feltet. Feltet står til høyre i navbaren. */
+.sok:not(.mobil) .liste {
+    inset-inline: auto 0;
+    width: min(32rem, 90vw);
+}
+
 .liste[hidden] {
     display: none;
+}
+
+.gruppe,
+.merknad {
+    padding: var(--ix-spacing-xs) var(--ix-spacing-sm);
+    font-size: var(--ix-font-size-sm);
+    color: var(--ix-color-foreground-main-subtle);
+}
+
+.gruppe {
+    font-weight: var(--ix-font-weight-medium);
 }
 
 .ingen {
@@ -77,6 +103,12 @@
 .undertekst {
     font-size: var(--ix-font-size-sm);
     color: var(--ix-color-foreground-main-subtle);
+}
+
+.undertekst mark {
+    background: none;
+    color: var(--ix-color-foreground-main-default);
+    font-weight: var(--ix-font-weight-medium);
 }
 
 .skjult {

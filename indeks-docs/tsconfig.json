@@ -4,6 +4,8 @@
   "compilerOptions": {
     // baseUrl er avviklet i TypeScript 6. Nullstill den fra Docusaurus-configen og løs @site/* herfra.
     "baseUrl": null,
+    // scripts/ kjøres med Node, som krever filendelsen.
+    "allowImportingTsExtensions": true,
     "paths": {
       "@site/*": ["./*"]
     }
