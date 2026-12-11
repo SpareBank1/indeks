@@ -4,7 +4,7 @@
   "consumerResponsibilities": [
     {
       "summary": "Gi meningsfylte labels på brukerens språk",
-      "details": "Alle tekststrenger (ariaLabel, previousLabel, nextLabel, pageLabel) må sendes inn av konsumenten og oversettes til riktig språk. Komponenten har ingen hardkodede fallback-tekster.",
+      "details": "Alle tekststrenger (ariaLabel, previousLabel, nextLabel, pageLabel, statusLabel) må sendes inn av konsumenten og oversettes til riktig språk. Komponenten har ingen hardkodede fallback-tekster.",
       "wcag": ["4.1.2", "3.1.1"]
     },
     {
@@ -30,7 +30,7 @@
     { "id": "1.4.1", "notes": "Aktiv side kommuniseres via aria-current, ikke kun farge. Deaktiverte knapper bruker disabled-attributt." },
     { "id": "1.4.3", "notes": "Tekst- og ikonfarge bruker tokens med tilstrekkelig kontrast. Disabled-tilstand (opacity) er unntatt per WCAG." },
     { "id": "1.4.4", "notes": "Relative enheter — skalerer korrekt ved 200 % zoom." },
-    { "id": "1.4.10", "notes": "Fleksibel layout uten fast bredde. Fungerer ned til 320 px viewport." },
+    { "id": "1.4.10", "notes": "Under 25rem bredde vises «Side 3 av 10» mellom forrige og neste i stedet for sidetallene, så komponenten får plass på 320 px og i smale flater. Nettlesere uten container queries viser hele lista med horisontal scroll." },
     { "id": "1.4.11", "notes": "Fokusindikator oppfyller 3:1 kontrastkrav mot bakgrunn." },
     { "id": "2.1.1", "notes": "Alle knapper er native <button> og aktiveres med Enter og Space. Fullt opererbart med tastatur." },
     { "id": "2.1.2", "notes": "Fokus kan navigeres ut med Tab og Shift+Tab. Ingen tastaturfelle." },

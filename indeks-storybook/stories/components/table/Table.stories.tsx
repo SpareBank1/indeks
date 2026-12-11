@@ -314,6 +314,7 @@ export const FooterOgPaginering: Story = {
                 previousLabel="Forrige side"
                 nextLabel="Neste side"
                 pageLabel={(p) => `Side ${p}`}
+                statusLabel={(p, c) => `Side ${p} av ${c}`}
             />
         ),
     },

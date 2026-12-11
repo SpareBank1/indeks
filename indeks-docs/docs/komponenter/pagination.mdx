@@ -41,6 +41,7 @@ Pagination krever `page` (nåværende side), `count` (totalt antall sider) og `o
         <Icon name="chevron_left" aria-hidden="true" />
       </button>
     </li>
+    <li className="ix-pagination__status">Side 1 av 10</li>
     <li>
       <button type="button" className="ix-pagination__button" aria-current="page" aria-label="Side 1">1</button>
     </li>
@@ -80,6 +81,7 @@ function PaginationDemo() {
       nextLabel="Neste"
       ariaLabel="Sidenavigering"
       pageLabel={(p) => `Side ${p}`}
+      statusLabel={(p, c) => `Side ${p} av ${c}`}
     />
   );
 }
@@ -102,9 +104,10 @@ Vis tekst på forrige/neste-knappene med `prevNextTexts`. Dette kan være nyttig
   <ul className="ix-pagination__list">
     <li>
       <button type="button" className="ix-pagination__button" data-type="prev" data-show-text disabled>
-        <Icon name="chevron_left" aria-hidden="true" /> Forrige
+        <Icon name="chevron_left" aria-hidden="true" /> <span className="ix-pagination__button-text">Forrige</span>
       </button>
     </li>
+    <li className="ix-pagination__status">Side 1 av 2</li>
     <li>
       <button type="button" className="ix-pagination__button" aria-current="page" aria-label="Side 1">1</button>
     </li>
@@ -113,7 +116,7 @@ Vis tekst på forrige/neste-knappene med `prevNextTexts`. Dette kan være nyttig
     </li>
     <li>
       <button type="button" className="ix-pagination__button" data-type="next" data-show-text>
-        Neste <Icon name="chevron_right" aria-hidden="true" />
+        <span className="ix-pagination__button-text">Neste</span> <Icon name="chevron_right" aria-hidden="true" />
       </button>
     </li>
   </ul>
@@ -136,6 +139,7 @@ function PaginationDemo() {
       nextLabel="Neste"
       ariaLabel="Sidenavigering"
       pageLabel={(p) => `Side ${p}`}
+      statusLabel={(p, c) => `Side ${p} av ${c}`}
     />
   );
 }
@@ -165,6 +169,7 @@ function PaginationDemo() {
       nextLabel="Neste"
       ariaLabel="Sidenavigering"
       pageLabel={(p) => `Side ${p}`}
+      statusLabel={(p, c) => `Side ${p} av ${c}`}
     />
   );
 }
@@ -198,11 +203,21 @@ Ved mange sider viser komponenten første og siste side, sidene rundt den aktive
 der noe er utelatt. `boundaryCount` bestemmer hvor mange sidetall som beholdes i hver ende,
 `siblingCount` hvor mange som vises på hver side av den aktive.
 
+### Gi pagineringen bredden den skal ha
+
+Pagineringen fyller bredden den får, og bytter til «Side 3 av 10» når flaten er smalere
+enn 25rem, uansett skjermstørrelse. Den virker derfor også i kort, dialoger og smale kolonner.
+Står den i en flex-rad, sørg for at den får plass til full visning, for eksempel med
+`flex: 1`. Bruk `justify-content` på `.ix-pagination` for å plassere sidetallene.
+
+I nettlesere uten container queries (Safari 15) vises alltid hele lista. Den scroller
+sidelengs når den ikke får plass.
+
 ## Universell utforming
 
 ### Hva du selv må sørge for
 
-- Gi meningsfylte labels på brukerens språk. Alle tekststrenger (`ariaLabel`, `previousLabel`, `nextLabel`, `pageLabel`) må sendes inn og oversettes.
+- Gi meningsfylte labels på brukerens språk. Alle tekststrenger (`ariaLabel`, `previousLabel`, `nextLabel`, `pageLabel`, `statusLabel`) må sendes inn og oversettes.
 - Oppdater innholdet ved sidebytte. Komponenten håndterer kun navigasjonen; du må koble `onPageChange` til faktisk innholdsoppdatering.
 - Ikke flytt fokus uventet. Ved sidebytte bør fokus forbli i pagination eller flyttes til toppen av det nye innholdet, ikke forsvinne.
 
@@ -213,6 +228,7 @@ der noe er utelatt. `boundaryCount` bestemmer hvor mange sidetall som beholdes i
 - **Tastaturnavigasjon:** alle knapper er native `<button>` og kan nås med Tab, aktiveres med Enter/Space.
 - **Deaktiverte knapper:** forrige-knapp på første side og neste-knapp på siste side er `disabled`.
 - Ellipsis er ikke interaktiv. Skjules fra skjermlesere med `aria-hidden="true"`.
+- **Smale flater:** blir pagineringen smalere enn 25rem, vises «Side 3 av 10» mellom forrige og neste i stedet for sidetallene. Under 32rem skjules teksten på forrige og neste visuelt, men skjermlesere leser den fortsatt.
 - **Touch-mål:** alle knapper har minimum 36×36 px klikkflate.
 - **Fokusindikator:** tydelig fokusring via `:focus-visible`.
 
@@ -236,6 +252,7 @@ der noe er utelatt. `boundaryCount` bestemmer hvor mange sidetall som beholdes i
 | `nextLabel` | `string` | — | Tilgjengelig navn på neste-knapp |
 | `ariaLabel` | `string` | — | Tilgjengelig navn på nav-elementet |
 | `pageLabel` | `(page: number) => string` | — | Funksjon som genererer aria-label for sidetall |
+| `statusLabel` | `(page: number, count: number) => string` | — | Funksjon som genererer teksten som erstatter sidetallene når det er lite plass, f.eks. «Side 3 av 10» |
 
 ## Tilpasning med CSS
 
@@ -252,6 +269,8 @@ der noe er utelatt. `boundaryCount` bestemmer hvor mange sidetall som beholdes i
 | Aktiv side | `[aria-current="page"]` på knappen |
 | Deaktivert | `:disabled` på knappen |
 | Ellipsis | `.ix-pagination__ellipsis` på `<span>` |
+| Status i kompakt visning | `.ix-pagination__status` på `<li>`, rett etter forrige-knappen |
+| Tekst på prev/next | `.ix-pagination__button-text` på `<span>` i knappen |
 
 ### Eksempel: ren HTML
 
@@ -263,6 +282,7 @@ der noe er utelatt. `boundaryCount` bestemmer hvor mange sidetall som beholdes i
         <ix-icon name="chevron_left" aria-hidden="true"></ix-icon>
       </button>
     </li>
+    <li class="ix-pagination__status">Side 1 av 2</li>
     <li>
       <button type="button" class="ix-pagination__button" aria-current="page" aria-label="Side 1">1</button>
     </li>

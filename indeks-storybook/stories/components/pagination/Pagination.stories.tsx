@@ -16,6 +16,7 @@ const meta = {
         nextLabel: 'Neste',
         ariaLabel: 'Sidenavigering',
         pageLabel: (page: number) => `Side ${page}`,
+        statusLabel: (page: number, count: number) => `Side ${page} av ${count}`,
     },
 } satisfies Meta<typeof Pagination>;
 
@@ -157,5 +158,22 @@ export const HTML: Story = {
                 </li>
             </ul>
         </nav>
+    ),
+};
+
+/**
+ * På flater smalere enn 25rem vises «Side 3 av 10» i stedet for sidetallene.
+ * Bredden på flaten avgjør, ikke skjermen, så det virker også i kort og dialoger.
+ */
+export const SmalFlate: Story = {
+    name: 'Smal flate',
+    args: {
+        count: 10,
+        prevNextTexts: true,
+    },
+    render: (args) => (
+        <div style={{ width: '18rem' }}>
+            <PaginationDemo {...args} initialPage={3} />
+        </div>
     ),
 };
