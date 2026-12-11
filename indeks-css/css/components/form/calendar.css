@@ -1,0 +1,262 @@
+ix-calendar,
+.ix-calendar {
+    display: block;
+    /* Sju celler à 44px. I smalere beholdere krymper cellene i stedet. */
+    max-width: calc(7 * 44px);
+    color: var(--ix-color-foreground-main-default);
+}
+
+.ix-calendar__header {
+    display: flex;
+    align-items: center;
+    gap: var(--ix-spacing-2xs);
+    margin-block-end: var(--ix-spacing-xs);
+}
+
+/* Kvalifisert med hodet så reglene slår `.ix-select-wrapper`, som importeres etter denne filen. */
+.ix-calendar__header > .ix-calendar__month {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* Året er alltid fire sifre. Resten av plassen går til månedsnavnet. */
+.ix-calendar__header > .ix-calendar__year {
+    flex: none;
+    width: auto;
+}
+
+/* Tettere enn vanlig Select, så «september» får plass ved 320px viewport. */
+.ix-calendar__header .ix-select {
+    padding-inline: var(--ix-spacing-xs) calc(var(--ix-spacing-xs) + 1.25em);
+}
+
+.ix-calendar__header .ix-select-wrapper::after {
+    right: var(--ix-spacing-xs);
+}
+
+.ix-calendar__prev,
+.ix-calendar__next {
+    all: unset;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    /* Smalere enn 44px, så «september» får plass i hodet ved 320px viewport. */
+    min-width: 36px;
+    min-height: 44px;
+    border-radius: var(--ix-border-radius-sm);
+    color: var(--ix-color-component-button-tertiary-foreground-default);
+    outline: var(--ix-outline-width-default) solid transparent;
+    outline-offset: var(--ix-outline-offset-default);
+    transition:
+        background-color var(--ix-transition-duration) var(--ix-transition-animation),
+        outline-color var(--ix-transition-duration) var(--ix-transition-animation);
+    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+    cursor: pointer;
+
+    &::after {
+        content: '';
+        width: 1.25em;
+        height: 1.25em;
+        background-color: currentColor;
+        /* stylelint-disable plugin/no-unsupported-browser-features */
+        mask-size: contain;
+        -webkit-mask-size: contain;
+        mask-position: center;
+        -webkit-mask-position: center;
+        mask-repeat: no-repeat;
+        -webkit-mask-repeat: no-repeat;
+        /* stylelint-enable plugin/no-unsupported-browser-features */
+    }
+
+    &:hover {
+        background-color: var(--ix-color-component-button-tertiary-fill-default-hover);
+    }
+
+    &:active {
+        background-color: var(--ix-color-component-button-tertiary-fill-default-active);
+    }
+
+    &:focus-visible {
+        outline-color: var(--ix-color-border-focus-default);
+    }
+
+    /* aria-disabled, ikke disabled: knappen skal ikke miste fokus når grensen nås. */
+    &[aria-disabled='true'] {
+        background-color: transparent;
+        color: var(--ix-color-foreground-main-disabled);
+        /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+        cursor: not-allowed;
+    }
+}
+
+/* stylelint-disable plugin/no-unsupported-browser-features */
+.ix-calendar__prev::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E");
+}
+
+.ix-calendar__next::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+}
+/* stylelint-enable plugin/no-unsupported-browser-features */
+
+:is(ix-calendar, .ix-calendar) table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+:is(ix-calendar, .ix-calendar) th {
+    padding-block: var(--ix-spacing-2xs);
+    border-block-end: var(--ix-border-width-default) solid var(--ix-color-border-main-default);
+    font-size: var(--ix-font-size-sm);
+    font-weight: var(--ix-font-weight-regular);
+    color: var(--ix-color-foreground-main-subtle);
+    text-align: center;
+}
+
+:is(ix-calendar, .ix-calendar) thead + tbody tr:first-child td {
+    padding-block-start: var(--ix-spacing-xs);
+}
+
+/* Luft mellom dagene, så fokusringen kan ligge utenpå. */
+:is(ix-calendar, .ix-calendar) td {
+    padding: calc(var(--ix-spacing-2xs) / 2);
+    text-align: center;
+}
+
+:is(ix-calendar, .ix-calendar) td > button {
+    all: unset;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    /* Kvadratisk celle som følger bredden. Ved 320px viewport blir den ca. 36px, aldri under 24px (WCAG 2.5.8). */
+    aspect-ratio: 1;
+    min-width: 24px;
+    border-radius: var(--ix-border-radius-sm);
+    font-size: var(--ix-font-size-md);
+    font-variant-numeric: tabular-nums;
+    color: var(--ix-color-foreground-main-default);
+    outline: var(--ix-outline-width-default) solid transparent;
+    /* Halvparten av vanlig offset, så ringen ikke når inn i nabodagen. */
+    outline-offset: calc(var(--ix-outline-offset-default) / 2);
+    transition:
+        background-color var(--ix-transition-duration) var(--ix-transition-animation),
+        color var(--ix-transition-duration) var(--ix-transition-animation),
+        outline-color var(--ix-transition-duration) var(--ix-transition-animation);
+    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+    cursor: pointer;
+}
+
+:is(ix-calendar, .ix-calendar) td > button:hover:not([aria-pressed='true'], [aria-disabled='true']) {
+    background-color: var(--ix-color-component-button-tertiary-fill-default-hover);
+}
+
+:is(ix-calendar, .ix-calendar) td > button:active:not([aria-pressed='true'], [aria-disabled='true']) {
+    background-color: var(--ix-color-component-button-tertiary-fill-default-active);
+}
+
+:is(ix-calendar, .ix-calendar) td > button:focus-visible {
+    outline-color: var(--ix-color-border-focus-default);
+}
+
+:is(ix-calendar, .ix-calendar) td > button:focus-visible:not([aria-pressed='true'], [aria-disabled='true']) {
+    background-color: var(--ix-color-component-button-tertiary-fill-default-hover);
+}
+
+/* Samme blå som valgt dato, så rammen ikke forveksles med den mørkere fokusringen. */
+:is(ix-calendar, .ix-calendar) td > button[aria-current='date'] {
+    box-shadow: inset 0 0 0 var(--ix-border-width-default) var(--ix-color-component-button-primary-fill-default);
+}
+
+:is(ix-calendar, .ix-calendar) td > button[aria-pressed='true'] {
+    background-color: var(--ix-color-component-button-primary-fill-default);
+    color: var(--ix-color-component-button-primary-foreground-default);
+}
+
+:is(ix-calendar, .ix-calendar) td > button[aria-pressed='true']:hover {
+    background-color: var(--ix-color-component-button-primary-fill-default-hover);
+}
+
+:is(ix-calendar, .ix-calendar) td > button[aria-pressed='true']:active {
+    background-color: var(--ix-color-component-button-primary-fill-default-active);
+}
+
+/* Sperrede dager kan få fokus, så piltastene kan gå forbi dem, men de kan ikke velges. */
+:is(ix-calendar, .ix-calendar) td > button[aria-disabled='true'] {
+    background-color: var(--ix-color-fill-interactive-disabled);
+    /* Skrå strek over tallet. Bakgrunn, ikke pseudo-element, så cellen slipper position og ikke legger seg over fokusringen til nabodagen. */
+    background-image: linear-gradient(
+        to bottom left,
+        transparent calc(50% - var(--ix-border-width-default) / 2),
+        currentColor calc(50% - var(--ix-border-width-default) / 2),
+        currentColor calc(50% + var(--ix-border-width-default) / 2),
+        transparent calc(50% + var(--ix-border-width-default) / 2)
+    );
+    background-position: center;
+    background-size: 1.25em 1.25em;
+    background-repeat: no-repeat;
+    color: var(--ix-color-foreground-main-disabled);
+    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+    cursor: not-allowed;
+}
+
+/* Bakgrunner forsvinner i tvungne farger, så streken må være tekst der. */
+@media (forced-colors: active) {
+    :is(ix-calendar, .ix-calendar) td > button[aria-disabled='true'] {
+        text-decoration: line-through;
+    }
+}
+
+.ix-calendar__footer {
+    margin-block-start: var(--ix-spacing-xs);
+    padding-block-start: var(--ix-spacing-xs);
+    border-block-start: var(--ix-border-width-default) solid var(--ix-color-border-main-default);
+}
+
+.ix-calendar__footer > button {
+    all: unset;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    border-radius: var(--ix-border-radius-sm);
+    font-size: var(--ix-font-size-md);
+    font-weight: var(--ix-font-weight-button);
+    color: var(--ix-color-component-button-tertiary-foreground-default);
+    outline: var(--ix-outline-width-default) solid transparent;
+    outline-offset: calc(-1 * var(--ix-outline-offset-default));
+    transition:
+        background-color var(--ix-transition-duration) var(--ix-transition-animation),
+        color var(--ix-transition-duration) var(--ix-transition-animation),
+        outline-color var(--ix-transition-duration) var(--ix-transition-animation);
+    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--ix-color-component-button-tertiary-fill-default-hover);
+    }
+
+    &:active {
+        background-color: var(--ix-color-component-button-tertiary-fill-default-active);
+    }
+
+    &:focus-visible {
+        outline-color: var(--ix-color-border-focus-default);
+    }
+
+    /* I dag er sperret eller utenfor min/max. */
+    &[aria-disabled='true'] {
+        background-color: transparent;
+        color: var(--ix-color-foreground-main-disabled);
+        /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+        cursor: not-allowed;
+    }
+}
