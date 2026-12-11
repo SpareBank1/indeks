@@ -123,7 +123,7 @@ Pilen peker alltid mot senteret av trigger-elementet, også etter at panelet er 
 <TabItem value="html" label="HTML">
 
 ```jsx live
-<div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(10rem, 1fr))', gap: '2rem', padding: '3rem'}}>
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(max(10rem, calc((100% - 4rem) / 3)), 1fr))', gap: '2rem', padding: '3rem'}}>
   <ix-field tooltip="Tekst over feltet" tooltip-placement="top" tooltip-label="Mer informasjon">
     <label>Top (standard)</label>
     <div class="ix-text-field"><input type="text" /></div>
@@ -171,7 +171,7 @@ Pilen peker alltid mot senteret av trigger-elementet, også etter at panelet er 
 <TabItem value="react" label="React">
 
 ```tsx live
-<div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(10rem, 1fr))', gap: '2rem', padding: '3rem'}}>
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(max(10rem, calc((100% - 4rem) / 3)), 1fr))', gap: '2rem', padding: '3rem'}}>
   <TextField label="Top (standard)" tooltip="Tekst over feltet" tooltipPlacement="top" tooltipLabel="Mer informasjon" />
   <TextField label="Top-start" tooltip="Justert mot venstre" tooltipPlacement="top-start" tooltipLabel="Mer informasjon" />
   <TextField label="Top-end" tooltip="Justert mot høyre" tooltipPlacement="top-end" tooltipLabel="Mer informasjon" />
