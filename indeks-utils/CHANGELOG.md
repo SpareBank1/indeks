@@ -1,5 +1,12 @@
 # @sb1/indeks-utils
 
+## 0.11.3
+
+### Patch Changes
+
+- Updated dependencies [aa691d0]
+  - @sb1/indeks-tokens@0.12.1
+
 ## 0.11.2
 
 ### Patch Changes

@@ -1,5 +1,26 @@
 # @sb1/indeks-web
 
+## 0.29.0
+
+### Minor Changes
+
+- ba1e927: Combobox: lista stemmer nå med det som står i feltet etter et valg. Med ett valg viser lista alle alternativene igjen, ikke bare treffene fra søket. Med flervalg blir søket stående etter et valg, så brukeren kan velge flere treff etter hverandre. Søket tømmes når lista lukkes.
+- 2c3f445: PhoneNumberField viser én feilmelding om gangen, under begge feltene. Har både `countryErrorMessage` og `errorMessage` innhold, vises bare feilen for landkoden, og bare landvelgeren markeres som ugyldig. Meldingene sto før under hvert sitt felt, og den for landkoden fikk bare plass til et par ord per linje i den smale kolonnen. Propene er de samme, men meldingen ligger nå i gruppens `[data-field="error"]`, ikke i de indre feltene.
+  
+  I HTML angir `data-error-field="country"` eller `"number"` på `<ix-phone-number-field>` hvilket felt gruppefeilen gjelder. Det feltet får `aria-invalid="true"` og meldingen i `aria-describedby`.
+
+### Patch Changes
+
+- 11a7b21: Combobox viser «Ingen treff» i et panel under feltet, der lista ellers står. Før ble den tomme lista liggende som en smal ramme oppå meldingen. Ved 0 treff setter `<ix-combobox>` nå `data-empty` på `.ix-combobox__listbox`, og plasserer `.ix-combobox__no-hits` med `position: fixed` på samme måte som lista.
+  
+  Skjermlesere får nå med seg «Ingen treff». Teksten annonseres fra den samme skjulte statusregionen som antall treff, og den synlige meldingen har `aria-hidden="true"`. Ved 0 treff blir `aria-expanded` `false`, som i APG-eksempelet. Annonseringen venter 1400 ms i stedet for 250 ms, fordi VoiceOver ellers avbryter meldingen med ekkoet av ordet brukeren skrev, og «Ingen treff» gjentas ikke for hvert tegn. Søkefeltet har fått `spellcheck="false"`.
+  
+  Treffer søket bare deaktiverte alternativer, vises de som deaktiverte, uten «Ingen treff». Antall treff som annonseres, teller også deaktiverte alternativer, så det stemmer med det som vises.
+  
+  Åpnes lista igjen med et søk som ikke gir treff, for eksempel etter Escape, vises «Ingen treff» i stedet for en tom ramme. Når lista åpnes, annonseres også antall treff, eller «Ingen treff».
+- 9f28d57: Combobox: lista følger feltet mens den er åpen, også når feltet flytter seg uten scroll eller resize. Før ble lista stående når for eksempel en modal ble høyere etter et valg.
+- 300b2fb: Combobox: når verdien settes fra kode, for eksempel med `reset` eller `setValue` i React Hook Form, viser lista alle alternativene igjen. Før ble filteret fra et tidligere søk stående, så lista stemte ikke med feltet.
+
 ## 0.28.0
 
 ### Minor Changes
