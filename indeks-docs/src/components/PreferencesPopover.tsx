@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, type ReactNode } from 'react';
 import { Button } from '@sb1/indeks-react';
 import { usePreferences } from '@site/src/preferences/PreferencesContext';
 import styles from './PreferencesPopover.module.css';
@@ -13,7 +13,24 @@ type Props = {
 
 export function PreferencesPopover({ open, onClose, children, anchorRef }: Props) {
     const popoverRef = useRef<HTMLDivElement>(null);
+    const openerRef = useRef<HTMLElement | null>(null);
     const { resetPreferences } = usePreferences();
+
+    // Fokus inn ved åpning, så tastaturet kommer til valgene også når popoveren åpnes fra en
+    // knapp i innholdet, langt unna tannhjulet i DOM-en.
+    useEffect(() => {
+        if (!open) return;
+        openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        popoverRef.current?.querySelector<HTMLElement>('input, button, [href], [tabindex]:not([tabindex="-1"])')?.focus();
+    }, [open]);
+
+    // Esc og «Lukk» gir fokus tilbake dit popoveren ble åpnet fra. Klikk utenfor gjør det ikke,
+    // for da har brukeren alt valgt et annet sted.
+    const lukkOgGiFokusTilbake = useCallback(() => {
+        onClose();
+        const opener = openerRef.current?.isConnected ? openerRef.current : anchorRef.current;
+        opener?.focus();
+    }, [onClose, anchorRef]);
 
     // Lukk på klikk utenfor.
     useEffect(() => {
@@ -32,11 +49,11 @@ export function PreferencesPopover({ open, onClose, children, anchorRef }: Props
     useEffect(() => {
         if (!open) return;
         const onKey = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') onClose();
+            if (e.key === 'Escape') lukkOgGiFokusTilbake();
         };
         document.addEventListener('keydown', onKey);
         return () => document.removeEventListener('keydown', onKey);
-    }, [open, onClose]);
+    }, [open, lukkOgGiFokusTilbake]);
 
     if (!open) return null;
 
@@ -52,7 +69,7 @@ export function PreferencesPopover({ open, onClose, children, anchorRef }: Props
                 <Button variant="tertiary" size="sm" onClick={resetPreferences}>
                     Nullstill
                 </Button>
-                <Button variant="tertiary" size="sm" onClick={onClose}>
+                <Button variant="tertiary" size="sm" onClick={lukkOgGiFokusTilbake}>
                     Lukk
                 </Button>
             </div>
