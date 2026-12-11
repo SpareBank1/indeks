@@ -8,6 +8,8 @@ export type Preferences = {
     variant: Variant;
     showCodeByDefault: boolean;
     mobilbank: boolean;
+    /** Viser «Migrering fra FFE» under tittelen på komponentsidene. */
+    ffeMigrering: boolean;
     onboarded: boolean;
 };
 
@@ -15,6 +17,7 @@ export const defaultPreferences: Preferences = {
     variant: 'react',
     showCodeByDefault: false,
     mobilbank: false,
+    ffeMigrering: true,
     onboarded: false,
 };
 
@@ -26,6 +29,7 @@ function normalize(raw: unknown): Preferences {
         variant: obj.variant === 'html' ? 'html' : 'react',
         showCodeByDefault: typeof obj.showCodeByDefault === 'boolean' ? obj.showCodeByDefault : defaultPreferences.showCodeByDefault,
         mobilbank: typeof obj.mobilbank === 'boolean' ? obj.mobilbank : defaultPreferences.mobilbank,
+        ffeMigrering: typeof obj.ffeMigrering === 'boolean' ? obj.ffeMigrering : defaultPreferences.ffeMigrering,
         onboarded: typeof obj.onboarded === 'boolean' ? obj.onboarded : defaultPreferences.onboarded,
     };
 }

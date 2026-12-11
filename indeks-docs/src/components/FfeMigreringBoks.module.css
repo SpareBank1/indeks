@@ -1,0 +1,35 @@
+.boks {
+    margin-block: calc(var(--ix-spacing-md) * -1) var(--ix-spacing-md);
+}
+
+.boks ul,
+.boks p {
+    margin-block: 0 var(--ix-spacing-xs);
+}
+
+/* Lenkene står midt i teksten og må skilles fra den på mer enn farge. Lenkefargen til Indeks
+   holder kontrasten mot kodeflaten også i mørkt tema, det gjør ikke den til Docusaurus. */
+.boks a,
+.lenkeknapp {
+    color: var(--ix-color-foreground-link-default);
+    text-decoration: underline;
+}
+
+.boks a:hover,
+.lenkeknapp:hover {
+    color: var(--ix-color-foreground-link-hover);
+}
+
+/* Ser ut som en lenke, men åpner innstillingene på siden. */
+.lenkeknapp {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+.lenkeknapp:focus-visible {
+    outline: var(--ix-outline-width-default) solid var(--ix-color-border-focus-default);
+    outline-offset: var(--ix-outline-offset-default);
+}
