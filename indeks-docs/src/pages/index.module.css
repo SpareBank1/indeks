@@ -28,6 +28,13 @@
     margin: 0;
 }
 
+/* «Designsystem» får ikke plass i 5xl på 320 px og ble brutt midt i ordet. */
+@media screen and (max-width: 22rem) {
+    .heroTekst > .tittel {
+        font-size: var(--ix-font-size-4xl);
+    }
+}
+
 .tagline {
     max-width: 36rem;
     color: var(--ix-color-foreground-main-subtle);
