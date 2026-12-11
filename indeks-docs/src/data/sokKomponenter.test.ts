@@ -52,6 +52,35 @@ describe('sokKomponenter', () => {
         expect(sokKomponenter('Accordion')[0].treffPå).toBeUndefined();
     });
 
+    it('sier hvor ordet kommer fra', () => {
+        expect(sokKomponenter('ActionButton')[0]).toMatchObject({ treffPå: 'ActionButton', treffKilde: 'ffe' });
+        expect(sokKomponenter('ix-button')[0].treffKilde).toBe('klasse');
+        expect(sokKomponenter('trekkspill')[0].treffKilde).toBe('synonym');
+        expect(sokKomponenter('Button')[0].treffKilde).toBeUndefined();
+    });
+
+    it('går til undersiden migreringsraden lenker til', () => {
+        expect(sokKomponenter('RadioSwitch')[0]).toMatchObject({
+            href: '/docs/komponenter/chip/radio',
+            tittel: 'Radio chip',
+        });
+        expect(sokKomponenter('ChipRemovable')[0]).toMatchObject({
+            href: '/docs/komponenter/chip/removable',
+            tittel: 'Removable chip',
+        });
+        expect(sokKomponenter('RadioGroup')[0]).toMatchObject({ komponent: { navn: 'RadioGroup' } });
+        expect(sokKomponenter('RadioGroup')[0].href).toBeUndefined();
+    });
+
+    it('finner undersider på tittelen', () => {
+        expect(sokKomponenter('radio chip')[0]).toMatchObject({ href: '/docs/komponenter/chip/radio', tittel: 'Radio chip' });
+        expect(sokKomponenter('radio chip')[0].treffPå).toBeUndefined();
+        expect(sokKomponenter('removable chip')[0].tittel).toBe('Removable chip');
+        expect(sokKomponenter('chip').map((t) => t.tittel ?? t.komponent.navn)).toEqual(
+            expect.arrayContaining(['Chip', 'Checkbox chip', 'Radio chip']),
+        );
+    });
+
     it('bryr seg ikke om store bokstaver og mellomrom', () => {
         expect(første('  COMBOBOX ')).toBe('Combobox');
     });

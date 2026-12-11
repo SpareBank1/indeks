@@ -1,0 +1,105 @@
+.sok {
+    position: relative;
+    width: 16rem;
+    margin-inline: var(--ix-spacing-sm);
+}
+
+/* Navbaren er lavere enn et skjemafelt. */
+.sok :global(.ix-text-field) > input {
+    padding-block: var(--ix-spacing-2xs);
+    padding-inline-end: 2rem;
+    width: 100%;
+}
+
+/* Søkefeltets egen tømmeknapp kolliderer med hintet. Esc tømmer. */
+.sok input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.hint {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: var(--ix-spacing-xs);
+    margin-block: auto;
+    height: fit-content;
+    z-index: var(--ix-z-index-elevated);
+    pointer-events: none;
+}
+
+.sok:focus-within .hint {
+    display: none;
+}
+
+.liste,
+.ingen {
+    position: absolute;
+    inset-inline: 0;
+    top: calc(100% + var(--ix-spacing-2xs));
+    margin: 0;
+    padding: var(--ix-spacing-xs);
+    list-style: none;
+    box-sizing: border-box;
+    background-color: var(--ix-color-surface-main-default);
+    border: var(--ix-border-width-default) solid var(--ix-color-border-main-emphasis);
+    border-radius: var(--ix-border-radius-sm);
+    z-index: var(--ix-z-index-overlay);
+}
+
+.liste[hidden] {
+    display: none;
+}
+
+.ingen {
+    padding: var(--ix-spacing-sm);
+    color: var(--ix-color-foreground-main-subtle);
+}
+
+.valg {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 44px;
+    margin: 0;
+    padding: var(--ix-spacing-xs) var(--ix-spacing-sm);
+    border-radius: var(--ix-border-radius-xs);
+    color: var(--ix-color-foreground-main-default);
+    cursor: pointer;
+}
+
+.valg[data-active] {
+    background-color: var(--ix-color-fill-interactive-hover);
+}
+
+.navn {
+    font-size: var(--ix-font-size-md);
+}
+
+.undertekst {
+    font-size: var(--ix-font-size-sm);
+    color: var(--ix-color-foreground-main-subtle);
+}
+
+.skjult {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Under 997 px ligger feltet i mobilmenyen, som Docusaurus' egne navbar-elementer. */
+.mobil {
+    width: auto;
+    margin: var(--ix-spacing-sm);
+}
+
+.mobil .hint {
+    display: none;
+}
+
+@media (max-width: 996px) {
+    .sok:not(.mobil) {
+        display: none;
+    }
+}
