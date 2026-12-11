@@ -168,6 +168,65 @@ describe('IxCombobox', () => {
         });
     });
 
+    describe('lista følger feltet', () => {
+        // Kjør framene for hånd, så testen bestemmer når feltet flytter seg.
+        function fakeFrames(): { run: () => void; pending: () => number } {
+            let callbacks = new Map<number, FrameRequestCallback>();
+            let id = 0;
+            vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+                callbacks.set(++id, cb);
+                return id;
+            });
+            vi.spyOn(window, 'cancelAnimationFrame').mockImplementation((frame) => {
+                callbacks.delete(frame);
+            });
+            return {
+                run: () => {
+                    const due = callbacks;
+                    callbacks = new Map();
+                    due.forEach((cb) => cb(0));
+                },
+                pending: () => callbacks.size,
+            };
+        }
+
+        function moveField(el: IxCombobox, top: number): void {
+            el.querySelector<HTMLElement>('.ix-text-field')!.getBoundingClientRect = () =>
+                ({ top, bottom: top + 40, left: 0, right: 300, width: 300, height: 40, x: 0, y: top, toJSON: () => ({}) }) as DOMRect;
+        }
+
+        afterEach(() => {
+            vi.restoreAllMocks();
+        });
+
+        it('flytter lista når feltet flytter seg uten scroll eller resize', () => {
+            const frames = fakeFrames();
+            const el = single();
+            moveField(el, 300);
+            press(el, 'ArrowDown');
+            expect(listbox(el).style.top).toBe(`${300 + 40 + 4}px`);
+
+            // Innhold under feltet gjør en sentrert modal høyere, og feltet flytter seg opp.
+            moveField(el, 220);
+            frames.run();
+            expect(listbox(el).style.top).toBe(`${220 + 40 + 4}px`);
+        });
+
+        it('slutter å sjekke når lista lukkes eller komponenten fjernes', () => {
+            const frames = fakeFrames();
+            const el = single();
+            press(el, 'ArrowDown');
+            frames.run();
+            expect(frames.pending()).toBe(1);
+            press(el, 'Escape');
+            expect(frames.pending()).toBe(0);
+
+            press(el, 'ArrowDown');
+            el.remove();
+            expect(frames.pending()).toBe(0);
+        });
+    });
+
     describe('filtrering', () => {
         it('skjuler options som ikke matcher', () => {
             const el = single();
@@ -825,7 +884,8 @@ describe('IxCombobox', () => {
         });
 
         it('focusout uten relatedTarget lukker bare om fokus ikke er i komponenten', () => {
-            vi.useFakeTimers();
+            // Ikke requestAnimationFrame: lista sjekker posisjonen hver frame mens den er åpen.
+            vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
             try {
                 const el = single();
                 input(el).focus();

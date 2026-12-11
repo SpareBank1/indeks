@@ -111,7 +111,8 @@ export class IxCombobox extends HTMLElement {
     private _focusoutTimer: ReturnType<typeof setTimeout> | null = null;
     private _onClick: ((e: MouseEvent) => void) | null = null;
     private _onDocPointer: ((e: Event) => void) | null = null;
-    private _onReposition: (() => void) | null = null;
+    private _followFrame: number | null = null;
+    private _placedFor = '';
     private _optionObserver: MutationObserver | null = null;
 
     static get observedAttributes(): string[] {
@@ -148,7 +149,7 @@ export class IxCombobox extends HTMLElement {
         }
         if (this._onClick) this.removeEventListener('click', this._onClick);
         if (this._onDocPointer) document.removeEventListener('pointerdown', this._onDocPointer, true);
-        this._removeRepositionListeners();
+        this._stopFollowing();
         this._optionObserver?.disconnect();
         if (this._announceTimer) {
             clearTimeout(this._announceTimer);
@@ -162,7 +163,6 @@ export class IxCombobox extends HTMLElement {
         this._onMousedown = null;
         this._onClick = null;
         this._onDocPointer = null;
-        this._onReposition = null;
         this._optionObserver = null;
         this._activeOption = null;
         this._arrowHint = null;
@@ -464,7 +464,7 @@ export class IxCombobox extends HTMLElement {
         // meldingen vises nå også, og ikke den tomme lista.
         this._updateNoHits();
         this._position();
-        this._addRepositionListeners();
+        this._startFollowing();
         // Aktivt element: første valgte, ellers første synlige.
         const selected = this._visibleOptions.find((o) => o.getAttribute('aria-selected') === 'true');
         this._setActive(selected ?? this._visibleOptions[0] ?? null);
@@ -477,7 +477,7 @@ export class IxCombobox extends HTMLElement {
         this._input.setAttribute('aria-expanded', 'false');
         this.removeAttribute('data-open');
         this._setActive(null);
-        this._removeRepositionListeners();
+        this._stopFollowing();
         // Ved flervalg er teksten i feltet bare et søk. Det forkastes når lista lukkes.
         if (this.multiple && this._input?.value) {
             this._input.value = '';
@@ -511,12 +511,17 @@ export class IxCombobox extends HTMLElement {
 
     // ── Posisjonering (getBoundingClientRect + clamp, jf. tooltip.ts) ─────────
 
+    private get _field(): HTMLElement | null {
+        return this.querySelector<HTMLElement>('.ix-text-field') ?? this._input;
+    }
+
     private _position(): void {
         const listbox = this._listbox;
-        const field = this.querySelector<HTMLElement>('.ix-text-field') ?? this._input;
+        const field = this._field;
         if (!listbox || !field) return;
 
         const r = field.getBoundingClientRect();
+        this._placedFor = this._placementKey(r);
         this._placePanel(listbox, r);
         // Ved 0 treff er lista skjult (data-empty), og meldingen står der lista ellers ville stått.
         if (this._noHits?.textContent) this._placePanel(this._noHits, r);
@@ -543,20 +548,26 @@ export class IxCombobox extends HTMLElement {
         }
     }
 
-    private _addRepositionListeners(): void {
-        if (this._onReposition) return;
-        this._onReposition = () => {
-            if (this._isOpen) this._position();
-        };
-        window.addEventListener('scroll', this._onReposition, true);
-        window.addEventListener('resize', this._onReposition);
+    private _placementKey(r: DOMRect): string {
+        return `${r.top},${r.left},${r.width},${r.height},${window.innerHeight}`;
     }
 
-    private _removeRepositionListeners(): void {
-        if (this._onReposition) {
-            window.removeEventListener('scroll', this._onReposition, true);
-            window.removeEventListener('resize', this._onReposition);
-            this._onReposition = null;
+    // Feltet kan flytte seg uten scroll eller resize, for eksempel når en modal
+    // blir høyere. Sjekk én gang per frame mens lista er åpen, så den følger med.
+    private _startFollowing(): void {
+        if (this._followFrame !== null) return;
+        const follow = () => {
+            this._followFrame = requestAnimationFrame(follow);
+            const field = this._field;
+            if (field && this._placementKey(field.getBoundingClientRect()) !== this._placedFor) this._position();
+        };
+        this._followFrame = requestAnimationFrame(follow);
+    }
+
+    private _stopFollowing(): void {
+        if (this._followFrame !== null) {
+            cancelAnimationFrame(this._followFrame);
+            this._followFrame = null;
         }
     }
 
