@@ -24,8 +24,8 @@ export function PreferencesPopover({ open, onClose, children, anchorRef }: Props
         popoverRef.current?.querySelector<HTMLElement>('input, button, [href], [tabindex]:not([tabindex="-1"])')?.focus();
     }, [open]);
 
-    // Esc og «Lukk» gir fokus tilbake dit popoveren ble åpnet fra. Klikk utenfor gjør det ikke,
-    // for da har brukeren alt valgt et annet sted.
+    // Esc i popoveren og «Lukk» gir fokus tilbake dit popoveren ble åpnet fra. Klikk utenfor gjør
+    // det ikke, for da har brukeren alt valgt et annet sted.
     const lukkOgGiFokusTilbake = useCallback(() => {
         onClose();
         const opener = openerRef.current?.isConnected ? openerRef.current : anchorRef.current;
@@ -49,7 +49,10 @@ export function PreferencesPopover({ open, onClose, children, anchorRef }: Props
     useEffect(() => {
         if (!open) return;
         const onKey = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') lukkOgGiFokusTilbake();
+            if (e.key !== 'Escape') return;
+            // Er fokus et annet sted på siden, gjelder Esc det brukeren holder på med der.
+            if (popoverRef.current?.contains(document.activeElement)) lukkOgGiFokusTilbake();
+            else onClose();
         };
         document.addEventListener('keydown', onKey);
         return () => document.removeEventListener('keydown', onKey);
