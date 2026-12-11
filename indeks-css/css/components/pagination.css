@@ -1,4 +1,11 @@
 .ix-pagination {
+    /* Bredden på flaten, ikke skjermen, avgjør om pagineringen blir kompakt,
+       så den virker i kort og dialoger også. */
+    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+    container-type: inline-size;
+    /* Med container-type får ikke pagineringen bredde fra innholdet, så uten
+       width blir den 0 px bred i en flex-rad. */
+    width: 100%;
     display: flex;
     align-items: center;
     gap: var(--ix-spacing-md);
@@ -98,6 +105,47 @@
     color: var(--ix-color-foreground-main-subtle);
     font-size: var(--ix-font-size-md);
     user-select: none;
+}
+
+.ix-pagination__status {
+    display: none;
+    align-items: center;
+    min-height: 36px;
+    padding-inline: var(--ix-spacing-sm);
+    color: var(--ix-color-foreground-main-default);
+    font-size: var(--ix-font-size-md);
+    white-space: nowrap;
+}
+
+/* Grensene ligger litt over full bredde med to sifre: 380 px uten tekst og
+   508 px med. Nettlesere uten container queries beholder full liste, som
+   scroller når den ikke får plass. */
+/* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+@container (max-width: 32rem) {
+    .ix-pagination__button-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+    }
+
+    .ix-pagination__button[data-type='prev'][data-show-text],
+    .ix-pagination__button[data-type='next'][data-show-text] {
+        padding: var(--ix-spacing-xs);
+    }
+}
+
+/* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+@container (max-width: 25rem) {
+    .ix-pagination__list > li:not(:first-child, :last-child, .ix-pagination__status) {
+        display: none;
+    }
+
+    .ix-pagination__status {
+        display: inline-flex;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

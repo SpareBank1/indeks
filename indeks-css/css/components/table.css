@@ -632,6 +632,10 @@ ix-table,
     border-block-start: var(--ix-border-width-default) solid var(--ix-color-border-main-default);
 }
 
+.ix-table__pagination > .ix-pagination {
+    justify-content: center;
+}
+
 /* ── Forced colors ───────────────────────────────────────────────────────── */
 
 /* Den gjennomsiktige ringen i hvile blir synlig når fargene tvinges, så alle
