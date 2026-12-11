@@ -4,9 +4,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
  * `<ix-calendar>` har ingen React-wrapper ennå. Den brukes inne i DateField, så
  * storyene viser web componenten direkte.
  *
- * Alle storyene viser mai 2026, en måned som har vært. Uten `value` viser
- * kalenderen måneden med dagens dato, og da ville skjermbildene endret seg
- * fra måned til måned.
+ * Storyene tar utgangspunkt i dagens dato, så du ser rammen rundt i dag.
+ * Datoene regnes ut i `render`, så de stemmer også når Storybook står åpen
+ * over midnatt etter en ny innlasting.
  */
 const meta = {
     title: 'Form/Calendar',
@@ -16,37 +16,64 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+function iso(date: Date): string {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
+function fromToday(days: number): string {
+    const date = new Date();
+    date.setDate(date.getDate() + days);
+    return iso(date);
+}
+
+/** En dato noen dager unna i samme måned, så både i dag og valgt dato synes. */
+function selectedNearToday(): string {
+    return fromToday(new Date().getDate() <= 20 ? 4 : -4);
+}
+
+/** Lørdager og søndager i måneden til dagens dato. */
+function weekendsThisMonth(): string {
+    const now = new Date();
+    const days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+    return Array.from({ length: days }, (_, index) => new Date(now.getFullYear(), now.getMonth(), index + 1))
+        .filter((date) => date.getDay() === 0 || date.getDay() === 6)
+        .map(iso)
+        .join(', ');
+}
+
 export const Standard: Story = {
-    render: () => <ix-calendar value="2026-05-15"></ix-calendar>,
+    render: () => <ix-calendar></ix-calendar>,
 };
 
+export const MedValgtDato: Story = {
+    render: () => <ix-calendar value={selectedNearToday()}></ix-calendar>,
+};
+
+/** En uke bakover og to uker fram fra i dag. */
 export const MedMinMaks: Story = {
-    render: () => <ix-calendar value="2026-05-15" min="2026-05-05" max="2026-05-28"></ix-calendar>,
+    render: () => <ix-calendar min={fromToday(-7)} max={fromToday(14)}></ix-calendar>,
 };
 
-/** Helligdagene i mai 2026, slik en forfallsdato kunne vært sperret. */
+/** Helgene i måneden, slik en forfallsdato kunne vært sperret. */
 export const MedSperredeDatoer: Story = {
-    render: () => (
-        <ix-calendar value="2026-05-15" data-disabled-dates="2026-05-01, 2026-05-14, 2026-05-17, 2026-05-25"></ix-calendar>
-    ),
+    render: () => <ix-calendar data-disabled-dates={weekendsThisMonth()}></ix-calendar>,
 };
 
 export const Nynorsk: Story = {
     render: () => (
         <div lang="nn-NO">
-            <ix-calendar value="2026-05-15"></ix-calendar>
+            <ix-calendar></ix-calendar>
         </div>
     ),
 };
 
 export const Engelsk: Story = {
-    render: () => <ix-calendar value="2026-05-15" lang="en-GB"></ix-calendar>,
+    render: () => <ix-calendar lang="en-GB"></ix-calendar>,
 };
 
 export const MedEgneTekster: Story = {
     render: () => (
         <ix-calendar
-            value="2026-05-15"
             data-prev-label="Gå til forrige måned"
             data-next-label="Gå til neste måned"
             data-month-label="Velg måned"
