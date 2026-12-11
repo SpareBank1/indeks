@@ -72,7 +72,7 @@ function Hero() {
         <section className={styles.hero}>
             <div className={clsx('container', styles.heroInnhold)}>
                 <div className={styles.heroTekst}>
-                    <Heading as="h1" size="2xl">
+                    <Heading as="h1" size="2xl" className={styles.tittel}>
                         {siteConfig.title}
                     </Heading>
                     <Text size="lg" className={styles.tagline}>
