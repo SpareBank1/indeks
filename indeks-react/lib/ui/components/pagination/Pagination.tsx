@@ -23,6 +23,8 @@ export type PaginationProps = {
     ariaLabel: string;
     /** Funksjon som genererer tilgjengelig navn for sidetall. */
     pageLabel: (page: number) => string;
+    /** Funksjon som genererer teksten som erstatter sidetallene når det er lite plass, f.eks. «Side 3 av 10». */
+    statusLabel: (page: number, count: number) => string;
     /** CSS-klasse på rot-elementet. */
     className?: string;
 };
@@ -84,6 +86,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
         nextLabel,
         ariaLabel,
         pageLabel,
+        statusLabel,
         className,
     },
     ref,
@@ -110,9 +113,10 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
                         onClick={() => onPageChange(page - 1)}
                     >
                         <Icon name="chevron_left" aria-hidden="true" />
-                        {prevNextTexts && previousLabel}
+                        {prevNextTexts && <span className="ix-pagination__button-text">{previousLabel}</span>}
                     </button>
                 </li>
+                <li className="ix-pagination__status">{statusLabel(page, count)}</li>
                 {steps.map((step) =>
                     typeof step === 'string' ? (
                         <li key={step}>
@@ -144,7 +148,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
                         aria-label={prevNextTexts ? undefined : nextLabel}
                         onClick={() => onPageChange(page + 1)}
                     >
-                        {prevNextTexts && nextLabel}
+                        {prevNextTexts && <span className="ix-pagination__button-text">{nextLabel}</span>}
                         <Icon name="chevron_right" aria-hidden="true" />
                     </button>
                 </li>

@@ -10,6 +10,7 @@ const defaultProps = {
     nextLabel: 'Neste',
     ariaLabel: 'Sidenavigering',
     pageLabel: (page: number) => `Side ${page}`,
+    statusLabel: (page: number, count: number) => `Side ${page} av ${count}`,
 };
 
 describe('Pagination', () => {
@@ -28,6 +29,17 @@ describe('Pagination', () => {
     it('sender className videre til rot-element', () => {
         const { container } = render(<Pagination {...defaultProps} className="custom" />);
         expect(container.firstElementChild?.classList.contains('custom')).toBe(true);
+    });
+
+    it('rendrer statusteksten for kompakt visning', () => {
+        const { container } = render(<Pagination {...defaultProps} page={3} />);
+        expect(container.querySelector('.ix-pagination__status')?.textContent).toBe('Side 3 av 10');
+    });
+
+    it('legger forrige/neste-teksten i et eget element, så CSS kan skjule den visuelt', () => {
+        render(<Pagination {...defaultProps} prevNextTexts />);
+        const prevButton = screen.getByRole('button', { name: 'Forrige' });
+        expect(prevButton.querySelector('.ix-pagination__button-text')?.textContent).toBe('Forrige');
     });
 
     it('markerer aktiv side med aria-current="page"', () => {
