@@ -1,6 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useHistory } from '@docusaurus/router';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
+// Finnes bare i `internal`. Playground bruker den samme stien, så en oppgradering som flytter den,
+// treffer begge.
 import { useNavbarMobileSidebar } from '@docusaurus/theme-common/internal';
 import { statusTekst } from '@site/src/data/komponenter';
 import { sokKomponenter, type KomponentTreff } from '@site/src/data/sokKomponenter';
@@ -37,7 +39,7 @@ export default function KomponentSok({ mobile = false }: { mobile?: boolean }) {
     const listeId = `${id}-liste`;
     const inputRef = useRef<HTMLInputElement>(null);
     const history = useHistory();
-    const migrering = useBaseUrl(MIGRERING);
+    const { withBaseUrl } = useBaseUrlUtils();
     const mobilmeny = useNavbarMobileSidebar();
 
     const [query, setQuery] = useState('');
@@ -59,7 +61,7 @@ export default function KomponentSok({ mobile = false }: { mobile?: boolean }) {
     }, [mobile]);
 
     const gåTil = (t: KomponentTreff) => {
-        history.push(t.href ?? t.komponent.href ?? migrering);
+        history.push(withBaseUrl(t.href ?? t.komponent.href ?? MIGRERING));
         setQuery('');
         setÅpen(false);
         inputRef.current?.blur();
@@ -70,15 +72,22 @@ export default function KomponentSok({ mobile = false }: { mobile?: boolean }) {
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
             if (!treff.length) return;
             e.preventDefault();
-            setÅpen(true);
+            // Lukket lista åpnes med markeringen der den var, ellers hopper første trykk over treff 1.
+            if (!visListe) {
+                setÅpen(true);
+                return;
+            }
             const steg = e.key === 'ArrowDown' ? 1 : -1;
             setAktiv((a) => (a + steg + treff.length) % treff.length);
         } else if (e.key === 'Enter' && visListe && treff[aktiv]) {
             e.preventDefault();
             gåTil(treff[aktiv]);
         } else if (e.key === 'Escape') {
-            if (visListe) setÅpen(false);
-            else setQuery('');
+            if (visListe) {
+                // type="search" tømmes ellers av nettleseren på første Esc.
+                e.preventDefault();
+                setÅpen(false);
+            } else setQuery('');
         }
     };
 
