@@ -1,0 +1,126 @@
+.lys {
+    position: fixed;
+    left: 0;
+    z-index: 199;
+    pointer-events: none;
+}
+
+.lys svg {
+    display: block;
+    overflow: visible;
+}
+
+/* Knappen er like stor som pæra, med sokkelen i ledningen som dreiepunkt. */
+.løsPære {
+    position: absolute;
+    width: 24px;
+    height: 34px;
+    margin-left: -12px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    pointer-events: auto;
+    transform-origin: 50% 0;
+}
+
+.løsPære svg {
+    width: 100%;
+    height: 100%;
+    fill: #4a4f55;
+    stroke: #2b2f33;
+    stroke-width: 0.8;
+    transform-origin: 50% 0;
+    transform: translateY(5px) rotate(16deg);
+    transition: transform 150ms ease;
+}
+
+.løsPære:hover svg {
+    transform: translateY(5px) rotate(8deg);
+}
+
+.løsPære:focus-visible {
+    outline: 2px solid #1f3b2a;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.løsPære[data-skrur] svg {
+    animation: skru 0.9s ease-in-out forwards;
+}
+
+/* Vrir fram og tilbake mens den glir opp i sokkelen. */
+@keyframes skru {
+    0% {
+        transform: translateY(5px) rotate(16deg);
+    }
+
+    25% {
+        transform: translateY(4px) rotate(-14deg);
+    }
+
+    50% {
+        transform: translateY(2px) rotate(12deg);
+    }
+
+    75% {
+        transform: translateY(1px) rotate(-6deg);
+    }
+
+    100% {
+        transform: translateY(0) rotate(0);
+    }
+}
+
+.pære {
+    filter: drop-shadow(0 0 8px currentColor);
+    animation: glød 2.4s ease-in-out infinite;
+}
+
+@keyframes glød {
+    0%,
+    100% {
+        filter: drop-shadow(0 0 8px currentColor) drop-shadow(0 0 3px currentColor);
+    }
+
+    50% {
+        filter: drop-shadow(0 0 1px currentColor);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pære {
+        animation: none;
+    }
+
+    .løsPære[data-skrur] svg {
+        animation-duration: 1ms;
+    }
+}
+
+:global(html[data-tema='jul'] .navbar__logo) {
+    position: relative;
+}
+
+/* Lua sitter på kula med 1-tallet ytterst til høyre i logoen. */
+:global(html[data-tema='jul'] .navbar__logo)::after {
+    content: '';
+    position: absolute;
+    top: -17px;
+    right: -9px;
+    width: 34px;
+    height: 26px;
+    transform: rotate(14deg);
+    background: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48"%3E%3Cpath d="M8 38C14 18 30 4 46 8c8 2 12 10 14 20-8-6-16-6-22-2Z" fill="%23c8102e"/%3E%3Cpath d="M46 8c-6 4-10 12-8 18 6-4 14-4 22 2-2-10-6-18-14-20Z" fill="%239b0c22"/%3E%3Crect x="4" y="34" width="40" height="10" rx="5" fill="%23fff" stroke="%23d5dde6"/%3E%3Ccircle cx="60" cy="30" r="5" fill="%23fff" stroke="%23d5dde6"/%3E%3C/svg%3E') no-repeat center / contain;
+    pointer-events: none;
+}
+
+.snø {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 150;
+    pointer-events: none;
+}
+

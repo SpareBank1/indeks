@@ -8,7 +8,7 @@ type Props = {
 };
 
 export function PreferencesPanel({ showHeading = true }: Props) {
-    const { preferences, setPreferences } = usePreferences();
+    const { preferences, setPreference, setPreferences } = usePreferences();
 
     // Enhver endring i panelet markerer brukeren som "onboarded" slik at
     // banneret på komponentsider forsvinner etter første valg.
@@ -44,6 +44,13 @@ export function PreferencesPanel({ showHeading = true }: Props) {
                 description="Slå på hvis du utvikler for mobilbanken eller andre MBC-apper."
                 checked={preferences.mobilbank}
                 onChange={(checked) => update('mobilbank', checked)}
+            />
+
+            <ToggleRow
+                title="Sesongpynt"
+                description="Julelys, snø og annen pynt i høytidene. Slå av hvis det forstyrrer eller gjør siden treg."
+                checked={preferences.sesongtema}
+                onChange={(checked) => setPreference('sesongtema', checked)}
             />
         </div>
     );
