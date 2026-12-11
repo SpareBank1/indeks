@@ -11,7 +11,7 @@ export function PreferencesPanel({ showHeading = true }: Props) {
     const { preferences, setPreferences } = usePreferences();
 
     // Enhver endring i panelet markerer brukeren som "onboarded" slik at
-    // banneret på komponentsider forsvinner etter første valg.
+    // banneret på komponentoversikten forsvinner etter første valg.
     const update = <K extends 'variant' | 'showCodeByDefault' | 'mobilbank' | 'ffeMigrering'>(
         key: K,
         value: (typeof preferences)[K]

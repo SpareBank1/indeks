@@ -8,7 +8,7 @@ export type Preferences = {
     variant: Variant;
     showCodeByDefault: boolean;
     mobilbank: boolean;
-    /** Viser infoboksen om migrering fra FFE øverst på komponentsidene. */
+    /** Viser «Migrering fra FFE» under tittelen på komponentsidene. */
     ffeMigrering: boolean;
     onboarded: boolean;
 };

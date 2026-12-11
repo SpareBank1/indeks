@@ -26,37 +26,41 @@ const lenke = (ffe: Ffe) => (
     </Link>
 );
 
-function FfeNavn({ rad }: { rad: MigreringsRad }) {
-    const navn = rad.ffeSkille ? (
-        <>
+// En rad med `ffeSkille` («Heading1–Heading6») er ett navn.
+function navnFor(rad: MigreringsRad): ReactNode[] {
+    if (!rad.ffeSkille) return rad.ffe.map(lenke);
+    return [
+        <Fragment key={rad.ffe[0].navn}>
             {lenke(rad.ffe[0])}
             {rad.ffeSkille}
             {lenke(rad.ffe[rad.ffe.length - 1])}
-        </>
-    ) : (
-        liste(rad.ffe.map(lenke))
-    );
+        </Fragment>,
+    ];
+}
+
+function FfeNavn({ rad }: { rad: MigreringsRad }) {
     return (
         <>
-            {navn}
+            {liste(navnFor(rad))}
             {rad.ffeTillegg && ` ${rad.ffeTillegg}`}
         </>
     );
 }
 
-// Én setning per gruppe: det siden erstatter, og det som fases ut og skal byttes med denne.
+// Én setning per gruppe, med en flat liste av FFE-navn: det siden erstatter, og det som fases ut og
+// skal byttes med denne. `ffeTillegg` står i punktlista, ellers blir det «og» i «og».
 function Oppsummering({ rader }: { rader: FfeForSide[] }) {
     const erstatter = rader.filter((r) => !r.fasesUt);
     const fasesUt = rader.filter((r) => r.fasesUt);
     return (
         <p>
             {erstatter.length > 0 && (
-                <>Erstatter {liste(erstatter.map((r) => <FfeNavn key={r.rad.ffe[0].navn} rad={r.rad} />))} fra FFE.</>
+                <>Erstatter {liste(erstatter.flatMap((r) => navnFor(r.rad)))} fra FFE.</>
             )}
             {erstatter.length > 0 && fasesUt.length > 0 && ' '}
             {fasesUt.length > 0 && (
                 <>
-                    {liste(fasesUt.map((r) => <FfeNavn key={r.rad.ffe[0].navn} rad={r.rad} />))} fases ut. Bruk denne i
+                    {liste(fasesUt.flatMap((r) => navnFor(r.rad)))} fases ut. Bruk denne i
                     stedet.
                 </>
             )}
@@ -74,19 +78,19 @@ export default function FfeMigreringBoks() {
     if (!preferences.ffeMigrering) return null;
     const rader = migreringForSide('/' + pathname.slice(baseUrl.length));
     if (!rader.length) return null;
+    const punkter = rader.filter((r) => r.rad.hvaEndres || r.rad.ffeTillegg);
 
     return (
         <ReadMore label="Migrering fra FFE" className={styles.boks}>
             <Oppsummering rader={rader} />
-            {rader.some((r) => r.rad.hvaEndres) && (
+            {punkter.length > 0 && (
                 <ul>
-                    {rader
-                        .filter((r) => r.rad.hvaEndres)
-                        .map((r) => (
-                            <li key={r.rad.ffe[0].navn}>
-                                <FfeNavn rad={r.rad} />: {r.rad.hvaEndres}
-                            </li>
-                        ))}
+                    {punkter.map((r) => (
+                        <li key={r.rad.ffe[0].navn}>
+                            <FfeNavn rad={r.rad} />
+                            {r.rad.hvaEndres && <>: {r.rad.hvaEndres}</>}
+                        </li>
+                    ))}
                 </ul>
             )}
             <p>
