@@ -206,13 +206,6 @@ ix-calendar,
     cursor: not-allowed;
 }
 
-/* Bakgrunner forsvinner i tvungne farger, så streken må være tekst der. */
-@media (forced-colors: active) {
-    :is(ix-calendar, .ix-calendar) td > button[aria-disabled='true'] {
-        text-decoration: line-through;
-    }
-}
-
 .ix-calendar__footer {
     margin-block-start: var(--ix-spacing-xs);
     padding-block-start: var(--ix-spacing-xs);
@@ -258,5 +251,51 @@ ix-calendar,
         color: var(--ix-color-foreground-main-disabled);
         /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
         cursor: not-allowed;
+    }
+}
+
+@media (forced-colors: active) {
+    /* Pilene er en maske, og bakgrunnen tvinges til Canvas. */
+    .ix-calendar__prev::after,
+    .ix-calendar__next::after {
+        background-color: ButtonText;
+    }
+
+    :is(.ix-calendar__prev, .ix-calendar__next)[aria-disabled='true']::after {
+        background-color: GrayText;
+    }
+
+    .ix-calendar__footer > button[aria-disabled='true'] {
+        color: GrayText;
+    }
+
+    /* Den gjennomsiktige outline-en blir synlig i tvungne farger, så den settes bare ved fokus. */
+    :is(.ix-calendar__prev, .ix-calendar__next, .ix-calendar__footer > button),
+    :is(ix-calendar, .ix-calendar) td > button {
+        outline-style: none;
+    }
+
+    :is(.ix-calendar__prev, .ix-calendar__next, .ix-calendar__footer > button):focus-visible,
+    :is(ix-calendar, .ix-calendar) td > button:focus-visible {
+        outline-style: solid;
+        outline-color: Highlight;
+    }
+
+    :is(ix-calendar, .ix-calendar) td > button[aria-pressed='true'],
+    :is(ix-calendar, .ix-calendar) td > button[aria-pressed='true']:is(:hover, :active) {
+        /* Ellers legger nettleseren en bakplate bak tallet. */
+        forced-color-adjust: none;
+        background-color: Highlight;
+        color: HighlightText;
+    }
+
+    /* Den skrå streken er en bakgrunn, så den må være tekst her. */
+    :is(ix-calendar, .ix-calendar) td > button[aria-disabled='true'] {
+        text-decoration: line-through;
+    }
+
+    /* box-shadow forsvinner i tvungne farger. */
+    :is(ix-calendar, .ix-calendar) td > button[aria-current='date'] {
+        border: var(--ix-border-width-default) solid CanvasText;
     }
 }
