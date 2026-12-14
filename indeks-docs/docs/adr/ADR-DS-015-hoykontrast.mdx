@@ -34,7 +34,7 @@ Hvordan sikrer vi at komponentene virker med tvungne farger, og skal Indeks ha e
 
 ## Beslutning
 
-Anbefalingen har to deler. Del 1 kan gjennomføres uten design. Del 2 starter først når design har sagt ja og laget fargene.
+Anbefalingen har to deler. Del 1 kan gjennomføres uten design. Del 2 starter først når design har godkjent utseendet.
 
 ### Del 1: Komponentene tåler tvungne farger
 
@@ -60,7 +60,7 @@ Temaet kombineres med lys og mørk modus, så det blir fire varianter: lys, mør
 <body class="ix-body regard-color-scheme-preference regard-contrast-preference">
 ```
 
-Høykontrast-tokenene er en egen modus i Figma, ved siden av Light og Dark. De overstyrer bare tokens som trenger det, som subtile tekster, kanter, fokus og statusfarger. Resten arves fra lys eller mørk modus. Bygget lager CSS på samme måte som for dark mode i dag.
+Temaet lages i kode, ikke i Figma. Det har en liten palett per modus: bakgrunn, tekst, aksent, tekst på aksent og en dempet farge. Regler per tokenkategori kobler hvert semantisk token til en av dem. Alle overflater blir for eksempel bakgrunn, alle kanter blir tekst, og fokus og lenker blir aksent. Nye tokens dekkes da av kategorien uten ekstra arbeid. Bygget lager CSS-en ved siden av lys og mørk modus.
 
 Med tvungne farger har temaet ingen virkning, fordi systemfargene vinner uansett.
 
@@ -76,19 +76,20 @@ Med tvungne farger har temaet ingen virkning, fordi systemfargene vinner uansett
 ### Hvem påvirkes?
 
 - **Team Designsystem** retter Tabs, ProgressBar og Spinner, legger inn fokusregelen og testprosjektet, og tar regelen inn i oppskriften for nye komponenter.
-- **Design** må lage og godkjenne høykontrastfargene for del 2, både lys og mørk.
+- **Design** må godkjenne paletten og utseendet for del 2, både lys og mørk.
 - **Produktteamene** trenger ikke gjøre noe for del 1. For del 2 legger de til én klasse. Egne komponenter i appene bør følge de samme reglene.
 
 ### Ulemper
 
-- Fire fargesett å vedlikeholde i stedet for to.
+- Fire varianter å teste i stedet for to.
+- Temaet ligger utenfor Figma, så designfilene viser det ikke.
 - Klassene kan blandes i DOM-en, for eksempel høykontrast på `<body>` og `.ix-dark-mode` på en del av siden. Kombinasjonene må testes.
 - Firefox støtter ikke `prefers-contrast` før versjon 101, og vi støtter fra 100. Der virker klassen, men ikke automatikken.
 - Flere skjermbilder i testene gjør CI tregere.
 
 ### Tiltak mot ulemper
 
-- Høykontrastmodusen overstyrer bare et lite sett tokens, og en test sjekker at den ikke har navn som ikke finnes i Light.
+- Paletten har fem farger per modus, og en test sjekker at hvert semantisk token treffer en kategoriregel.
 - Testprosjektet for tvungne farger tar bare et utvalg stories.
 
 ## Forkastede alternativer
@@ -104,6 +105,12 @@ En klasse som skrur på Windows-høykontrast, eller etterligner den, for testing
 `data-contrast="more"` på `<body>`.
 
 **Forkastet fordi:** Fargemodus styres med klasser. To mekanismer for samme slags valg er forvirrende. Bytter vi, bør begge byttes samtidig.
+
+### Høykontrastfarger designet i Figma
+
+En egen Figma-modus ved siden av Light og Dark, med verdier for hvert token.
+
+**Forkastet fordi:** Det er mye mer arbeid å lage og vedlikeholde, og en prototype viste at en liten palett med kategoriregler gir tydeligere høykontrast enn å skjerpe hvert token for seg.
 
 ### Høykontrast som en tredje fargemodus
 
