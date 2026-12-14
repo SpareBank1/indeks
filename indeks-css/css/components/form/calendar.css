@@ -105,13 +105,30 @@ ix-calendar,
 /* stylelint-enable plugin/no-unsupported-browser-features */
 
 :is(ix-calendar, .ix-calendar) table {
+    /* Display, margin og overflow nullstilles fordi vertens tabellregler (som Docusaurus) ellers gir scrollbar og luft under. */
+    display: table;
     width: 100%;
+    margin: 0;
+    overflow: visible;
     table-layout: fixed;
     border-collapse: collapse;
 }
 
+:is(ix-calendar, .ix-calendar) thead {
+    background-color: transparent;
+}
+
+/* Sterk nok til å slå vertens sebrastriper (`table tr:nth-child(2n)`). */
+:is(ix-calendar, .ix-calendar) table :is(thead, tbody) > tr {
+    border: 0;
+    background-color: transparent;
+}
+
 :is(ix-calendar, .ix-calendar) th {
     padding-block: var(--ix-spacing-2xs);
+    padding-inline: 0;
+    border: 0;
+    background-color: transparent;
     border-block-end: var(--ix-border-width-default) solid var(--ix-color-border-main-default);
     font-size: var(--ix-font-size-sm);
     font-weight: var(--ix-font-weight-regular);
@@ -126,6 +143,7 @@ ix-calendar,
 /* Luft mellom dagene, så fokusringen kan ligge utenpå. */
 :is(ix-calendar, .ix-calendar) td {
     padding: calc(var(--ix-spacing-2xs) / 2);
+    border: 0;
     text-align: center;
 }
 
