@@ -22,3 +22,13 @@ export function themeStylesheetHref(value: string | null): string {
     const match = themes.find((t) => t.value === value) ?? themes[0];
     return `./themes/${match.value}.css`;
 }
+
+// PROBE (ADR-DS-015): høykontrasttema.
+export const contrastOptions = [
+    { value: 'standard', label: 'Standard' },
+    { value: 'system', label: 'Følg system (AAA ved økt kontrast)' },
+    { value: 'aaa', label: 'Høykontrast: AAA' },
+    { value: 'windows', label: 'Høykontrast: Windows-lik' },
+] as const;
+export type ContrastValue = (typeof contrastOptions)[number]['value'];
+export const isContrast = (v: string | null): v is ContrastValue => contrastOptions.some((o) => o.value === v);

@@ -6,6 +6,8 @@ import { createHashRouter, RouterProvider } from 'react-router-dom';
 // pinnet CDN-versjon. Må importeres før React rendrer så elementene er definert.
 import '@sb1/indeks-web';
 import './index.css';
+// PROBE (ADR-DS-015): høykontrasttemaer.
+import '@sb1/indeks-tokens/hoykontrast.css';
 
 import BodyWrapper from './components/BodyWrapper';
 import { ErrorBoundary } from './components/ErrorBoundary';
