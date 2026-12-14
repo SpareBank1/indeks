@@ -435,7 +435,9 @@ export class IxCalendar extends HTMLElement {
 
     private _select(iso: string): void {
         this._focused = parseIso(iso)!;
-        this.setAttribute('value', iso);
+        // Samme verdi gir ingen attributeChangedCallback, men fokusdagen kan ha flyttet seg.
+        if (this.getAttribute('value') === iso) this._render();
+        else this.setAttribute('value', iso);
         this.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { value: iso } }));
     }
 

@@ -229,6 +229,23 @@ describe('IxCalendar', () => {
             expect(day(el, '2026-12-10').getAttribute('aria-pressed')).toBe('true');
         });
 
+        it('flytter tabstoppet tilbake når valgt dag klikkes på nytt', () => {
+            const el = mount('value="2026-12-10"');
+            press(focusedDay(el), 'ArrowRight');
+            expect(focusedDay(el).dataset.date).toBe('2026-12-11');
+            day(el, '2026-12-10').click();
+            expect(focusedDay(el).dataset.date).toBe('2026-12-10');
+        });
+
+        it('«I dag» viser måneden igjen når dagens dato alt er valgt', () => {
+            const el = mount('value="2026-12-07"');
+            chooseOption(el.querySelector('.ix-calendar__month select')!, '2');
+            expect(el.querySelector('table caption')?.textContent).toBe('Februar 2026');
+            el.querySelector<HTMLButtonElement>('.ix-calendar__footer > button')!.click();
+            expect(el.querySelector('table caption')?.textContent).toBe('Desember 2026');
+            expect(focusedDay(el).dataset.date).toBe('2026-12-07');
+        });
+
         it('beholder fokus på valgt dag etter valg', () => {
             const el = mount();
             day(el, '2026-12-10').focus();
