@@ -54,13 +54,18 @@ Temaet styres med klasser, på samme måte som [fargemodus](/docs/retningslinjer
 - **`.ix-high-contrast`** slår på høykontrast for alt under elementet.
 - **`.regard-contrast-preference`** følger brukerens innstilling via `prefers-contrast: more`.
 
-Temaet kombineres med lys og mørk modus, så det blir fire varianter: lys, mørk, lys med høykontrast og mørk med høykontrast. For å følge brukeren på begge settes begge klassene:
+Høykontrast er en egen palett innenfor lys og mørk modus, ikke en egen dimensjon. Lys eller mørk velges som før, og nøsting følger de samme reglene. For å følge brukeren på begge settes begge klassene:
 
 ```html
 <body class="ix-body regard-color-scheme-preference regard-contrast-preference">
 ```
 
-Temaet lages i kode, ikke i Figma. Det har en liten palett per modus: bakgrunn, tekst, aksent, tekst på aksent og en dempet farge. Regler per tokenkategori kobler hvert semantisk token til en av dem. Alle overflater blir for eksempel bakgrunn, alle kanter blir tekst, og fokus og lenker blir aksent. Nye tokens dekkes da av kategorien uten ekstra arbeid. Bygget lager CSS-en ved siden av lys og mørk modus.
+Temaet lages i kode, ikke i Figma. Vi prøver ut to varianter før vi velger:
+
+- **AAA.** Dagens tokens flyttes langs sin egen skala til tekst har 7:1, kanter med vekt og fokus 4.5:1 og andre kanter 3:1 mot bakgrunnene de står på. Hover og active flyttes like mye som grunntokenet, så forskjellen mellom tilstandene beholdes. Merkevaren er den samme, bare skarpere. Rundt 45 tokens endres per modus.
+- **Windows-lik.** Fem farger per modus (bakgrunn, tekst, lenke, aksent og dempet), samme palett som Chromium bruker når tvungne farger emuleres. Regler per tokenkategori kobler hvert semantisk token til en av dem: alle overflater blir bakgrunn, alle kanter blir tekst, valgt og fylt blir aksent. Skygger fjernes. Status vises med ikon, ikke farge.
+
+Begge genereres fra de semantiske tokenene, så nye tokens dekkes uten ekstra arbeid.
 
 Med tvungne farger har temaet ingen virkning, fordi systemfargene vinner uansett.
 
@@ -89,7 +94,7 @@ Med tvungne farger har temaet ingen virkning, fordi systemfargene vinner uansett
 
 ### Tiltak mot ulemper
 
-- Paletten har fem farger per modus, og en test sjekker at hvert semantisk token treffer en kategoriregel.
+- Temaet genereres fra de semantiske tokenene, og en test sjekker at hvert token enten treffer en regel eller er bevisst utelatt.
 - Testprosjektet for tvungne farger tar bare et utvalg stories.
 
 ## Forkastede alternativer
@@ -110,7 +115,7 @@ En klasse som skrur på Windows-høykontrast, eller etterligner den, for testing
 
 En egen Figma-modus ved siden av Light og Dark, med verdier for hvert token.
 
-**Forkastet fordi:** Det er mye mer arbeid å lage og vedlikeholde, og en prototype viste at en liten palett med kategoriregler gir tydeligere høykontrast enn å skjerpe hvert token for seg.
+**Forkastet fordi:** Det er mye mer arbeid å lage og vedlikeholde, og begge variantene kan regnes ut fra tokenene vi har.
 
 ### Høykontrast som en tredje fargemodus
 
