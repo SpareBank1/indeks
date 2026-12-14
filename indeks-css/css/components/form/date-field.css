@@ -1,9 +1,6 @@
 :is(ix-date-field, .ix-date-field) {
     display: block;
     position: relative;
-    /* Holder knappens og native-inputens z-index inne i feltet. Ellers kan
-       kalenderikonet stikke opp over en åpen Combobox-liste i samme skjema. */
-    isolation: isolate;
     /* Datoen er alltid 10 tegn, så feltet trenger ikke full bredde. Bare et tak:
        i en smalere beholder krymper det fortsatt. */
     max-width: calc(10ch + 1.5em + 3 * var(--ix-spacing-sm));
@@ -11,6 +8,10 @@
 
 :is(ix-date-field, .ix-date-field) .ix-text-field {
     position: relative;
+    /* Holder knappens og native-inputens z-index inne i feltet. Ellers kan
+       kalenderikonet stikke opp over en åpen Combobox-liste i samme skjema.
+       Står her og ikke på verten, så kalenderpopupen kan legge seg over resten av siden. */
+    isolation: isolate;
 }
 
 /* Ligger oppå inputen, så feltet ser ut som ett felt. */
@@ -119,4 +120,25 @@
     /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
     cursor: not-allowed;
     pointer-events: none;
+}
+
+/* Fixed fordi web componenten setter top og left i viewport-koordinater, som Combobox-lista. */
+.ix-date-field__popup {
+    position: fixed;
+    box-sizing: border-box;
+    margin: 0;
+    padding-block: var(--ix-spacing-sm);
+    background-color: var(--ix-color-surface-main-default);
+    border: var(--ix-border-width-default) solid var(--ix-color-border-main-emphasis);
+    border-radius: var(--ix-border-radius-sm);
+    z-index: var(--ix-z-index-overlay);
+}
+
+/* Linjene under ukedagene og over «I dag» går helt ut til rammen, så bare hodet og knappen får luft på sidene. */
+.ix-date-field__popup .ix-calendar__header {
+    padding-inline: var(--ix-spacing-sm);
+}
+
+.ix-date-field__popup .ix-calendar__footer {
+    padding-inline: var(--ix-spacing-sm);
 }
