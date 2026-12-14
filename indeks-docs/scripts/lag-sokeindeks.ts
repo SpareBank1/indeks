@@ -6,8 +6,8 @@ import { delOpp, type Seksjon } from './delOpp.ts';
 const build = path.resolve(import.meta.dirname, '../build');
 const filer = fs
     .globSync('docs/**/*.md', { cwd: build })
-    // Endringsloggen gir treff på hvert komponentnavn i hver versjon.
-    .filter((f) => !f.startsWith('docs/endringslogg'))
+    // Endringsloggen gir treff på hvert komponentnavn i hver versjon. ADR-malen er ikke innhold.
+    .filter((f) => !f.startsWith('docs/endringslogg') && f !== 'docs/adr/template.md')
     .sort();
 
 const seksjoner: Seksjon[] = filer.flatMap((f) =>

@@ -83,8 +83,13 @@ export default function KomponentSok({ mobile = false }: { mobile?: boolean }) {
         [søk, komponentmodus],
     );
     const tekst = useMemo(
-        () => (komponentmodus || !indeks ? [] : sokFulltekst(indeks, søk, MAKS_TEKST)),
-        [søk, komponentmodus, indeks],
+        () => {
+            if (komponentmodus || !indeks) return [];
+            // Innledningen på en komponentside sier det samme som komponenttreffet.
+            const sider = new Set(komponenter.map((t) => t.href ?? t.komponent.href).filter((h) => h !== undefined));
+            return sokFulltekst(indeks, søk, MAKS_TEKST, sider);
+        },
+        [søk, komponentmodus, indeks, komponenter],
     );
     const treff: Treff[] = [
         ...komponenter.map((t) => ({ type: 'komponent' as const, treff: t })),
@@ -193,8 +198,13 @@ export default function KomponentSok({ mobile = false }: { mobile?: boolean }) {
             ) : (
                 <>
                     <span className={styles.navn}>
-                        {t.treff.side}
-                        {t.treff.overskrift && <> › {t.treff.overskrift}</>}
+                        <Uthevet tekst={t.treff.side} query={søk} />
+                        {t.treff.overskrift && (
+                            <>
+                                {' › '}
+                                <Uthevet tekst={t.treff.overskrift} query={søk} />
+                            </>
+                        )}
                     </span>
                     {t.treff.utdrag && (
                         <span className={styles.undertekst}>
@@ -244,14 +254,8 @@ export default function KomponentSok({ mobile = false }: { mobile?: boolean }) {
                     {mac ? '⌘ K' : 'Ctrl K'}
                 </kbd>
             )}
-            <div
-                ref={listeRef}
-                id={listeId}
-                role="listbox"
-                aria-label="Søkeresultater"
-                className={styles.liste}
-                hidden={!visListe || !treff.length}
-            >
+            <div ref={listeRef} className={styles.liste} hidden={!visListe}>
+                <div id={listeId} role="listbox" aria-label="Søkeresultater" hidden={!treff.length}>
                 {komponenter.length > 0 && (
                     <div role="group" aria-labelledby={`${id}-komponenter`}>
                         <div id={`${id}-komponenter`} role="presentation" className={styles.gruppe}>
@@ -268,13 +272,10 @@ export default function KomponentSok({ mobile = false }: { mobile?: boolean }) {
                         {treff.slice(komponenter.length).map((t, i) => option(t, komponenter.length + i))}
                     </div>
                 )}
+                </div>
+                {!treff.length && <div className={styles.ingen}>Ingen treff</div>}
                 {utenTekstsøk && <div className={styles.merknad}>Søk i teksten virker bare i bygget.</div>}
             </div>
-            {visListe && !treff.length && (
-                <div className={styles.ingen}>
-                    Ingen treff{utenTekstsøk && '. Søk i teksten virker bare i bygget.'}
-                </div>
-            )}
             <div role="status" className={styles.skjult}>
                 {åpen ? status : ''}
             </div>

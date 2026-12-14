@@ -37,8 +37,7 @@
     color: var(--ix-color-foreground-main-subtle);
 }
 
-.liste,
-.ingen {
+.liste {
     position: absolute;
     inset-inline: 0;
     top: calc(100% + var(--ix-spacing-2xs));
@@ -60,7 +59,8 @@
     width: min(32rem, 90vw);
 }
 
-.liste[hidden] {
+.liste[hidden],
+.liste [hidden] {
     display: none;
 }
 
@@ -76,7 +76,7 @@
 }
 
 .ingen {
-    padding: var(--ix-spacing-sm);
+    padding: var(--ix-spacing-xs) var(--ix-spacing-sm);
     color: var(--ix-color-foreground-main-subtle);
 }
 
@@ -105,7 +105,7 @@
     color: var(--ix-color-foreground-main-subtle);
 }
 
-.undertekst mark {
+.valg mark {
     background: none;
     color: var(--ix-color-foreground-main-default);
     font-weight: var(--ix-font-weight-medium);

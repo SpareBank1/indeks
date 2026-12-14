@@ -50,28 +50,38 @@ function utdrag(s: Indeksert, ord: string[]): string {
 const MAKS_PER_SIDE = 3;
 
 /**
- * Alle ordene må finnes i seksjonen. Treff i sidetittelen teller bare for innledningen, ellers
- * fyller én side hele lista. Tittel rangeres over overskrift, og overskrift over tekst.
+ * Alle ordene må finnes i seksjonen eller sidetittelen. Sidetittelen gir bare poeng i innledningen,
+ * ellers fyller én side hele lista. Tittel rangeres over overskrift, og overskrift over tekst.
+ * `utenInnledning` er sider som alt står i lista som komponent.
  */
-export function sokFulltekst(indeks: Indeks, query: string, maks: number): TekstTreff[] {
+export function sokFulltekst(
+    indeks: Indeks,
+    query: string,
+    maks: number,
+    utenInnledning: ReadonlySet<string> = new Set(),
+): TekstTreff[] {
     const ord = ordI(query);
     if (!ord.length) return [];
 
     const poengsatt: { s: Indeksert; poeng: number }[] = [];
     for (const s of indeks) {
+        if (!s.anker && utenInnledning.has(s.url)) continue;
         let poeng = 0;
         for (const o of ord) {
             if (!s.overskrift && finn(s.sideL, o) >= 0) poeng += 100;
             else if (finn(s.overskriftL, o) >= 0) poeng += 10;
             else if (finn(s.tekstL, o) >= 0) poeng += 1;
-            else {
+            // «tabs tastatur» skal finne tastaturseksjonen på Tabs, selv om «tabs» ikke står i den.
+            else if (finn(s.sideL, o) < 0) {
                 poeng = 0;
                 break;
             }
         }
         if (poeng) poengsatt.push({ s, poeng });
     }
-    poengsatt.sort((a, b) => b.poeng - a.poeng);
+    // Ved likt poeng kommer ADR-ene sist. De fleste leter etter komponenter og retningslinjer.
+    const erAdr = (s: Seksjon) => Number(s.url.startsWith('/docs/adr/'));
+    poengsatt.sort((a, b) => b.poeng - a.poeng || erAdr(a.s) - erAdr(b.s));
 
     const perSide = new Map<string, number>();
     const treff: TekstTreff[] = [];

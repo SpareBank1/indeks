@@ -18,6 +18,8 @@ function rens(linje: string): string {
     return linje
         .replace(/<!-- -->/g, '')
         .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+        // llms-txt escaper tegn som `\~16px` og `\[tittel]`.
+        .replace(/\\([\\`*_{}[\]()#+\-.!|~<>"])/g, '$1')
         .replace(/[*`]/g, '')
         .replace(/\|/g, ' ')
         .replace(/^\s*(?:[-+]|\d+\.)\s+/, '')

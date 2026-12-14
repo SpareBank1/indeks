@@ -20,7 +20,7 @@ Button lar brukeren utføre en [handling](/docs/x.md).<!-- -->
 
 ### Laster[​](#laster "Direct link to Laster")
 
-Tekst.
+Tekst med \\~16px og \\[tittel].
 `;
 
 describe('delOpp', () => {
@@ -33,6 +33,10 @@ describe('delOpp', () => {
             ['Laster', 'laster'],
         ]);
         expect(seksjoner.every((s) => s.side === 'Button' && s.url === '/docs/komponenter/button')).toBe(true);
+    });
+
+    it('fjerner escapes fra llms-txt', () => {
+        expect(seksjoner[2].tekst).toBe('Tekst med ~16px og [tittel].');
     });
 
     it('fjerner lenke-URL-er og markdown, men beholder kode og tabeller', () => {
