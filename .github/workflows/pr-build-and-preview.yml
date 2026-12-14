@@ -38,8 +38,9 @@ jobs:
             - name: Install dependencies
               run: pnpm install --frozen-lockfile --ignore-scripts
 
-            # Egen jobb så lint-feil synes som «Lint» og ikke stopper bygget.
-            # --continue: vis feil fra alle pakker i samme runde.
+            # Egen jobb så lint-feil synes som «Lint» og ikke stopper bygget og testene.
+            # Jobben feiler ved lint-feil, og «Lint» er en påkrevd sjekk i rulesettet, så
+            # feilen stopper merge. --continue: vis feil fra alle pakker i samme runde.
             - name: Lint
               run: pnpm turbo run lint --continue
 
