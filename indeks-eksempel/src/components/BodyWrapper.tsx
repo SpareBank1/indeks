@@ -3,13 +3,23 @@ import { ColorOverrideProvider, useColorOverrides } from '../contexts/ColorOverr
 import { SpacingProvider, useSpacing } from '../contexts/SpacingContext';
 import Layout from './Layout';
 import { SettingsPopover } from './SettingsPopover';
-import { type ContrastValue, DEFAULT_THEME, isContrast, isValidTheme, themeStylesheetHref } from './themeConfig';
+import {
+    type ColorSchemeValue,
+    colorSchemeClass,
+    type ContrastValue,
+    DEFAULT_THEME,
+    isColorScheme,
+    isContrast,
+    isValidTheme,
+    themeStylesheetHref,
+} from './themeConfig';
 
 const THEME_STORAGE_KEY = 'indeks-eksempel-theme';
 const THEME_LINK_ID = 'active-theme-stylesheet';
 
 // PROBE (ADR-DS-015): høykontrasttema. «Følg system» gir AAA når brukeren ber om mer kontrast.
 const CONTRAST_STORAGE_KEY = 'indeks-eksempel-contrast';
+const COLOR_SCHEME_STORAGE_KEY = 'indeks-eksempel-color-scheme';
 
 function usePrefersMoreContrast() {
     const query = '(prefers-contrast: more)';
@@ -28,6 +38,17 @@ const BodyContent: React.FC = () => {
     const { resetColors } = useColorOverrides();
     const [fontSize, setFontSize] = React.useState(16);
     const [nativeMode, setNativeMode] = React.useState(false);
+    const [colorScheme, setColorScheme] = React.useState<ColorSchemeValue>(() => {
+        const stored = localStorage.getItem(COLOR_SCHEME_STORAGE_KEY);
+        return isColorScheme(stored) ? stored : 'system';
+    });
+
+    const handleColorSchemeChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+        const value = isColorScheme(event.target.value) ? event.target.value : 'system';
+        setColorScheme(value);
+        localStorage.setItem(COLOR_SCHEME_STORAGE_KEY, value);
+    };
+
     const [contrast, setContrast] = React.useState<ContrastValue>(() => {
         const stored = localStorage.getItem(CONTRAST_STORAGE_KEY);
         return isContrast(stored) ? stored : 'standard';
@@ -99,12 +120,14 @@ const BodyContent: React.FC = () => {
     };
 
     return (
-        <div className={`ix-body ix-scala-system regard-color-scheme-preference${contrastClass}`} data-density="default" style={{ fontSize: '16px' }}>
+        <div className={`ix-body ix-scala-system ${colorSchemeClass(colorScheme)}${contrastClass}`} data-density="default" style={{ fontSize: '16px' }}>
             <SettingsPopover
                 onDensityChange={handleDensityChange}
                 onFontSizeChange={handleFontSizeChange}
                 onThemeChange={handleThemeChange}
                 onContrastChange={handleContrastChange}
+                onColorSchemeChange={handleColorSchemeChange}
+                colorScheme={colorScheme}
                 contrast={contrast}
                 onNativeChange={setNativeMode}
                 onResetColors={resetColors}

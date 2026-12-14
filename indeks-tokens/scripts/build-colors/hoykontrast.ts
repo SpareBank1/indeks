@@ -159,7 +159,7 @@ const block = (selectors: string[], tokens: Tokens, value: (v: string) => string
         .join('\n')}\n}\n`;
 
 function themeCss(cls: string, lightTokens: Tokens, darkTokens: Tokens, value: (v: string) => string) {
-    const lightSel = [`.${cls}`, `.${cls} .ix-light-mode`];
+    const lightSel = [`.${cls}`, `.ix-light-mode.${cls}`, `.ix-light-mode .${cls}`, `.${cls} .ix-light-mode`];
     const darkSel = [`.ix-dark-mode.${cls}`, `.ix-dark-mode .${cls}`, `.${cls} .ix-dark-mode`];
     const autoSel = [
         `.regard-color-scheme-preference.${cls}`,
