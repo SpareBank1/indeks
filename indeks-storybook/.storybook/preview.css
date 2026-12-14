@@ -1,4 +1,6 @@
 @import '../../indeks-css/index.css';
+/* PROBE (ADR-DS-015): høykontrasttemaer. */
+@import '../../indeks-tokens/dist/hoykontrast.css';
 @import 'https://cdn.sparebank1.no/fonts/v1.css';
 
 .storybook-docs-content-container {
