@@ -129,7 +129,7 @@ ix-calendar,
     padding-inline: 0;
     border: 0;
     background-color: transparent;
-    border-block-end: var(--ix-border-width-default) solid var(--ix-color-border-main-default);
+    border-block-end: var(--ix-border-width-default) solid var(--ix-color-border-main-emphasis);
     font-size: var(--ix-font-size-sm);
     font-weight: var(--ix-font-weight-regular);
     color: var(--ix-color-foreground-main-subtle);
@@ -229,7 +229,7 @@ ix-calendar,
 .ix-calendar__footer {
     margin-block-start: var(--ix-spacing-xs);
     padding-block-start: var(--ix-spacing-xs);
-    border-block-start: var(--ix-border-width-default) solid var(--ix-color-border-main-default);
+    border-block-start: var(--ix-border-width-default) solid var(--ix-color-border-main-emphasis);
 }
 
 .ix-calendar__footer > button {
