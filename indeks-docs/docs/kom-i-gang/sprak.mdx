@@ -1,0 +1,51 @@
+---
+title: Språk i komponentene
+description: Komponentene har innebygde tekster på bokmål, nynorsk og engelsk. Setter du lang riktig, trenger du ikke gjøre noe mer.
+---
+
+# Språk i komponentene
+
+Noen komponenter har egne tekster, som «Forrige måned» på en kalenderknapp. Mange av dem leses bare av skjermleseren. Indeks har disse tekstene på bokmål, nynorsk og engelsk, og velger språk ut fra siden. Beslutningen står i [ADR-DS-014](/docs/adr/ADR-DS-014-sprak-i-komponentene).
+
+## Sett `lang` riktig, så er du ferdig
+
+Komponentene leser nærmeste `lang` i dokumentet. Står det riktig på `<html>`, trenger du ikke gjøre noe mer:
+
+```html
+<html lang="nn-NO">
+```
+
+| `lang` | Språk i komponentene |
+|---|---|
+| `nb-NO`, `nb`, `no`, `no-nb` | Bokmål |
+| `nn-NO`, `nn`, `no-nn` | Nynorsk |
+| `en-GB`, `en`, `en-US` | Engelsk |
+| Alt annet, eller ingen `lang` | Bokmål |
+
+Har en del av siden et annet språk, setter du `lang` på den delen. Da får komponentene der det språket, og skjermleseren uttaler teksten riktig (WCAG 3.1.2).
+
+```html
+<section lang="en-GB">
+  <!-- komponentene her får engelske tekster -->
+</section>
+```
+
+Det samme gjelder én komponent: `lang="nn-NO"` på komponenten gir den nynorsk, uansett hva som står lenger opp. I React setter du den vanlige `lang`-propen.
+
+Sjekk `lang` i malen appen er laget fra. Mange maler har `lang="en"`, og da får brukerne engelske knappetekster i en norsk app.
+
+## Overstyr en tekst
+
+Du kan alltid bytte ut én og én tekst, for eksempel for å bruke et annet ord eller et språk Indeks ikke har. Teksten du sender inn, vinner over `lang`. Attributtene heter `data-<tekst>-label`, og komponentsiden lister hvilke tekster komponenten har.
+
+Tekster om innholdet sender du alltid inn selv: labelen på et felt, `aria-label` på et ikon, navnet på en tabell. Indeks kan ikke vite hva feltet ditt heter.
+
+## Komponenter som ennå krever tekster
+
+Disse komponentene er laget før regelen kom, og bruker fortsatt bare tekstene du sender inn. De flyttes over én og én:
+
+- **Combobox:** `data-remove-chip-label` og `data-chips-label`
+- **DateField:** `data-open-label`
+- **Field:** `tooltip-label`
+- **Table:** `sort-ascending-label`, `sort-descending-label`, `sort-none-label` og `loading-label`
+- **PhoneNumberField:** landnavnene er innebygde, men velges med `data-locale`, ikke `lang`

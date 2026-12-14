@@ -24,6 +24,13 @@
     justify-content: center;
 }
 
+/* Alene er ikonet 24 px, som i Figma. På flaten i icon-background beholder det
+   standardstørrelsen på 20 px. */
+.ix-row__leading[data-variant='icon'] > :is(ix-icon, .ix-icon) {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
 .ix-row__leading[data-variant='icon-background'] {
     width: 2.5rem;
     height: 2.5rem;

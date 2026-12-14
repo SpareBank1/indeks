@@ -1,6 +1,6 @@
 {
   "component": "Popover",
-  "lastReviewed": "2026-08-14",
+  "lastReviewed": "2026-12-02",
   "consumerResponsibilities": [
     {
       "summary": "Trigger-elementet må være en interaktiv kontroll",
@@ -58,7 +58,8 @@
     { "id": "1.2.5", "reason": "Komponenten inneholder ikke tidbasert media." },
     { "id": "2.2.1", "reason": "Ingen tidsbegrensninger i komponenten." },
     { "id": "2.2.2", "reason": "Ingen automatisk bevegelse eller blinking." },
-    { "id": "2.3.1", "reason": "Ingen blinkende innhold." }
+    { "id": "2.3.1", "reason": "Ingen blinkende innhold." },
+    { "id": "2.5.8", "reason": "Popover har ingen egne mål. Triggeren og handlingsknappene er egne komponenter, se Button." }
   ],
   "keyboard": [
     { "key": "Enter / Space", "action": "Åpner/lukker popover når trigger har fokus" },

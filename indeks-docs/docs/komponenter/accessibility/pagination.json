@@ -1,6 +1,6 @@
 {
   "component": "Pagination",
-  "lastReviewed": "2026-08-20",
+  "lastReviewed": "2026-12-02",
   "consumerResponsibilities": [
     {
       "summary": "Gi meningsfylte labels på brukerens språk",
@@ -37,7 +37,7 @@
     { "id": "2.4.3", "notes": "Følger naturlig tab-rekkefølge i DOM." },
     { "id": "2.4.4", "notes": "Alle sideknapper har beskrivende aria-label (f.eks. \"Side 3\"). Forrige/neste har egne labels." },
     { "id": "2.4.7", "notes": "Tydelig fokusindikator via :focus-visible med outline-token." },
-    { "id": "2.5.8", "notes": "Alle knapper har minimum 36×36 px klikkflate for touch." },
+    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: sideknappene er minst 36×36 px, og forrige og neste er minst 36 px høye." },
     { "id": "3.2.1", "notes": "Fokus på en knapp trigger ingen kontekstendring." },
     { "id": "4.1.2", "notes": "Native <button> med implisitt rolle. nav-element har aria-label. Aktiv side har aria-current=\"page\"." }
   ],

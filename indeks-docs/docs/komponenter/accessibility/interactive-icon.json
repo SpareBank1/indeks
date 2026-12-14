@@ -1,6 +1,6 @@
 {
   "component": "InteractiveIcon",
-  "lastReviewed": "2026-06-26",
+  "lastReviewed": "2026-12-02",
   "consumerResponsibilities": [
     {
       "summary": "Sett aria-label som beskriver handlingen",
@@ -27,7 +27,7 @@
     { "id": "2.1.2", "notes": "Fokus kan navigeres ut med Tab og Shift+Tab — ingen tastaturfelle." },
     { "id": "2.4.3", "notes": "Følger naturlig tab-rekkefølge i DOM." },
     { "id": "2.4.7", "notes": "Tydelig fokusindikator via :focus-visible med --ix-color-border-focus-default." },
-    { "id": "2.5.8", "notes": "min-width og min-height på 44 px gir klikkflate godt over minstekravet på 24×24 px." },
+    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: sm er 24 px, md 26 px, lg 36 px og xl 48 px." },
     { "id": "3.2.1", "notes": "Fokus trigger ingen kontekstendring." },
     { "id": "4.1.2", "notes": "Native <button> med implisitt rolle=button. Tilgjengelig navn fra påkrevd aria-label. Ikonet er aria-hidden og bidrar ikke til navnet." }
   ],

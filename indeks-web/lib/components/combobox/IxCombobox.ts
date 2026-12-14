@@ -26,8 +26,9 @@
  *
  * `multiple` (attributt på host) bytter oppførsel — ikke to komponenter:
  *   - Single: valg setter input.value = label, lukker lista, synker én <option>.
- *   - Multi:  valg legges i et sett, lista holdes åpen, input tømmes, og en
- *             <data class="ix-chip" data-removable> rendres i chips-wrapperen.
+ *   - Multi:  valg legges i et sett, lista holdes åpen, søket står til lista
+ *             lukkes, og en <data class="ix-chip" data-removable> rendres i
+ *             chips-wrapperen.
  *             Chips nås med piltast (radiogruppe-modell), ikke egne tab-stopp.
  *
  * ## Posisjonering
@@ -70,6 +71,12 @@ let comboboxCounter = 0;
 // aksenter, men håndterer norsk æ/ø/å korrekt.
 const COLLATOR = new Intl.Collator('no', { sensitivity: 'base', usage: 'search' });
 
+// Ventetid før antall treff eller «Ingen treff» annonseres. Kortere enn dette, og
+// VoiceOver avbryter meldingen med ekkoet av ordet, eller med «misspelled» når
+// søket ikke er et ord (testet med 250 og 1000 ms). Samme verdi som standarden i
+// GOV.UK sin accessible-autocomplete.
+const ANNOUNCE_DELAY_MS = 1400;
+
 // Enkel touch-plattform-sniff (samme idé som u-combobox): skjul clear/toggle fra
 // skjermleser på mobil så swipe-navigasjon ikke lukker lista utilsiktet.
 const IS_TOUCH = typeof navigator !== 'undefined' && /iphone|ipad|ipod|android/i.test(navigator.userAgent);
@@ -104,7 +111,8 @@ export class IxCombobox extends HTMLElement {
     private _focusoutTimer: ReturnType<typeof setTimeout> | null = null;
     private _onClick: ((e: MouseEvent) => void) | null = null;
     private _onDocPointer: ((e: Event) => void) | null = null;
-    private _onReposition: (() => void) | null = null;
+    private _followFrame: number | null = null;
+    private _placedFor = '';
     private _optionObserver: MutationObserver | null = null;
 
     static get observedAttributes(): string[] {
@@ -141,7 +149,7 @@ export class IxCombobox extends HTMLElement {
         }
         if (this._onClick) this.removeEventListener('click', this._onClick);
         if (this._onDocPointer) document.removeEventListener('pointerdown', this._onDocPointer, true);
-        this._removeRepositionListeners();
+        this._stopFollowing();
         this._optionObserver?.disconnect();
         if (this._announceTimer) {
             clearTimeout(this._announceTimer);
@@ -155,7 +163,6 @@ export class IxCombobox extends HTMLElement {
         this._onMousedown = null;
         this._onClick = null;
         this._onDocPointer = null;
-        this._onReposition = null;
         this._optionObserver = null;
         this._activeOption = null;
         this._arrowHint = null;
@@ -186,6 +193,8 @@ export class IxCombobox extends HTMLElement {
         } else if (name === 'data-no-hits-text') {
             this._noHitsText = (newValue || '').trim();
             this._updateNoHits();
+            // Var teksten tom, er meldingen aldri plassert. Skjer ved språkbytte.
+            if (this._isOpen) this._position();
         }
     }
 
@@ -232,12 +241,20 @@ export class IxCombobox extends HTMLElement {
             }
         } else if (this._input) {
             this._input.value = matched ? this._optionLabelText(matched) : '';
+            // Feltet viser nå verdien, ikke et søk, så lista skal være hel.
+            this._filter('');
         }
         this._syncFromInitialSelection();
     }
 
     private get _options(): HTMLElement[] {
         return this._listbox ? Array.from(this._listbox.querySelectorAll<HTMLElement>('.ix-combobox__option')) : [];
+    }
+
+    // Alt filteret viser, også deaktiverte. Styrer «Ingen treff» og antallet som
+    // annonseres: et deaktivert treff finnes, selv om det ikke kan velges.
+    private get _shownOptions(): HTMLElement[] {
+        return this._options.filter((o) => !o.hidden);
     }
 
     private get _visibleOptions(): HTMLElement[] {
@@ -292,6 +309,9 @@ export class IxCombobox extends HTMLElement {
         input.setAttribute('role', 'combobox');
         input.setAttribute('aria-autocomplete', 'list');
         input.setAttribute('autocomplete', 'off');
+        // Søket er ikke fritekst. Med stavekontroll leser VoiceOver feltet på nytt
+        // som «feilstavet» når søket ikke er et ord, og avbryter «Ingen treff».
+        input.setAttribute('spellcheck', 'false');
         input.setAttribute('aria-expanded', 'false');
 
         // ── listbox-ARIA ──
@@ -331,20 +351,18 @@ export class IxCombobox extends HTMLElement {
         }
 
         // ── no-hits ──
-        // role="status" er en live region. Den må BLI i tilgjengelighetstreet —
-        // vi styrer synlighet via tekstinnhold (tom = CSS :empty skjuler den),
-        // ikke via hidden/display:none. Skjermlesere annonserer ikke endringer i
-        // en region som var display:none da innholdet ble satt inn. Samme mønster
-        // som [data-field="error"] i ix-field.
+        // Meldingen er bare visuell. Skjermleseren får teksten fra den skjulte
+        // treff-regionen (_announceResults), som venter til tastaturekkoet er ferdig.
+        // VoiceOver leste ikke opp meldingen når den kom i samme øyeblikk som tegnet.
+        // aria-hidden hindrer at skjermlesere som leser role="status" i markupen,
+        // leser den to ganger. Synlighet styres av tekstinnhold (CSS :empty).
         if (this._noHits) {
-            // Ta vare på forfatterens tekst, men start tom så ingenting annonseres
-            // eller vises før filteret faktisk gir 0 treff.
+            // Ta vare på forfatterens tekst, men start tom så ingenting vises før
+            // filteret faktisk gir 0 treff.
             this._noHitsText = (this.getAttribute('data-no-hits-text') || this._noHits.textContent || '').trim();
             this._noHits.textContent = '';
-            // Fjern eventuell hidden-attributt fra markup: live-regionen må BLI i
-            // tilgjengelighetstreet. Synlighet styres av tekstinnhold (CSS :empty),
-            // ikke hidden — ellers ville skjermleseren aldri fanget opp endringen.
             this._noHits.removeAttribute('hidden');
+            this._noHits.setAttribute('aria-hidden', 'true');
         }
 
         // Skjult live-region for treff-antall — må være i treet før filtrering
@@ -442,11 +460,15 @@ export class IxCombobox extends HTMLElement {
         this._listbox.hidden = false;
         this._input.setAttribute('aria-expanded', 'true');
         this.setAttribute('data-open', '');
+        // Filteret står fra forrige gang lista var åpen. Ga det 0 treff, skal
+        // meldingen vises nå også, og ikke den tomme lista.
+        this._updateNoHits();
         this._position();
-        this._addRepositionListeners();
+        this._startFollowing();
         // Aktivt element: første valgte, ellers første synlige.
         const selected = this._visibleOptions.find((o) => o.getAttribute('aria-selected') === 'true');
         this._setActive(selected ?? this._visibleOptions[0] ?? null);
+        this._announceResults();
     }
 
     private _close(): void {
@@ -455,8 +477,13 @@ export class IxCombobox extends HTMLElement {
         this._input.setAttribute('aria-expanded', 'false');
         this.removeAttribute('data-open');
         this._setActive(null);
-        this._removeRepositionListeners();
-        this._updateNoHits(); // tøm live-regionen når lista lukkes
+        this._stopFollowing();
+        // Ved flervalg er teksten i feltet bare et søk. Det forkastes når lista lukkes.
+        if (this.multiple && this._input?.value) {
+            this._input.value = '';
+            this._filter('');
+        }
+        this._updateNoHits(); // tøm meldingen når lista lukkes
         this._resetResults(); // nullstill treff-annonsering så neste åpning re-annonserer
     }
 
@@ -484,46 +511,63 @@ export class IxCombobox extends HTMLElement {
 
     // ── Posisjonering (getBoundingClientRect + clamp, jf. tooltip.ts) ─────────
 
+    private get _field(): HTMLElement | null {
+        return this.querySelector<HTMLElement>('.ix-text-field') ?? this._input;
+    }
+
     private _position(): void {
         const listbox = this._listbox;
-        const field = this.querySelector<HTMLElement>('.ix-text-field') ?? this._input;
+        const field = this._field;
         if (!listbox || !field) return;
 
         const r = field.getBoundingClientRect();
+        this._placedFor = this._placementKey(r);
+        this._placePanel(listbox, r);
+        // Ved 0 treff er lista skjult (data-empty), og meldingen står der lista ellers ville stått.
+        if (this._noHits?.textContent) this._placePanel(this._noHits, r);
+    }
+
+    private _placePanel(panel: HTMLElement, r: DOMRect): void {
         const vh = window.innerHeight || 0;
         const gap = 4;
 
         // Match bredde til feltet.
-        listbox.style.width = `${r.width}px`;
-        listbox.style.left = `${Math.max(8, r.left)}px`;
+        panel.style.width = `${r.width}px`;
+        panel.style.left = `${Math.max(8, r.left)}px`;
 
         // Mål panelet for flip-avgjørelse.
-        const ph = listbox.offsetHeight;
+        const ph = panel.offsetHeight;
         const spaceBelow = vh - r.bottom;
         const spaceAbove = r.top;
         const flipUp = ph > spaceBelow && spaceAbove > spaceBelow;
 
         if (flipUp) {
-            listbox.style.top = `${Math.max(8, r.top - ph - gap)}px`;
+            panel.style.top = `${Math.max(8, r.top - ph - gap)}px`;
         } else {
-            listbox.style.top = `${r.bottom + gap}px`;
+            panel.style.top = `${r.bottom + gap}px`;
         }
     }
 
-    private _addRepositionListeners(): void {
-        if (this._onReposition) return;
-        this._onReposition = () => {
-            if (this._isOpen) this._position();
-        };
-        window.addEventListener('scroll', this._onReposition, true);
-        window.addEventListener('resize', this._onReposition);
+    private _placementKey(r: DOMRect): string {
+        return `${r.top},${r.left},${r.width},${r.height},${window.innerHeight}`;
     }
 
-    private _removeRepositionListeners(): void {
-        if (this._onReposition) {
-            window.removeEventListener('scroll', this._onReposition, true);
-            window.removeEventListener('resize', this._onReposition);
-            this._onReposition = null;
+    // Feltet kan flytte seg uten scroll eller resize, for eksempel når en modal
+    // blir høyere. Sjekk én gang per frame mens lista er åpen, så den følger med.
+    private _startFollowing(): void {
+        if (this._followFrame !== null) return;
+        const follow = () => {
+            this._followFrame = requestAnimationFrame(follow);
+            const field = this._field;
+            if (field && this._placementKey(field.getBoundingClientRect()) !== this._placedFor) this._position();
+        };
+        this._followFrame = requestAnimationFrame(follow);
+    }
+
+    private _stopFollowing(): void {
+        if (this._followFrame !== null) {
+            cancelAnimationFrame(this._followFrame);
+            this._followFrame = null;
         }
     }
 
@@ -535,7 +579,6 @@ export class IxCombobox extends HTMLElement {
         // Åpne før filtrering: _updateNoHits() krever at lista er åpen for å vise
         // no-hits-teksten, ellers annonseres den aldri ved 0 treff.
         if (!this._isOpen) this._open();
-        else this._position();
         this._filter(query);
         // Aktivt element til første synlige treff.
         this._setActive(this._visibleOptions[0] ?? null);
@@ -552,6 +595,9 @@ export class IxCombobox extends HTMLElement {
             }
         }
         this._updateNoHits();
+        // Plasser etter filtreringen: høyden på lista avhenger av treffene, og
+        // ved 0 treff er den skjult (data-empty) mens meldingen tar plassen.
+        if (this._isOpen) this._position();
         this._announceResults();
     }
 
@@ -578,8 +624,13 @@ export class IxCombobox extends HTMLElement {
         if (!this._noHits) return;
         // Vis kun når lista er åpen og filteret gir 0 treff. Toggle tekst, ikke
         // synlighet, så live-regionen annonseres når teksten dukker opp.
-        const show = this._isOpen && this._visibleOptions.length === 0;
+        const show = this._isOpen && this._shownOptions.length === 0;
         this._noHits.textContent = show ? this._noHitsText : '';
+        // Den tomme lista er bare en ramme. Skjul den, og la meldingen ta plassen.
+        this._listbox?.toggleAttribute('data-empty', show);
+        // Som i APG: ved 0 treff er lista lukket for skjermleseren, og meldingen
+        // kommer fra live-regionen. Åpen eller lukket styres fortsatt av hidden.
+        this._input?.setAttribute('aria-expanded', String(this._isOpen && !show));
     }
 
     private _optionLabelText(option: HTMLElement): string {
@@ -764,9 +815,7 @@ export class IxCombobox extends HTMLElement {
                 this._syncSelect();
                 this._emitChange();
             }
-            // Hold lista åpen, tøm input, la brukeren søke videre.
-            if (this._input) this._input.value = '';
-            this._filter('');
+            // Søket står, så brukeren kan velge flere treff etter hverandre.
             this._setActive(option);
         } else {
             // Single (APG): marker denne, fjern aria-selected på øvrige (ikke
@@ -776,6 +825,8 @@ export class IxCombobox extends HTMLElement {
                 else o.removeAttribute('aria-selected');
             }
             if (this._input) this._input.value = label;
+            // Feltet viser nå valget, ikke søket, så lista skal være hel.
+            this._filter('');
             this._syncSelect();
             this._emitChange();
             this._close();
@@ -828,12 +879,15 @@ export class IxCombobox extends HTMLElement {
         chip.textContent = label;
         chip.setAttribute('aria-label', this._chipLabel(label));
         this._chips.appendChild(chip);
+        // Chips står over feltet, så en ny chip (eller linjeskift) flytter feltet.
+        if (this._isOpen) this._position();
     }
 
     private _removeChip(value: string): void {
         this._chipElements()
             .find((c) => c.getAttribute('value') === value)
             ?.remove();
+        if (this._isOpen) this._position();
     }
 
     private _chipLabel(label: string): string {
@@ -980,9 +1034,9 @@ export class IxCombobox extends HTMLElement {
     }
 
     // ── Treff-annonsering (skjult live-region, debounced) ────────────────────
-    // Separat fra .ix-combobox__no-hits (synlig, eier 0-treff). Denne er skjult
-    // (.ix-sr-only) og annonserer antall treff (n>0) via en i18n-mal med {n}.
-    // Debounced + kun-ved-endring så rask skriving ikke oversvømmer skjermleseren.
+    // Skjult (.ix-sr-only). Annonserer antall treff via en i18n-mal med {n}, og
+    // no-hits-teksten ved 0 treff. Debounced + kun-ved-endring så rask skriving
+    // ikke oversvømmer skjermleseren, og «Ingen treff» ikke gjentas per tegn.
     private _ensureResultsEl(): HTMLElement {
         if (!this._results) {
             const el = document.createElement('div');
@@ -998,20 +1052,26 @@ export class IxCombobox extends HTMLElement {
     private _announceResults(): void {
         const el = this._results;
         if (!el) return;
-        const count = this._visibleOptions.length;
-        // 0 treff eies av no-hits; annonser kun n>0 og kun når lista er åpen.
-        if (!this._isOpen || count === 0) return;
+        const count = this._shownOptions.length;
+        if (!this._isOpen) return;
+        // Stopp en ventende melding først, også når antallet er det samme som sist.
+        // Ellers leses «Ingen treff» opp etter at en skrivefeil er rettet.
+        if (this._announceTimer) clearTimeout(this._announceTimer);
+        this._announceTimer = null;
         if (count === this._lastAnnouncedCount) return;
         const template = this.getAttribute('data-results-text');
-        // Ingen hardkodet fallback (i18n) — uten mal er dette bare en stille no-op.
-        if (!template) return;
-        const text = template.replace('{n}', String(count));
-        if (this._announceTimer) clearTimeout(this._announceTimer);
+        // Ingen hardkodet fallback (i18n): uten tekst er dette en stille no-op.
+        const text = count === 0 ? this._noHitsText : (template?.replace('{n}', String(count)) ?? '');
+        if (!text) {
+            // Husk antallet, så «Ingen treff» annonseres igjen etter treff uten mal.
+            this._lastAnnouncedCount = count;
+            return;
+        }
         this._announceTimer = setTimeout(() => {
             if (!this.isConnected) return;
             el.textContent = text;
             this._lastAnnouncedCount = count;
-        }, 250);
+        }, ANNOUNCE_DELAY_MS);
     }
 
     private _resetResults(): void {

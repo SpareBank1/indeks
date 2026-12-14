@@ -1,6 +1,6 @@
 {
   "component": "Icon",
-  "lastReviewed": "2026-05-21",
+  "lastReviewed": "2026-12-02",
   "consumerResponsibilities": [
     {
       "summary": "Legg til aria-label for semantiske ikoner",
@@ -59,7 +59,7 @@
     { "id": "2.1.2" },
     { "id": "2.4.3" },
     { "id": "2.4.7" },
-    { "id": "2.5.8" },
+    { "id": "2.5.8", "reason": "Ikke et interaktivt mål." },
     { "id": "3.3.1" },
     { "id": "3.3.2" },
     { "id": "3.3.3" }

@@ -74,7 +74,7 @@
     { "id": "2.4.7", "notes": "Sorteringsknapp, ekspanderingsknapp, checkbox, radio og rulleområdet har synlig fokusring. I overskriften og rulleområdet tegnes ringen innenfor elementet, så kortets kant ikke klipper den." },
     { "id": "2.4.11", "notes": "WCAG 2.2, ikke krav hos oss. Med fast kolonne har rulleområdet scroll-padding lik bredden på den faste kolonnen, så et element som får fokus ikke havner skjult under den." },
     { "id": "2.5.3", "notes": "Sorteringsknappens tilgjengelige navn er overskriftsteksten, og ikonet er skjult for skjermlesere." },
-    { "id": "2.5.8", "notes": "WCAG 2.2, ikke krav hos oss. Checkbox, radio og ekspanderingsknappen er 24 × 24 px. I rader med valg eller ekspandering er hele raden klikkflate, og sorteringsknappen fyller hele overskriftscellen." },
+    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: checkbox, radio og ekspanderingsknappen er 24×24 px. I rader med valg eller ekspandering er hele raden klikkflate, og sorteringsknappen fyller hele overskriftscellen." },
     { "id": "3.2.1", "notes": "Fokus på en kontroll endrer ingenting. Sortering, valg og ekspandering skjer først når brukeren aktiverer kontrollen." },
     { "id": "3.2.2", "notes": "Valg av en rad endrer ikke konteksten. Handlinger for utvalget vises i toolbaren, men utføres først når brukeren velger en av dem." },
     { "id": "3.3.2", "notes": "Kontrollene i tabellen får ledeteksten fra raden og kolonnen de står i, og navnet fra selectLabel, selectAllLabel eller expandLabel. Felt i toolbaren er egne skjemakomponenter, se konsumentansvaret." },

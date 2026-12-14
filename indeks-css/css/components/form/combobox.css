@@ -75,20 +75,30 @@
     pointer-events: none;
 }
 
-/* Fixed fordi web componenten setter top, left og width i viewport-koordinater. */
-.ix-combobox__listbox {
+/* Fixed fordi web componenten setter top, left og width i viewport-koordinater.
+   Meldingen ved 0 treff er et panel på samme plass, så de deler utseendet. */
+.ix-combobox__listbox,
+.ix-combobox__no-hits {
     position: fixed;
     margin: 0;
-    padding: var(--ix-spacing-xs);
     box-sizing: border-box;
     background-color: var(--ix-color-surface-main-default);
     border: var(--ix-border-width-default) solid var(--ix-color-border-main-emphasis);
     border-radius: var(--ix-border-radius-sm);
     /* Vinner over inline width, så lista er lesbar også når feltet er smalt, som landvelgeren. */
     min-width: 16rem;
+    z-index: var(--ix-z-index-overlay);
+}
+
+.ix-combobox__listbox {
+    padding: var(--ix-spacing-xs);
     max-height: 16rem;
     overflow-y: auto;
-    z-index: var(--ix-z-index-overlay);
+}
+
+/* Uten treff er lista bare en tom ramme. Web componenten setter data-empty, og meldingen tar plassen. */
+.ix-combobox__listbox[data-empty] {
+    display: none;
 }
 
 .ix-combobox__option {
@@ -219,7 +229,7 @@
 
 /* role="status": skjules med :empty, ikke hidden, så skjermleseren leser teksten når den kommer. */
 .ix-combobox__no-hits {
-    padding: var(--ix-spacing-sm);
+    padding: var(--ix-spacing-md);
     font-size: var(--ix-font-size-md);
     color: var(--ix-color-foreground-main-subtle);
 

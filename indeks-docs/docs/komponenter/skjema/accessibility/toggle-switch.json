@@ -44,7 +44,7 @@
     { "id": "2.4.3", "notes": "Fokusrekkefølgen følger DOM-rekkefølgen." },
     { "id": "2.4.7", "notes": "Fokusringen vises rundt label og switch ved tastaturfokus (:focus-visible)." },
     { "id": "2.5.3", "notes": "Det tilgjengelige navnet er labelteksten." },
-    { "id": "2.5.8", "notes": "Labelen er klikkflaten og er minst 44 px høy, også uten synlig tekst." },
+    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: labelen er klikkflaten, også uten synlig tekst." },
     { "id": "3.2.1", "notes": "Fokus endrer ikke kontekst." },
     { "id": "4.1.2", "notes": "Rollen er switch (role=\"switch\" på native checkbox), tilstanden er checked, og navnet kommer fra label eller aria-label." }
   ],

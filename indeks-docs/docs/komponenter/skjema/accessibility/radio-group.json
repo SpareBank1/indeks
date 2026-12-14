@@ -1,6 +1,6 @@
 {
   "component": "RadioGroup",
-  "lastReviewed": "2026-05-29",
+  "lastReviewed": "2026-12-02",
   "consumerResponsibilities": [
     {
       "summary": "Skriv beskrivende legend for gruppen",
@@ -38,8 +38,7 @@
     { "id": "1.4.12", "notes": "Bruker --ix-font-size-md (relativ enhet) og tåler økt line-height, bokstav- og ordavstand uten tap av innhold." },
     { "id": "2.1.1", "notes": "Native input[type=\"radio\"] med felles name gir tastatur-tilgang gratis: Tab flytter fokus til gruppen, ArrowKeys navigerer og velger, Space velger fokusert radio." },
     { "id": "2.4.7", "notes": ":focus-visible på input gir tydelig outline rundt label via CSS." },
-    { "id": "2.5.5", "notes": "Hver label har min-height 44px, slik at klikkeflaten oppfyller AAA-kravet for målstørrelse (44×44 px)." },
-    { "id": "2.5.8", "notes": "Klikkeflaten på 44×44 px oppfyller WCAG 2.2 AA-kravet (24×24 px) med god margin." },
+    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: hele labelen er klikkflate, og labelen er minst 24 px høy." },
     { "id": "3.3.1", "notes": "ix-radio-group setter aria-invalid=\"true\" på host og alle inputs når errorMessage har innhold, og kobler feilmeldingen via aria-describedby." },
     { "id": "3.3.3", "notes": "errorMessage-propen brukes til å gi konkret feilmelding. Komponenten viser den, men teksten er konsumentens ansvar." },
     { "id": "4.1.2", "notes": "Native input[type=\"radio\"] gir rolle, navn (via label) og verdi automatisk. role=\"radiogroup\" på containeren grupperer dem." },

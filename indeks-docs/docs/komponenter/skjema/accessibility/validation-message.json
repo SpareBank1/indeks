@@ -1,6 +1,6 @@
 {
   "component": "ValidationMessage",
-  "lastReviewed": "2026-11-03",
+  "lastReviewed": "2026-12-02",
   "consumerResponsibilities": [
     {
       "summary": "Skriv konkret feilmeldingstekst",
@@ -61,7 +61,7 @@
     { "id": "2.5.4" },
     { "id": "2.5.6" },
     { "id": "2.5.7" },
-    { "id": "2.5.8", "reason": "Inline-element — unntatt fra minimumskravet på 24×24 px (inline exception)." },
+    { "id": "2.5.8", "reason": "Ikke et interaktivt mål." },
     { "id": "3.1.1" },
     { "id": "3.1.2" },
     { "id": "3.2.1" },

@@ -1,6 +1,6 @@
 {
   "component": "Select",
-  "lastReviewed": "2026-05-18",
+  "lastReviewed": "2026-12-02",
   "consumerResponsibilities": [
     {
       "summary": "Skriv beskrivende labeltekst",
@@ -38,7 +38,7 @@
     { "id": "2.1.2", "notes": "Fokus kan navigeres ut med Tab og Shift+Tab. Ingen tastaturfelle." },
     { "id": "2.4.3", "notes": "Følger naturlig tab-rekkefølge i DOM." },
     { "id": "2.4.7", "notes": "Tydelig fokusindikator med god kontrast." },
-    { "id": "2.5.8", "notes": "Select-feltet oppfyller minimum 44px klikkflate." },
+    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: selectfeltet er minst 44 px høyt.." },
     { "id": "3.2.1", "notes": "Fokus trigger ingen kontekstendring." },
     { "id": "3.2.2", "notes": "Valg trigger ingen automatisk kontekstendring med mindre onChange eksplisitt gjør det." },
     { "id": "4.1.2", "notes": "Native select med implisitt combobox-rolle. Tilgjengelig navn fra label. Tilstander (valgt alternativ, disabled) eksponeres korrekt." }

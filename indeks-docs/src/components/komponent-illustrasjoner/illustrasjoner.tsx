@@ -43,6 +43,26 @@ export const TabsIllustrasjon = () => (
     </Illustrasjon>
 );
 
+export const ListCardIllustrasjon = () => (
+    <Illustrasjon>
+        <Flate x={60} y={24} w={160} h={112} fyll="hvit" kant="lys" />
+        <Tekst x={72} y={34} w={56} fyll="mørk" />
+        <Tekst x={176} y={34} w={32} fyll="mørk" />
+        <Flate x={61} y={52} w={158} h={2} fyll="lys" r={0} />
+        <Prikk cx={82} cy={67} r={10} fyll="lys" />
+        <Tekst x={100} y={63} w={64} />
+        <Glyf navn="chevron-høyre" x={196} y={59} />
+        <Flate x={61} y={80} w={158} h={2} fyll="lys" r={0} />
+        <Prikk cx={82} cy={95} r={10} fyll="lys" />
+        <Tekst x={100} y={91} w={48} />
+        <Glyf navn="chevron-høyre" x={196} y={87} />
+        <Flate x={61} y={108} w={158} h={2} fyll="lys" r={0} />
+        <Prikk cx={82} cy={122} r={10} fyll="lys" />
+        <Tekst x={100} y={118} w={56} />
+        <Glyf navn="chevron-høyre" x={196} y={114} />
+    </Illustrasjon>
+);
+
 export const MessageIllustrasjon = () => (
     <Illustrasjon>
         <Flate x={44} y={36} w={192} h={88} fyll="lys" kant="mørk" />
@@ -260,6 +280,17 @@ export const ReadMoreIllustrasjon = () => (
     </Illustrasjon>
 );
 
+export const RowIllustrasjon = () => (
+    <Illustrasjon>
+        <Flate x={56} y={52} w={168} h={56} fyll="hvit" kant="lys" />
+        <Prikk cx={80} cy={80} r={12} fyll="lys" />
+        <Tekst x={100} y={66} w={48} fyll="mørk" />
+        <Tekst x={100} y={86} w={36} />
+        <Tekst x={168} y={66} w={24} fyll="mørk" />
+        <Glyf navn="chevron-høyre" x={200} y={72} />
+    </Illustrasjon>
+);
+
 export const SelectIllustrasjon = () => (
     <Illustrasjon>
         <Tekst x={60} y={48} w={56} fyll="mørk" />
@@ -331,6 +362,14 @@ export const TextAreaIllustrasjon = () => (
         <Tekst x={76} y={64} w={128} />
         <Tekst x={76} y={84} w={104} />
         <Tekst x={76} y={104} w={72} />
+    </Illustrasjon>
+);
+
+export const ToggleSwitchIllustrasjon = () => (
+    <Illustrasjon>
+        <Tekst x={72} y={76} w={72} fyll="mørk" />
+        <Flate x={156} y={64} w={52} h={32} fyll="mørk" r={16} />
+        <Prikk cx={192} cy={80} r={12} fyll="hvit" />
     </Illustrasjon>
 );
 

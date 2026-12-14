@@ -1,6 +1,6 @@
 {
   "component": "DateField",
-  "lastReviewed": "2026-07-29",
+  "lastReviewed": "2026-12-02",
   "consumerResponsibilities": [
     {
       "summary": "Skriv beskrivende labeltekst",
@@ -43,7 +43,7 @@
     { "id": "2.1.2", "notes": "Fokus kan navigeres ut med Tab og Shift+Tab. Kalenderknappen (desktop) og inputen er vanlige fokuserbare kontroller uten fokusfeller; den overlagte native inputen er tabindex=-1 og fanger aldri fokus." },
     { "id": "2.4.3", "notes": "På desktop to tab-stopp i naturlig DOM-rekkefølge: den synlige inputen, deretter kalenderknappen. På touch ett tab-stopp (knappen er tabindex=-1). Den overlagte native inputen er alltid tabindex=-1." },
     { "id": "2.4.7", "notes": "Tydelig fokusindikator på inputfeltet (arves fra text-field) og på kalenderknappen (focus-visible med --ix-color-border-focus-default), så tastaturbrukere ser hvor fokus står når de tabber til knappen på desktop." },
-    { "id": "2.5.8", "notes": "Kalenderknappen oppfyller minimum 44x44px klikkflate; den overlagte native inputen dekker samme flate." },
+    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: kalenderknappen er minst 44×44 px, og den overlagte native inputen dekker samme flate.." },
     { "id": "3.2.1", "notes": "Fokus alene trigger ingen kontekstendring — kalenderen åpnes først ved klikk/tap på kalenderknappen (eller den overlagte native inputen)." },
     { "id": "3.2.2", "notes": "Feltet endrer aldri teksten mens brukeren skriver; det normaliserer til dd.mm.åååå først når feltet mister fokus, og bytter aldri fokus eller side. Kalendervalg fyller feltet uten uventet kontekstendring." },
     { "id": "4.1.2", "notes": "Native tekst-input og native date-input med implisitte roller. Kalenderknappen er en native button med tilgjengelig navn fra openLabel/data-open-label. Tilstander (disabled, readonly, invalid) eksponeres korrekt." }

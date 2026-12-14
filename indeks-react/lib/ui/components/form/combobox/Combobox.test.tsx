@@ -1,8 +1,15 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
+import { IxCombobox } from '@sb1/indeks-web';
 import { lastEvent } from '../test-events';
 import { Combobox, type ComboboxOption } from './Combobox';
+
+// Kontrollert value går gjennom setteren til ix-combobox, så den må være
+// registrert. De øvrige testene sjekker bare markup og events, og påvirkes ikke.
+if (!customElements.get('ix-combobox')) {
+    customElements.define('ix-combobox', IxCombobox);
+}
 
 const OPTIONS: ComboboxOption[] = [
     { value: 'no', label: 'Norge', description: '+47' },
@@ -122,6 +129,49 @@ describe('Combobox', () => {
         // Single (APG): forrige valg mister attributtet (ikke "false").
         expect(container.querySelector('[data-value="no"]')?.hasAttribute('aria-selected')).toBe(false);
         expect(container.querySelector('[data-value="se"]')?.getAttribute('aria-selected')).toBe('true');
+    });
+
+    describe('kontrollert value med registrert ix-combobox', () => {
+        const input = (container: HTMLElement) => container.querySelector('input') as HTMLInputElement;
+        const select = (container: HTMLElement) => container.querySelector('select') as HTMLSelectElement;
+        const synlige = (container: HTMLElement) =>
+            Array.from(container.querySelectorAll<HTMLElement>('.ix-combobox__option')).filter((o) => !o.hidden);
+
+        it('single: feltet og den skjulte select-en følger ny value', () => {
+            const { container, rerender } = renderCombobox({ name: 'land', value: 'no', onChange: () => {} });
+            expect(input(container).value).toBe('Norge');
+            rerender(<Combobox label="Land" options={OPTIONS} noHitsText="x" name="land" value="se" onChange={() => {}} />);
+            expect(input(container).value).toBe('Sverige');
+            expect(select(container).value).toBe('se');
+        });
+
+        it('single: ny value nullstiller et søk som står i feltet', () => {
+            const { container, rerender } = renderCombobox({ value: 'no', onChange: () => {} });
+            const field = input(container);
+            field.value = 'sver';
+            fireEvent.input(field);
+            fireEvent.keyDown(field, { key: 'Escape' });
+            rerender(<Combobox label="Land" options={OPTIONS} noHitsText="x" value="dk" onChange={() => {}} />);
+            expect(field.value).toBe('Danmark');
+            expect(synlige(container)).toHaveLength(OPTIONS.length);
+        });
+
+        it('single: tom value tømmer feltet', () => {
+            const { container, rerender } = renderCombobox({ value: 'no', onChange: () => {} });
+            rerender(<Combobox label="Land" options={OPTIONS} noHitsText="x" value="" onChange={() => {}} />);
+            expect(input(container).value).toBe('');
+            expect(select(container).value).toBe('');
+        });
+
+        it('multi: chips og den skjulte select-en følger ny value', () => {
+            const props = { multiple: true, name: 'land', onChange: () => {} };
+            const { container, rerender } = renderCombobox({ ...props, value: ['no'] });
+            const chips = () => Array.from(container.querySelectorAll('.ix-chip')).map((c) => c.getAttribute('value'));
+            expect(chips()).toEqual(['no']);
+            rerender(<Combobox label="Land" options={OPTIONS} noHitsText="x" {...props} value={['se']} />);
+            expect(chips()).toEqual(['se']);
+            expect(Array.from(select(container).selectedOptions).map((o) => o.value)).toEqual(['se']);
+        });
     });
 
     it('kaller onChange med syntetisk event (verdi i target.value, single)', () => {

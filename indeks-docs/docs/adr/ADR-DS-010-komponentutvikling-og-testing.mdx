@@ -23,7 +23,7 @@ Hver komponent har en `.stories.tsx`-fil ved siden av implementasjonen. Port 600
 
 Base image `mcr.microsoft.com/playwright` (SHA-pinnet i `indeks-storybook/Dockerfile`). Testene kjører mot den statisk bygde Storybooken (`storybook-static`) servert på port 9009 — en egen port slik at Storybook-dev-serveren kan kjøre på port 6006 samtidig. Docker Compose orkestrerer services.
 
-Accessibility-testing via <Term>axe-core</Term> kjøres eksplisitt mot <Term>WCAG</Term> 2.2 A og AA (`wcag2a`, `wcag2aa`, `wcag22aa`) — se `indeks-storybook/tests/scanAll.dtest.ts`. Violations blokkerer merge. Unntak kan legges til per komponent, men må dokumenteres i komponentens kode.
+Accessibility-testing via <Term>axe-core</Term> kjøres eksplisitt mot <Term>WCAG</Term> 2.2 A og AA (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`) — se `indeks-storybook/tests/scanAll.dtest.ts`. Hvorfor vi tester mot 2.2 og ikke bare husets krav om 2.1 AA, står i [ADR-DS-012](./ADR-DS-012-tilgjengelighetskrav). Violations blokkerer merge. Unntak kan legges til per komponent, men må dokumenteres i komponentens kode.
 
 Visuelle tester vurderes som del av PR-review. For nye komponenter godkjenner designer implementasjonen før baseline-screenshots settes. Ved feil lastes Playwright-rapporten ned som CI-artefakt for å se hvilke skjermbilder som avviker.
 
