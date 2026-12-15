@@ -274,6 +274,8 @@ function Konto() {
 
 Props-tabellen genereres automatisk fra Storybook (`tags: ['autodocs']`).
 
+Alle delene tar også imot standard HTML-attributter, som `id`, `lang`, `data-*` og `aria-*`, og setter dem på elementet de rendrer. `ref` peker på det samme elementet.
+
 ## Tilpasning med CSS
 
 Trenger du `ix-tabs`-stylingen på HTML du setter sammen selv, uten React-komponenten, kan du bruke `.ix-tabs` og custom elementene direkte. Web componenten `<ix-tabs>` kobler roller, `aria-controls`, roving `tabindex`, tastatur og panel-visning ved mount; du skriver semantisk markup, gir hver fane og sitt panel et delt `data-value`, og markerer start-fanen med `aria-selected="true"` og de skjulte panelene med `hidden`.

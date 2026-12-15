@@ -1,4 +1,5 @@
-import { useContext, type JSX, type ReactNode } from 'react';
+import type { IxTab } from '@sb1/indeks-web';
+import { forwardRef, type Ref, useContext, type HTMLAttributes, type JSX, type ReactNode } from 'react';
 import { TabsContext } from './TabsContext';
 
 export type TabsTabProps = {
@@ -15,6 +16,9 @@ export type TabsTabProps = {
      */
     ariaLabel?: string;
     className?: string;
+} & Omit<HTMLAttributes<HTMLElement>, 'aria-selected' | 'aria-disabled'> & {
+    /** Deaktivert fane. */
+    'aria-disabled'?: 'true' | 'false';
 };
 
 /**
@@ -23,18 +27,23 @@ export type TabsTabProps = {
  * `aria-selected` (fra `Tabs`' start-verdi) og bærer `value` via `data-value`
  * slik at `Tabs` kan mappe tilbake til verdien i sin change-bro.
  */
-export function TabsTab({ value, children, ariaLabel, className }: TabsTabProps): JSX.Element {
+export const TabsTab = forwardRef<HTMLElement, TabsTabProps>(function TabsTab(
+    { value, children, ariaLabel, className, 'aria-label': nativeAriaLabel, ...rest },
+    ref,
+): JSX.Element {
     const ctx = useContext(TabsContext);
     const selected = ctx?.initialValue === value;
 
     return (
         <ix-tab
+            {...rest}
+            ref={ref as Ref<IxTab>}
             class={className}
             data-value={value}
             aria-selected={selected ? 'true' : 'false'}
-            aria-label={ariaLabel}
+            aria-label={ariaLabel ?? nativeAriaLabel}
         >
             {children}
         </ix-tab>
     );
-}
+});
