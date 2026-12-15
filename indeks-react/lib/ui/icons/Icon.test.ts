@@ -26,4 +26,16 @@ describe('Icon', () => {
         const { container } = render(createElement(Icon, { name: 'home' }));
         expect(container.querySelector('ix-icon')!.classList.contains('ix-icon')).toBe(true);
     });
+
+    it('sender HTML-attributter videre og beholder klassen', () => {
+        const testid = { 'data-testid': 'i' };
+        const { container } = render(
+            createElement(Icon, { name: 'home', id: 'hjem', title: 'Hjem', className: 'ekstra', ...testid }),
+        );
+        const el = container.querySelector('ix-icon')!;
+        expect(el.id).toBe('hjem');
+        expect(el.getAttribute('title')).toBe('Hjem');
+        expect(el.getAttribute('data-testid')).toBe('i');
+        expect(el.className).toBe('ix-icon ekstra');
+    });
 });

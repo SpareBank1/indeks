@@ -1,5 +1,5 @@
 import { cn } from '../../cn';
-import type { ElementType, JSX } from 'react';
+import type { ComponentPropsWithoutRef, ElementType, JSX } from 'react';
 import type { IconName } from './icon-types';
 
 export type IconProps<As extends ElementType> = {
@@ -13,7 +13,7 @@ export type IconProps<As extends ElementType> = {
     size?: 'sm' | 'md' | 'lg' | 'xl';
     /** Material Design-ikonnavn (f.eks. `"home"`). Vanlige SB1-ikoner autofullføres; alle andre MD-navn godtas også. */
     name: IconName;
-};
+} & Omit<ComponentPropsWithoutRef<'span'>, 'className' | 'aria-hidden' | 'children'>;
 
 export function Icon<As extends ElementType = 'ix-icon'>(props: IconProps<As>): JSX.Element {
     const {

@@ -1,19 +1,29 @@
-import { useId, type JSX, type ReactNode, type ThHTMLAttributes } from 'react';
+import {
+    forwardRef,
+    useId,
+    type ComponentPropsWithoutRef,
+    type JSX,
+    type ReactNode,
+    type ThHTMLAttributes,
+} from 'react';
 import { Icon } from '../../icons/Icon';
 import { TABLE_SORT_ICONS, useTableContext } from './TableContext';
 
 export type TableHeaderProps = {
     /** `Table.HeaderCell` per kolonne. Kontrollkolonnen for valg og ekspandering legges til av seg selv. */
     children: ReactNode;
-};
+} & ComponentPropsWithoutRef<'thead'>;
 
 /** Headerraden. Med valg eller ekspandering får den en kontrollkolonne først. */
-export function TableHeader({ children }: TableHeaderProps): JSX.Element {
+export const TableHeader = forwardRef<HTMLTableSectionElement, TableHeaderProps>(function TableHeader(
+    { children, ...rest },
+    ref,
+): JSX.Element {
     const { variant, selectAllLabel } = useTableContext();
     const selectAllId = useId();
 
     return (
-        <thead>
+        <thead {...rest} ref={ref}>
             <tr>
                 {variant === 'multi-select' && (
                     <th scope="col" className="ix-table__control">
@@ -31,7 +41,7 @@ export function TableHeader({ children }: TableHeaderProps): JSX.Element {
             </tr>
         </thead>
     );
-}
+});
 
 export type TableHeaderCellProps = {
     /** Gjør kolonnen sorterbar. Nøkkelen kommer tilbake i `onSortChange`. */

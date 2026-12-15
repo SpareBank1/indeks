@@ -1,54 +1,59 @@
 import { cn } from '../../../cn';
-import type { JSX, ReactNode } from 'react';
+import { forwardRef } from 'react';
+import type { ComponentPropsWithoutRef, JSX, ReactNode } from 'react';
 import { Icon } from '../../icons';
 import type { IconName } from '../../icons/icon-types';
 
-export type RowLeadingProps = { className?: string } & (
-    | {
-          variant: 'icon';
-          icon: IconName;
-          badgeIcon?: never;
-          src?: never;
-          alt?: never;
-      }
-    | {
-          variant: 'icon-background';
-          icon: IconName;
-          /** Lite ikon nede til høyre, f.eks. `group` for en delt konto. Dekorativt. */
-          badgeIcon?: IconName;
-          src?: never;
-          alt?: never;
-      }
-    | {
-          variant: 'illustration' | 'image';
-          src: string;
-          /** Påkrevd. Bruk `alt=""` når bildet bare er pynt. */
-          alt: string;
-          icon?: never;
-          badgeIcon?: never;
-      }
-);
+export type RowLeadingProps = { className?: string } & Omit<ComponentPropsWithoutRef<'span'>, 'children'> &
+    (
+        | {
+              variant: 'icon';
+              icon: IconName;
+              badgeIcon?: never;
+              src?: never;
+              alt?: never;
+          }
+        | {
+              variant: 'icon-background';
+              icon: IconName;
+              /** Lite ikon nede til høyre, f.eks. `group` for en delt konto. Dekorativt. */
+              badgeIcon?: IconName;
+              src?: never;
+              alt?: never;
+          }
+        | {
+              variant: 'illustration' | 'image';
+              src: string;
+              /** Påkrevd. Bruk `alt=""` når bildet bare er pynt. */
+              alt: string;
+              icon?: never;
+              badgeIcon?: never;
+          }
+    );
 
 /** Ikon, ikon på flate, illustrasjon eller bilde foran innholdet. Ikonene er dekorative. */
-export function RowLeading(props: RowLeadingProps): JSX.Element {
+export const RowLeading = forwardRef<HTMLSpanElement, RowLeadingProps>(function RowLeading(
+    { variant, icon, badgeIcon, src, alt, className, ...rest },
+    ref,
+): JSX.Element {
     let content: ReactNode;
-    if (props.variant === 'icon' || props.variant === 'icon-background') {
+    if (variant === 'icon' || variant === 'icon-background') {
         content = (
             <>
-                <Icon name={props.icon} aria-hidden />
-                {props.variant === 'icon-background' && props.badgeIcon && (
+                <Icon name={icon} aria-hidden />
+                {variant === 'icon-background' && badgeIcon && (
                     <span className="ix-row__leading-badge">
-                        <Icon name={props.badgeIcon} aria-hidden />
+                        <Icon name={badgeIcon} aria-hidden />
                     </span>
                 )}
             </>
         );
     } else {
-        content = <img src={props.src} alt={props.alt} />;
+        content = <img src={src} alt={alt} />;
     }
     return (
-        <span className={cn('ix-row__leading', props.className)} data-variant={props.variant}>
+        <span {...rest} ref={ref} className={cn('ix-row__leading', className)} data-variant={variant}>
             {content}
         </span>
     );
-}
+});
