@@ -1,6 +1,6 @@
 import { createTexts } from '@sb1/indeks-locale';
 import { useLocale } from '@sb1/indeks-locale/react';
-import { forwardRef, useCallback, useRef, type JSX } from 'react';
+import { forwardRef, useCallback, useRef, type ComponentPropsWithoutRef, type JSX } from 'react';
 import { cn } from '../../../cn';
 import { Icon } from '../../icons/Icon';
 
@@ -38,7 +38,7 @@ export type PaginationProps = {
     pageLabel?: (page: number) => string;
     /** CSS-klasse på rot-elementet. */
     className?: string;
-};
+} & Omit<ComponentPropsWithoutRef<'nav'>, 'children'>;
 
 type Step = number | 'ellipsis-start' | 'ellipsis-end';
 
@@ -98,6 +98,8 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
         ariaLabel,
         pageLabel,
         className,
+        'aria-label': nativeAriaLabel,
+        ...rest
     },
     ref,
 ): JSX.Element | null {
@@ -124,7 +126,12 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
     const isLastPage = page === count;
 
     return (
-        <nav ref={setRef} className={cn('ix-pagination', className)} aria-label={ariaLabel ?? texts.nav}>
+        <nav
+            {...rest}
+            ref={setRef}
+            className={cn('ix-pagination', className)}
+            aria-label={ariaLabel ?? nativeAriaLabel ?? texts.nav}
+        >
             <ul className="ix-pagination__list">
                 <li>
                     <button

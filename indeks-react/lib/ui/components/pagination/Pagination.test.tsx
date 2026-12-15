@@ -155,6 +155,11 @@ describe('Pagination', () => {
     describe('språk', () => {
         const base = { page: 1, count: 3, onPageChange: () => {} };
 
+        it('bruker lang satt på komponenten', () => {
+            render(<Pagination {...base} lang="en-GB" />);
+            expect(screen.getByRole('navigation', { name: 'Pagination' }).getAttribute('lang')).toBe('en-GB');
+        });
+
         it('har innebygde tekster på bokmål uten lang', () => {
             render(<Pagination {...base} />);
             expect(screen.getByRole('navigation', { name: 'Sidenavigering' })).toBeTruthy();
@@ -199,5 +204,12 @@ describe('Pagination', () => {
             render(<Pagination {...base} ref={ref} />);
             expect(ref.current?.tagName).toBe('NAV');
         });
+    });
+
+    it('sender HTML-attributter videre til nav', () => {
+        render(<Pagination page={1} count={3} onPageChange={() => {}} id="sider" data-testid="paginering" aria-label="Resultater" />);
+        const nav = screen.getByTestId('paginering');
+        expect(nav.id).toBe('sider');
+        expect(nav.getAttribute('aria-label')).toBe('Resultater');
     });
 });
