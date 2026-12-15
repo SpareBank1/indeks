@@ -151,4 +151,53 @@ describe('Pagination', () => {
             expect(getLayout(container)).toEqual([1, 2, 3, 4, 5, 6, 7]);
         });
     });
+
+    describe('språk', () => {
+        const base = { page: 1, count: 3, onPageChange: () => {} };
+
+        it('har innebygde tekster på bokmål uten lang', () => {
+            render(<Pagination {...base} />);
+            expect(screen.getByRole('navigation', { name: 'Sidenavigering' })).toBeTruthy();
+            expect(screen.getByRole('button', { name: 'Neste side' })).toBeTruthy();
+            expect(screen.getByRole('button', { name: 'Side 2' })).toBeTruthy();
+        });
+
+        it('følger nærmeste lang', () => {
+            render(
+                <div lang="nn-NO">
+                    <Pagination {...base} />
+                </div>,
+            );
+            expect(screen.getByRole('button', { name: 'Førre side' })).toBeTruthy();
+        });
+
+        it('gir hver seksjon sitt språk', () => {
+            render(<div lang="nb-NO"><Pagination {...base} /></div>);
+            const nav = screen.getByRole('navigation');
+            render(
+                <div lang="en-GB">
+                    <Pagination {...base} />
+                </div>,
+            );
+            expect(nav.getAttribute('aria-label')).toBe('Sidenavigering');
+            expect(screen.getByRole('navigation', { name: 'Pagination' })).toBeTruthy();
+            expect(screen.getByRole('button', { name: 'Page 2' })).toBeTruthy();
+        });
+
+        it('lar konsumenten overstyre én og én tekst', () => {
+            render(
+                <div lang="en-GB">
+                    <Pagination {...base} nextLabel="Videre" />
+                </div>,
+            );
+            expect(screen.getByRole('button', { name: 'Videre' })).toBeTruthy();
+            expect(screen.getByRole('button', { name: 'Previous page' })).toBeTruthy();
+        });
+
+        it('sender ref videre', () => {
+            const ref = { current: null as HTMLElement | null };
+            render(<Pagination {...base} ref={ref} />);
+            expect(ref.current?.tagName).toBe('NAV');
+        });
+    });
 });

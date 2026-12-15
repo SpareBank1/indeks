@@ -12,10 +12,6 @@ const meta = {
         page: 1,
         count: 10,
         onPageChange: () => {},
-        previousLabel: 'Forrige',
-        nextLabel: 'Neste',
-        ariaLabel: 'Sidenavigering',
-        pageLabel: (page: number) => `Side ${page}`,
     },
 } satisfies Meta<typeof Pagination>;
 

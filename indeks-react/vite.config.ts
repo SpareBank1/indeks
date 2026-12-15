@@ -25,8 +25,8 @@ export default mergeConfig(sharedConfig, {
         },
         copyPublicDir: false,
         rollupOptions: {
-            // Standard library practice: externalize all React imports
-            external: ['react', 'react-dom', 'react/jsx-runtime'],
+            // React og språkpakka er avhengigheter i appen, så de bygges ikke inn.
+            external: ['react', 'react-dom', 'react/jsx-runtime', /^@sb1\/indeks-locale/],
             // Én fil per modul, så bundleren i appen kan droppe komponenter som ikke
             // importeres. Sammen med "sideEffects": false i package.json.
             output: {
