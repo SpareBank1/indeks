@@ -14,7 +14,7 @@ Ikon-komponenten viser SVG-ikoner fra SpareBank 1s CDN ved hjelp av CSS `mask-im
 ## Egnet til
 
 - Dekorative ikoner ved siden av tekst
-- Semantiske ikoner som formidler informasjon uten tilstøtende tekst (med `ariaLabel`)
+- Semantiske ikoner som formidler informasjon uten tilstøtende tekst (med `aria-label`)
 
 ## Uegnet til
 
@@ -74,7 +74,7 @@ Ikon-komponenten viser SVG-ikoner fra SpareBank 1s CDN ved hjelp av CSS `mask-im
 
 ### Semantisk ikon
 
-Bruk `ariaLabel` når ikonet formidler informasjon som ikke er tilgjengelig andre steder:
+Bruk `aria-label` når ikonet formidler informasjon som ikke er tilgjengelig andre steder:
 
 <Tabs groupId="variant">
 <TabItem value="html" label="HTML">
@@ -87,13 +87,13 @@ Bruk `ariaLabel` når ikonet formidler informasjon som ikke er tilgjengelig andr
 <TabItem value="react" label="React">
 
 ```tsx live
-<Icon name="home" ariaLabel="Gå til forsiden" />
+<Icon name="home" aria-label="Gå til forsiden" />
 ```
 
 </TabItem>
 </Tabs>
 
-Sett `ariaLabel` (React) eller `aria-label` (HTML) direkte på ikonet. Ikke pakk det inn i et eget element med `role="img"`; det gjør komponenten selv.
+Sett `aria-label` direkte på ikonet, i både HTML og React. Ikke pakk det inn i et eget element med `role="img"`; det gjør komponenten selv.
 
 ### Badge
 
@@ -137,7 +137,7 @@ Et ikon alene betyr det leseren tror det betyr. Med synlig tekst ved siden av tr
 
 ### Merk bare ikonet som står alene
 
-`ariaLabel` er for ikoner som bærer informasjon uten tekst rundt seg, som et varselsikon som
+`aria-label` er for ikoner som bærer informasjon uten tekst rundt seg, som et varselsikon som
 er eneste tegn på at noe er feil. Står ikonet ved siden av tekst som allerede sier det samme,
 er det dekorativt og skal ikke merkes. I en knapp eller lenke hører labelen på det
 interaktive elementet, ikke på ikonet. To labels leses opp som to ting.
@@ -179,7 +179,7 @@ Prefikset `--ii-` betyr internt. Variabelen er ikke et offisielt API og kan endr
 
 ### Hva du selv må sørge for
 
-- Semantiske ikoner trenger aria-label. Sett `ariaLabel` når ikonet formidler informasjon uten tilstøtende synlig tekst
+- Semantiske ikoner trenger aria-label. Sett `aria-label` når ikonet formidler informasjon uten tilstøtende synlig tekst
 - **Ikoner i knapper:** knapper med kun ikon trenger `aria-label` på knappen, ikke på ikonet
 
 ### Hva komponenten gjør automatisk
@@ -213,7 +213,7 @@ Prefikset `--ii-` betyr internt. Variabelen er ikke et offisielt API og kan endr
 |------|------|---------|----------|-------------|
 | `name` | `IconName` | Ja | | Material Design-ikonnavn (f.eks. `"home"`, `"arrow_forward"`). Vanlige SB1-ikoner autofullføres; alle andre MD-navn godtas også |
 | `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | Nei | `'md'` | Størrelse på ikonet |
-| `ariaLabel` | `string` | Nei | | Tilgjengelig navn for semantiske ikoner. Når satt: `role="img"` legges til, `aria-hidden` fjernes |
+| `aria-label` | `string` | Nei | | Tilgjengelig navn for semantiske ikoner. Når satt: `role="img"` legges til, `aria-hidden` fjernes |
 | `data-badge` | `boolean` | Nei | | Viser ikonet som en glyf på en farget sirkel (badge). Settes som attributt og videresendes til `<ix-icon>` |
 | `as` | `ElementType` | Nei | `'ix-icon'` | HTML-element eller komponent som rendres |
 | `className` | `string` | Nei | | Ekstra CSS-klasser |

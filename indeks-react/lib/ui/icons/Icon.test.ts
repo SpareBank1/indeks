@@ -4,8 +4,8 @@ import { createElement } from 'react';
 import { Icon } from './Icon';
 
 describe('Icon', () => {
-    it('sender ariaLabel-prop som aria-label-attributt', () => {
-        const { container } = render(createElement(Icon, { name: 'home', ariaLabel: 'Gå til forsiden' }));
+    it('sender aria-label videre', () => {
+        const { container } = render(createElement(Icon, { name: 'home', 'aria-label': 'Gå til forsiden' }));
         const el = container.querySelector('ix-icon')!;
         expect(el.getAttribute('aria-label')).toBe('Gå til forsiden');
     });
