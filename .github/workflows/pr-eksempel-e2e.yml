@@ -10,6 +10,7 @@ on:
             - 'indeks-css/**'
             - 'indeks-tokens/**'
             - 'indeks-utils/**'
+            - 'indeks-locale/**'
 
 concurrency:
     group: eksempel-e2e-${{ github.head_ref || github.ref }}

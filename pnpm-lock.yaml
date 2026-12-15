@@ -254,7 +254,7 @@ importers:
   indeks-react:
     dependencies:
       '@sb1/indeks-locale':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../indeks-locale
     devDependencies:
       '@sb1/indeks-web':
