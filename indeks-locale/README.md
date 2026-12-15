@@ -18,14 +18,14 @@ const texts = createTexts({
     page: { nb: (n: number) => `Side ${n}`, nn: (n: number) => `Side ${n}`, en: (n: number) => `Page ${n}` },
 });
 
-texts(resolveLocale(element)).page(2);
+texts().page(2); // språket i <html lang>
+texts(resolveLocale(section)).page(2); // nærmeste lang fra et element, når en del av siden har et annet språk
 ```
 
 ```tsx
 import { useLocale } from '@sb1/indeks-locale/react';
 
-const ref = useRef<HTMLElement>(null);
-const t = texts(useLocale(ref));
+const t = texts(useLocale()); // <html lang>, eller useLocale(ref) for nærmeste lang fra et element
 ```
 
 | Funksjon | Gir |
