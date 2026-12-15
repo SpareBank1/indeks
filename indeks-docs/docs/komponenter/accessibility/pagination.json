@@ -1,10 +1,10 @@
 {
   "component": "Pagination",
-  "lastReviewed": "2026-12-02",
+  "lastReviewed": "2026-12-15",
   "consumerResponsibilities": [
     {
-      "summary": "Gi meningsfylte labels på brukerens språk",
-      "details": "Alle tekststrenger (ariaLabel, previousLabel, nextLabel, pageLabel) må sendes inn av konsumenten og oversettes til riktig språk. Komponenten har ingen hardkodede fallback-tekster.",
+      "summary": "Sett lang riktig på siden",
+      "details": "React-komponenten har tekstene på bokmål, nynorsk og engelsk og velger språk ut fra nærmeste lang. Står lang feil, får brukeren tekster på feil språk. HTML-varianten har ingen innebygde tekster, så der skriver konsumenten dem selv. Tekstene kan overstyres med ariaLabel, previousLabel, nextLabel og pageLabel.",
       "wcag": ["4.1.2", "3.1.1"]
     },
     {

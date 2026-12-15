@@ -28,7 +28,7 @@ Pagination brukes for å dele inn større mengder innhold i flere sider og gjør
 
 ## Bruk
 
-Pagination krever `page` (nåværende side), `count` (totalt antall sider) og `onPageChange` (callback ved sidebytte). Alle tekststrenger må sendes inn for i18n-støtte.
+Pagination krever `page` (nåværende side), `count` (totalt antall sider) og `onPageChange` (callback ved sidebytte). I React har komponenten tekstene på bokmål, nynorsk og engelsk, og velger språk ut fra `lang`. I HTML skriver du tekstene selv.
 
 <Tabs groupId="variant">
 <TabItem value="html" label="HTML">
@@ -76,10 +76,6 @@ function PaginationDemo() {
       page={page}
       count={10}
       onPageChange={setPage}
-      previousLabel="Forrige"
-      nextLabel="Neste"
-      ariaLabel="Sidenavigering"
-      pageLabel={(p) => `Side ${p}`}
     />
   );
 }
@@ -132,10 +128,6 @@ function PaginationDemo() {
       count={10}
       onPageChange={setPage}
       prevNextTexts
-      previousLabel="Forrige"
-      nextLabel="Neste"
-      ariaLabel="Sidenavigering"
-      pageLabel={(p) => `Side ${p}`}
     />
   );
 }
@@ -161,10 +153,6 @@ function PaginationDemo() {
       onPageChange={setPage}
       siblingCount={1}
       boundaryCount={1}
-      previousLabel="Forrige"
-      nextLabel="Neste"
-      ariaLabel="Sidenavigering"
-      pageLabel={(p) => `Side ${p}`}
     />
   );
 }
@@ -172,6 +160,21 @@ function PaginationDemo() {
 
 </TabItem>
 </Tabs>
+
+### Språk og tekster
+
+Komponenten følger nærmeste `lang`. Her står den i en seksjon på engelsk, og neste-knappen har fått en egen tekst. Se [Språk i komponentene](/docs/kom-i-gang/sprak).
+
+```tsx live
+function PaginationDemo() {
+  const [page, setPage] = React.useState(1);
+  return (
+    <div lang="en-GB">
+      <Pagination page={page} count={10} onPageChange={setPage} prevNextTexts nextLabel="More results" />
+    </div>
+  );
+}
+```
 
 ## Retningslinjer
 
@@ -202,7 +205,7 @@ der noe er utelatt. `boundaryCount` bestemmer hvor mange sidetall som beholdes i
 
 ### Hva du selv må sørge for
 
-- Gi meningsfylte labels på brukerens språk. Alle tekststrenger (`ariaLabel`, `previousLabel`, `nextLabel`, `pageLabel`) må sendes inn og oversettes.
+- Sett `lang` riktig på siden. React-komponenten velger språk på tekstene ut fra den. Bruker du HTML-varianten, skriver du tekstene selv på sidens språk.
 - Oppdater innholdet ved sidebytte. Komponenten håndterer kun navigasjonen; du må koble `onPageChange` til faktisk innholdsoppdatering.
 - Ikke flytt fokus uventet. Ved sidebytte bør fokus forbli i pagination eller flyttes til toppen av det nye innholdet, ikke forsvinne.
 
@@ -232,10 +235,10 @@ der noe er utelatt. `boundaryCount` bestemmer hvor mange sidetall som beholdes i
 | `siblingCount` | `number` | `1` | Antall synlige sider rundt aktiv side |
 | `boundaryCount` | `number` | `1` | Antall synlige sider i start og slutt |
 | `prevNextTexts` | `boolean` | `false` | Vis tekst på forrige/neste-knapper |
-| `previousLabel` | `string` | — | Tilgjengelig navn på forrige-knapp |
-| `nextLabel` | `string` | — | Tilgjengelig navn på neste-knapp |
-| `ariaLabel` | `string` | — | Tilgjengelig navn på nav-elementet |
-| `pageLabel` | `(page: number) => string` | — | Funksjon som genererer aria-label for sidetall |
+| `previousLabel` | `string` | «Forrige side» | Overstyrer teksten på forrige-knappen |
+| `nextLabel` | `string` | «Neste side» | Overstyrer teksten på neste-knappen |
+| `ariaLabel` | `string` | «Sidenavigering» | Overstyrer navnet på nav-elementet |
+| `pageLabel` | `(page: number) => string` | «Side 1», «Side 2» osv. | Overstyrer navnet på sideknappene |
 
 ## Tilpasning med CSS
 

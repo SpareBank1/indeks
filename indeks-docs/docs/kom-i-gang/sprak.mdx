@@ -40,6 +40,70 @@ Du kan alltid bytte ut én og én tekst, for eksempel for å bruke et annet ord 
 
 Tekster om innholdet sender du alltid inn selv: labelen på et felt, `aria-label` på et ikon, navnet på en tabell. Indeks kan ikke vite hva feltet ditt heter.
 
+## Bruk språket i appen din
+
+Komponentene finner språket med pakka `@sb1/indeks-locale`. Den kan du bruke til appens egne tekster også, så appen og komponentene alltid viser samme språk. Pakka har ingen avhengigheter og virker uten resten av Indeks.
+
+```bash
+npm install @sb1/indeks-locale
+```
+
+Legg tekstene ved siden av komponenten som bruker dem, med alle tre språkene under hver tekst. Typen krever alle tre, så en manglende oversettelse blir en byggefeil. En tekst kan være en funksjon når den trenger en verdi.
+
+```ts
+// Kvittering.texts.ts
+import { createTexts } from '@sb1/indeks-locale';
+
+export const kvitteringTexts = createTexts({
+  tittel: { nb: 'Betalingen er sendt', nn: 'Betalinga er send', en: 'The payment has been sent' },
+  antall: {
+    nb: (n: number) => (n === 1 ? '1 betaling' : `${n} betalinger`),
+    nn: (n: number) => (n === 1 ? '1 betaling' : `${n} betalingar`),
+    en: (n: number) => (n === 1 ? '1 payment' : `${n} payments`),
+  },
+});
+```
+
+**Uten React** sender du inn språket til elementet teksten skal stå i, så følger den `lang` på seksjonen:
+
+```ts
+import { resolveLocale } from '@sb1/indeks-locale';
+
+const t = kvitteringTexts(resolveLocale(element));
+```
+
+**I React** gir `useLocale` språket komponenten står i. Med en `ref` følger den nærmeste `lang`, uten følger den `<html lang>`:
+
+```tsx
+import { useRef } from 'react';
+import { useLocale } from '@sb1/indeks-locale/react';
+
+function Kvittering({ antall }: { antall: number }) {
+  const ref = useRef<HTMLElement>(null);
+  const t = kvitteringTexts(useLocale(ref));
+  return (
+    <section ref={ref}>
+      <h2>{t.tittel}</h2>
+      <p>{t.antall(antall)}</p>
+    </section>
+  );
+}
+```
+
+`kvitteringTexts()` uten språk bruker `<html lang>`. På serveren finnes ingen `<html>` å lese, så der sender du inn språket selv.
+
+**Datoer og tall** formaterer du med `intlLocale`, så de følger tekstene. Den gir `nb-NO`, `nn-NO` eller `en-GB`:
+
+```ts
+import { intlLocale } from '@sb1/indeks-locale';
+
+new Intl.DateTimeFormat(intlLocale(element), { dateStyle: 'long' }).format(dato);
+```
+
+**Har appen språket fra et annet sted**, for eksempel en innstilling på kunden, gjør `normalizeLocale` det om til `nb`, `nn` eller `en`. Den tåler også eldre koder som `no_NO` og `no_NO_NY`. Sett helst `lang` på `<html>` fra den samme verdien, så følger komponentene med.
+
+**Andre komponentbiblioteker** som tar språket som prop, kan få det fra pakka: `locale={resolveLocale()}`.
+
 ## Komponenter som ennå krever tekster
 
 Disse komponentene er laget før regelen kom, og bruker fortsatt bare tekstene du sender inn. De flyttes over én og én:
@@ -49,3 +113,7 @@ Disse komponentene er laget før regelen kom, og bruker fortsatt bare tekstene d
 - **Field:** `tooltip-label`
 - **Table:** `sort-ascending-label`, `sort-descending-label`, `sort-none-label` og `loading-label`
 - **PhoneNumberField:** landnavnene er innebygde, men velges med `data-locale`, ikke `lang`
+- **Button:** `loadingLabel`
+- **RemovableChip:** `removeLabel`
+- **Card:** `externalLabel`
+- **Spinner:** standardteksten er alltid på bokmål
