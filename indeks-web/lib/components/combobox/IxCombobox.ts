@@ -535,7 +535,7 @@ export class IxCombobox extends HTMLElement {
         // innenfor skjermen, ellers kuttes lista på smale skjermer og ved zoom. Den er fixed, så
         // det som havner utenfor, kan ikke scrolles fram.
         panel.style.width = `${r.width}px`;
-        const vw = document.documentElement.clientWidth || window.innerWidth || 0;
+        const vw = this._viewportWidth();
         const right = vw ? vw - panel.offsetWidth - 8 : r.left;
         panel.style.left = `${Math.max(8, Math.min(r.left, right))}px`;
 
@@ -552,8 +552,14 @@ export class IxCombobox extends HTMLElement {
         }
     }
 
+    // Uten rullefeltet, så lista ikke havner under det.
+    private _viewportWidth(): number {
+        return document.documentElement.clientWidth || window.innerWidth || 0;
+    }
+
+    // Med bredden på skjermen, fordi plasseringen holder lista innenfor høyre kant.
     private _placementKey(r: DOMRect): string {
-        return `${r.top},${r.left},${r.width},${r.height},${window.innerHeight}`;
+        return `${r.top},${r.left},${r.width},${r.height},${window.innerHeight},${this._viewportWidth()}`;
     }
 
     // Feltet kan flytte seg uten scroll eller resize, for eksempel når en modal
