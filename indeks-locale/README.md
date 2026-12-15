@@ -8,6 +8,8 @@ Pakka har ingen avhengigheter og ingen global språkinnstilling, og virker uten 
 npm install @sb1/indeks-locale
 ```
 
+Bruker du `@sb1/indeks-react`, trenger du ikke installere pakka. Alt under eksporteres også derfra.
+
 ## Bruk
 
 ```ts
@@ -37,4 +39,4 @@ const t = texts(useLocale()); // <html lang>, eller useLocale(ref) for nærmeste
 | `useLocale(ref?)` | Språket komponenten står i (`@sb1/indeks-locale/react`) |
 | `LocaleProvider` | Språket på serveren, der det ikke finnes noen `lang` å lese (`@sb1/indeks-locale/react`) |
 
-Dokumentasjon: [Språk i komponentene](https://design.sparebank1.no/docs/kom-i-gang/sprak).
+Dokumentasjon: [Språk i appens egne tekster](https://design.sparebank1.no/docs/kom-i-gang/sprak-i-appen).
