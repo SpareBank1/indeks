@@ -225,6 +225,50 @@ describe('IxCombobox', () => {
             el.remove();
             expect(frames.pending()).toBe(0);
         });
+
+        describe('høyre kant', () => {
+            // Lista er bredere enn feltet når min-width i CSS slår inn.
+            function openNarrow(vw: number, left: number, listWidth: number): HTMLElement {
+                Object.defineProperty(document.documentElement, 'clientWidth', { value: vw, configurable: true });
+                const el = single();
+                const field = el.querySelector<HTMLElement>('.ix-text-field')!;
+                const listbox = el.querySelector<HTMLElement>('.ix-combobox__listbox')!;
+                field.getBoundingClientRect = () =>
+                    ({ top: 100, bottom: 140, left, right: left + 150, width: 150, height: 40, x: left, y: 100, toJSON: () => ({}) }) as DOMRect;
+                Object.defineProperty(listbox, 'offsetWidth', { value: listWidth, configurable: true });
+                press(el, 'ArrowDown');
+                return listbox;
+            }
+
+            afterEach(() => {
+                delete (document.documentElement as { clientWidth?: number }).clientWidth;
+            });
+
+            it('står under feltet når den får plass', () => {
+                expect(openNarrow(1280, 16, 256).style.left).toBe('16px');
+            });
+
+            it('flyttes til venstre så den ikke går utenfor skjermen', () => {
+                // Felt til høyre på en telefon: 375 - 256 - 8 = 111.
+                expect(openNarrow(375, 200, 256).style.left).toBe('111px');
+            });
+
+            it('holder 8 px fra venstre kant når skjermen er smalere enn lista', () => {
+                // 200 % zoom på en telefon gir en viewport på 187 px.
+                expect(openNarrow(187, 16, 171).style.left).toBe('8px');
+            });
+
+            it('flyttes når skjermen blir smalere, også uten at feltet flytter seg', () => {
+                const frames = fakeFrames();
+                const listbox = openNarrow(800, 200, 256);
+                expect(listbox.style.left).toBe('200px');
+
+                // Telefonen snus, eller vinduet gjøres smalere: 375 - 256 - 8 = 111.
+                Object.defineProperty(document.documentElement, 'clientWidth', { value: 375, configurable: true });
+                frames.run();
+                expect(listbox.style.left).toBe('111px');
+            });
+        });
     });
 
     describe('filtrering', () => {

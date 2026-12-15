@@ -16,8 +16,11 @@
     }
 }
 
+/* isolation holder z-indexen til chevronen inne i feltet. Ellers legger chevronen i en
+   combobox lenger ned seg over en åpen liste, som har samme z-index. */
 :is(ix-combobox, .ix-combobox) .ix-text-field {
     position: relative;
+    isolation: isolate;
 }
 
 /* Ligger oppå inputen, så feltet ser ut som en select. */
@@ -85,8 +88,10 @@
     background-color: var(--ix-color-surface-main-default);
     border: var(--ix-border-width-default) solid var(--ix-color-border-main-emphasis);
     border-radius: var(--ix-border-radius-sm);
-    /* Vinner over inline width, så lista er lesbar også når feltet er smalt, som landvelgeren. */
-    min-width: 16rem;
+    /* Vinner over inline width, så lista er lesbar også når feltet er smalt, som landvelgeren.
+       Aldri bredere enn skjermen minus 8 px på hver side, som web componenten holder lista innenfor. */
+    min-width: min(16rem, calc(100% - 16px));
+    max-width: calc(100% - 16px);
     z-index: var(--ix-z-index-overlay);
 }
 
