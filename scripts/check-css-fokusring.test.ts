@@ -46,6 +46,15 @@ test('fokusfarge uten outline-style: solid gir brudd', () => {
     assert.deepEqual(regler(css), ['fokusstil']);
 });
 
+test('formateringen av var() avgjør ikke', () => {
+    const uten = `.a:focus { outline-color: var(--ix-outline-color-focus,var(--ix-color-border-focus-default)); }`;
+    assert.deepEqual(regler(uten), ['fokusstil']);
+    assert.match(fiks(uten).css, /outline-style: solid;/);
+
+    const luft = `.a:focus { outline-color: var( --ix-color-border-focus-default ); }`;
+    assert.deepEqual(regler(luft), ['fokusfarge']);
+});
+
 test('outline-style: solid fra før blir ikke lagt til en gang til', () => {
     const css = `.a:focus { outline-style: solid; outline-color: var(--ix-color-border-focus-default); }`;
     assert.equal(fiks(css).css.match(/outline-style/g)?.length, 1);

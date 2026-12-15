@@ -41,10 +41,14 @@ const FOKUS_NY = `var(--ix-outline-color-focus, ${FOKUS})`;
 const STIL_NY = 'var(--ix-outline-style-default, solid)';
 const HVILE = /(^|\s)solid(\s+transparent)(\s|$)/;
 
+/** Uten mellomrom rundt komma og parenteser, så formateringen ikke avgjør. */
+export const normaliser = (verdi: string) =>
+    verdi.replace(/\s+/g, ' ').replace(/\s*([(),])\s*/g, '$1').trim();
+
 function harSolidStil(decl: Declaration): boolean {
     let funnet = false;
     decl.parent?.each((node) => {
-        if (node.type === 'decl' && node.prop === 'outline-style' && node.value === 'solid') funnet = true;
+        if (node.type === 'decl' && node.prop === 'outline-style' && normaliser(node.value) === 'solid') funnet = true;
     });
     return funnet;
 }
@@ -62,18 +66,19 @@ export function sjekk(root: Root, fil: string, fiks = false): Brudd[] {
         }
 
         if (decl.prop !== 'outline-color') return;
+        const verdi = normaliser(decl.value);
 
-        if (decl.value === 'transparent') {
+        if (verdi === 'transparent') {
             meld(decl, 'transparent');
             return;
         }
 
-        if (decl.value === FOKUS) {
+        if (verdi === normaliser(FOKUS)) {
             if (fiks) decl.value = FOKUS_NY;
             else meld(decl, 'fokusfarge');
         }
 
-        if (decl.value === FOKUS_NY && !harSolidStil(decl)) {
+        if (normaliser(decl.value) === normaliser(FOKUS_NY) && !harSolidStil(decl)) {
             if (fiks) decl.cloneBefore({ prop: 'outline-style', value: 'solid' });
             else meld(decl, 'fokusstil');
         }

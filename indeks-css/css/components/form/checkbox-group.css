@@ -84,8 +84,10 @@
     outline: var(--ix-outline-width-default) var(--ix-outline-style-default, solid) transparent;
     outline-offset: var(--ix-outline-offset-default);
 }
-:is(ix-checkbox-group[data-variant='chip'], .ix-checkbox-group[data-variant='chip']) .ix-checkbox input:focus-visible + label::before {
-    /* none, ikke transparent: en transparent outline blir synlig med tvungne farger. */
+/* I alle tilstander, ikke bare ved fokus: ellers kommer stilen tilbake med en gang ved blur,
+   mens fargen tones ut, og boksen blinker med en ring. none, ikke transparent: en
+   transparent outline blir synlig med tvungne farger. */
+:is(ix-checkbox-group[data-variant='chip'], .ix-checkbox-group[data-variant='chip']) .ix-checkbox label::before {
     outline-style: none;
 }
 :is(ix-checkbox-group[data-variant='chip'], .ix-checkbox-group[data-variant='chip']) .ix-checkbox input:focus-visible + label {
