@@ -333,7 +333,7 @@ Denne versjonen støtter `min`/`max`, men ikke sperring av enkeltdager eller hel
 
 ### Hva du selv må sørge for
 
-- **Skriv en beskrivende label.** «Fødselsdato», ikke «Velg dato». Alle datofelter må ha en label, synlig eller via `ariaLabel`.
+- **Skriv en beskrivende label.** «Fødselsdato», ikke «Velg dato». Alle datofelter må ha en label, synlig eller via `aria-label`.
 - **Oppgi formatet som synlig tekst** i `description` (`dd.mm.åååå`) — ikke som placeholder.
 - **Send inn oversatt `openLabel`** (HTML: `data-open-label`). Det blir kalenderknappens tilgjengelige navn og har ingen innebygd fallback.
 - **Skriv gode feilmeldinger.** Formateringen validerer ikke; valider på blur/innsending og forklar hva som er galt.
@@ -386,8 +386,8 @@ Denne versjonen støtter `min`/`max`, men ikke sperring av enkeltdager eller hel
 
 | Prop | Type | Påkrevd | Standard | Beskrivelse |
 |------|------|---------|----------|-------------|
-| `label` | `string` | Nei* | | Synlig labeltekst. Anbefalt fremfor `ariaLabel` |
-| `ariaLabel` | `string` | Nei* | | Skjult label for skjermlesere. *Enten `label` eller `ariaLabel` må settes |
+| `label` | `string` | Nei* | | Synlig labeltekst. Anbefalt fremfor `aria-label` |
+| `aria-label` | `string` | Nei* | | Standard HTML-attributt: skjult label for skjermlesere. *Enten `label` eller `aria-label` må settes |
 | `openLabel` | `string` | Ja | | aria-label på kalenderknappen (i18n) |
 | `name` | `string` | Nei | | Navn på det innsendte feltet. Verdien er ISO (`åååå-mm-dd`) |
 | `value` | `string` | Nei | | Kontrollert verdi i ISO. Kombiner med `onChange` |

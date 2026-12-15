@@ -4,7 +4,7 @@
   "consumerResponsibilities": [
     {
       "summary": "Skriv beskrivende labeltekst",
-      "details": "Labelen skal forklare hvilken dato feltet gjelder — ikke handlingen. \"Fødselsdato\" er bedre enn \"Velg dato\". Alle datofelter må ha en label, enten synlig (label) eller skjult (ariaLabel).",
+      "details": "Labelen skal forklare hvilken dato feltet gjelder — ikke handlingen. \"Fødselsdato\" er bedre enn \"Velg dato\". Alle datofelter må ha en label, enten synlig (label) eller skjult (aria-label).",
       "wcag": ["2.4.6", "3.3.2"]
     },
     {

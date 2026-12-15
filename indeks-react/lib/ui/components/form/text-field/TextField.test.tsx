@@ -156,14 +156,14 @@ describe('TextField', () => {
         expect(indicator).toBeNull();
     });
 
-    it('setter aria-label paa input naar ariaLabel er satt', () => {
-        render(<TextField ariaLabel="Søk" />);
+    it('setter aria-label på input når aria-label er satt', () => {
+        render(<TextField aria-label="Søk" />);
         const input = screen.getByRole('textbox');
         expect(input.getAttribute('aria-label')).toBe('Søk');
     });
 
-    it('renderer ikke label-element naar kun ariaLabel er satt', () => {
-        render(<TextField ariaLabel="Søk" />);
+    it('renderer ikke label-element naar kun aria-label er satt', () => {
+        render(<TextField aria-label="Søk" />);
         const label = document.querySelector('label');
         expect(label).toBeNull();
     });

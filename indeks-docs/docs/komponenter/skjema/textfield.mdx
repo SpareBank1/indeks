@@ -536,9 +536,9 @@ Når du bruker `<ix-field>` eller React-komponenten, settes dette opp for deg:
 
 <KeyboardAndScreenReader data={a11yData} />
 
-#### Skjult label med ariaLabel
+#### Skjult label med aria-label
 
-Synlig label er alltid anbefalt. I tilfeller der konteksten er helt åpenbar fra omgivelsene (f.eks. et søkefelt i en søkebar), kan `ariaLabel` brukes i stedet. Bruk det kun når synlig label er umulig av layoutmessige grunner. Skjult label gjør det vanskeligere for alle brukere å orientere seg i skjemaet.
+Synlig label er alltid anbefalt. I tilfeller der konteksten er helt åpenbar fra omgivelsene (f.eks. et søkefelt i en søkebar), kan `aria-label` brukes i stedet. Bruk det kun når synlig label er umulig av layoutmessige grunner. Skjult label gjør det vanskeligere for alle brukere å orientere seg i skjemaet.
 
 Eksempelet under bruker `placeholder` som visuelt hint. Det er unntaket fra rådet over: uten label står feltet ellers helt uten tekst. Har feltet synlig label, bruker du `description`.
 
@@ -558,7 +558,7 @@ Eksempelet under bruker `placeholder` som visuelt hint. Det er unntaket fra råd
 <TabItem value="react" label="React">
 
 ```tsx live
-<TextField ariaLabel="Søk" placeholder="Søk..." />
+<TextField aria-label="Søk" placeholder="Søk..." />
 ```
 
 </TabItem>
@@ -635,8 +635,8 @@ Disabled og read-only styres kun via native attributter på input. `ix-field` h�
 
 | Prop | Type | Påkrevd | Standard | Beskrivelse |
 |------|------|---------|----------|-------------|
-| `label` | `string` | Nei* | | Synlig labeltekst for feltet. Anbefalt fremfor `ariaLabel` |
-| `ariaLabel` | `string` | Nei* | | Skjult label for skjermlesere. Brukes kun når synlig label ikke er mulig. *Enten `label` eller `ariaLabel` må settes |
+| `label` | `string` | Nei* | | Synlig labeltekst for feltet. Anbefalt fremfor `aria-label` |
+| `aria-label` | `string` | Nei* | | Standard HTML-attributt: skjult label for skjermlesere. Brukes kun når synlig label ikke er mulig. *Enten `label` eller `aria-label` må settes |
 | `description` | `string` | Nei | | Hjelpetekst som vises under label. Kobles til input via `aria-describedby` |
 | `errorMessage` | `string` | Nei | | Feilmelding som vises under input. Trigger `aria-invalid` når den har innhold |
 | `prefix` | `ReactNode \| string` | Nei | | Vises foran inputfeltet. Skjult fra skjermlesere med aria-hidden. Husk å speile innholdet i `label` når konteksten ikke er åpenbar |

@@ -208,7 +208,7 @@ export const PhoneNumberField = forwardRef<IxPhoneNumberFieldElement, PhoneNumbe
                         `{...countryField}` spres for RHF-binding (name/onChange/onBlur/ref)
                         — Combobox er register-kompatibel, så ingen adapter trengs. */}
                     <Combobox
-                        ariaLabel={countryLabel}
+                        aria-label={countryLabel}
                         options={[]}
                         defaultValue={defaultCountryCode}
                         {...countryField}
@@ -225,7 +225,7 @@ export const PhoneNumberField = forwardRef<IxPhoneNumberFieldElement, PhoneNumbe
                         rå-mirror) beholdes. `{...numberField}` spres for RHF-binding —
                         onChange/ref gir RÅ nummer. */}
                     <TextField
-                        ariaLabel={numberLabel}
+                        aria-label={numberLabel}
                         placeholder={placeholder}
                         defaultValue={defaultValue}
                         {...numberField}

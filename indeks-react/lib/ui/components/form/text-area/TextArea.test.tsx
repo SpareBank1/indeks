@@ -116,14 +116,14 @@ describe('TextArea', () => {
         expect(indicator).toBeNull();
     });
 
-    it('setter aria-label paa textarea naar ariaLabel er satt', () => {
-        render(<TextArea ariaLabel="Søk" />);
+    it('setter aria-label paa textarea naar aria-label er satt', () => {
+        render(<TextArea aria-label="Søk" />);
         const textarea = screen.getByRole('textbox');
         expect(textarea.getAttribute('aria-label')).toBe('Søk');
     });
 
-    it('renderer ikke label-element naar kun ariaLabel er satt', () => {
-        render(<TextArea ariaLabel="Søk" />);
+    it('renderer ikke label-element naar kun aria-label er satt', () => {
+        render(<TextArea aria-label="Søk" />);
         const label = document.querySelector('label');
         expect(label).toBeNull();
     });

@@ -99,8 +99,8 @@ describe('Checkbox', () => {
         expect(ref.current?.type).toBe('checkbox');
     });
 
-    it('setter aria-label når ariaLabel er satt', () => {
-        render(<Checkbox label="Visuell label" ariaLabel="Skjermleser-label" />);
+    it('setter aria-label på input når aria-label er satt', () => {
+        render(<Checkbox label="Visuell label" aria-label="Skjermleser-label" />);
         const checkbox = screen.getByRole('checkbox');
         expect(checkbox.getAttribute('aria-label')).toBe('Skjermleser-label');
     });

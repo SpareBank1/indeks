@@ -28,15 +28,15 @@ describe('ToggleSwitch', () => {
         expect(screen.getByRole('switch').id).toBe('varsler');
     });
 
-    it('bruker ariaLabel som navn uten synlig label', () => {
-        render(<ToggleSwitch ariaLabel="Wifi" />);
+    it('bruker aria-label som navn uten synlig label', () => {
+        render(<ToggleSwitch aria-label="Wifi" />);
         expect(screen.getByRole('switch', { name: 'Wifi' })).toBeDefined();
         expect(document.querySelector('label')?.textContent).toBe('');
     });
 
-    it('godtar ikke label og ariaLabel samtidig', () => {
+    it('godtar ikke label og aria-label samtidig', () => {
         // @ts-expect-error aria-label ville overstyrt den synlige labelen
-        render(<ToggleSwitch label="Motta varsler" ariaLabel="Varsler" />);
+        render(<ToggleSwitch label="Motta varsler" aria-label="Varsler" />);
     });
 
     it('utelater data-label-placement for standardplasseringen', () => {

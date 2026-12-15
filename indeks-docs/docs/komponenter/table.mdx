@@ -507,7 +507,7 @@ function Godkjenning() {
       onSelectionChange={setValgt}
       toolbar={
         <Table.Toolbar
-          filters={<TextField ariaLabel="Søk i regninger" type="search" />}
+          filters={<TextField aria-label="Søk i regninger" type="search" />}
           selectedLabel={(n) => `${n} valgt`}
           selectionActions={
             <>
@@ -976,7 +976,7 @@ function Sok() {
         <Table.Toolbar
           filters={
             <>
-              <TextField ariaLabel="Søk etter mottaker" type="search" value={sok} onChange={endreSok} />
+              <TextField aria-label="Søk etter mottaker" type="search" value={sok} onChange={endreSok} />
               <span className="ix-sr-only" role="status">{melding}</span>
             </>
           }
@@ -1547,7 +1547,7 @@ En rad som er avkrysset i markupen når den dukker opp, legges til.
 |------|------|----------|-------------|
 | `title` | `ReactNode` | | Tittel over tabellen. Gir også tabellen navn |
 | `titleAs` | `'h2'`–`'h6' \| 'p' \| 'span'` | `'h3'` | Elementet tittelen rendres som |
-| `ariaLabel` | `string` | | Navn på tabellen når den ikke har tittel |
+| `aria-label` | `string` | | Navn på tabellen når den ikke har tittel |
 | `variant` | `'single-select' \| 'multi-select' \| 'expandable'` | | Valg eller ekspandering. Utelatt gir Basic |
 | `sticky` | `'first' \| 'last'` | | Fester første kolonne eller handlingskolonnen |
 | `density` | `'compact' \| 'comfortable'` | | Tetthet |

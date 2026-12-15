@@ -14,7 +14,6 @@ export type SelectOptionGroup = {
 
 type SelectOwnProps = {
     label?: string;
-    ariaLabel?: string;
     className?: string;
     description?: string;
     errorMessage?: string;
@@ -35,7 +34,6 @@ function isOptionGroup(option: SelectOption | SelectOptionGroup): option is Sele
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
     {
         label,
-        ariaLabel,
         className,
         id,
         description,
@@ -72,7 +70,6 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
                     id={selectId}
                     className="ix-select"
                     disabled={disabled}
-                    aria-label={ariaLabel}
                     aria-invalid={errorMessage?.trim() ? 'true' : undefined}
                 >
                     {placeholder && (

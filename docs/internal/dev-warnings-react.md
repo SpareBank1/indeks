@@ -64,7 +64,7 @@ DOM-inspeksjonen web component gjør i dag:
 
 - **Manglende tilgjengelig navn** → `TextField.tsx`, `TextArea.tsx`
   (`indeks-react/lib/ui/components/form/text-field|text-area/`): advar når verken
-  `label` eller `ariaLabel` er satt. Dette gjenoppretter advarselen som ble fjernet i
+  `label` eller `aria-label` er satt. Dette gjenoppretter advarselen som ble fjernet i
   commit `278544a`, nå via `devWarn`.
 - **`tooltip` uten `tooltipLabel`** → `Field.tsx`
   (`indeks-react/lib/ui/components/form/field/`): advar når `tooltip` er satt men

@@ -435,8 +435,8 @@ Skjermleseren annonserer feltet som «kombinasjonsboks». Det er den implisitte 
 
 | Prop | Type | Påkrevd | Standard | Beskrivelse |
 |------|------|---------|----------|-------------|
-| `label` | `string` | Nei* | | Synlig labeltekst for feltet. Anbefalt fremfor `ariaLabel` |
-| `ariaLabel` | `string` | Nei* | | Skjult label for skjermlesere. Brukes kun når synlig label ikke er mulig. *Enten `label` eller `ariaLabel` må settes |
+| `label` | `string` | Nei* | | Synlig labeltekst for feltet. Anbefalt fremfor `aria-label` |
+| `aria-label` | `string` | Nei* | | Standard HTML-attributt: skjult label for skjermlesere. Brukes kun når synlig label ikke er mulig. *Enten `label` eller `aria-label` må settes |
 | `description` | `string` | Nei | | Hjelpetekst som vises under label. Kobles til select via `aria-describedby` |
 | `errorMessage` | `string` | Nei | | Feilmelding som vises under select. Trigger `aria-invalid` når den har innhold |
 | `placeholder` | `string` | Nei | | Placeholder-tekst som vises som første (disabled) alternativ |
