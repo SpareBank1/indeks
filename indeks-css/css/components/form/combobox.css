@@ -90,7 +90,8 @@
     border-radius: var(--ix-border-radius-sm);
     /* Vinner over inline width, så lista er lesbar også når feltet er smalt, som landvelgeren.
        Aldri bredere enn skjermen minus 8 px på hver side, som web componenten holder lista innenfor. */
-    min-width: min(16rem, calc(100vw - 16px));
+    min-width: min(16rem, calc(100% - 16px));
+    max-width: calc(100% - 16px);
     z-index: var(--ix-z-index-overlay);
 }
 
