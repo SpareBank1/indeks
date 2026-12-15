@@ -80,7 +80,7 @@ function Hero() {
                     </Text>
                     <div className={styles.knapper}>
                         <Button as={Link} size="lg" variant="primary" to="/docs/hjem">
-                            Les dokumentasjonen
+                            Dokumentasjon
                         </Button>
                         <Button as="a" size="lg" variant="secondary" href={storybookHref}>
                             Storybook
