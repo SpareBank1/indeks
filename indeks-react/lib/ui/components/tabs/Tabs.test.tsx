@@ -6,7 +6,7 @@ import { Tabs } from './Tabs';
 function renderBasic(props: Partial<React.ComponentProps<typeof Tabs>> = {}) {
     return render(
         <Tabs {...props}>
-            <Tabs.List ariaLabel="Kontoinformasjon">
+            <Tabs.List aria-label="Kontoinformasjon">
                 <Tabs.Tab value="oversikt">Oversikt</Tabs.Tab>
                 <Tabs.Tab value="detaljer">Detaljer</Tabs.Tab>
                 <Tabs.Tab value="historikk">Historikk</Tabs.Tab>
@@ -88,7 +88,7 @@ describe('Tabs — kontrollert', () => {
 
         rerender(
             <Tabs value="detaljer">
-                <Tabs.List ariaLabel="Kontoinformasjon">
+                <Tabs.List aria-label="Kontoinformasjon">
                     <Tabs.Tab value="oversikt">Oversikt</Tabs.Tab>
                     <Tabs.Tab value="detaljer">Detaljer</Tabs.Tab>
                     <Tabs.Tab value="historikk">Historikk</Tabs.Tab>

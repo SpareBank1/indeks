@@ -10,11 +10,6 @@ export type TabsTabProps = {
     value: string;
     /** Fane-etiketten — tekst, ikon, eller ikon + tekst. */
     children?: ReactNode;
-    /**
-     * Tilgjengelig navn når fanen kun viser et ikon (i18n — konsumenten
-     * oversetter). Uten synlig tekst må dette settes.
-     */
-    ariaLabel?: string;
     className?: string;
 } & Omit<HTMLAttributes<HTMLElement>, 'aria-selected' | 'aria-disabled'> & {
     /** Deaktivert fane. */
@@ -28,7 +23,7 @@ export type TabsTabProps = {
  * slik at `Tabs` kan mappe tilbake til verdien i sin change-bro.
  */
 export const TabsTab = forwardRef<HTMLElement, TabsTabProps>(function TabsTab(
-    { value, children, ariaLabel, className, 'aria-label': nativeAriaLabel, ...rest },
+    { value, children, className, 'aria-label': ariaLabel, ...rest },
     ref,
 ): JSX.Element {
     const ctx = useContext(TabsContext);
@@ -41,7 +36,7 @@ export const TabsTab = forwardRef<HTMLElement, TabsTabProps>(function TabsTab(
             class={className}
             data-value={value}
             aria-selected={selected ? 'true' : 'false'}
-            aria-label={ariaLabel ?? nativeAriaLabel}
+            aria-label={ariaLabel}
         >
             {children}
         </ix-tab>

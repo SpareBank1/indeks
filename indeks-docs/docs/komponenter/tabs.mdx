@@ -56,7 +56,7 @@ Marker start-fanen med `defaultValue` (i HTML: `aria-selected="true"` på fanen 
 
 ```tsx live
 <Tabs defaultValue="oversikt">
-  <Tabs.List ariaLabel="Kontoinformasjon">
+  <Tabs.List aria-label="Kontoinformasjon">
     <Tabs.Tab value="oversikt">Oversikt</Tabs.Tab>
     <Tabs.Tab value="transaksjoner">Transaksjoner</Tabs.Tab>
     <Tabs.Tab value="innstillinger">Innstillinger</Tabs.Tab>
@@ -115,7 +115,7 @@ En fane kan ha et ikon foran teksten. Ikonet følger samme tilstandsfarge som te
 
 ```tsx live
 <Tabs defaultValue="konto">
-  <Tabs.List ariaLabel="Bankoversikt">
+  <Tabs.List aria-label="Bankoversikt">
     <Tabs.Tab value="konto">
       <Icon name="account_balance" /> Konto
     </Tabs.Tab>
@@ -143,7 +143,7 @@ En fane kan ha et ikon foran teksten. Ikonet følger samme tilstandsfarge som te
 
 ### Kun ikon
 
-Faner uten synlig tekst må ha et tilgjengelig navn (på brukerens språk) — ellers får skjermlesere ingen fane-etikett. I HTML settes det med `aria-label` på fanen; i React med `ariaLabel`.
+Faner uten synlig tekst må ha et tilgjengelig navn (på brukerens språk) — ellers får skjermlesere ingen fane-etikett. Sett `aria-label` på fanen, i både HTML og React.
 
 <Tabs groupId="variant">
 <TabItem value="html" label="HTML">
@@ -178,14 +178,14 @@ Faner uten synlig tekst må ha et tilgjengelig navn (på brukerens språk) — e
 
 ```tsx live
 <Tabs defaultValue="hjem">
-  <Tabs.List ariaLabel="Navigasjon">
-    <Tabs.Tab value="hjem" ariaLabel="Hjem">
+  <Tabs.List aria-label="Navigasjon">
+    <Tabs.Tab value="hjem" aria-label="Hjem">
       <Icon name="home" />
     </Tabs.Tab>
-    <Tabs.Tab value="profil" ariaLabel="Profil">
+    <Tabs.Tab value="profil" aria-label="Profil">
       <Icon name="person" />
     </Tabs.Tab>
-    <Tabs.Tab value="innstillinger" ariaLabel="Innstillinger">
+    <Tabs.Tab value="innstillinger" aria-label="Innstillinger">
       <Icon name="settings" />
     </Tabs.Tab>
   </Tabs.List>
@@ -235,7 +235,7 @@ function Konto() {
   const [fane, setFane] = useState('oversikt');
   return (
     <Tabs value={fane} onChange={setFane}>
-      <Tabs.List ariaLabel="Kontoinformasjon">
+      <Tabs.List aria-label="Kontoinformasjon">
         <Tabs.Tab value="oversikt">Oversikt</Tabs.Tab>
         <Tabs.Tab value="transaksjoner">Transaksjoner</Tabs.Tab>
       </Tabs.List>
@@ -250,8 +250,8 @@ function Konto() {
 
 ### Hva du selv må sørge for
 
-- Gi kun-ikon-faner et `ariaLabel`. En fane uten synlig tekst trenger et tilgjengelig navn på brukerens språk. Komponenten har ingen hardkodet fallback.
-- **Merk fane-settet med `ariaLabel`** på `Tabs.List` når flere uavhengige fane-sett finnes på samme side, så skjermleserbrukere kan skille dem.
+- Gi kun-ikon-faner et `aria-label`. En fane uten synlig tekst trenger et tilgjengelig navn på brukerens språk. Komponenten har ingen hardkodet fallback.
+- **Merk fane-settet med `aria-label`** på `Tabs.List` når flere uavhengige fane-sett finnes på samme side, så skjermleserbrukere kan skille dem.
 - **Skriv korte, beskrivende etiketter** som beskriver innholdet i tilhørende panel og gir mening lest alene.
 - Bruk faner til likeverdig innhold. Ikke til sekvensielle steg (bruk stegindikator) eller navigasjon mellom sider (bruk lenker).
 
