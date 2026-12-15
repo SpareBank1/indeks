@@ -56,7 +56,7 @@ Pakka har fire funksjoner:
 
 `@sb1/indeks-locale/react` har `useLocale(ref?)`. Den gir språket komponenten står i og rendrer på nytt hvis `lang` endres. På serveren finnes ingen `lang` å lese, så der kommer språket fra `LocaleProvider`, som appen legger rundt seg med samme verdi som på `<html lang>`. Den gjelder bare treet den står rundt, så to forespørsler på ulike språk påvirker ikke hverandre.
 
-`indeks-web` bygger pakka inn, fordi CDN-filen ikke kan hente avhengigheter. `indeks-react` har den som vanlig avhengighet, så appen får én kopi. Komponenter som bare finnes i React, bruker `useLocale`. Komponenter som er bygget på en web component, får språket fra den.
+`indeks-web` bygger pakka inn, fordi CDN-filen ikke kan hente avhengigheter. `indeks-react` har den som vanlig avhengighet og eksporterer alt fra den, så en React-app importerer fra `@sb1/indeks-react`, slipper å installere en pakke til og får én kopi. Komponenter som bare finnes i React, bruker `useLocale`. Komponenter som er bygget på en web component, får språket fra den.
 
 En app kan bruke pakka til sine egne tekster uten noe annet fra Indeks. Den kan også gi språket videre til komponenter fra andre biblioteker, for eksempel som `locale={resolveLocale()}`.
 
@@ -88,7 +88,7 @@ Eksisterende komponenter som krever tekster i dag, flyttes over én og én. Til 
 
 ### Tiltak mot ulemper
 
-- Docs-siden [Språk i komponentene](/docs/kom-i-gang/sprak) sier først at `lang` må stå riktig.
+- Docs-siden [Språk](/docs/kom-i-gang/sprak) sier først at `lang` må stå riktig.
 - Storybook og Playwright tester hver komponent på alle tre språkene, så feil i nynorsk eller engelsk blir sett før release.
 - Andre språk dekkes ved å overstyre tekstene.
 

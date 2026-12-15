@@ -1,132 +1,52 @@
 ---
-title: Språk i komponentene
-description: Komponentene har innebygde tekster på bokmål, nynorsk og engelsk. Setter du lang riktig, trenger du ikke gjøre noe mer.
+title: Språk
+description: Komponentene har innebygde tekster på bokmål, nynorsk og engelsk og følger lang på siden. Setter du lang riktig, trenger du ikke gjøre noe mer.
 ---
 
-# Språk i komponentene
+# Språk
 
-Noen komponenter har egne tekster, som «Forrige måned» på en kalenderknapp. Mange av dem leses bare av skjermleseren. Indeks har disse tekstene på bokmål, nynorsk og engelsk, og velger språk ut fra siden. Beslutningen står i [ADR-DS-014](/docs/adr/ADR-DS-014-sprak-i-komponentene).
+Komponentene har innebygde tekster på bokmål, nynorsk og engelsk, for eksempel «Forrige måned» på knappen i kalenderen. Mange av dem leses bare av skjermleseren. Komponentene velger språk ut fra `lang` på siden. Setter du `lang` riktig, trenger du ikke gjøre noe mer.
 
-## Sett `lang` riktig, så er du ferdig
+## Sett `lang` på `<html>`
 
-Det eneste du skal gjøre, er det WCAG allerede krever:
-
-- **`lang` på `<html>`** med sidens språk (WCAG 3.1.1, språk på siden).
-- **`lang` på deler av siden** som har et annet språk (WCAG 3.1.2, språk på deler).
+Åpne `index.html`, eller malen som lager HTML-en til appen, og se at `<html>` har språket på siden:
 
 ```html
-<html lang="nn-NO">
+<html lang="nb">
+```
+
+Bruk `nb` for bokmål, `nn` for nynorsk og `en` for engelsk. Det er det samme WCAG krever ([3.1.1 Språk på siden](https://www.w3.org/WAI/WCAG21/Understanding/language-of-page.html)), og skjermleseren bruker det til å uttale teksten riktig.
+
+:::warning Sjekk malen
+
+Mange maler og startprosjekter har `lang="en"`. Da får brukerne engelske knappetekster og engelsk uttale i en norsk app.
+
+:::
+
+Velger brukeren språk selv, setter du `lang` fra det valget, for eksempel `<html lang="nn">` for en kunde som har valgt nynorsk.
+
+## Sett `lang` på tekst på et annet språk
+
+Står noe på et annet språk enn resten av siden, setter du `lang` på elementet rundt (WCAG [3.1.2 Språk på deler av innholdet](https://www.w3.org/WAI/WCAG21/Understanding/language-of-parts.html)). Vanlige eksempler er språknavnene i en språkvelger og vilkår som bare finnes på bokmål:
+
+```html
+<html lang="en">
   …
-  <section lang="en-GB">
-    <!-- komponentene her får engelske tekster -->
-  </section>
+  <div lang="nb">
+    <!-- vilkårene, og komponentene her, er på bokmål -->
+  </div>
 </html>
 ```
 
-Komponentene leser nærmeste `lang` og velger tekster ut fra den. Skjermleseren bruker den samme `lang` til å uttale teksten riktig.
+Komponentene bruker nærmeste `lang` over seg, så de følger med.
 
-| `lang` | Språk i komponentene |
-|---|---|
-| `nb-NO`, `nb`, `no`, `no-nb` | Bokmål |
-| `nn-NO`, `nn`, `no-nn` | Nynorsk |
-| `en-GB`, `en`, `en-US` | Engelsk |
-| Alt annet, eller ingen `lang` | Bokmål |
+## Dette sender du alltid inn selv
 
-Sjekk `lang` i malen appen er laget fra. Mange maler har `lang="en"`, og da får brukerne engelske knappetekster i en norsk app.
+Indeks vet ikke hva innholdet ditt heter. Labelen på et felt, `aria-label` på en ikonknapp og navnet på en tabell skriver du selv, på sidens språk.
 
-## Bruk det samme i appens egne tekster
+## Komponenter som ikke følger `lang` ennå
 
-Komponentene finner språket med pakka `@sb1/indeks-locale`. Den kan du bruke til appens egne tekster også, så appen og komponentene alltid viser samme språk. Pakka har ingen avhengigheter og virker uten resten av Indeks.
-
-```bash
-npm install @sb1/indeks-locale
-```
-
-Legg tekstene ved siden av komponenten som bruker dem, med alle tre språkene under hver tekst. Typen krever alle tre, så en manglende oversettelse blir en byggefeil. En tekst kan være en funksjon når den trenger en verdi.
-
-```ts
-// Kvittering.texts.ts
-import { createTexts } from '@sb1/indeks-locale';
-
-export const kvitteringTexts = createTexts({
-  tittel: { nb: 'Betalingen er sendt', nn: 'Betalinga er send', en: 'The payment has been sent' },
-  antall: {
-    nb: (n: number) => (n === 1 ? '1 betaling' : `${n} betalinger`),
-    nn: (n: number) => (n === 1 ? '1 betaling' : `${n} betalingar`),
-    en: (n: number) => (n === 1 ? '1 payment' : `${n} payments`),
-  },
-});
-```
-
-Tekstene følger `lang` på samme måte som komponentene. **Uten React** bruker du `kvitteringTexts()`. **I React** bruker du `useLocale()`, som også rendrer på nytt hvis språket endrer seg:
-
-```tsx
-import { useLocale } from '@sb1/indeks-locale/react';
-
-function Kvittering({ antall }: { antall: number }) {
-  const t = kvitteringTexts(useLocale());
-  return (
-    <section>
-      <h2>{t.tittel}</h2>
-      <p>{t.antall(antall)}</p>
-    </section>
-  );
-}
-```
-
-**Står teksten i en del av siden med egen `lang`**, må den vite hvor den står for å finne nærmeste `lang`. I React gir du `useLocale` en `ref` til elementet. Uten React sender du elementet til `resolveLocale`; i en web component er det `this`:
-
-```tsx
-const ref = useRef<HTMLElement>(null);
-const t = kvitteringTexts(useLocale(ref));
-return <section ref={ref}>…</section>;
-```
-
-```ts
-import { resolveLocale } from '@sb1/indeks-locale';
-
-const t = kvitteringTexts(resolveLocale(document.querySelector('#kvittering')));
-```
-
-**Datoer og tall** formaterer du med `intlLocale()`, så de følger tekstene. Den gir `nb-NO` for bokmål og `nn-NO` for nynorsk. For engelsk beholder den regionen fra `lang`, så `en-US` blir `en-US`, ellers blir det `en-GB`:
-
-```ts
-import { intlLocale } from '@sb1/indeks-locale';
-
-new Intl.DateTimeFormat(intlLocale(), { dateStyle: 'long' }).format(dato);
-```
-
-## Serverrendering
-
-På serveren finnes ingen `lang` å lese. I React legger du `LocaleProvider` rundt appen, med samme verdi som du setter på `<html lang>`. Da får React-komponentene i Indeks og dine egne tekster riktig språk på serveren. Uten React sender du inn språket selv: `kvitteringTexts('nn')`.
-
-```tsx
-import { LocaleProvider } from '@sb1/indeks-locale/react';
-
-<html lang={lang}>
-  <body>
-    <LocaleProvider lang={lang}>
-      <App />
-    </LocaleProvider>
-  </body>
-</html>
-```
-
-Uten serverrendering trenger du ikke `LocaleProvider`.
-
-## Overstyre
-
-Du trenger normalt ikke noe av dette. Sett heller `lang` riktig, så følger komponentene, appens tekster og skjermleseren med.
-
-**Én tekst.** Du kan bytte ut én og én tekst i en komponent, for eksempel for å bruke et annet ord eller et språk Indeks ikke har. Teksten du sender inn, vinner over `lang`. Attributtene heter `data-<tekst>-label`, og komponentsiden lister hvilke tekster komponenten har. Tekster om innholdet sender du alltid inn selv: labelen på et felt, `aria-label` på et ikon, navnet på en tabell. Indeks kan ikke vite hva feltet ditt heter.
-
-**Språket i appens egne tekster.** Send inn språket direkte: `kvitteringTexts('en')`. Har appen språket fra et annet sted, for eksempel en kundeinnstilling, gjør `normalizeLocale` det om til `nb`, `nn` eller `en`, eller `null` for andre språk. Den tåler også eldre koder som `no_NO` og `no_NO_NY`. Sett da også `lang` på `<html>` fra den samme verdien, så følger komponentene med.
-
-**Andre komponentbiblioteker** som tar språket som prop, kan få det fra pakka: `locale={resolveLocale()}`.
-
-## Komponenter som ennå krever tekster
-
-Disse komponentene er laget før regelen kom, og bruker fortsatt bare tekstene du sender inn. De flyttes over én og én:
+Disse komponentene er laget før de innebygde tekstene kom. Her sender du inn tekstene selv til de er flyttet over:
 
 - **Combobox:** `data-remove-chip-label` og `data-chips-label`
 - **DateField:** `data-open-label`
@@ -136,5 +56,14 @@ Disse komponentene er laget før regelen kom, og bruker fortsatt bare tekstene d
 - **Button:** `loadingLabel` når `loading` er satt
 - **RemovableChip:** `removeLabel`
 - **Card:** `externalLabel` på eksterne lenker
+- **Spinner:** standardteksten er alltid på bokmål
 
-Spinner krever ingen tekst, men standardteksten er alltid på bokmål. Den flyttes over på samme måte.
+## Bytte ut én tekst
+
+Trenger du et annet ord enn det Indeks bruker, kan du bytte ut én og én tekst. Komponentsiden viser hvilke tekster komponenten har og hva attributtet eller propen heter, for eksempel `nextLabel` på [Pagination](/docs/komponenter/pagination). Teksten du sender inn, brukes i stedet for den innebygde, uansett `lang`.
+
+## Appens egne tekster
+
+Vil du at appens egne tekster skal følge `lang` på samme måte, kan du bruke den samme pakken som komponentene bruker. Se [Språk i appens egne tekster](/docs/kom-i-gang/sprak-i-appen). Den er valgfri.
+
+Bakgrunnen for valgene står i [ADR-DS-014](/docs/adr/ADR-DS-014-sprak-i-komponentene).

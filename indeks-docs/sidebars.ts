@@ -25,7 +25,12 @@ const sidebars: SidebarsConfig = {
                 'kom-i-gang/utvikler',
                 'kom-i-gang/testing',
                 'kom-i-gang/nettleserstotte',
-                'kom-i-gang/sprak',
+                {
+                    type: 'category',
+                    label: 'Språk',
+                    link: { type: 'doc', id: 'kom-i-gang/sprak' },
+                    items: ['kom-i-gang/sprak-i-appen'],
+                },
                 {
                     type: 'category',
                     label: 'Migrering fra FFE',

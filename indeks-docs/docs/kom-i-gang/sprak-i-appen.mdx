@@ -1,0 +1,185 @@
+---
+title: Språk i appens egne tekster
+description: Bruk @sb1/indeks-locale, den samme pakken som komponentene bruker, så appens egne tekster følger lang på siden. Virker med og uten React, og uten resten av Indeks.
+---
+
+# Språk i appens egne tekster
+
+Komponentene i Indeks finner språket med pakken `@sb1/indeks-locale`. Du kan bruke den samme til appens egne tekster, så appen og komponentene følger samme `lang`. Det er valgfritt.
+
+Dette bygger på at `lang` står riktig på siden. Se [Språk](/docs/kom-i-gang/sprak).
+
+## Hvor du importerer fra
+
+**Bruker du `@sb1/indeks-react`, har du alt allerede.** Importer fra `@sb1/indeks-react`, og ikke installer noe mer. Da bruker appen og komponentene samme kopi av pakken.
+
+**Uten React** installerer du pakken selv. Den har ingen avhengigheter og virker uten resten av Indeks:
+
+```bash
+npm install @sb1/indeks-locale
+```
+
+Eksemplene under bruker `@sb1/indeks-react`. Uten React importerer du det samme fra `@sb1/indeks-locale`.
+
+## Skriv tekstene
+
+Legg tekstene i en egen fil ved siden av komponenten som bruker dem. Hver tekst har alle tre språkene. Mangler ett, feiler bygget, så du ikke glemmer en oversettelse. Trenger teksten en verdi, skriver du den som en funksjon.
+
+```ts
+// src/kvittering/kvittering.texts.ts
+import { createTexts } from '@sb1/indeks-react';
+
+export const texts = createTexts({
+  tittel: { nb: 'Betalingen er sendt', nn: 'Betalinga er send', en: 'The payment has been sent' },
+  antall: {
+    nb: (n: number) => (n === 1 ? '1 betaling' : `${n} betalinger`),
+    nn: (n: number) => (n === 1 ? '1 betaling' : `${n} betalingar`),
+    en: (n: number) => (n === 1 ? '1 payment' : `${n} payments`),
+  },
+});
+```
+
+## Bruk tekstene
+
+I React henter du språket med `useLocale()` og gir det til tekstene:
+
+```tsx
+// src/kvittering/Kvittering.tsx
+import { useLocale } from '@sb1/indeks-react';
+import { texts } from './kvittering.texts';
+
+export function Kvittering({ antall }: { antall: number }) {
+  const t = texts(useLocale());
+  return (
+    <section>
+      <h2>{t.tittel}</h2>
+      <p>{t.antall(antall)}</p>
+    </section>
+  );
+}
+```
+
+Uten React kaller du `texts()`. Da brukes `lang` på `<html>`:
+
+```ts
+import { texts } from './kvittering.texts';
+
+overskrift.textContent = texts().tittel;
+```
+
+## Hva bruker jeg når?
+
+| Situasjon | Bruk |
+|---|---|
+| React | `texts(useLocale())` |
+| Uten React | `texts()` |
+| Teksten står i en del av siden med eget `lang` | `useLocale(ref)` eller `resolveLocale(element)`, se [under](#tekst-i-en-del-av-siden-med-eget-lang) |
+| Appen rendres på serveren | `LocaleProvider`, se [Serverrendering](#serverrendering) |
+
+Det vanlige er de to første radene.
+
+## Språket kommer fra en innstilling
+
+Har appen språket fra en kundeinnstilling eller en konfigurasjon, gjør `normalizeLocale` det om til `nb`, `nn` eller `en`. Den tåler også eldre koder som `no_NO` og `no_NO_NY`, og gir `null` for språk Indeks ikke har. Sett `lang` på `<html>` fra den samme verdien, så følger komponentene og tekstene med:
+
+```ts
+import { normalizeLocale } from '@sb1/indeks-react';
+
+document.documentElement.lang = normalizeLocale(kundensSpråk) ?? 'nb';
+```
+
+| Kode | Blir |
+|---|---|
+| `nb-NO`, `nb`, `no`, `no_NO`, `no-nb` | `nb` |
+| `nn-NO`, `nn`, `no_NO_NY`, `no-nn` | `nn` |
+| `en-GB`, `en`, `en-US` | `en` |
+| Alt annet | `null`, og `resolveLocale` gir `nb` |
+
+## Bytte språk mens appen kjører
+
+Det enkleste er å laste siden på nytt med ny `lang`. I React kan du også bare endre `lang` på `<html>`: `useLocale()` og React-komponentene i Indeks rendrer på nytt med det nye språket. `texts()` uten React og web components leser språket neste gang de tegner, ikke med en gang.
+
+## Datoer og tall
+
+`intlLocale()` gir koden `Intl` skal ha, så datoer og tall følger tekstene:
+
+```ts
+import { intlLocale } from '@sb1/indeks-react';
+
+new Intl.DateTimeFormat(intlLocale(), { dateStyle: 'long' }).format(dato);
+```
+
+Den gir `nb-NO` for bokmål, `nn-NO` for nynorsk og `en-GB` for engelsk. Har `lang` en region, som `en-US`, beholdes den.
+
+## Andre biblioteker
+
+Pakken erstatter ikke i18next eller andre språkbiblioteker. Bruker appen et av dem, kan du gi det språket fra pakken, så alt følger `lang`:
+
+```ts
+i18next.init({ lng: resolveLocale() });
+```
+
+Det samme gjelder komponentbiblioteker som tar språket som prop: `locale={resolveLocale()}`.
+
+## Tekst i en del av siden med eget `lang`
+
+`useLocale()` og `texts()` leser `lang` på `<html>`. Står teksten i en del av siden med et annet `lang`, må du si hvor du leter fra. I React gir du `useLocale` en ref til et element i komponenten:
+
+```tsx
+const ref = useRef<HTMLElement>(null);
+const t = texts(useLocale(ref));
+return <section ref={ref}>…</section>;
+```
+
+Uten React gir du elementet til `resolveLocale`. I en web component er elementet `this`:
+
+```ts
+import { resolveLocale } from '@sb1/indeks-locale';
+
+const t = texts(resolveLocale(document.querySelector('#kvittering')));
+```
+
+## Serverrendering
+
+På serveren finnes ingen `lang` å lese, så alt blir bokmål. Rendrer du React på serveren, legger du `LocaleProvider` rundt appen med det samme språket som du setter på `<html>`. Da får React-komponentene i Indeks og dine egne tekster riktig språk fra første visning, og du unngår at innholdet skifter språk når siden lastes i nettleseren.
+
+```tsx
+// server.tsx
+import { renderToString } from 'react-dom/server';
+import { LocaleProvider } from '@sb1/indeks-react';
+
+const lang = 'nn'; // språket du har funnet for denne forespørselen
+
+const html = renderToString(
+  <LocaleProvider lang={lang}>
+    <App />
+  </LocaleProvider>,
+);
+
+res.send(`<!doctype html><html lang="${lang}"><body><div id="root">${html}</div></body></html>`);
+```
+
+I nettleseren bruker komponentene `lang` på siden, og `LocaleProvider` brukes bare der det ikke finnes noen. Uten React sender du språket inn selv på serveren: `texts('nn')`.
+
+Uten serverrendering trenger du ikke `LocaleProvider`.
+
+## Tester
+
+jsdom har ingen `lang` på `<html>`, så tekstene blir bokmål i testene. Vil du teste et annet språk, setter du det i testen:
+
+```ts
+document.documentElement.lang = 'en';
+```
+
+## Alle funksjonene
+
+Alt finnes i `@sb1/indeks-react`. I `@sb1/indeks-locale` ligger `useLocale` og `LocaleProvider` i `@sb1/indeks-locale/react`.
+
+| Funksjon | Gir |
+|---|---|
+| `createTexts(tekster)` | En funksjon som gir tekstene på ett språk. Uten språk brukes `lang` på `<html>` |
+| `resolveLocale(element?)` | `nb`, `nn` eller `en` fra nærmeste `lang`, eller fra `<html>` uten element. Ellers `nb` |
+| `normalizeLocale(kode)` | `nb`, `nn`, `en` eller `null` |
+| `intlLocale(elementEllerSpråk?)` | Koden til `Intl`: `nb-NO`, `nn-NO` eller `en-GB` |
+| `useLocale(ref?)` | Språket i React, og ny rendring når `lang` endres |
+| `LocaleProvider` | Språket på serveren |
