@@ -23,15 +23,16 @@
  * kalenderens egen.
  */
 
-import { localizedText, resolveLocale, type Translations } from '../../utils/locale.js';
+import { createTexts, intlLocale } from '@sb1/indeks-locale';
+import { localizedText } from '../../utils/locale.js';
 
-type TextKey = 'prev' | 'next' | 'month' | 'year' | 'today';
-
-const TEXTS: Translations<TextKey> = {
-    nb: { prev: 'Forrige måned', next: 'Neste måned', month: 'Måned', year: 'År', today: 'I dag' },
-    nn: { prev: 'Førre månad', next: 'Neste månad', month: 'Månad', year: 'År', today: 'I dag' },
-    en: { prev: 'Previous month', next: 'Next month', month: 'Month', year: 'Year', today: 'Today' },
-};
+const TEXTS = createTexts({
+    prev: { nb: 'Forrige måned', nn: 'Førre månad', en: 'Previous month' },
+    next: { nb: 'Neste måned', nn: 'Neste månad', en: 'Next month' },
+    month: { nb: 'Måned', nn: 'Månad', en: 'Month' },
+    year: { nb: 'År', nn: 'År', en: 'Year' },
+    today: { nb: 'I dag', nn: 'I dag', en: 'Today' },
+});
 
 interface Ymd {
     y: number;
@@ -92,23 +93,6 @@ function compare(a: Ymd, b: Ymd): number {
 function today(): Ymd {
     const now = new Date();
     return { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
-}
-
-/**
- * Språket `Intl` skal formatere måneds- og dagsnavn på. Det følger tekstene, så
- * `lang="sv"` gir bokmål overalt. Engelsk beholder hele `lang`-verdien, så
- * `en-GB` og `en-US` får hver sin formatering.
- */
-function intlLocale(element: Element): string {
-    const locale = resolveLocale(element);
-    if (locale === 'nb') return 'nb-NO';
-    if (locale === 'nn') return 'nn-NO';
-    const lang = element.closest('[lang]')?.getAttribute('lang')?.replace('_', '-') ?? '';
-    try {
-        return Intl.getCanonicalLocales(lang)[0] ?? 'en-GB';
-    } catch {
-        return 'en-GB';
-    }
 }
 
 function capitalize(text: string): string {
