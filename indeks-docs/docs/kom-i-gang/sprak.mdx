@@ -1,6 +1,6 @@
 ---
 title: Språk
-description: Komponentene har innebygde tekster på bokmål, nynorsk og engelsk og følger lang på siden. Setter du lang riktig, trenger du ikke gjøre noe mer.
+description: Komponentene har innebygde tekster på bokmål, nynorsk og engelsk og følger lang på siden. Sett lang på <html>, så er du ferdig. Appens egne tekster følger samme språk med createTexts og useLocale fra @sb1/indeks-react, uten noen ekstra pakke.
 ---
 
 # Språk
@@ -64,6 +64,50 @@ Trenger du et annet ord enn det Indeks bruker, kan du bytte ut én og én tekst.
 
 ## Appens egne tekster
 
-Vil du at appens egne tekster skal følge `lang` på samme måte, kan du bruke den samme pakken som komponentene bruker. Se [indeks-locale](/docs/verktoy/indeks-locale). Den er valgfri.
+Appens egne tekster kan følge `lang` på samme måte som komponentene. **Bruker du `@sb1/indeks-react`, følger alt du trenger med. Du skal ikke installere noe mer.**
+
+Skriv tekstene i en fil ved siden av komponenten. Hver tekst har alle tre språkene, og mangler ett, feiler bygget. Trenger teksten en verdi, skriver du den som en funksjon:
+
+```ts
+// src/kvittering/kvittering.texts.ts
+import { createTexts } from '@sb1/indeks-react';
+
+export const texts = createTexts({
+  tittel: { nb: 'Betalingen er sendt', nn: 'Betalinga er send', en: 'The payment has been sent' },
+  mottaker: {
+    nb: (navn: string) => `Sendt til ${navn}`,
+    nn: (navn: string) => `Send til ${navn}`,
+    en: (navn: string) => `Sent to ${navn}`,
+  },
+});
+```
+
+Hent språket med `useLocale()` i komponenten:
+
+```tsx
+// src/kvittering/Kvittering.tsx
+import { useLocale } from '@sb1/indeks-react';
+import { texts } from './kvittering.texts';
+
+export function Kvittering({ mottaker }: { mottaker: string }) {
+  const t = texts(useLocale());
+  return (
+    <section>
+      <h2>{t.tittel}</h2>
+      <p>{t.mottaker(mottaker)}</p>
+    </section>
+  );
+}
+```
+
+Datoer og tall formaterer du med `intlLocale()`, så de følger samme språk:
+
+```ts
+import { intlLocale } from '@sb1/indeks-react';
+
+new Intl.DateTimeFormat(intlLocale(), { dateStyle: 'long' }).format(dato);
+```
+
+Det er alt de fleste apper trenger. Uten React, med serverrendering, språk fra en kundeinnstilling eller i18next, se [indeks-locale](/docs/verktoy/indeks-locale).
 
 Bakgrunnen for valgene står i [ADR-DS-014](/docs/adr/ADR-DS-014-sprak-i-komponentene).
