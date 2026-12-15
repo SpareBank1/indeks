@@ -10,6 +10,16 @@ if (!customElements.get('ix-field')) {
 }
 
 describe('ToggleSwitch', () => {
+
+    it('slipper native aria-label gjennom til switch', () => {
+        render(<ToggleSwitch label="Varsler" aria-label="Fra konsument" />);
+        expect(screen.getByRole('switch').getAttribute('aria-label')).toBe('Fra konsument');
+    });
+
+    it('ariaLabel-propen vinner over native aria-label', () => {
+        render(<ToggleSwitch ariaLabel="Fra prop" aria-label="Fra konsument" />);
+        expect(screen.getByRole('switch').getAttribute('aria-label')).toBe('Fra prop');
+    });
     it('rendrer en checkbox med role="switch" og label', () => {
         render(<ToggleSwitch label="Motta varsler" />);
         const toggle = screen.getByRole('switch', { name: 'Motta varsler' });

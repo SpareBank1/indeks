@@ -29,6 +29,8 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
         tooltip,
         tooltipLabel,
         tooltipPlacement,
+        'aria-label': nativeAriaLabel,
+        'aria-invalid': ariaInvalid,
         ...inputAttrs
     },
     forwardedRef
@@ -57,8 +59,8 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
                 type="checkbox"
                 id={inputId}
                 disabled={disabled}
-                aria-label={ariaLabel}
-                aria-invalid={errorMessage?.trim() ? 'true' : undefined}
+                aria-label={ariaLabel ?? nativeAriaLabel}
+                aria-invalid={errorMessage?.trim() ? 'true' : ariaInvalid}
             />
             <label htmlFor={inputId}>{label}</label>
         </div>

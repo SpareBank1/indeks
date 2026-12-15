@@ -46,6 +46,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
         tooltip,
         tooltipLabel,
         tooltipPlacement,
+        'aria-label': nativeAriaLabel,
         ...selectAttrs
     },
     ref
@@ -72,7 +73,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
                     id={selectId}
                     className="ix-select"
                     disabled={disabled}
-                    aria-label={ariaLabel}
+                    aria-label={ariaLabel ?? nativeAriaLabel}
                     aria-invalid={errorMessage?.trim() ? 'true' : undefined}
                 >
                     {placeholder && (

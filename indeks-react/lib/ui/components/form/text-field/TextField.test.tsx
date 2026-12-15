@@ -14,6 +14,16 @@ if (!customElements.get('ix-field')) {
 }
 
 describe('TextField', () => {
+
+    it('slipper native aria-label gjennom til textbox', () => {
+        render(<TextField label="Navn" aria-label="Fra konsument" />);
+        expect(screen.getByRole('textbox').getAttribute('aria-label')).toBe('Fra konsument');
+    });
+
+    it('ariaLabel-propen vinner over native aria-label', () => {
+        render(<TextField label="Navn" ariaLabel="Fra prop" aria-label="Fra konsument" />);
+        expect(screen.getByRole('textbox').getAttribute('aria-label')).toBe('Fra prop');
+    });
     it('rendrer label koblet til input via htmlFor/id', () => {
         render(<TextField label="Kontonummer" id="konto" />);
         const input = screen.getByRole('textbox');

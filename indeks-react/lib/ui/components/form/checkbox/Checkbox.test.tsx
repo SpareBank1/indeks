@@ -4,6 +4,21 @@ import { describe, expect, it, vi } from 'vitest';
 import { Checkbox } from './Checkbox';
 
 describe('Checkbox', () => {
+    it('beholder konsumentens aria-invalid uten feilmelding', () => {
+        render(<Checkbox label="Test" aria-invalid="true" />);
+        expect(screen.getByRole('checkbox').getAttribute('aria-invalid')).toBe('true');
+    });
+
+
+    it('slipper native aria-label gjennom til checkbox', () => {
+        render(<Checkbox label="Test" aria-label="Fra konsument" />);
+        expect(screen.getByRole('checkbox').getAttribute('aria-label')).toBe('Fra konsument');
+    });
+
+    it('ariaLabel-propen vinner over native aria-label', () => {
+        render(<Checkbox label="Test" ariaLabel="Fra prop" aria-label="Fra konsument" />);
+        expect(screen.getByRole('checkbox').getAttribute('aria-label')).toBe('Fra prop');
+    });
     it('rendrer checkbox med label', () => {
         render(<Checkbox label="Jeg godtar vilkårene" />);
         expect(screen.getByRole('checkbox')).toBeDefined();

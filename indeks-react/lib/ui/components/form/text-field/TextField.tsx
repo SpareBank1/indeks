@@ -57,7 +57,7 @@ export type TextFieldProps = TextFieldOwnProps &
     Omit<React.InputHTMLAttributes<HTMLInputElement>, keyof TextFieldOwnProps | 'size'>;
 
 export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextField(
-    { label, ariaLabel, className, id, name, prefix, suffix, description, errorMessage, tooltip, tooltipLabel, tooltipPlacement, disabled, readOnly, format, formatPattern, formatLive, align, value, defaultValue, onChange, onBlur, ...inputAttrs },
+    { label, ariaLabel, className, id, name, prefix, suffix, description, errorMessage, tooltip, tooltipLabel, tooltipPlacement, disabled, readOnly, format, formatPattern, formatLive, align, value, defaultValue, onChange, onBlur, 'aria-label': nativeAriaLabel, ...inputAttrs },
     ref
 ) {
     const generatedId = useId();
@@ -211,7 +211,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
                     name={name}
                     disabled={disabled}
                     readOnly={readOnly}
-                    aria-label={ariaLabel}
+                    aria-label={ariaLabel ?? nativeAriaLabel}
                     data-format={typeof format === 'string' ? format : undefined}
                     data-format-pattern={formatPattern}
                     data-format-live={formatLive === undefined ? undefined : String(formatLive)}

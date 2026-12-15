@@ -27,6 +27,16 @@ const groupedOptions = [
 ];
 
 describe('Select', () => {
+
+    it('slipper native aria-label gjennom til combobox', () => {
+        render(<Select label="Land" options={basicOptions} aria-label="Fra konsument" />);
+        expect(screen.getByRole('combobox').getAttribute('aria-label')).toBe('Fra konsument');
+    });
+
+    it('ariaLabel-propen vinner over native aria-label', () => {
+        render(<Select label="Land" options={basicOptions} ariaLabel="Fra prop" aria-label="Fra konsument" />);
+        expect(screen.getByRole('combobox').getAttribute('aria-label')).toBe('Fra prop');
+    });
     it('rendrer label koblet til select via htmlFor/id', () => {
         render(<Select label="Land" id="land" options={basicOptions} />);
         const select = screen.getByRole('combobox');

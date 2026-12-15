@@ -17,7 +17,7 @@ export type TextAreaProps = TextAreaOwnProps &
     Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, keyof TextAreaOwnProps>;
 
 export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea(
-    { label, ariaLabel, className, id, description, errorMessage, tooltip, tooltipLabel, tooltipPlacement, disabled, readOnly, ...inputAttrs },
+    { label, ariaLabel, className, id, description, errorMessage, tooltip, tooltipLabel, tooltipPlacement, disabled, readOnly, 'aria-label': nativeAriaLabel, ...inputAttrs },
     ref
 ) {
     const generatedId = useId();
@@ -43,7 +43,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
                     id={textareaId}
                     disabled={disabled}
                     readOnly={readOnly}
-                    aria-label={ariaLabel}
+                    aria-label={ariaLabel ?? nativeAriaLabel}
                 />
             </div>
         </Field>

@@ -4,6 +4,16 @@ import { describe, expect, it, vi } from 'vitest';
 import { TextArea } from './TextArea';
 
 describe('TextArea', () => {
+
+    it('slipper native aria-label gjennom til textbox', () => {
+        render(<TextArea label="Tekst" aria-label="Fra konsument" />);
+        expect(screen.getByRole('textbox').getAttribute('aria-label')).toBe('Fra konsument');
+    });
+
+    it('ariaLabel-propen vinner over native aria-label', () => {
+        render(<TextArea label="Tekst" ariaLabel="Fra prop" aria-label="Fra konsument" />);
+        expect(screen.getByRole('textbox').getAttribute('aria-label')).toBe('Fra prop');
+    });
     it('rendrer label koblet til textarea via htmlFor/id', () => {
         render(<TextArea label="Tilbakemelding" id="feedback" />);
         const textarea = screen.getByRole('textbox');
