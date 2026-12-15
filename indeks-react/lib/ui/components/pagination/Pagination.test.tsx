@@ -8,7 +8,7 @@ const defaultProps = {
     onPageChange: () => {},
     previousLabel: 'Forrige',
     nextLabel: 'Neste',
-    ariaLabel: 'Sidenavigering',
+    'aria-label': 'Sidenavigering',
     pageLabel: (page: number) => `Side ${page}`,
 };
 

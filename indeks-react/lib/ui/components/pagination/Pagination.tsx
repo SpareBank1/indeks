@@ -32,8 +32,6 @@ export type PaginationProps = {
     previousLabel?: string;
     /** Overstyrer teksten på neste-knappen. @default «Neste side» på språket fra `lang` */
     nextLabel?: string;
-    /** Overstyrer navnet på nav-elementet. @default «Sidenavigering» på språket fra `lang` */
-    ariaLabel?: string;
     /** Overstyrer navnet på sideknappene. @default «Side {n}» på språket fra `lang` */
     pageLabel?: (page: number) => string;
     /** CSS-klasse på rot-elementet. */
@@ -95,10 +93,9 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
         prevNextTexts = false,
         previousLabel,
         nextLabel,
-        ariaLabel,
         pageLabel,
         className,
-        'aria-label': nativeAriaLabel,
+        'aria-label': ariaLabel,
         ...rest
     },
     ref,
@@ -130,7 +127,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
             {...rest}
             ref={setRef}
             className={cn('ix-pagination', className)}
-            aria-label={ariaLabel ?? nativeAriaLabel ?? texts.nav}
+            aria-label={ariaLabel ?? texts.nav}
         >
             <ul className="ix-pagination__list">
                 <li>
