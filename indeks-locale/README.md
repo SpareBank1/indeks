@@ -1,0 +1,39 @@
+# @sb1/indeks-locale
+
+Språket på siden fra `lang`, og tekster på bokmål, nynorsk og engelsk. Indeks-komponentene bruker pakka selv, og appen kan bruke den til sine egne tekster, så komponentene og appen alltid viser samme språk.
+
+Pakka har ingen avhengigheter, har ingen tilstand og virker uten resten av Indeks. Den er ESM-only.
+
+```bash
+npm install @sb1/indeks-locale
+```
+
+## Bruk
+
+```ts
+import { createTexts, resolveLocale } from '@sb1/indeks-locale';
+
+const texts = createTexts({
+    close: { nb: 'Lukk', nn: 'Lukk', en: 'Close' },
+    page: { nb: (n: number) => `Side ${n}`, nn: (n: number) => `Side ${n}`, en: (n: number) => `Page ${n}` },
+});
+
+texts(resolveLocale(element)).page(2);
+```
+
+```tsx
+import { useLocale } from '@sb1/indeks-locale/react';
+
+const ref = useRef<HTMLElement>(null);
+const t = texts(useLocale(ref));
+```
+
+| Funksjon | Gir |
+|---|---|
+| `resolveLocale(element?)` | `nb`, `nn` eller `en` fra nærmeste `lang`, eller `<html lang>` uten element. Ellers bokmål |
+| `normalizeLocale(value)` | `nb`, `nn`, `en` eller `null` for en språkkode, også eldre koder som `no_NO_NY` |
+| `createTexts(entries)` | En funksjon som gir tekstene på ett språk. Uten språk brukes `<html lang>` |
+| `intlLocale(elementOrLocale?)` | Koden `Intl` skal ha: `nb-NO`, `nn-NO` eller `en-GB` |
+| `useLocale(ref?)` | Språket komponenten står i (`@sb1/indeks-locale/react`) |
+
+Dokumentasjon: [Språk i komponentene](https://design.sparebank1.no/docs/kom-i-gang/sprak).

@@ -42,6 +42,7 @@ const sidebars: SidebarsConfig = {
                         'endringslogg/indeks-web',
                         'endringslogg/indeks-tokens',
                         'endringslogg/indeks-utils',
+                        'endringslogg/indeks-locale',
                     ],
                 },
                 'kom-i-gang/kontakt',
