@@ -2,7 +2,7 @@
 
 Språket på siden fra `lang`, og tekster på bokmål, nynorsk og engelsk. Indeks-komponentene bruker pakka selv, og appen kan bruke den til sine egne tekster, så komponentene og appen alltid viser samme språk.
 
-Pakka har ingen avhengigheter, har ingen tilstand og virker uten resten av Indeks. Den er ESM-only.
+Pakka har ingen avhengigheter og ingen global språkinnstilling, og virker uten resten av Indeks. Den er ESM-only.
 
 ```bash
 npm install @sb1/indeks-locale
@@ -33,7 +33,8 @@ const t = texts(useLocale(ref));
 | `resolveLocale(element?)` | `nb`, `nn` eller `en` fra nærmeste `lang`, eller `<html lang>` uten element. Ellers bokmål |
 | `normalizeLocale(value)` | `nb`, `nn`, `en` eller `null` for en språkkode, også eldre koder som `no_NO_NY` |
 | `createTexts(entries)` | En funksjon som gir tekstene på ett språk. Uten språk brukes `<html lang>` |
-| `intlLocale(elementOrLocale?)` | Koden `Intl` skal ha: `nb-NO`, `nn-NO` eller `en-GB` |
+| `intlLocale(elementOrLocale?)` | Koden `Intl` skal ha: `nb-NO`, `nn-NO`, og for engelsk regionen fra `lang` (`en-US`), ellers `en-GB` |
 | `useLocale(ref?)` | Språket komponenten står i (`@sb1/indeks-locale/react`) |
+| `LocaleProvider` | Språket på serveren, der det ikke finnes noen `lang` å lese (`@sb1/indeks-locale/react`) |
 
 Dokumentasjon: [Språk i komponentene](https://design.sparebank1.no/docs/kom-i-gang/sprak).

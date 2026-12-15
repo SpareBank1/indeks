@@ -29,6 +29,10 @@ describe('createTexts', () => {
         expect(texts().page(3)).toBe('Side 3');
     });
 
+    it('gir bokmål for ukjente verdier fra JS', () => {
+        expect(texts('sv' as never).close).toBe('Lukk');
+    });
+
     it('lager tekstene for et språk bare én gang', () => {
         expect(texts('nn')).toBe(texts('nn'));
     });

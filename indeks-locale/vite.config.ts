@@ -19,14 +19,14 @@ export default defineConfig(
             lib: {
                 entry: {
                     index: resolve(__dirname, 'lib/index.ts'),
-                    react: resolve(__dirname, 'lib/react.ts'),
+                    react: resolve(__dirname, 'lib/react.tsx'),
                 },
                 formats: ['es'],
             },
             minify: false,
             copyPublicDir: false,
             rollupOptions: {
-                external: ['react'],
+                external: ['react', 'react/jsx-runtime'],
             },
         },
     }),

@@ -25,8 +25,12 @@ export function normalizeLocale(value: string | null | undefined): Locale | null
  */
 export function resolveLocale(element?: Element | null): Locale {
     if (typeof document === 'undefined') return 'nb';
-    const holder = element ? element.closest('[lang]') : document.documentElement;
-    return normalizeLocale(holder?.getAttribute('lang')) ?? 'nb';
+    return normalizeLocale(langOf(element)) ?? 'nb';
+}
+
+/** `lang` fra nærmeste element med `lang`, ellers fra `<html>`, også for elementer utenfor dokumentet. */
+export function langOf(element?: Element | null): string | null {
+    return (element?.closest('[lang]') ?? document.documentElement).getAttribute('lang');
 }
 
 const INTL_LOCALES: Record<Locale, string> = { nb: 'nb-NO', nn: 'nn-NO', en: 'en-GB' };
@@ -37,12 +41,11 @@ const INTL_LOCALES: Record<Locale, string> = { nb: 'nb-NO', nn: 'nn-NO', en: 'en
  * `lang`, så `en-US` gir amerikansk format; ellers er engelsk britisk.
  */
 export function intlLocale(source?: Element | Locale | null): string {
-    if (typeof source === 'string') return INTL_LOCALES[source];
+    if (typeof source === 'string') return INTL_LOCALES[normalizeLocale(source) ?? 'nb'];
     const locale = resolveLocale(source);
-    if (locale !== 'en' || typeof document === 'undefined') return INTL_LOCALES[locale];
-    const holder = source ? source.closest('[lang]') : document.documentElement;
+    if (locale !== 'en') return INTL_LOCALES[locale];
     try {
-        return Intl.getCanonicalLocales(holder?.getAttribute('lang')?.replaceAll('_', '-') ?? '')[0] ?? 'en-GB';
+        return Intl.getCanonicalLocales(langOf(source)?.trim().replaceAll('_', '-') ?? '')[0] ?? 'en-GB';
     } catch {
         return 'en-GB';
     }

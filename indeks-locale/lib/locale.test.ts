@@ -59,6 +59,11 @@ describe('resolveLocale', () => {
         expect(resolveLocale(element('<div lang="sv"><span data-test></span></div>'))).toBe('nb');
     });
 
+    it('bruker <html lang> for elementer utenfor dokumentet', () => {
+        document.documentElement.lang = 'en-GB';
+        expect(resolveLocale(document.createElement('span'))).toBe('en');
+    });
+
     it('ignorerer data-locale', () => {
         expect(resolveLocale(element('<div lang="en-GB"><span data-test data-locale="nn"></span></div>'))).toBe('en');
     });
@@ -76,6 +81,14 @@ describe('intlLocale', () => {
     it('beholder regionen fra lang for engelsk', () => {
         expect(intlLocale(element('<div lang="en-US"><span data-test></span></div>'))).toBe('en-US');
         expect(intlLocale(element('<div lang="en"><span data-test></span></div>'))).toBe('en');
+    });
+
+    it('tåler mellomrom i lang', () => {
+        expect(intlLocale(element('<div lang=" en-US "><span data-test></span></div>'))).toBe('en-US');
+    });
+
+    it('gir bokmål for ukjente verdier fra JS', () => {
+        expect(intlLocale('sv' as never)).toBe('nb-NO');
     });
 
     it('gir norsk for bokmål og nynorsk uansett region', () => {
