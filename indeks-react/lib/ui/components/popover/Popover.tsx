@@ -24,7 +24,7 @@ export type PopoverProps = {
     placement?: 'top' | 'bottom' | 'left' | 'right';
     children?: ReactNode;
     className?: string;
-};
+} & HTMLAttributes<HTMLElement>;
 
 export const Popover = forwardRef<HTMLElement, PopoverProps>(function Popover(
     {
@@ -34,6 +34,7 @@ export const Popover = forwardRef<HTMLElement, PopoverProps>(function Popover(
         placement = 'top',
         children,
         className,
+        ...rest
     },
     ref,
 ): JSX.Element {
@@ -89,6 +90,7 @@ export const Popover = forwardRef<HTMLElement, PopoverProps>(function Popover(
 
     return (
         <ix-popover
+            {...rest}
             ref={(node: HTMLElement | null) => {
                 hostRef.current = node;
                 if (typeof ref === 'function') ref(node);

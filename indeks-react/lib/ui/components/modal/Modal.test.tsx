@@ -383,4 +383,34 @@ describe('Modal', () => {
             expect(onOuter).not.toHaveBeenCalled();
         });
     });
+
+    describe('HTML-attributter', () => {
+        it('sender attributter, ref og klasser videre til dialog', () => {
+            const ref = createRef<HTMLDialogElement>();
+            render(
+                <Modal ref={ref} id="m" lang="en" data-testid="dlg" className="egen" style={{ color: 'red' }}>
+                    <Modal.Title>Tittel</Modal.Title>
+                </Modal>,
+            );
+            const dialog = screen.getByTestId('dlg');
+            expect(dialog.id).toBe('m');
+            expect(dialog.getAttribute('lang')).toBe('en');
+            expect(dialog.className).toBe('ix-modal egen');
+            expect(ref.current).toBe(dialog);
+            expect(dialog.getAttribute('aria-labelledby')).toBeTruthy();
+        });
+
+        it('kaller konsumentens onClose i tillegg til egen lukking', () => {
+            const onClose = vi.fn();
+            const onOpenChange = vi.fn();
+            render(
+                <Modal open onOpenChange={onOpenChange} onClose={onClose} data-testid="dlg">
+                    <Modal.Title>Tittel</Modal.Title>
+                </Modal>,
+            );
+            fireEvent(screen.getByTestId('dlg'), new Event('close'));
+            expect(onClose).toHaveBeenCalledTimes(1);
+            expect(onOpenChange).toHaveBeenCalledWith(false);
+        });
+    });
 });

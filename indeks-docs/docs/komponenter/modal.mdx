@@ -353,6 +353,8 @@ lukking, bruk en bekreftelses-dialog framfor å blokkere tasten.
 | `closeOnBackdropClick` | `boolean` | `true` | Lukk ved klikk på bakgrunnen. Sett til `false` for skjemaer og destruktive handlinger |
 | `children` | `ReactNode` | | Typisk `Modal.Header`, `Modal.Body` og `Modal.Footer` |
 | `className` | `string` | | Ekstra CSS-klasser på `<dialog>` |
+Modal tar også imot standard HTML-attributter, som `id`, `lang`, `data-*`, `onCancel` og `onClose`, og setter dem på `<dialog>`. Modal håndterer lukking selv, så `onCancel` og `onClose` kalles i tillegg. `ref` peker på det samme elementet.
+
 
 ### `Modal.Title`
 
