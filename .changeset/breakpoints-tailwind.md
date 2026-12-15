@@ -3,7 +3,7 @@
 "@sb1/indeks-utils": minor
 ---
 
-**Brudd:** breakpointene følger Tailwind-skalaen: `sm` 640, `md` 768, `lg` 1024, `xl` 1280 og `2xl` 1536 (ADR-DS-012). Klassene beholder bredden og får nytt navn:
+**Brudd:** breakpointene følger Tailwind-skalaen: `sm` 640, `md` 768, `lg` 1024, `xl` 1280 og `2xl` 1536 (ADR-DS-013). Klassene beholder bredden og får nytt navn:
 
 | Før | Etter | Bredde |
 |---|---|---|
