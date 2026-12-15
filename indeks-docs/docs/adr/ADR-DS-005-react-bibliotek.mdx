@@ -33,7 +33,8 @@ Alle komponenter, også delene av sammensatte komponenter som `Accordion.Item` o
 
 - **Typen** tar med attributtene til elementet som rendres, med `ComponentPropsWithoutRef<'nav'>` eller tilsvarende. Egne props som bruker et navn HTML har, som `title`, tas ut med `Omit`.
 - **Attributtene havner på rotelementet.** Unntaket er skjemafelt, der de havner på `<input>`, `<select>` eller `<textarea>`, fordi det er der `name`, `required` og hendelsene hører hjemme.
-- **Komponenten overskriver ikke det konsumenten sender inn.** En prop som `ariaLabel` brukes sammen med det native attributtet (`ariaLabel ?? props['aria-label']`), ikke som `aria-label={ariaLabel}` etter de andre attributtene. Bare attributter komponenten må eie for å virke, som `role` eller koblingen mellom en tittel og en dialog, settes etter.
+- **Ingen egne props for HTML-attributter.** Konsumenten skriver `aria-label`, ikke `ariaLabel`. Skal navnet på et indre element, som `<input>` i en web component eller `<table>` i Table, sender komponenten `aria-label` dit.
+- **Komponenten overskriver ikke det konsumenten sender inn.** Bare attributter komponenten må eie for å virke, som `role` eller koblingen mellom en tittel og en dialog, settes etter de andre.
 - **Ref** går gjennom `forwardRef` til det samme elementet. `ref` som vanlig prop virker bare i React 19.
 
 Da virker `id`, `lang`, `data-testid`, `aria-*`, `style` og hendelser på komponentene uten at hver komponent må ha en egen prop for dem.
