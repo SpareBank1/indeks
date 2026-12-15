@@ -175,7 +175,7 @@ En knapp med bare ikon og ingen `aria-label` er usynlig for skjermlesere. Bruker
 - **Native `<button>`:** gir tastaturstøtte (Enter/Space), fokuserbarhet og rolle uten ekstra ARIA.
 - **`type="button"`** settes som standard så knappen ikke sender inn skjema utilsiktet.
 - **Ikonet er `aria-hidden`:** knappens navn kommer utelukkende fra `aria-label`, så skjermlesere annonserer ikke ikonet to ganger.
-- **Klikkflate ≥ 44×44 px** via `min-width`/`min-height` — godt over WCAG-minstekravet på 24×24 px.
+- **Klikkflate** via `min-width`/`min-height`: 24 px for `sm`, 26 px for `md` (standard), 36 px for `lg` og 48 px for `xl`. Kravet er 24×24 px (WCAG 2.5.8).
 - **Fokusindikator** via `:focus-visible` — synlig for tastaturbrukere, ikke for mus. Samme fokusstil uavhengig av status.
 
 <KeyboardAndScreenReader data={a11yData} />

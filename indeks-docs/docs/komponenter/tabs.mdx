@@ -261,7 +261,7 @@ function Konto() {
 - **Tastaturnavigasjon (manuell aktivering):** roving `tabindex` gir én tab-stopp; pil venstre/høyre flytter fokus, Home/End går til første/siste, og Enter/Mellomrom aktiverer.
 - **Tilstand annonseres:** aktiv fane formidles av `aria-selected`, ikke av farge alene.
 - **Fokusindikator:** tydelig fokusring rundt hele fanen (`:focus-visible`); tablisten reserverer vertikal plass så ringen ikke klippes av scroll-containeren.
-- **Reflow og touch-mål:** fane-lista scroller horisontalt ved plassmangel (siden får ingen horisontal scroll ned til 320 px), og hver fane har min. 44×44 px touch-mål.
+- **Reflow og touch-mål:** fane-lista scroller horisontalt ved plassmangel (siden får ingen horisontal scroll ned til 320 px), og hver fane er minst 44×44 px, over kravet på 24×24 px (WCAG 2.5.8).
 - **Redusert bevegelse:** indikator-overgangen respekterer `prefers-reduced-motion: reduce`.
 
 <KeyboardAndScreenReader data={a11yData} />
