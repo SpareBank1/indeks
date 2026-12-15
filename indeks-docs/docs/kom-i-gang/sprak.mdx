@@ -90,9 +90,25 @@ function Kvittering({ antall }: { antall: number }) {
 }
 ```
 
-`kvitteringTexts()` uten språk bruker `<html lang>`. På serveren finnes ingen `<html>` å lese, så der sender du inn språket selv.
+`kvitteringTexts()` uten språk bruker `<html lang>`.
 
-**Datoer og tall** formaterer du med `intlLocale`, så de følger tekstene. Den gir `nb-NO`, `nn-NO` eller `en-GB`:
+**Rendrer du på serveren**, finnes ingen `lang` å lese. Uten React sender du inn språket selv: `kvitteringTexts('nn')`. I React legger du `LocaleProvider` rundt appen, med samme verdi som du setter på `<html lang>`. Da får React-komponentene i Indeks og dine egne tekster med `useLocale` riktig språk på serveren:
+
+```tsx
+import { LocaleProvider } from '@sb1/indeks-locale/react';
+
+<html lang={lang}>
+  <body>
+    <LocaleProvider lang={lang}>
+      <App />
+    </LocaleProvider>
+  </body>
+</html>
+```
+
+Uten serverrendering trenger du ikke `LocaleProvider`.
+
+**Datoer og tall** formaterer du med `intlLocale`, så de følger tekstene. Den gir `nb-NO` for bokmål og `nn-NO` for nynorsk. For engelsk beholder den regionen fra `lang`, så `en-US` blir `en-US`, ellers blir det `en-GB`:
 
 ```ts
 import { intlLocale } from '@sb1/indeks-locale';
@@ -100,7 +116,7 @@ import { intlLocale } from '@sb1/indeks-locale';
 new Intl.DateTimeFormat(intlLocale(element), { dateStyle: 'long' }).format(dato);
 ```
 
-**Har appen språket fra et annet sted**, for eksempel en innstilling på kunden, gjør `normalizeLocale` det om til `nb`, `nn` eller `en`. Den tåler også eldre koder som `no_NO` og `no_NO_NY`. Sett helst `lang` på `<html>` fra den samme verdien, så følger komponentene med.
+**Har appen språket fra et annet sted**, for eksempel en kundeinnstilling, gjør `normalizeLocale` det om til `nb`, `nn` eller `en`, eller `null` for andre språk. Den tåler også eldre koder som `no_NO` og `no_NO_NY`. Sett helst `lang` på `<html>` fra den samme verdien, så følger komponentene med.
 
 **Andre komponentbiblioteker** som tar språket som prop, kan få det fra pakka: `locale={resolveLocale()}`.
 
@@ -113,7 +129,8 @@ Disse komponentene er laget før regelen kom, og bruker fortsatt bare tekstene d
 - **Field:** `tooltip-label`
 - **Table:** `sort-ascending-label`, `sort-descending-label`, `sort-none-label` og `loading-label`
 - **PhoneNumberField:** landnavnene er innebygde, men velges med `data-locale`, ikke `lang`
-- **Button:** `loadingLabel`
+- **Button:** `loadingLabel` når `loading` er satt
 - **RemovableChip:** `removeLabel`
-- **Card:** `externalLabel`
-- **Spinner:** standardteksten er alltid på bokmål
+- **Card:** `externalLabel` på eksterne lenker
+
+Spinner krever ingen tekst, men standardteksten er alltid på bokmål. Den flyttes over på samme måte.

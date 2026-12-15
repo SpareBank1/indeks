@@ -163,18 +163,56 @@ function PaginationDemo() {
 
 ### Språk og tekster
 
-Komponenten følger nærmeste `lang`. Her står den i en seksjon på engelsk, og neste-knappen har fått en egen tekst. Se [Språk i komponentene](/docs/kom-i-gang/sprak).
+Teksten på knappene og navnet på navigasjonen må være på sidens språk. Står pagineringen i en seksjon på et annet språk, setter du `lang` på seksjonen. Se [Språk i komponentene](/docs/kom-i-gang/sprak).
+
+<Tabs groupId="variant">
+<TabItem value="html" label="HTML">
+
+I HTML skriver du tekstene selv, på språket i `lang`.
+
+```jsx live
+<section lang="en-GB">
+  <nav class="ix-pagination" aria-label="Pagination">
+    <ul class="ix-pagination__list">
+      <li>
+        <button type="button" class="ix-pagination__button" data-type="prev" data-show-text disabled>
+          <Icon name="chevron_left" aria-hidden="true" /> Previous page
+        </button>
+      </li>
+      <li>
+        <button type="button" class="ix-pagination__button" aria-current="page" aria-label="Page 1">1</button>
+      </li>
+      <li>
+        <button type="button" class="ix-pagination__button" aria-label="Page 2">2</button>
+      </li>
+      <li>
+        <button type="button" class="ix-pagination__button" data-type="next" data-show-text>
+          More results <Icon name="chevron_right" aria-hidden="true" />
+        </button>
+      </li>
+    </ul>
+  </nav>
+</section>
+```
+
+</TabItem>
+<TabItem value="react" label="React">
+
+I React har komponenten tekstene på bokmål, nynorsk og engelsk, og velger ut fra nærmeste `lang`. Her har neste-knappen fått en egen tekst.
 
 ```tsx live
 function PaginationDemo() {
   const [page, setPage] = React.useState(1);
   return (
-    <div lang="en-GB">
-      <Pagination page={page} count={10} onPageChange={setPage} prevNextTexts nextLabel="More results" />
-    </div>
+    <section lang="en-GB">
+      <Pagination page={page} count={2} onPageChange={setPage} prevNextTexts nextLabel="More results" />
+    </section>
   );
 }
 ```
+
+</TabItem>
+</Tabs>
 
 ## Retningslinjer
 

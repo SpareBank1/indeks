@@ -16,19 +16,21 @@ Noen komponenter har tekster som ikke handler om innholdet på siden, men om sel
 
 Til nå har regelen vært at Indeks ikke har noen tekster selv. Konsumenten sender inn hver tekst som attributt eller prop, på sitt eget språk. Det holdt så lenge en komponent hadde én eller to slike tekster. DateField med kalender ville trengt fem, og de samme fem må skrives inn i hvert eneste datofelt i hver app. Glemmer du én, får skjermleseren en knapp uten navn.
 
-Indeks brukes på bokmål, nynorsk og engelsk. PhoneNumberField hadde allerede innebygde landnavn på de tre språkene, valgt med `data-locale`.
+Indeks brukes på bokmål, nynorsk og engelsk. PhoneNumberField har allerede innebygde landnavn på de tre språkene, valgt med `data-locale`.
 
-Appene har det samme problemet med sine egne tekster. De finner språket hver på sin måte, og sjelden fra `lang`. Indeks-komponentene og appen kan da vise forskjellige språk på samme side.
+Appene har det samme problemet med sine egne tekster. Hver app finner språket på sin egen måte, ofte ikke fra `lang`. Komponentene og appen kan da vise ulike språk på samme side.
 
 ## Problemstilling
 
-Hvordan får komponentene riktige tekster på riktig språk uten at hver konsument må skrive dem inn? Og hvordan kan appene bruke den samme kilden til språket for sine egne tekster, med og uten React, og uten å ta i bruk resten av Indeks?
+Hvordan får komponentene riktige tekster på riktig språk uten at hver konsument må skrive dem inn?
+
+Hvordan kan appene bruke samme kilde til språket for sine egne tekster, også uten React og uten resten av Indeks?
 
 ## Beslutning
 
 Komponentene har innebygde tekster på **bokmål, nynorsk og engelsk**. Språket kommer fra `lang` på komponenten eller nærmeste forelder, med de samme verdiene som på `<html>`. Har koden `nn` eller `nyn` som en av delene, blir det nynorsk (`nn-NO`, `nn`, `no-nn`). Begynner den med `en`, blir det engelsk (`en-GB`, `en`). Alt annet, og ingen `lang`, blir bokmål (`nb-NO`, `no`).
 
-Det finnes ikke noe eget attributt for språk. Skal én komponent ha et annet språk enn siden, setter du `lang` på den, som i vanlig HTML. I React er det den vanlige `lang`-propen.
+Det finnes ikke noe eget attributt for språk. Skal én komponent ha et annet språk enn siden, setter du `lang` på den eller på et element rundt, som i vanlig HTML. I React er det den vanlige `lang`-propen.
 
 Konsumenten kan alltid **overstyre én og én tekst** med et attributt (`data-<tekst>-label`) eller en prop. Overstyringen vinner over språket.
 
@@ -40,21 +42,21 @@ Tekstene ligger i komponentfila. Da står teksten ved koden som bruker den, og e
 
 Mekanismen er en egen pakke, `@sb1/indeks-locale`:
 
-- **Ren JavaScript uten avhengigheter.** Den bruker bare DOM og `Intl`, så den virker i web components, ren JS og alle rammeverk.
+- **Ingen avhengigheter.** Pakka bruker bare DOM og `Intl`, så den virker både uten rammeverk og i alle rammeverk.
 - **ESM-only**, som resten av Indeks (ADR-DS-005).
-- **Uten tilstand.** Det finnes ingen global språkinnstilling. Funksjonene leser `lang` hver gang, så to kopier av pakka på samme side kan aldri være uenige.
-- **Egen versjon**, utenfor det låste settet med css, web og react (ADR-DS-002). Apper som bare bruker pakka, skal ikke måtte følge brytende endringer i komponentene.
+- **Ingen global språkinnstilling.** Funksjonene leser `lang` hver gang. To kopier av pakka på samme side gir derfor samme svar, så lenge reglene for språkkoder er de samme.
+- **Egen versjon**, utenfor det låste settet med css, web og react (ADR-DS-002). Apper som bare bruker pakka, slipper å følge brytende endringer i komponentene.
 
 Pakka har fire funksjoner:
 
 - `resolveLocale(element?)` gir `nb`, `nn` eller `en` fra nærmeste `lang`, eller fra `<html lang>` uten element.
-- `normalizeLocale(value)` gjør en språkkode om til `nb`, `nn` eller `en`. Den tåler også eldre koder som `no_NO` og `no_NO_NY`, så en app kan bruke den på verdien den allerede har.
+- `normalizeLocale(value)` gjør en språkkode om til `nb`, `nn` eller `en`, eller `null` for andre språk. Den tåler også eldre koder som `no_NO` og `no_NO_NY`, så en app kan bruke den på verdien den allerede har.
 - `createTexts({...})` lager tekster der hver tekst har alle tre språkene samlet. Typen krever alle tre, og en tekst kan være en funksjon.
-- `intlLocale(...)` gir koden `Intl` skal ha (`nb-NO`, `nn-NO`, `en-GB`), så datoer og tall følger tekstene.
+- `intlLocale(...)` gir koden `Intl` skal ha, så datoer og tall følger tekstene: `nb-NO` og `nn-NO`, og for engelsk regionen fra `lang` (`en-US`), ellers `en-GB`.
 
-`@sb1/indeks-locale/react` har `useLocale(ref?)`. Den gir språket komponenten står i og rendrer på nytt hvis `lang` endres.
+`@sb1/indeks-locale/react` har `useLocale(ref?)`. Den gir språket komponenten står i og rendrer på nytt hvis `lang` endres. På serveren finnes ingen `lang` å lese, så der kommer språket fra `LocaleProvider`, som appen legger rundt seg med samme verdi som på `<html lang>`. Den gjelder bare treet den står rundt, så to forespørsler på ulike språk påvirker ikke hverandre.
 
-`indeks-web` bygger pakka inn, fordi CDN-filen ikke kan hente avhengigheter. `indeks-react` har den som vanlig avhengighet, så appen får én kopi. Komponenter som bare finnes i React, bruker `useLocale`. Komponenter med en web component under seg, får språket fra den.
+`indeks-web` bygger pakka inn, fordi CDN-filen ikke kan hente avhengigheter. `indeks-react` har den som vanlig avhengighet, så appen får én kopi. Komponenter som bare finnes i React, bruker `useLocale`. Komponenter som er bygget på en web component, får språket fra den.
 
 En app kan bruke pakka til sine egne tekster uten noe annet fra Indeks. Den kan også gi språket videre til komponenter fra andre biblioteker, for eksempel som `locale={resolveLocale()}`.
 
@@ -65,7 +67,7 @@ Eksisterende komponenter som krever tekster i dag, flyttes over én og én. Til 
 - Færre påkrevde props. En komponent skal virke riktig uten oppsett når `lang` er satt.
 - Universell utforming. En glemt tekst gir en knapp uten navn for skjermleseren. Innebygde tekster fjerner den feilen.
 - `lang` på siden er allerede påkrevd av WCAG 3.1.1, så de fleste apper har satt den.
-- Ingen nye avhengigheter. Måneds- og dagsnavn kommer fra `Intl`, resten er noen få strenger per komponent.
+- Ingen nye avhengigheter for konsumenten. Måneds- og dagsnavn kommer fra `Intl`, resten er noen få strenger per komponent.
 - Én kilde til språket for komponentene og appen, så de ikke kan vise forskjellige språk.
 
 ## Konsekvenser
@@ -81,7 +83,8 @@ Eksisterende komponenter som krever tekster i dag, flyttes over én og én. Til 
 - Står `lang` feil, for eksempel `lang="en"` fra en mal i en norsk app, får brukeren engelske knappetekster uten at noen merker det.
 - Bundelen blir litt større, med tre språk per komponent.
 - Språk utenfor de tre får bokmål, ikke det konsumenten ville hatt.
-- I React rendres en komponent først med språket fra `<html lang>`, og på serveren med bokmål. Står den i en seksjon med et annet språk, rendres den på nytt med det språket.
+- I React kjenner ikke første render elementet. En komponent i en seksjon med et annet språk enn `<html>` rendres derfor på nytt før den vises. På serveren får den språket fra `LocaleProvider`, så en seksjon med et annet språk byttes først i nettleseren.
+- To kopier av pakka står alltid på samme side, en i web components og en i appen. Reglene for språkkoder må derfor holde seg stabile mellom versjoner.
 
 ### Tiltak mot ulemper
 
