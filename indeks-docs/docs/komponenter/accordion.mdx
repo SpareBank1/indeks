@@ -228,6 +228,8 @@ Digdir og Designsystemet.
 | `children` | `ReactNode` | | Innholdet — tekst, lister eller andre komponenter |
 | `className` | `string` | | Ekstra CSS-klasser på innholds-`<div>` |
 
+Alle delene tar også imot standard HTML-attributter, som `id`, `lang`, `data-*` og `aria-*`, og setter dem på elementet de rendrer. `ref` peker på det samme elementet.
+
 ## Tilpasning med CSS
 
 Trenger du `ix-accordion`-stylingen på HTML du setter sammen selv, kan du bruke klassene direkte. Native `<details>`/`<summary>` gir semantikk og tastatur — ingen JavaScript er nødvendig.

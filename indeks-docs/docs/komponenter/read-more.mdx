@@ -172,6 +172,8 @@ ReadMore bygger på native `<details>`/`<summary>` i stedet for en button-basert
 | `defaultOpen` | `boolean` | `false` | Start seksjonen åpen. Speiler native `<details open>` |
 | `className` | `string` | | Ekstra CSS-klasser på rot-`<details>` |
 
+ReadMore tar også imot standard HTML-attributter, som `id`, `lang`, `data-*` og `onToggle`, og setter dem på `<details>`. `ref` peker på det samme elementet.
+
 ## Tilpasning med CSS
 
 Trenger du `ix-read-more`-stylingen på HTML du setter sammen selv, kan du bruke klassene direkte. Native `<details>`/`<summary>` gir semantikk og tastatur — ingen JavaScript er nødvendig.

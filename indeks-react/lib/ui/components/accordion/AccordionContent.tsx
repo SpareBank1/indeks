@@ -1,12 +1,12 @@
 import { cn } from '../../../cn';
 import { forwardRef } from 'react';
-import type { JSX, ReactNode } from 'react';
+import type { ComponentPropsWithoutRef, JSX, ReactNode } from 'react';
 
 export type AccordionContentProps = {
     /** Innholdet i seksjonen — tekst, lister eller andre komponenter. */
     children?: ReactNode;
     className?: string;
-};
+} & ComponentPropsWithoutRef<'div'>;
 
 /**
  * Innholdsområdet for en `Accordion.Item`. Rendres som en `<div>` inni
@@ -15,11 +15,11 @@ export type AccordionContentProps = {
  * `aria-controls`/`id` er nødvendig.
  */
 export const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(function AccordionContent(
-    { children, className },
+    { children, className, ...rest },
     ref,
 ): JSX.Element {
     return (
-        <div ref={ref} className={cn('ix-accordion__content', className)}>
+        <div {...rest} ref={ref} className={cn('ix-accordion__content', className)}>
             {children}
         </div>
     );
