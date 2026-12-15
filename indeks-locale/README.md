@@ -39,4 +39,4 @@ const t = texts(useLocale()); // <html lang>, eller useLocale(ref) for nærmeste
 | `useLocale(ref?)` | Språket komponenten står i (`@sb1/indeks-locale/react`) |
 | `LocaleProvider` | Språket på serveren, der det ikke finnes noen `lang` å lese (`@sb1/indeks-locale/react`) |
 
-Dokumentasjon: [Språk i appens egne tekster](https://design.sparebank1.no/docs/kom-i-gang/sprak-i-appen).
+Dokumentasjon: [indeks-locale](https://design.sparebank1.no/docs/verktoy/indeks-locale).
