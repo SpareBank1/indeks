@@ -80,7 +80,13 @@ describe('intlLocale', () => {
 
     it('beholder regionen fra lang for engelsk', () => {
         expect(intlLocale(element('<div lang="en-US"><span data-test></span></div>'))).toBe('en-US');
-        expect(intlLocale(element('<div lang="en"><span data-test></span></div>'))).toBe('en');
+        expect(intlLocale(element('<div lang="en_us"><span data-test></span></div>'))).toBe('en-US');
+    });
+
+    it('gir britisk engelsk når lang ikke har region', () => {
+        expect(intlLocale(element('<div lang="en"><span data-test></span></div>'))).toBe('en-GB');
+        document.documentElement.lang = 'en';
+        expect(intlLocale()).toBe('en-GB');
     });
 
     it('tåler mellomrom i lang', () => {

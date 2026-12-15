@@ -37,15 +37,17 @@ const INTL_LOCALES: Record<Locale, string> = { nb: 'nb-NO', nn: 'nn-NO', en: 'en
 
 /**
  * Språkkoden `Intl` skal ha, så tall og datoer følger tekstene. Bokmål og
- * nynorsk er alltid norske. Med et element beholder engelsk regionen fra
- * `lang`, så `en-US` gir amerikansk format; ellers er engelsk britisk.
+ * nynorsk er alltid norske. Engelsk beholder regionen fra `lang`, så `en-US`
+ * gir amerikansk format. Uten region er engelsk britisk, ikke amerikansk som
+ * `Intl` ellers ville valgt for `en`.
  */
 export function intlLocale(source?: Element | Locale | null): string {
     if (typeof source === 'string') return INTL_LOCALES[normalizeLocale(source) ?? 'nb'];
     const locale = resolveLocale(source);
     if (locale !== 'en') return INTL_LOCALES[locale];
     try {
-        return Intl.getCanonicalLocales(langOf(source)?.trim().replaceAll('_', '-') ?? '')[0] ?? 'en-GB';
+        const lang = new Intl.Locale(langOf(source)?.trim().replaceAll('_', '-') ?? '');
+        return lang.region ? lang.baseName : 'en-GB';
     } catch {
         return 'en-GB';
     }
