@@ -189,7 +189,7 @@
 /* Over innholdet, så klikk på ikoner og tekst også treffer kontrollen. */
 .ix-row__action::after {
     z-index: 1;
-    outline: var(--ix-outline-width-default) solid transparent;
+    outline: var(--ix-outline-width-default) var(--ix-outline-style-default, solid) transparent;
     /* Innenfor raden: en liste med overflow: hidden klipper ikke ringen, og
        raden under dekker den ikke. all: unset har fjernet den native ringen. */
     outline-offset: calc(-1 * var(--ix-outline-width-default));
@@ -206,17 +206,6 @@
 }
 
 .ix-row__action:focus-visible::after {
-    outline-color: var(--ix-color-border-focus-default);
-}
-
-/* Den gjennomsiktige outline-en blir synlig i høykontrast, så den settes bare ved fokus. */
-@media (forced-colors: active) {
-    .ix-row__action::after {
-        outline-style: none;
-    }
-
-    .ix-row__action:focus-visible::after {
-        outline-style: solid;
-        outline-color: Highlight;
-    }
+    outline-style: solid;
+    outline-color: var(--ix-outline-color-focus, var(--ix-color-border-focus-default));
 }

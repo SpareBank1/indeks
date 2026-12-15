@@ -59,7 +59,7 @@
         box-shadow var(--ix-transition-duration) var(--ix-transition-animation),
         color var(--ix-transition-duration) var(--ix-transition-animation),
         outline-color var(--ix-transition-duration) var(--ix-transition-animation);
-    outline: var(--ix-outline-width-default) solid transparent;
+    outline: var(--ix-outline-width-default) var(--ix-outline-style-default, solid) transparent;
     outline-offset: var(--ix-outline-offset-default);
 }
 
@@ -107,7 +107,8 @@
 }
 
 :is(.ix-radio, ix-radio-group, .ix-radio-group) input:focus-visible + label {
-    outline-color: var(--ix-color-border-focus-default);
+    outline-style: solid;
+    outline-color: var(--ix-outline-color-focus, var(--ix-color-border-focus-default));
 }
 
 :is(.ix-radio, ix-radio-group, .ix-radio-group) input:checked + label {
@@ -156,9 +157,5 @@
 
     :is(.ix-radio, ix-radio-group, .ix-radio-group) input:checked + label::before {
         background-color: Highlight;
-    }
-
-    :is(.ix-radio, ix-radio-group, .ix-radio-group) input:focus-visible + label {
-        outline-color: Highlight;
     }
 }

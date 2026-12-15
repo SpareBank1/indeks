@@ -51,7 +51,7 @@
     align-items: center;
     justify-content: center;
     color: var(--ix-color-foreground-main-default);
-    outline: var(--ix-outline-width-default) solid transparent;
+    outline: var(--ix-outline-width-default) var(--ix-outline-style-default, solid) transparent;
     outline-offset: var(--ix-outline-offset-default);
     border-radius: var(--ix-border-radius-xs);
 
@@ -65,6 +65,7 @@
     }
 
     &:focus-visible {
-        outline-color: var(--ix-color-border-focus-default);
+        outline-style: solid;
+        outline-color: var(--ix-outline-color-focus, var(--ix-color-border-focus-default));
     }
 }

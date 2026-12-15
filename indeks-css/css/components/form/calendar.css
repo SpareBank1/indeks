@@ -47,7 +47,7 @@ ix-calendar,
     min-height: 44px;
     border-radius: var(--ix-border-radius-sm);
     color: var(--ix-color-component-button-tertiary-foreground-default);
-    outline: var(--ix-outline-width-default) solid transparent;
+    outline: var(--ix-outline-width-default) var(--ix-outline-style-default, solid) transparent;
     outline-offset: var(--ix-outline-offset-default);
     transition:
         background-color var(--ix-transition-duration) var(--ix-transition-animation),
@@ -79,7 +79,8 @@ ix-calendar,
     }
 
     &:focus-visible {
-        outline-color: var(--ix-color-border-focus-default);
+        outline-style: solid;
+        outline-color: var(--ix-outline-color-focus, var(--ix-color-border-focus-default));
     }
 
     /* aria-disabled, ikke disabled: knappen skal ikke miste fokus når grensen nås. */
@@ -142,7 +143,7 @@ ix-calendar,
     font-size: var(--ix-font-size-md);
     font-variant-numeric: tabular-nums;
     color: var(--ix-color-foreground-main-default);
-    outline: var(--ix-outline-width-default) solid transparent;
+    outline: var(--ix-outline-width-default) var(--ix-outline-style-default, solid) transparent;
     /* Halvparten av vanlig offset, så ringen ikke når inn i nabodagen. */
     outline-offset: calc(var(--ix-outline-offset-default) / 2);
     transition:
@@ -162,7 +163,8 @@ ix-calendar,
 }
 
 :is(ix-calendar, .ix-calendar) td > button:focus-visible {
-    outline-color: var(--ix-color-border-focus-default);
+    outline-style: solid;
+    outline-color: var(--ix-outline-color-focus, var(--ix-color-border-focus-default));
 }
 
 :is(ix-calendar, .ix-calendar) td > button:focus-visible:not([aria-pressed='true'], [aria-disabled='true']) {
@@ -224,7 +226,7 @@ ix-calendar,
     font-size: var(--ix-font-size-md);
     font-weight: var(--ix-font-weight-button);
     color: var(--ix-color-component-button-tertiary-foreground-default);
-    outline: var(--ix-outline-width-default) solid transparent;
+    outline: var(--ix-outline-width-default) var(--ix-outline-style-default, solid) transparent;
     outline-offset: calc(-1 * var(--ix-outline-offset-default));
     transition:
         background-color var(--ix-transition-duration) var(--ix-transition-animation),
@@ -242,7 +244,8 @@ ix-calendar,
     }
 
     &:focus-visible {
-        outline-color: var(--ix-color-border-focus-default);
+        outline-style: solid;
+        outline-color: var(--ix-outline-color-focus, var(--ix-color-border-focus-default));
     }
 
     /* I dag er sperret eller utenfor min/max. */
@@ -267,18 +270,6 @@ ix-calendar,
 
     .ix-calendar__footer > button[aria-disabled='true'] {
         color: GrayText;
-    }
-
-    /* Den gjennomsiktige outline-en blir synlig i tvungne farger, så den settes bare ved fokus. */
-    :is(.ix-calendar__prev, .ix-calendar__next, .ix-calendar__footer > button),
-    :is(ix-calendar, .ix-calendar) td > button {
-        outline-style: none;
-    }
-
-    :is(.ix-calendar__prev, .ix-calendar__next, .ix-calendar__footer > button):focus-visible,
-    :is(ix-calendar, .ix-calendar) td > button:focus-visible {
-        outline-style: solid;
-        outline-color: Highlight;
     }
 
     :is(ix-calendar, .ix-calendar) td > button[aria-pressed='true'],
