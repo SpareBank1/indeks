@@ -168,3 +168,13 @@
 :where([hidden]:not([hidden='until-found'])) {
     display: none !important;
 }
+
+/* Med tvungne farger blir også en transparent outline synlig, så fokusringen skjules i hvile.
+   Komponentene leser variablene med fallback, så utenfor tvungne farger er de ikke satt.
+   Variabler, ikke en regel her: reset har spesifisitet null og taper mot komponentene. */
+@media (forced-colors: active) {
+    :where(:root) {
+        --ix-outline-style-default: none;
+        --ix-outline-color-focus: Highlight;
+    }
+}

@@ -81,14 +81,16 @@
    gå rundt hele pillen som på radio chips. Base outline må settes her siden
    checkbox.css ikke har det på labelen. */
 :is(ix-checkbox-group[data-variant='chip'], .ix-checkbox-group[data-variant='chip']) .ix-checkbox label {
-    outline: var(--ix-outline-width-default) solid transparent;
+    outline: var(--ix-outline-width-default) var(--ix-outline-style-default, solid) transparent;
     outline-offset: var(--ix-outline-offset-default);
 }
 :is(ix-checkbox-group[data-variant='chip'], .ix-checkbox-group[data-variant='chip']) .ix-checkbox input:focus-visible + label::before {
-    outline-color: transparent;
+    /* none, ikke transparent: en transparent outline blir synlig med tvungne farger. */
+    outline-style: none;
 }
 :is(ix-checkbox-group[data-variant='chip'], .ix-checkbox-group[data-variant='chip']) .ix-checkbox input:focus-visible + label {
-    outline-color: var(--ix-color-border-focus-default);
+    outline-style: solid;
+    outline-color: var(--ix-outline-color-focus, var(--ix-color-border-focus-default));
 }
 
 /* ── Chip-indikator ved error og read-only ───────────────────────────────────

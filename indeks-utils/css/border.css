@@ -54,10 +54,11 @@
 }
 
 .ix-outline-default {
-    outline: var(--ix-outline-width-default) solid transparent;
+    outline: var(--ix-outline-width-default) var(--ix-outline-style-default, solid) transparent;
     outline-offset: var(--ix-outline-offset-default);
 }
 
 .ix-outline-default:focus-visible {
-    outline-color: var(--ix-color-border-focus-default);
+    outline-style: solid;
+    outline-color: var(--ix-outline-color-focus, var(--ix-color-border-focus-default));
 }
