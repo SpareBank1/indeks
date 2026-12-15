@@ -1,5 +1,6 @@
 import { cn } from '../../../cn';
-import type { ComponentPropsWithoutRef, ElementType, JSX, ReactNode } from 'react';
+import { forwardRef } from 'react';
+import type { ComponentPropsWithoutRef, ElementType, ForwardedRef, JSX, ReactNode } from 'react';
 import type { GapSize } from '../../../types/types';
 
 export type GridCols =
@@ -47,18 +48,21 @@ export type GridProps<As extends ElementType = 'div'> = {
     inline?: boolean;
 } & Omit<ComponentPropsWithoutRef<As>, 'as'>;
 
-export function Grid<As extends ElementType = 'div'>({
-    as,
-    children,
-    className,
-    cols,
-    rows,
-    gap,
-    align,
-    justify,
-    inline,
-    ...restProps
-}: GridProps<As>): JSX.Element {
+const GridRoot = forwardRef(function Grid(
+    {
+        as,
+        children,
+        className,
+        cols,
+        rows,
+        gap,
+        align,
+        justify,
+        inline,
+        ...restProps
+    }: GridProps<ElementType>,
+    ref: ForwardedRef<HTMLElement>,
+): JSX.Element {
     if (as) {
         const Component = as as ElementType;
         const colsClass = cols ? `ix-grid-${typeof cols === 'number' ? `cols-${cols}` : cols}` : undefined;
@@ -69,6 +73,7 @@ export function Grid<As extends ElementType = 'div'>({
         const inlineClass = inline ? 'ix-inline-grid' : undefined;
         return (
             <Component
+                ref={ref}
                 className={cn('ix-grid', colsClass, rowsClass, gapClass, alignClass, justifyClass, inlineClass, className)}
                 {...restProps}
             >
@@ -78,6 +83,7 @@ export function Grid<As extends ElementType = 'div'>({
     }
     return (
         <ix-grid
+            ref={ref}
             cols={cols?.toString()}
             rows={rows?.toString()}
             gap={gap}
@@ -90,7 +96,7 @@ export function Grid<As extends ElementType = 'div'>({
             {children}
         </ix-grid>
     );
-}
+});
 
 export type GridItemProps<As extends ElementType = 'div'> = {
     as?: As;
@@ -101,22 +107,28 @@ export type GridItemProps<As extends ElementType = 'div'> = {
     rowspan?: RowSpan;
 } & Omit<ComponentPropsWithoutRef<As>, 'as'>;
 
-export function GridItem<As extends ElementType = 'div'>({
-    as,
-    children,
-    className,
-    colspan,
-    rowspan,
-    ...restProps
-}: GridItemProps<As>): JSX.Element {
+interface GridItemComponent {
+    <As extends ElementType = 'div'>(props: GridItemProps<As>): JSX.Element;
+}
+
+export const GridItem = forwardRef(function GridItem(
+    { as, children, className, colspan, rowspan, ...restProps }: GridItemProps<ElementType>,
+    ref: ForwardedRef<HTMLElement>,
+): JSX.Element {
     const Component = (as ?? 'div') as ElementType;
     const colspanClass = colspan ? `ix-col-span-${colspan}` : undefined;
     const rowspanClass = rowspan ? `ix-row-span-${rowspan}` : undefined;
     return (
-        <Component className={cn(colspanClass, rowspanClass, className)} {...restProps}>
+        <Component ref={ref} className={cn(colspanClass, rowspanClass, className)} {...restProps}>
             {children}
         </Component>
     );
+}) as GridItemComponent;
+
+interface GridComponent {
+    <As extends ElementType = 'div'>(props: GridProps<As>): JSX.Element;
+    Item: GridItemComponent;
 }
 
+export const Grid = GridRoot as unknown as GridComponent;
 Grid.Item = GridItem;

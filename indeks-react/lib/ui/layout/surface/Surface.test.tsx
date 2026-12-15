@@ -1,8 +1,25 @@
+import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { Surface } from './Surface';
 
 describe('Surface', () => {
+    it('sender ref til elementet', () => {
+        const ref = createRef<HTMLElement>();
+        const { container } = render(<Surface ref={ref}>test</Surface>);
+        expect(ref.current).toBe(container.firstElementChild);
+    });
+
+    it('sender ref til elementet fra as', () => {
+        const ref = createRef<HTMLElement>();
+        render(<Surface as="section" ref={ref}>test</Surface>);
+        expect(ref.current?.tagName).toBe('SECTION');
+    });
+
+    it('er en forwardRef-komponent', () => {
+        expect((Surface as { $$typeof?: symbol }).$$typeof).toBe(Symbol.for('react.forward_ref'));
+    });
+
     it('skal rendre som div med base-klassen ix-surface og data-status="neutral" som standard', () => {
         render(<Surface>Innhold</Surface>);
         const surface = screen.getByText('Innhold');
