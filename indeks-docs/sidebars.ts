@@ -42,6 +42,7 @@ const sidebars: SidebarsConfig = {
                         'endringslogg/indeks-web',
                         'endringslogg/indeks-tokens',
                         'endringslogg/indeks-utils',
+                        'endringslogg/indeks-locale',
                     ],
                 },
                 'kom-i-gang/kontakt',
@@ -180,6 +181,12 @@ const sidebars: SidebarsConfig = {
             label: 'Utility-klasser',
             collapsed: true,
             items: ['utility-klasser/oversikt', 'utility-klasser/native', 'utility-klasser/hitbox'],
+        },
+        {
+            type: 'category',
+            label: 'Verktøy',
+            collapsed: true,
+            items: ['verktoy/indeks-locale'],
         },
         {
             type: 'category',

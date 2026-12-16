@@ -22,24 +22,27 @@ Vi har border radius i størrelsene xs, sm, md, lg og xl. I tillegg finnes egne 
 <CssPropertyTable tokens={borderTokens['border']['radius']} prefix="border-radius" />
 
 ## Outline
-Outline brukes ved fokus på skjemaelementer. Outline burde være satt til transparent når elementet ikke er i fokus for å unngå hopping i layouten.
+Outline brukes ved fokus på skjemaelementer. Den ligger klar som en gjennomsiktig ring når elementet ikke er i fokus, så layouten ikke hopper når ringen vises.
 
 For standard outline-stil, sett følgende CSS-egenskaper direkte på elementet:
 
 ```css
 element {
-    outline: var(--ix-outline-width-default) solid transparent;
+    outline: var(--ix-outline-width-default) var(--ix-outline-style-default, solid) transparent;
     outline-offset: var(--ix-outline-offset-default);
 }
 ```
 
-Endre deretter outline-color når elementet får fokus:
+Sett deretter stil og farge når elementet får fokus:
 
 ```css
-element:focus {
-    outline-color: var(--ix-color-border-focus-default);
+element:focus-visible {
+    outline-style: solid;
+    outline-color: var(--ix-outline-color-focus, var(--ix-color-border-focus-default));
 }
 ```
+
+Variablene trengs for Windows høykontrast (tvungne farger). Der får outline systemets tekstfarge, også når den er `transparent`, så en ring i hvile blir en ramme som alltid synes. Med tvungne farger setter Indeks `--ix-outline-style-default` til `none` og `--ix-outline-color-focus` til `Highlight`. Ellers er de ikke satt, og fallbacken gjelder. Skriver du `solid transparent` uten variabelen, får elementet en ramme i hvile med tvungne farger.
 
 Stilene over er også tilgjengelige gjennom [utility-klassen](../../utility-klasser/oversikt#outline) `.ix-outline-default`.
 

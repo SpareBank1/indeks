@@ -44,7 +44,7 @@
 
 .ix-message__title {
     font-weight: var(--ix-font-weight-medium);
-    line-height: 1.2;
+    line-height: var(--ix-line-height-component);
 }
 
 /* Lik negativ margin oppe og nede sentrerer knappen mot ikonet uten at den

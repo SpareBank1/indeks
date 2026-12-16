@@ -31,7 +31,7 @@ ix-table,
     font-family: var(--ix-font-family-heading);
     font-size: var(--ix-font-size-lg);
     font-weight: var(--ix-font-weight-medium);
-    line-height: 1.2;
+    line-height: var(--ix-line-height-short);
     color: var(--ix-color-foreground-main-emphasis);
 }
 
@@ -146,7 +146,7 @@ ix-table,
     background-position: var(--ii-table-shadow-start-side);
     background-repeat: no-repeat;
     background-size: 0 100%;
-    outline: var(--ix-outline-width-default) solid transparent;
+    outline: var(--ix-outline-width-default) var(--ix-outline-style-default, solid) transparent;
     outline-offset: calc(-1 * var(--ix-outline-width-default));
     transition:
         background-size var(--ix-transition-duration) var(--ix-transition-animation),
@@ -171,7 +171,8 @@ ix-table,
 }
 
 .ix-table__scroll:focus-visible::before {
-    outline-color: var(--ix-color-border-focus-default);
+    outline-style: solid;
+    outline-color: var(--ix-outline-color-focus, var(--ix-color-border-focus-default));
 }
 
 /* ── Tabell og celler ────────────────────────────────────────────────────── */
@@ -186,7 +187,7 @@ ix-table,
     border-collapse: separate;
     border-spacing: 0;
     font-size: var(--ix-font-size-md);
-    line-height: 1.2;
+    line-height: var(--ix-line-height-short);
     /* Tall i samme kolonne står under hverandre. */
     font-variant-numeric: tabular-nums;
 }
@@ -270,7 +271,7 @@ ix-table,
     position: absolute;
     inset: 0 0 calc(-1 * var(--ix-border-width-default));
     border-radius: var(--ix-border-radius-xs);
-    outline: var(--ix-outline-width-default) solid transparent;
+    outline: var(--ix-outline-width-default) var(--ix-outline-style-default, solid) transparent;
     outline-offset: calc(-1 * var(--ix-outline-width-default));
     pointer-events: none;
     transition: outline-color var(--ix-transition-duration) var(--ix-transition-animation);
@@ -285,7 +286,8 @@ ix-table,
 }
 
 .ix-table__sort:focus-visible::after {
-    outline-color: var(--ix-color-border-focus-default);
+    outline-style: solid;
+    outline-color: var(--ix-outline-color-focus, var(--ix-color-border-focus-default));
 }
 
 /* Står headeren øverst i kortet, får ringen kortets indre radius i hjørnene.
@@ -361,13 +363,14 @@ ix-table,
     background-color: transparent;
     color: inherit;
     cursor: pointer;
-    outline: var(--ix-outline-width-default) solid transparent;
+    outline: var(--ix-outline-width-default) var(--ix-outline-style-default, solid) transparent;
     outline-offset: var(--ix-outline-offset-default);
     transition: outline-color var(--ix-transition-duration) var(--ix-transition-animation);
 }
 
 .ix-table__expand:focus-visible {
-    outline-color: var(--ix-color-border-focus-default);
+    outline-style: solid;
+    outline-color: var(--ix-outline-color-focus, var(--ix-color-border-focus-default));
 }
 
 .ix-table__expand ix-icon {
@@ -618,7 +621,7 @@ ix-table,
     gap: var(--ix-spacing-md);
     padding: var(--ix-spacing-md);
     font-weight: var(--ix-font-weight-medium);
-    line-height: 1.2;
+    line-height: var(--ix-line-height-short);
     border-block-start: var(--ix-border-width-default) solid var(--ix-color-border-main-default);
 }
 
@@ -634,22 +637,7 @@ ix-table,
 
 /* ── Forced colors ───────────────────────────────────────────────────────── */
 
-/* Den gjennomsiktige ringen i hvile blir synlig når fargene tvinges, så alle
-   ringene ville stått synlige hele tiden. Samme mønster som Row og Card. */
 @media (forced-colors: active) {
-    .ix-table__scroll::before,
-    .ix-table__sort::after,
-    .ix-table__expand {
-        outline-style: none;
-    }
-
-    .ix-table__scroll:focus-visible::before,
-    .ix-table__sort:focus-visible::after,
-    .ix-table__expand:focus-visible {
-        outline-style: solid;
-        outline-color: Highlight;
-    }
-
     /* Stolpene er en bakgrunnsfarge, som ellers byttes til Canvas og forsvinner. */
     :is(ix-table, .ix-table) .ix-table__skeleton > *::before {
         forced-color-adjust: none;

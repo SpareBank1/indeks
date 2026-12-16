@@ -20,7 +20,7 @@
 :is(ix-phone-number-field, .ix-phone-number-field) [data-field='description'] {
     font-size: var(--ix-font-size-md);
     color: var(--ix-color-foreground-main-subtle);
-    line-height: 150%;
+    line-height: var(--ix-line-height-long);
 
     /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
     &:empty {

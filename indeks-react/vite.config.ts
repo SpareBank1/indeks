@@ -19,14 +19,14 @@ export default mergeConfig(sharedConfig, {
     ],
     build: {
         lib: {
-            entry: resolve(__dirname, 'lib/main.ts'),
+            entry: resolve(import.meta.dirname, 'lib/main.ts'),
             formats: ['es'],
             fileName: 'main',
         },
         copyPublicDir: false,
         rollupOptions: {
-            // Standard library practice: externalize all React imports
-            external: ['react', 'react-dom', 'react/jsx-runtime'],
+            // React og språkpakka er avhengigheter i appen, så de bygges ikke inn.
+            external: ['react', 'react-dom', 'react/jsx-runtime', /^@sb1\/indeks-locale/],
             // Én fil per modul, så bundleren i appen kan droppe komponenter som ikke
             // importeres. Sammen med "sideEffects": false i package.json.
             output: {
@@ -38,8 +38,8 @@ export default mergeConfig(sharedConfig, {
     },
     resolve: {
         alias: {
-            '@': resolve(__dirname, 'lib'),
-            '@sb1/indeks-css': resolve(__dirname, '../indeks-css'),
+            '@': resolve(import.meta.dirname, 'lib'),
+            '@sb1/indeks-css': resolve(import.meta.dirname, '../indeks-css'),
         },
     },
 });

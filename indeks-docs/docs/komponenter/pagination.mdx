@@ -28,36 +28,36 @@ Pagination brukes for å dele inn større mengder innhold i flere sider og gjør
 
 ## Bruk
 
-Pagination krever `page` (nåværende side), `count` (totalt antall sider) og `onPageChange` (callback ved sidebytte). Alle tekststrenger må sendes inn for i18n-støtte.
+Pagination krever `page` (nåværende side), `count` (totalt antall sider) og `onPageChange` (callback ved sidebytte). I React har komponenten tekstene på bokmål, nynorsk og engelsk, og velger språk ut fra `lang`. I HTML skriver du tekstene selv.
 
 <Tabs groupId="variant">
 <TabItem value="html" label="HTML">
 
 ```jsx live
-<nav className="ix-pagination" aria-label="Sidenavigering">
-  <ul className="ix-pagination__list">
+<nav class="ix-pagination" aria-label="Sidenavigering">
+  <ul class="ix-pagination__list">
     <li>
-      <button type="button" className="ix-pagination__button" data-type="prev" disabled aria-label="Forrige side">
+      <button type="button" class="ix-pagination__button" data-type="prev" disabled aria-label="Forrige side">
         <Icon name="chevron_left" aria-hidden="true" />
       </button>
     </li>
     <li>
-      <button type="button" className="ix-pagination__button" aria-current="page" aria-label="Side 1">1</button>
+      <button type="button" class="ix-pagination__button" aria-current="page" aria-label="Side 1">1</button>
     </li>
     <li>
-      <button type="button" className="ix-pagination__button" aria-label="Side 2">2</button>
+      <button type="button" class="ix-pagination__button" aria-label="Side 2">2</button>
     </li>
     <li>
-      <button type="button" className="ix-pagination__button" aria-label="Side 3">3</button>
+      <button type="button" class="ix-pagination__button" aria-label="Side 3">3</button>
     </li>
     <li>
-      <span className="ix-pagination__ellipsis" aria-hidden="true"><Icon name="more_horiz" /></span>
+      <span class="ix-pagination__ellipsis" aria-hidden="true"><Icon name="more_horiz" /></span>
     </li>
     <li>
-      <button type="button" className="ix-pagination__button" aria-label="Side 10">10</button>
+      <button type="button" class="ix-pagination__button" aria-label="Side 10">10</button>
     </li>
     <li>
-      <button type="button" className="ix-pagination__button" data-type="next" aria-label="Neste side">
+      <button type="button" class="ix-pagination__button" data-type="next" aria-label="Neste side">
         <Icon name="chevron_right" aria-hidden="true" />
       </button>
     </li>
@@ -76,10 +76,6 @@ function PaginationDemo() {
       page={page}
       count={10}
       onPageChange={setPage}
-      previousLabel="Forrige"
-      nextLabel="Neste"
-      ariaLabel="Sidenavigering"
-      pageLabel={(p) => `Side ${p}`}
     />
   );
 }
@@ -98,21 +94,21 @@ Vis tekst på forrige/neste-knappene med `prevNextTexts`. Dette kan være nyttig
 <TabItem value="html" label="HTML">
 
 ```jsx live
-<nav className="ix-pagination" aria-label="Sidenavigering">
-  <ul className="ix-pagination__list">
+<nav class="ix-pagination" aria-label="Sidenavigering">
+  <ul class="ix-pagination__list">
     <li>
-      <button type="button" className="ix-pagination__button" data-type="prev" data-show-text disabled>
+      <button type="button" class="ix-pagination__button" data-type="prev" data-show-text disabled>
         <Icon name="chevron_left" aria-hidden="true" /> Forrige
       </button>
     </li>
     <li>
-      <button type="button" className="ix-pagination__button" aria-current="page" aria-label="Side 1">1</button>
+      <button type="button" class="ix-pagination__button" aria-current="page" aria-label="Side 1">1</button>
     </li>
     <li>
-      <button type="button" className="ix-pagination__button" aria-label="Side 2">2</button>
+      <button type="button" class="ix-pagination__button" aria-label="Side 2">2</button>
     </li>
     <li>
-      <button type="button" className="ix-pagination__button" data-type="next" data-show-text>
+      <button type="button" class="ix-pagination__button" data-type="next" data-show-text>
         Neste <Icon name="chevron_right" aria-hidden="true" />
       </button>
     </li>
@@ -132,10 +128,6 @@ function PaginationDemo() {
       count={10}
       onPageChange={setPage}
       prevNextTexts
-      previousLabel="Forrige"
-      nextLabel="Neste"
-      ariaLabel="Sidenavigering"
-      pageLabel={(p) => `Side ${p}`}
     />
   );
 }
@@ -161,11 +153,60 @@ function PaginationDemo() {
       onPageChange={setPage}
       siblingCount={1}
       boundaryCount={1}
-      previousLabel="Forrige"
-      nextLabel="Neste"
-      ariaLabel="Sidenavigering"
-      pageLabel={(p) => `Side ${p}`}
     />
+  );
+}
+```
+
+</TabItem>
+</Tabs>
+
+### Språk og tekster
+
+Teksten på knappene og navnet på navigasjonen må være på sidens språk. Står pagineringen i en seksjon på et annet språk, setter du `lang` på seksjonen. Se [Språk](/docs/kom-i-gang/sprak).
+
+<Tabs groupId="variant">
+<TabItem value="html" label="HTML">
+
+I HTML skriver du tekstene selv, på språket i `lang`.
+
+```jsx live
+<section lang="en-GB">
+  <nav class="ix-pagination" aria-label="Pagination">
+    <ul class="ix-pagination__list">
+      <li>
+        <button type="button" class="ix-pagination__button" data-type="prev" data-show-text disabled>
+          <Icon name="chevron_left" aria-hidden="true" /> Previous page
+        </button>
+      </li>
+      <li>
+        <button type="button" class="ix-pagination__button" aria-current="page" aria-label="Page 1">1</button>
+      </li>
+      <li>
+        <button type="button" class="ix-pagination__button" aria-label="Page 2">2</button>
+      </li>
+      <li>
+        <button type="button" class="ix-pagination__button" data-type="next" data-show-text>
+          More results <Icon name="chevron_right" aria-hidden="true" />
+        </button>
+      </li>
+    </ul>
+  </nav>
+</section>
+```
+
+</TabItem>
+<TabItem value="react" label="React">
+
+I React har komponenten tekstene på bokmål, nynorsk og engelsk, og velger ut fra nærmeste `lang`. Her har neste-knappen fått en egen tekst.
+
+```tsx live
+function PaginationDemo() {
+  const [page, setPage] = React.useState(1);
+  return (
+    <section lang="en-GB">
+      <Pagination page={page} count={2} onPageChange={setPage} prevNextTexts nextLabel="More results" />
+    </section>
   );
 }
 ```
@@ -202,7 +243,7 @@ der noe er utelatt. `boundaryCount` bestemmer hvor mange sidetall som beholdes i
 
 ### Hva du selv må sørge for
 
-- Gi meningsfylte labels på brukerens språk. Alle tekststrenger (`ariaLabel`, `previousLabel`, `nextLabel`, `pageLabel`) må sendes inn og oversettes.
+- Sett `lang` riktig på siden. React-komponenten velger språk på tekstene ut fra den. Bruker du HTML-varianten, skriver du tekstene selv på sidens språk.
 - Oppdater innholdet ved sidebytte. Komponenten håndterer kun navigasjonen; du må koble `onPageChange` til faktisk innholdsoppdatering.
 - Ikke flytt fokus uventet. Ved sidebytte bør fokus forbli i pagination eller flyttes til toppen av det nye innholdet, ikke forsvinne.
 
@@ -232,10 +273,10 @@ der noe er utelatt. `boundaryCount` bestemmer hvor mange sidetall som beholdes i
 | `siblingCount` | `number` | `1` | Antall synlige sider rundt aktiv side |
 | `boundaryCount` | `number` | `1` | Antall synlige sider i start og slutt |
 | `prevNextTexts` | `boolean` | `false` | Vis tekst på forrige/neste-knapper |
-| `previousLabel` | `string` | — | Tilgjengelig navn på forrige-knapp |
-| `nextLabel` | `string` | — | Tilgjengelig navn på neste-knapp |
-| `ariaLabel` | `string` | — | Tilgjengelig navn på nav-elementet |
-| `pageLabel` | `(page: number) => string` | — | Funksjon som genererer aria-label for sidetall |
+| `previousLabel` | `string` | «Forrige side» | Overstyrer teksten på forrige-knappen |
+| `nextLabel` | `string` | «Neste side» | Overstyrer teksten på neste-knappen |
+| `aria-label` | `string` | «Sidenavigering» | Overstyrer navnet på nav-elementet |
+| `pageLabel` | `(page: number) => string` | «Side 1», «Side 2» osv. | Overstyrer navnet på sideknappene |
 
 ## Tilpasning med CSS
 

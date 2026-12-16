@@ -38,7 +38,7 @@
     border-radius: var(--ix-border-radius-sm);
     padding: var(--ix-spacing-sm);
     padding-right: calc(var(--ix-spacing-sm) + 1.5em);
-    outline: var(--ix-outline-width-default) solid transparent;
+    outline: var(--ix-outline-width-default) var(--ix-outline-style-default, solid) transparent;
     outline-offset: var(--ix-outline-offset-default);
     transition: 
         color var(--ix-transition-duration) var(--ix-transition-animation),
@@ -55,7 +55,8 @@
 }
 
 .ix-select:focus-visible {
-    outline-color: var(--ix-color-border-focus-default);
+    outline-style: solid;
+    outline-color: var(--ix-outline-color-focus, var(--ix-color-border-focus-default));
 }
 
 .ix-select:disabled {

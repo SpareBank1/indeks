@@ -1,0 +1,71 @@
+{
+    "name": "@sb1/indeks-locale",
+    "version": "0.0.0",
+    "type": "module",
+    "description": "Språket på siden fra lang, og tekster på bokmål, nynorsk og engelsk",
+    "homepage": "https://design.sparebank1.no",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/SpareBank1/indeks",
+        "directory": "indeks-locale"
+    },
+    "bugs": {
+        "url": "https://github.com/SpareBank1/indeks/issues"
+    },
+    "keywords": [
+        "indeks",
+        "i18n",
+        "locale",
+        "lang",
+        "sparebank1"
+    ],
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./react": {
+            "types": "./dist/react.d.ts",
+            "import": "./dist/react.js"
+        }
+    },
+    "sideEffects": false,
+    "files": [
+        "dist",
+        "CHANGELOG.md",
+        "README.md"
+    ],
+    "publishConfig": {
+        "access": "public"
+    },
+    "scripts": {
+        "build": "rm -rf ./dist && tsc -p tsconfig.json && vite build",
+        "lint": "oxlint -c ../.oxlintrc.json .",
+        "test": "vitest"
+    },
+    "author": "",
+    "license": "MIT",
+    "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+    },
+    "peerDependenciesMeta": {
+        "react": {
+            "optional": true
+        }
+    },
+    "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@types/react": "^19.3.0",
+        "@types/react-dom": "^19.3.0",
+        "jsdom": "^30.1.3",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "typescript": "~6.0.3",
+        "vite": "^8.3.5",
+        "vite-plugin-dts": "^5.1.2",
+        "vitest": "^5.0.5"
+    }
+}

@@ -6,7 +6,7 @@ This project uses [Changesets](https://github.com/changesets/changesets) to mana
 
 The changesets configuration is defined in `.changeset/config.json`:
 
--   **Independent versioning**: indeks-tokens and indeks-utils each have their own version number
+-   **Independent versioning**: indeks-tokens, indeks-utils and indeks-locale each have their own version number
 -   **Fixed packages**: @sb1/indeks-css, @sb1/indeks-web and @sb1/indeks-react are fixed - they are always released with the same version number
 -   **Internal dependency updates**: when tokens or utils change, dependent packages get a patch bump (`updateInternalDependencies: "patch"`)
 -   **Ignored packages**: @sb1/indeks-docs, @sb1/indeks-eksempel, and @sb1/indeks-storybook are not published (documentation, example and Storybook apps)

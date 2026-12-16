@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { Popover } from './Popover';
 
@@ -230,5 +231,20 @@ describe('Popover.Actions', () => {
 
         const actions = container.querySelector('.ix-popover__actions');
         expect(actions).toBeTruthy();
+    });
+
+    it('sender HTML-attributter og ref videre til rot-element', () => {
+        const ref = createRef<HTMLElement>();
+        const { container } = render(
+            <Popover ref={ref} id="p" lang="nb" data-testid="pop" className="egen">
+                <Popover.Content>Innhold</Popover.Content>
+            </Popover>,
+        );
+        const host = container.querySelector('ix-popover')!;
+        expect(host.id).toBe('p');
+        expect(host.getAttribute('lang')).toBe('nb');
+        expect(host.getAttribute('data-testid')).toBe('pop');
+        expect(host.className).toBe('ix-popover egen');
+        expect(ref.current).toBe(host);
     });
 });

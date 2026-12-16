@@ -103,7 +103,7 @@ jobs:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
                   SHA: ${{ steps.finn.outputs.sha }}
               run: |
-                  for pkg in indeks-tokens indeks-utils indeks-css indeks-react indeks-web; do
+                  for pkg in indeks-locale indeks-tokens indeks-utils indeks-css indeks-react indeks-web; do
                       V=$(node -p "require('./$pkg/package.json').version")
                       TAG="@sb1/$pkg@$V"
                       if gh release view "$TAG" >/dev/null 2>&1; then

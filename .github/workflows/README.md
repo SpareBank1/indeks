@@ -137,8 +137,8 @@ Rulesettet `main` (id 13322104) krever:
 
 - pull request med minst én godkjenning, code owner-review, at siste push er godkjent av en annen, og
   at alle review-tråder er løst
-- statussjekkene `Bygg, test og deploy` (fra `pr-build-and-preview.yml`) og `playwright-tests` (fra
-  `pr-playwright.yml`)
+- statussjekkene `Lint` og `Bygg, test og deploy` (fra `pr-build-and-preview.yml`) og
+  `playwright-tests` (fra `pr-playwright.yml`)
 - ingen CodeQL-funn av alvorlighet `error` / `high`
 
 Repo-admin har alltid bypass. `PR - Eksempel e2e` er *ikke* en påkrevd sjekk, siden den bare kjører

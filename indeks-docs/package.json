@@ -6,7 +6,7 @@
     "scripts": {
         "docusaurus": "docusaurus",
         "dev": "docusaurus start",
-        "build": "tsc --noEmit && docusaurus build",
+        "build": "tsc --noEmit && docusaurus build && node scripts/lag-sokeindeks.ts",
         "swizzle": "docusaurus swizzle",
         "deploy": "docusaurus deploy",
         "preview": "pnpm build && pnpm serve --host 127.0.0.1",
@@ -16,7 +16,7 @@
         "update-packages": "npx npm-check-updates -i --format group",
         "write-heading-ids": "docusaurus write-heading-ids",
         "typecheck": "tsc",
-        "lint": "oxlint -c ../.oxlintrc.json src/ && node ../scripts/check-css-variables.js .",
+        "lint": "oxlint -c ../.oxlintrc.json src/ scripts/ && node ../scripts/check-css-variables.js .",
         "test": "vitest"
     },
     "dependencies": {

@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import type { JSX, ReactNode } from 'react';
+import type { ComponentPropsWithoutRef, JSX, ReactNode } from 'react';
 
 export type AccordionItemProps = {
     /**
@@ -12,7 +12,7 @@ export type AccordionItemProps = {
      */
     defaultOpen?: boolean;
     className?: string;
-};
+} & Omit<ComponentPropsWithoutRef<'details'>, 'open'>;
 
 /**
  * En enkelt seksjon i en `Accordion`. Rendres som et native `<details>`.
@@ -20,11 +20,12 @@ export type AccordionItemProps = {
  * `Accordion.Content` etter den.
  */
 export const AccordionItem = forwardRef<HTMLDetailsElement, AccordionItemProps>(function AccordionItem(
-    { children, defaultOpen = false, className },
+    { children, defaultOpen = false, className, ...rest },
     ref,
 ): JSX.Element {
     return (
         <details
+            {...rest}
             ref={ref}
             className={className}
             // Start-tilstand; native <details> styrer videre. `|| undefined`

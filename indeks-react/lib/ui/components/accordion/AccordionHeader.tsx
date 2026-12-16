@@ -1,11 +1,11 @@
 import { forwardRef } from 'react';
-import type { JSX, ReactNode } from 'react';
+import type { ComponentPropsWithoutRef, JSX, ReactNode } from 'react';
 
 export type AccordionHeaderProps = {
     /** Tittel (kort og beskrivende). Kan inneholde et prefiks-ikon. */
     children?: ReactNode;
     className?: string;
-};
+} & ComponentPropsWithoutRef<'summary'>;
 
 /**
  * Headeren for en `Accordion.Item` — klikkflaten som åpner/lukker seksjonen.
@@ -14,11 +14,11 @@ export type AccordionHeaderProps = {
  * Enter/Space fra nettleseren — ingen ekstra ARIA er nødvendig.
  */
 export const AccordionHeader = forwardRef<HTMLElement, AccordionHeaderProps>(function AccordionHeader(
-    { children, className },
+    { children, className, ...rest },
     ref,
 ): JSX.Element {
     return (
-        <summary ref={ref} className={className}>
+        <summary {...rest} ref={ref} className={className}>
             {children}
         </summary>
     );

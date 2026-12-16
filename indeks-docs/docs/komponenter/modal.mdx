@@ -331,7 +331,7 @@ lukking, bruk en bekreftelses-dialog framfor å blokkere tasten.
 - **Inert bakgrunn:** innholdet bak dialogen gjøres utilgjengelig for både mus og skjermleser (`aria-modal`-atferd fra det native elementet).
 - **Top-layer:** dialogen tegnes over alt annet innhold uten at du trenger å styre `z-index`.
 - **Fokusindikator:** tydelig fokusring (`:focus-visible`) på lukk-knappen og andre interaktive elementer.
-- **Touch-mål:** lukkeknappen har minst 44 × 44 px touch-mål.
+- **Klikkflate:** lukkeknappen er 28×28 px i kompakt tetthet, 36×36 px i standard og 44×44 px i comfortable, over kravet på 24×24 px (WCAG 2.5.8).
 - **Dempet bevegelse:** inn-animasjonen er kort og slås av ved `prefers-reduced-motion`.
 
 <KeyboardAndScreenReader data={a11yData} />
@@ -353,6 +353,8 @@ lukking, bruk en bekreftelses-dialog framfor å blokkere tasten.
 | `closeOnBackdropClick` | `boolean` | `true` | Lukk ved klikk på bakgrunnen. Sett til `false` for skjemaer og destruktive handlinger |
 | `children` | `ReactNode` | | Typisk `Modal.Header`, `Modal.Body` og `Modal.Footer` |
 | `className` | `string` | | Ekstra CSS-klasser på `<dialog>` |
+Modal tar også imot standard HTML-attributter, som `id`, `lang`, `data-*`, `onCancel` og `onClose`, og setter dem på `<dialog>`. Modal håndterer lukking selv, så `onCancel` og `onClose` kalles i tillegg. `ref` peker på det samme elementet.
+
 
 ### `Modal.Title`
 

@@ -1,11 +1,13 @@
-import { useCallback, useEffect, useMemo, useRef } from 'react';
-import type { JSX, ReactNode } from 'react';
+import { forwardRef, useCallback, useEffect, useMemo, useRef } from 'react';
+import type { ComponentPropsWithoutRef, JSX, ReactNode } from 'react';
+import { cn } from '../../../cn';
 import { MessageRegionContext, type MessageRegionContextValue } from './MessageRegionContext';
 
 export type MessageRegionProps = {
     /** Meldingene (og annet innhold) som skal kunne annonseres. */
     children?: ReactNode;
-};
+    className?: string;
+} & ComponentPropsWithoutRef<'div'>;
 
 /**
  * MessageRegion eier én alltid-tilstedeværende, visuelt skjult ARIA-live-region
@@ -39,8 +41,11 @@ export type MessageRegionProps = {
  * `readyRef.current === false` og være stille (med mindre de ber om
  * `announceOnPageLoad`). Meldinger som mountes senere ser `true` og annonseres.
  */
-export function MessageRegion({ children }: MessageRegionProps): JSX.Element {
-    const regionRef = useRef<HTMLDivElement>(null);
+export const MessageRegion = forwardRef<HTMLDivElement, MessageRegionProps>(function MessageRegion(
+    { children, className, ...rest },
+    forwardedRef,
+): JSX.Element {
+    const regionRef = useRef<HTMLDivElement | null>(null);
     const readyRef = useRef(false);
     // Holder rydde-timere så de kan kanselleres ved unmount.
     const timersRef = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
@@ -87,6 +92,15 @@ export function MessageRegion({ children }: MessageRegionProps): JSX.Element {
         [],
     );
 
+    const setRef = useCallback(
+        (node: HTMLDivElement | null) => {
+            regionRef.current = node;
+            if (typeof forwardedRef === 'function') forwardedRef(node);
+            else if (forwardedRef) forwardedRef.current = node;
+        },
+        [forwardedRef],
+    );
+
     const value = useMemo<MessageRegionContextValue>(() => ({ announce }), [announce]);
 
     return (
@@ -96,12 +110,15 @@ export function MessageRegion({ children }: MessageRegionProps): JSX.Element {
                 annonsering skal være pålitelig. aria-atomic="false" gjør at kun
                 den tillagte noden leses, slik at meldinger køes og leses i tur. */}
             <div
-                ref={regionRef}
-                className="ix-sr-only"
+                {...rest}
+                ref={setRef}
+                className={cn('ix-sr-only', className)}
                 role="status"
                 aria-live="polite"
                 aria-atomic="false"
             />
         </MessageRegionContext.Provider>
     );
-}
+});
+
+MessageRegion.displayName = 'MessageRegion';

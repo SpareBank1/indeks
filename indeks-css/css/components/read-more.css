@@ -15,13 +15,14 @@
     border-radius: var(--ix-border-radius-sm);
     font-size: var(--ix-font-size-md);
     font-weight: var(--ix-font-weight-medium);
+    line-height: var(--ix-line-height-component);
     /* Ser ut som en tertiary-knapp. */
     color: var(--ix-color-component-button-tertiary-foreground-default);
     cursor: pointer;
     transition:
         background-color var(--ix-transition-duration) var(--ix-transition-animation),
         outline-color var(--ix-transition-duration) var(--ix-transition-animation);
-    outline: var(--ix-outline-width-default) solid transparent;
+    outline: var(--ix-outline-width-default) var(--ix-outline-style-default, solid) transparent;
     outline-offset: calc(var(--ix-outline-offset-default) * -1);
     list-style: none;
 }
@@ -39,7 +40,8 @@
 }
 
 .ix-read-more > summary:focus-visible {
-    outline-color: var(--ix-color-border-focus-default);
+    outline-style: solid;
+    outline-color: var(--ix-outline-color-focus, var(--ix-color-border-focus-default));
 }
 
 .ix-read-more > summary::before {

@@ -49,11 +49,12 @@
     min-height: 44px;
     font-size: var(--ix-font-size-md);
     font-weight: var(--ix-font-weight-medium);
+    line-height: var(--ix-line-height-component);
     cursor: pointer;
     transition:
         background-color var(--ix-transition-duration) var(--ix-transition-animation),
         outline-color var(--ix-transition-duration) var(--ix-transition-animation);
-    outline: var(--ix-outline-width-default) solid transparent;
+    outline: var(--ix-outline-width-default) var(--ix-outline-style-default, solid) transparent;
     outline-offset: calc(var(--ix-outline-offset-default) * -1);
     list-style: none;
 }
@@ -68,7 +69,8 @@
 }
 
 .ix-accordion > details > summary:focus-visible {
-    outline-color: var(--ix-color-border-focus-default);
+    outline-style: solid;
+    outline-color: var(--ix-outline-color-focus, var(--ix-color-border-focus-default));
 }
 
 .ix-accordion > details > summary::after {

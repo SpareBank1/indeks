@@ -15,7 +15,7 @@
     color: var(--ix-color-foreground-main-default);
     /* Som label i felt (label.css). Arvet linjehøyde fra siden gjør avstanden
        til description større enn 2xs. */
-    line-height: 1.2;
+    line-height: var(--ix-line-height-short);
 }
 
 :is(ix-radio-group, .ix-radio-group):is([data-state='error'], [aria-invalid='true']) [data-field='legend'] ix-icon {
@@ -25,7 +25,7 @@
 :is(ix-radio-group, .ix-radio-group) [data-field='description'] {
     font-size: var(--ix-font-size-md);
     color: var(--ix-color-foreground-main-subtle);
-    line-height: 1.2;
+    line-height: var(--ix-line-height-short);
     margin: 0;
 }
 

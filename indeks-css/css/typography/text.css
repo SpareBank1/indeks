@@ -1,10 +1,10 @@
 .ix-text {
-    line-height: 1.2;
+    line-height: var(--ix-line-height-short);
     color: var(--ix-color-foreground-main-default);
 }
 
 .ix-text[data-long] {
-    line-height: 1.4;
+    line-height: var(--ix-line-height-long);
 }
 
 .ix-text[data-size="xs"] {
