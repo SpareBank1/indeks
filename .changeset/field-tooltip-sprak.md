@@ -3,4 +3,4 @@
 '@sb1/indeks-react': minor
 ---
 
-Field: info-knappen og tegntelleren har innebygde tekster på bokmål, nynorsk og engelsk, valgt fra `lang`. `tooltip-label` / `tooltipLabel` er nå valgfri og overstyrer standardteksten.
+Field: info-knappen (med labelteksten i navnet) og tegntelleren har innebygde tekster på bokmål, nynorsk og engelsk, valgt fra `lang`. `tooltip-label` / `tooltipLabel` er nå valgfri og overstyrer standardteksten.

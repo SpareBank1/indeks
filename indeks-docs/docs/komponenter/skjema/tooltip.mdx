@@ -198,7 +198,7 @@ triggeren, så en lenke eller knapp der er ikke til å treffe.
 
 ### Språk og tekster
 
-Navnet på info-knappen følger `lang`: «Mer informasjon» på bokmål, «Meir informasjon» på nynorsk og «More information» på engelsk. Du trenger ikke sende inn noe. Trenger du et annet ord, setter du `tooltip-label` (HTML) eller `tooltipLabel` (React). Se [Språk](/docs/kom-i-gang/sprak).
+Navnet på info-knappen følger `lang` og inneholder labelteksten, så knappene kan skilles fra hverandre: «Mer informasjon om Navn» på bokmål, «Meir informasjon om Namn» på nynorsk og «More information about Name» på engelsk. Uten label står det bare «Mer informasjon», «Meir informasjon» eller «More information». Du trenger ikke sende inn noe. Trenger du et annet ord, setter du `tooltip-label` (HTML) eller `tooltipLabel` (React). Se [Språk](/docs/kom-i-gang/sprak).
 
 <Tabs groupId="variant">
 <TabItem value="html" label="HTML">
@@ -260,7 +260,7 @@ Navnet på info-knappen følger `lang`: «Mer informasjon» på bokmål, «Meir 
 | Attributt | Type | Beskrivelse |
 |-----------|------|-------------|
 | `tooltip` | `string` | Innholdet som vises i tooltip. Kun tekst — ingen HTML. Trigger injeksjon av info-knapp i label-raden. |
-| `tooltip-label` | `string` | `aria-label` på info-knappen. Valgfri overstyring. Standard er «Mer informasjon» (nb), «Meir informasjon» (nn) eller «More information» (en), fra nærmeste `lang`. |
+| `tooltip-label` | `string` | `aria-label` på info-knappen. Valgfri overstyring av hele teksten. Standard er «Mer informasjon om [label]» (nb), «Meir informasjon om [label]» (nn) eller «More information about [label]» (en), fra nærmeste `lang`. |
 | `tooltip-placement` | se tabell over | Ønsket plassering. Flipper automatisk om det ikke er plass. Standard: `"top"`. |
 | `data-tooltip` | `string` | Brukes direkte på et hvilket som helst element for å gi det tooltip-oppførsel. Kun tekst. |
 | `data-tooltip-placement` | se tabell over | Ønsket plassering på vilkårlige `data-tooltip`-elementer. Standard: `"top"`. |
@@ -273,7 +273,7 @@ Navnet på info-knappen følger `lang`: «Mer informasjon» på bokmål, «Meir 
 | Prop | Type | Standard | Beskrivelse |
 |------|------|----------|-------------|
 | `tooltip` | `string` | | Innholdet som vises i tooltip. Kun tekst — ingen HTML. Trigger injeksjon av info-knapp i label-raden. |
-| `tooltipLabel` | `string` | | `aria-label` på info-knappen. Valgfri overstyring. Standard er «Mer informasjon» (nb), «Meir informasjon» (nn) eller «More information» (en), fra nærmeste `lang`. |
+| `tooltipLabel` | `string` | | `aria-label` på info-knappen. Valgfri overstyring av hele teksten. Standard er «Mer informasjon om [label]» (nb), «Meir informasjon om [label]» (nn) eller «More information about [label]» (en), fra nærmeste `lang`. |
 | `tooltipPlacement` | se tabell over | `"top"` | Ønsket plassering. Flipper automatisk om det ikke er plass. |
 
 </TabItem>

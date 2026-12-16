@@ -78,7 +78,6 @@
  */
 
 import { createTexts, resolveLocale } from '@sb1/indeks-locale';
-import { localizedText } from '../../utils/locale.js';
 import { createPatternFormatter, registerFormat, resolveFormat, type FieldFormatter } from './formats.js';
 
 type NativeControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
@@ -89,7 +88,12 @@ type TextControl = HTMLInputElement | HTMLTextAreaElement;
 let fieldCounter = 0;
 
 const TEXTS = createTexts({
-    moreInformation: { nb: 'Mer informasjon', nn: 'Meir informasjon', en: 'More information' },
+    // Med labelteksten i navnet kan knappene på en side skilles i knappelista.
+    moreInformation: {
+        nb: (label: string) => (label ? `Mer informasjon om ${label}` : 'Mer informasjon'),
+        nn: (label: string) => (label ? `Meir informasjon om ${label}` : 'Meir informasjon'),
+        en: (label: string) => (label ? `More information about ${label}` : 'More information'),
+    },
     charsMinimum: {
         nb: (current: number, min: string) => `${current} tegn (minimum ${min})`,
         nn: (current: number, min: string) => `${current} teikn (minimum ${min})`,
@@ -637,7 +641,8 @@ export class IxField extends HTMLElement {
     // Injiserer info-ikon-knapp i label-row når tooltip-attributt er satt.
     // label-row er alltid til stede etter _wire(), så her er det bare knappen som endres.
     private _setupTooltipBtn(content: string): void {
-        const tooltipLabel = localizedText(this, 'tooltip-label', TEXTS, 'moreInformation');
+        const labelText = this.querySelector('label')?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+        const tooltipLabel = this.getAttribute('tooltip-label') || TEXTS(resolveLocale(this)).moreInformation(labelText);
 
         // Oppdater eksisterende knapp om den allerede finnes
         const existingBtn = this.querySelector<HTMLButtonElement>('.ix-field__tooltip-btn');
