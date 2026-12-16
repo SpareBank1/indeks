@@ -5,7 +5,7 @@ import { lastEvent } from '../test-events';
 import { DateField } from './DateField';
 
 function renderDateField(props: Partial<React.ComponentProps<typeof DateField>> = {}) {
-    return render(<DateField label="Fødselsdato" openLabel="Åpne kalender" {...props} />);
+    return render(<DateField label="Fødselsdato" {...props} />);
 }
 
 describe('DateField', () => {
@@ -45,6 +45,28 @@ describe('DateField', () => {
     it('setter data-open-label på host (i18n)', () => {
         const { container } = renderDateField({ openLabel: 'Open calendar' });
         expect(container.querySelector('ix-date-field')?.getAttribute('data-open-label')).toBe('Open calendar');
+    });
+
+    it('lar data-open-label være når openLabel mangler, så web bruker innebygd tekst', () => {
+        const { container } = renderDateField();
+        expect(container.querySelector('ix-date-field')?.hasAttribute('data-open-label')).toBe(false);
+    });
+
+    it('setter data-dialog-label, data-picker og data-disabled-dates på host', () => {
+        const { container } = renderDateField({
+            dialogLabel: 'Choose date',
+            picker: 'calendar',
+            disabledDates: ['2026-12-24', '2026-12-25'],
+        });
+        const host = container.querySelector('ix-date-field');
+        expect(host?.getAttribute('data-dialog-label')).toBe('Choose date');
+        expect(host?.getAttribute('data-picker')).toBe('calendar');
+        expect(host?.getAttribute('data-disabled-dates')).toBe('2026-12-24,2026-12-25');
+    });
+
+    it('utelater data-disabled-dates når lista er tom', () => {
+        const { container } = renderDateField({ disabledDates: [] });
+        expect(container.querySelector('ix-date-field')?.hasAttribute('data-disabled-dates')).toBe(false);
     });
 
     it('setter value-attributt (ISO) på host i kontrollert modus', () => {

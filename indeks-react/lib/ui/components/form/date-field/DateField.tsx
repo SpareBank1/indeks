@@ -36,8 +36,20 @@ type DateFieldOwnProps = {
      * bruk ISO-streng.
      */
     max?: string | number;
-    /** aria-label på kalenderknappen (i18n — konsumenten oversetter). */
-    openLabel: string;
+    /**
+     * Datoer som ikke kan velges i kalenderen, i ISO-format (`åååå-mm-dd`).
+     * Nettleserens egen velger respekterer dem ikke, så valider dem også.
+     */
+    disabledDates?: string[];
+    /**
+     * Hvilken velger kalenderknappen åpner. `auto` (standard) gir Indeks-kalenderen
+     * ved presis peker og minst 768 px bred skjerm, ellers nettleserens egen.
+     */
+    picker?: 'auto' | 'native' | 'calendar';
+    /** Overstyrer det innebygde navnet på kalenderknappen («Åpne kalender»). */
+    openLabel?: string;
+    /** Overstyrer det innebygde navnet på kalenderpopupen («Velg dato»). */
+    dialogLabel?: string;
     /**
      * Lar et tapp hvor som helst i feltet åpne enhetens innebygde datovelger.
      * Kun aktivt på touch-enheter; på desktop har flagget ingen effekt. Standard
@@ -82,7 +94,10 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(function D
         onBlur,
         min,
         max,
+        disabledDates,
+        picker,
         openLabel,
+        dialogLabel,
         nativePickerOnMobile,
         placeholder,
         description,
@@ -230,7 +245,10 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(function D
                 disabled={disabled || undefined}
                 readonly={readOnly || undefined}
                 data-state={dataState}
+                data-disabled-dates={disabledDates?.length ? disabledDates.join(',') : undefined}
+                data-picker={picker}
                 data-open-label={openLabel}
+                data-dialog-label={dialogLabel}
                 data-native-picker-mobile={nativePickerOnMobile || undefined}
             >
                 <div className="ix-text-field">
