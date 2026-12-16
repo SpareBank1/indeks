@@ -89,7 +89,7 @@
 .ix-popover__body {
     margin: 0;
     font-size: var(--ix-font-size-md);
-    line-height: 150%;
+    line-height: var(--ix-line-height-long);
     color: var(--ix-color-foreground-main-default);
 }
 

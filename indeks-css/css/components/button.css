@@ -27,13 +27,10 @@
     font-weight: var(--ix-font-weight-button);
 
     /* Høyden er padding + kant + linjeboks, og linjeboksen er font-size ×
-       line-height. Uten tallet her arver knappen 1,2 fra .ix-body, og da er
-       høyden ikke bare 39 i stedet for 36 — den er ustabil: 44px utenfor
-       .ix-body, 58px i en container som setter 2,4. 1,125 er samme forholdstall
-       som chip.css:70, og gir 36 på md og 26 på sm ved standard tetthet. Høyden
-       følger paddingen videre ned og opp — 28/22 i compact, 44/34 i comfortable —
-       og er da lik chip på pikselen i alle tre. */
-    line-height: 1.125;
+       line-height. Linjehøyden må stå her og ikke arves, ellers følger høyden
+       siden knappen står på. Den gir 42 på md og 32 på sm ved standard tetthet,
+       og er lik chip på pikselen i alle tre tetthetene. */
+    line-height: var(--ix-line-height-component);
     transition: 
         background-color var(--ix-transition-duration) var(--ix-transition-animation),
         border-color var(--ix-transition-duration) var(--ix-transition-animation),
@@ -54,6 +51,8 @@
 .ix-button[data-size='sm'] {
     font-size: var(--ix-font-size-sm);
     padding: var(--ix-spacing-2xs) var(--ix-spacing-sm);
+    /* 22 px, ikke 1,5 × 14,2 = 21,3, så knappen blir 32 og ikke 31,3 px høy. Samme i chip.css. */
+    line-height: 1.375rem;
 }
 
 .ix-button[data-size='lg'] {

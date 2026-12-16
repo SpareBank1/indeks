@@ -43,6 +43,7 @@
     color: var(--ix-color-component-button-tertiary-foreground-default);
     font-size: var(--ix-font-size-md);
     font-weight: var(--ix-font-weight-medium);
+    line-height: var(--ix-line-height-component);
     cursor: pointer;
     outline: var(--ix-outline-width-default) var(--ix-outline-style-default, solid) transparent;
     outline-offset: var(--ix-outline-offset-default);

@@ -91,7 +91,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--ix-spacing-2xs);
-    line-height: 1.2;
+    line-height: var(--ix-line-height-short);
     overflow-wrap: break-word;
 }
 
@@ -101,13 +101,14 @@
     font-family: inherit;
     font-size: var(--ix-font-size-md);
     font-weight: var(--ix-font-weight-medium);
-    line-height: inherit;
+    line-height: var(--ix-line-height-component);
     color: inherit;
 }
 
 .ix-row__subtitle {
     margin: 0;
     font-size: var(--ix-font-size-sm);
+    line-height: var(--ix-line-height-component);
     color: var(--ix-color-foreground-main-subtle);
 }
 
@@ -128,19 +129,21 @@
     flex-direction: column;
     align-items: flex-end;
     gap: var(--ix-spacing-2xs);
-    line-height: 1.2;
+    line-height: var(--ix-line-height-short);
     text-align: end;
     overflow-wrap: break-word;
 }
 
 .ix-row__trailing-label {
     font-size: var(--ix-font-size-md);
+    line-height: var(--ix-line-height-component);
     font-weight: var(--ix-font-weight-medium);
     font-variant-numeric: tabular-nums;
 }
 
 .ix-row__trailing-subtitle {
     font-size: var(--ix-font-size-sm);
+    line-height: var(--ix-line-height-component);
     font-variant-numeric: tabular-nums;
     color: var(--ix-color-foreground-main-subtle);
 }

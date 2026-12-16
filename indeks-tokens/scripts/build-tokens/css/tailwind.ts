@@ -31,6 +31,7 @@ const RULES: Rule[] = [
     { match: ['border', 'radius'], namespace: 'radius' },
     { match: ['breakpoint'], namespace: 'breakpoint', literal: true },
     { match: ['font', 'weight'], namespace: 'font-weight' },
+    { match: ['line', 'height'], namespace: 'leading' },
     { match: ['transition', 'animation'], namespace: 'ease', keyWhenExact: 'default' },
 ];
 

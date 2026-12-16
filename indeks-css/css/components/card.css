@@ -68,7 +68,7 @@
     margin: 0;
     font-size: var(--ix-font-size-lg);
     font-weight: var(--ix-font-weight-medium);
-    line-height: 1.2;
+    line-height: var(--ix-line-height-short);
 }
 
 .ix-card__link {

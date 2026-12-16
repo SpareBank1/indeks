@@ -31,7 +31,7 @@ ix-table,
     font-family: var(--ix-font-family-heading);
     font-size: var(--ix-font-size-lg);
     font-weight: var(--ix-font-weight-medium);
-    line-height: 1.2;
+    line-height: var(--ix-line-height-short);
     color: var(--ix-color-foreground-main-emphasis);
 }
 
@@ -187,7 +187,7 @@ ix-table,
     border-collapse: separate;
     border-spacing: 0;
     font-size: var(--ix-font-size-md);
-    line-height: 1.2;
+    line-height: var(--ix-line-height-short);
     /* Tall i samme kolonne står under hverandre. */
     font-variant-numeric: tabular-nums;
 }
@@ -621,7 +621,7 @@ ix-table,
     gap: var(--ix-spacing-md);
     padding: var(--ix-spacing-md);
     font-weight: var(--ix-font-weight-medium);
-    line-height: 1.2;
+    line-height: var(--ix-line-height-short);
     border-block-start: var(--ix-border-width-default) solid var(--ix-color-border-main-default);
 }
 

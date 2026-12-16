@@ -44,7 +44,7 @@
     padding-inline-end: var(--ii-toggle-switch-indent);
     cursor: pointer;
     font-size: var(--ix-font-size-md);
-    line-height: 1.5;
+    line-height: var(--ix-line-height-long);
     color: var(--ix-color-foreground-main-default);
     user-select: none;
     border-radius: var(--ix-border-radius-sm);
@@ -98,7 +98,7 @@
     padding-inline-end: var(--ii-toggle-switch-indent);
     margin-block-start: calc(var(--ix-spacing-2xs) - var(--ii-toggle-switch-padding-y));
     font-size: var(--ix-font-size-md);
-    line-height: 1.5;
+    line-height: var(--ix-line-height-long);
     color: var(--ix-color-foreground-main-subtle);
 
     /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
