@@ -1,6 +1,6 @@
 {
   "component": "DateField",
-  "lastReviewed": "2026-12-02",
+  "lastReviewed": "2026-12-16",
   "consumerResponsibilities": [
     {
       "summary": "Skriv beskrivende labeltekst",
@@ -10,27 +10,27 @@
     {
       "summary": "Oppgi forventet format som synlig tekst",
       "details": "Feltet normaliserer det brukeren taster til dd.mm.åååå når feltet mister fokus, men formatet må også stå som synlig hjelpetekst i description (f.eks. \"dd.mm.åååå\"). Normaliseringen alene er ikke nok — den skjer først på blur, og teksten står urørt underveis. Ikke bruk placeholder til dette; den forsvinner idet brukeren skriver og har svak kontrast.",
-      "wcag": ["3.3.1", "3.3.2"]
+      "wcag": ["3.3.1",  "3.3.2"]
     },
     {
-      "summary": "Send inn oversatt tekst for kalenderknappen",
-      "details": "openLabel (HTML: data-open-label) blir aria-label på kalenderknappen og leses av skjermlesere. Komponenten har ingen innebygd fallback — send inn riktig streng for språket ditt (bokmål, nynorsk, engelsk), f.eks. \"Åpne kalender\". Uten tekst varsler web-komponenten i utviklingsbygg.",
-      "wcag": ["3.1.1", "4.1.2"]
+      "summary": "Sett språket med lang",
+      "details": "Kalenderknappen, popupen og kalenderen har innebygde navn på bokmål, nynorsk og engelsk, ut fra nærmeste lang. Uten lang blir det bokmål. Trenger du andre navn, overstyr dem med openLabel og dialogLabel (HTML: data-open-label og data-dialog-label).",
+      "wcag": ["3.1.1",  "3.1.2",  "4.1.2"]
     },
     {
       "summary": "Skriv gode feilmeldinger",
-      "details": "Feilmeldingen må si hva som er galt og hva brukeren skal gjøre. \"Datoen må være etter 01.01.2020\" — ikke \"Ugyldig dato\". Formateringen validerer ikke: feltet avviser aldri tastetrykk, så valider på blur/innsending med en egen errorMessage.",
-      "wcag": ["3.3.1", "3.3.3"]
+      "details": "Feilmeldingen må si hva som er galt og hva brukeren skal gjøre. \"Datoen må være etter 01.01.2020\", ikke \"Ugyldig dato\". DateField validerer ikke selv: feltet avviser aldri tastetrykk, og en ugyldig dato gir tom verdi. Valider når feltet mister fokus eller ved innsending, og vis feilen med errorMessage.",
+      "wcag": ["3.3.1",  "3.3.3"]
     },
     {
-      "summary": "Bruk min/max for å avgrense datoer",
-      "details": "min og max (ISO, åååå-mm-dd) speiles til den native date-inputen og sperrer utenforliggende datoer i OS-kalenderen. Sperring av enkeltdager eller helger støttes ikke i denne fasen — håndter slik validering med en egen errorMessage på blur/innsending.",
-      "wcag": ["3.3.1"]
+      "summary": "Avgrens datoene, og valider dem likevel",
+      "details": "min og max (ISO, åååå-mm-dd) sperrer datoer utenfor grensene i begge kalenderne. disabledDates (HTML: data-disabled-dates) sperrer enkeltdatoer i Indeks-kalenderen, men ikke i nettleserens velger på mobil, og brukeren kan alltid skrive en sperret dato. Valider derfor datoen i koden din også.",
+      "wcag": ["3.3.1",  "3.3.3"]
     }
   ],
   "issues": [],
   "handled": [
-    { "id": "1.3.1", "notes": "Label kobles til den synlige inputen via for/id (ix-field). Hjelpetekst og feilmelding kobles via aria-describedby. Den genererte native date-inputen bærer ISO-verdien for form-innsending og er aria-hidden; kalenderknappen har role=button med tilgjengelig navn." },
+    { "id": "1.3.1", "notes": "Label kobles til den synlige inputen via for/id (ix-field). Hjelpetekst og feilmelding kobles via aria-describedby. Den genererte native date-inputen bærer ISO-verdien for innsending og er aria-hidden. Kalenderknappen er en button med aria-haspopup=\"dialog\" og aria-expanded. Popupen er en ikke-modal role=\"dialog\" med navn. Kalenderen er en tabell med kolonneoverskrifter for ukedagene og én knapp per dag; valgt dag har aria-pressed=\"true\" og dagens dato aria-current=\"date\"." },
     { "id": "1.3.2", "notes": "Label, input, hjelpetekst og feilmelding følger naturlig rekkefølge i DOM." },
     { "id": "1.3.3", "notes": "Feiltilstand bruker tekst, ramme og aria-invalid — ikke farge alene." },
     { "id": "1.3.5", "notes": "Kan kombineres med autocomplete=\"bday\" på den synlige inputen for datofelt som ber om personlig informasjon." },
@@ -39,14 +39,15 @@
     { "id": "1.4.10", "notes": "Reflower korrekt ned til 320px viewport uten horisontal scroll." },
     { "id": "1.4.11", "notes": "Ramme, fokusindikator og kalenderikon oppfyller 3:1 kontrastkrav." },
     { "id": "1.4.12", "notes": "Tåler økt line-height, bokstav- og ordavstand uten tap av innhold." },
-    { "id": "2.1.1", "notes": "Å velge dato er fullt opererbart med tastatur på to måter: (1) tast datoen i den synlige inputen — feltet er skilletegn-bevisst (godtar 1.1.2026), avviser aldri tastetrykk, lar teksten stå urørt mens brukeren skriver og normaliserer til dd.mm.åååå på blur; (2) tab til kalenderknappen og trykk Enter/Mellomrom for å åpne OS-kalenderen (showPicker() utløses av tastaturaktiveringen). På desktop er knappen i tab-rekkefølgen. På touch er knappen tabindex=-1 og aria-hidden — der er tasting i feltet primærveien og et tapp åpner den native velgeren. Den overlagte native date-inputen er alltid tabindex=-1, så den lager aldri et ekstra tab-stopp." },
-    { "id": "2.1.2", "notes": "Fokus kan navigeres ut med Tab og Shift+Tab. Kalenderknappen (desktop) og inputen er vanlige fokuserbare kontroller uten fokusfeller; den overlagte native inputen er tabindex=-1 og fanger aldri fokus." },
-    { "id": "2.4.3", "notes": "På desktop to tab-stopp i naturlig DOM-rekkefølge: den synlige inputen, deretter kalenderknappen. På touch ett tab-stopp (knappen er tabindex=-1). Den overlagte native inputen er alltid tabindex=-1." },
-    { "id": "2.4.7", "notes": "Tydelig fokusindikator på inputfeltet (arves fra text-field) og på kalenderknappen (focus-visible med --ix-color-border-focus-default), så tastaturbrukere ser hvor fokus står når de tabber til knappen på desktop." },
+    { "id": "2.1.1", "notes": "Datoen kan skrives i feltet, eller velges i kalenderen med tastatur. Tab til kalenderknappen og trykk Enter eller Mellomrom. I Indeks-kalenderen flytter piltastene mellom dagene, Home og End til starten og slutten av uka, PageUp og PageDown én måned, og med Shift ett år. Enter eller Mellomrom velger dagen. Måned og år har også egne nedtrekkslister. I nettleserens velger gjelder nettleserens tastatur. På touch med nettleserens velger er knappen tabindex=-1 og aria-hidden, og et trykk åpner velgeren. Den overlagte native inputen er alltid tabindex=-1." },
+    { "id": "2.1.2", "notes": "Popupen er ikke-modal og fanger ikke fokus. Tab går gjennom kontrollene i kalenderen og ut av feltet, og da lukkes popupen. Escape lukker den og sender fokus tilbake til knappen." },
+    { "id": "2.4.3", "notes": "Feltet, så kalenderknappen. Når popupen åpnes, går fokus til valgt dato, eller dagens dato når feltet er tomt. I popupen er rekkefølgen forrige måned, månedsliste, årsliste, neste måned, dagene (ett tabstopp) og «I dag». Når popupen lukkes, går fokus tilbake til knappen. På touch med nettleserens velger er knappen ikke et tabstopp." },
+    { "id": "2.4.7", "notes": "Tydelig fokusindikator på inputfeltet (arves fra text-field), på kalenderknappen og på alle knappene i kalenderen (focus-visible med --ix-color-border-focus-default). Den fokuserte dagen har egen fokusring, også når den er valgt." },
     { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: kalenderknappen er minst 44×44 px, og den overlagte native inputen dekker samme flate." },
-    { "id": "3.2.1", "notes": "Fokus alene trigger ingen kontekstendring — kalenderen åpnes først ved klikk/tap på kalenderknappen (eller den overlagte native inputen)." },
+    { "id": "3.2.1", "notes": "Fokus alene åpner ikke kalenderen. Den åpnes først når brukeren aktiverer kalenderknappen." },
     { "id": "3.2.2", "notes": "Feltet endrer aldri teksten mens brukeren skriver; det normaliserer til dd.mm.åååå først når feltet mister fokus, og bytter aldri fokus eller side. Kalendervalg fyller feltet uten uventet kontekstendring." },
-    { "id": "4.1.2", "notes": "Native tekst-input og native date-input med implisitte roller. Kalenderknappen er en native button med tilgjengelig navn fra openLabel/data-open-label. Tilstander (disabled, readonly, invalid) eksponeres korrekt." }
+    { "id": "4.1.2", "notes": "Native tekst-input og native date-input med implisitte roller. Kalenderknappen har innebygd navn («Åpne kalender», på nb/nn/en), aria-haspopup=\"dialog\" og aria-expanded. Popupen har navnet «Velg dato». Dagknappene har fullt datonavn, og sperrede dager har aria-disabled=\"true\". Tilstander (disabled, readonly, invalid) eksponeres korrekt." },
+    { "id": "4.1.3", "notes": "Feilmeldinger leses opp via ix-field sin aria-live=\"polite\". Når måneden byttes med forrige og neste, leses den nye måneden opp fra en egen aria-live-region i kalenderen, mens fokus blir stående på knappen." }
   ],
   "notRelevant": [
     { "id": "1.1.1", "reason": "Kalenderikonet er en dekorativ CSS-maske med aria-hidden; knappen har eget tekstnavn." },
@@ -79,18 +80,23 @@
     { "id": "3.2.6" },
     { "id": "3.3.4" },
     { "id": "3.3.7" },
-    { "id": "3.3.8" },
-    { "id": "4.1.3", "reason": "Feilmeldinger håndteres via ix-field sin aria-live=\"polite\" (dekket av 3.3.1). Ingen øvrige statusmeldinger." }
+    { "id": "3.3.8" }
   ],
   "keyboard": [
-    { "key": "Tab", "action": "Flytter fokus til inputfeltet, deretter til kalenderknappen (kun desktop)" },
+    { "key": "Tab", "action": "Flytter fokus til inputfeltet, så til kalenderknappen. I popupen: mellom kontrollene i kalenderen" },
     { "key": "Shift+Tab", "action": "Flytter fokus til forrige fokuserbare element" },
-    { "key": "Sifre", "action": "Skriver datoen (1.1.2026 eller 01.01.2026); feltet normaliserer til dd.mm.åååå når det mister fokus" },
-    { "key": "Enter / Mellomrom", "action": "Åpner OS-kalenderen når kalenderknappen har fokus" }
+    { "key": "Sifre", "action": "Skriver datoen (1.1.2026 eller 01.01.2026). Feltet normaliserer til dd.mm.åååå når det mister fokus" },
+    { "key": "Enter / Mellomrom", "action": "På kalenderknappen: åpner kalenderen. På en dag: velger den og lukker popupen" },
+    { "key": "Piltaster", "action": "Flytter én dag eller én uke i kalenderen" },
+    { "key": "Home / End", "action": "Flytter til første eller siste dag i uka" },
+    { "key": "PageUp / PageDown", "action": "Forrige eller neste måned. Med Shift: forrige eller neste år" },
+    { "key": "Escape", "action": "Lukker popupen uten å endre verdien, og sender fokus tilbake til kalenderknappen" }
   ],
   "screenReader": [
     "Ved fokus på feltet: \"[label], rediger tekst, [hjelpetekst]\"",
-    "På desktop: kalenderknappen er et eget tab-stopp og leses som \"[openLabel], knapp\" — Enter/Mellomrom åpner kalenderen. På touch er knappen tabindex=-1 og skjult for skjermleser; datoen tastes i feltet og et tapp åpner den native velgeren",
+    "Kalenderknappen: \"Åpne kalender, knapp\", med tilstand for om popupen er åpen. På touch med nettleserens velger er knappen skjult for skjermleser, og et trykk åpner velgeren",
+    "Når popupen åpnes: \"Velg dato, dialog\", så den fokuserte dagen, for eksempel \"fredag 14. mars 2025, knapp, trykket\" når den er valgt",
+    "Sperrede dager: \"[dato], knapp, dimmet\" eller \"utilgjengelig\". De kan få fokus, men ikke velges",
     "Ved feil: \"[label], ugyldig, rediger tekst, [feilmelding]\"",
     "Med skjult label: \"[label], rediger tekst\" — labelen leses opp selv om den ikke er synlig"
   ]

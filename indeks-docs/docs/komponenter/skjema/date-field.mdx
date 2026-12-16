@@ -1,6 +1,6 @@
 ---
 title: DateField
-description: DateField lar brukeren taste en dato som dd.mm.åååå eller velge den i enhetens kalender. Verdien er alltid ISO (åååå-mm-dd).
+description: DateField er en datovelger der brukeren skriver datoen som dd.mm.åååå eller velger den i en kalender. Verdien er alltid ISO (åååå-mm-dd).
 ---
 
 import Tabs from '@theme/Tabs';
@@ -10,7 +10,7 @@ import a11yData from './accessibility/date-field.json';
 
 # DateField
 
-DateField lar brukeren taste en dato i norsk format (`dd.mm.åååå`) eller åpne enhetens innebygde kalender via en knapp i feltet. Verdien som sendes videre er alltid ISO (`åååå-mm-dd`), uavhengig av hva som vises i feltet.
+DateField er datovelgeren i Indeks. Brukeren skriver datoen i norsk format (`dd.mm.åååå`), eller åpner en kalender med knappen i feltet. Verdien som sendes videre, er alltid ISO (`åååå-mm-dd`), uansett hva feltet viser.
 
 :::info Norsk format, ISO-verdi
 Brukeren ser og taster `dd.mm.åååå`. Selve verdien er ISO (`åååå-mm-dd`). Det er den som sendes ved innsending, og den som ligger i `event.target.value` i `onChange`. Det unngår den amerikanske `mm/dd/åååå`-tvetydigheten samtidig som datoen er maskinlesbar.
@@ -18,19 +18,25 @@ Brukeren ser og taster `dd.mm.åååå`. Selve verdien er ISO (`åååå-mm-dd`)
 
 ## Egnet til
 
-- Datoer brukeren kjenner og kan taste raskt (fødselsdato, startdato)
-- Situasjoner der både tasting og en kalender bør være tilgjengelig
-- Felt som trenger en nedre og/eller øvre grense for gyldige datoer
+- Én dato, som fødselsdato, startdato eller sluttdato
+- Skjemaer der datoformatet må være riktig
+- Datoer i fortid eller framtid innenfor en grense
+- Felt som skal virke med tastatur, mus og berøring
 
 ## Uegnet til
 
-- Fritt datointervall der bruker velger «fra» og «til» (bruk to felter)
-- Valg av måned eller år alene uten dag
-- Sperring av enkeltdager eller helger — støttes ikke i denne fasen
+- Datointervall der brukeren velger «fra» og «til». Bruk to felt
+- Datoer som er bestemt på forhånd og ikke kan endres
+- Når bare måned eller år skal velges
 
 ## Bruk
 
-I feltet taster brukeren datoen. Feltet er skilletegn-bevisst og fleksibelt: du kan taste `1.1.2026` like gjerne som `01.01.2026` (eller `01012026` uten skilletegn). Teksten står urørt mens du skriver. Når feltet mister fokus, normaliserer det til `dd.mm.åååå` og nullutfyller enkeltsifret dag og måned (`1.1.2026` → `01.01.2026`). Året kan tastes med fire sifre (`2026`) eller to sifre som utvides til `20xx`, så `1.1.26` blir `01.01.2026`. Kalenderknappen til høyre åpner enhetens innebygde datovelger. På desktop kaller knappen `showPicker()`; på touch fanges tappet av en gjennomsiktig native date-input som ligger oppå knappen, så kalenderen åpnes også der `showPicker()` ikke er støttet.
+I feltet taster brukeren datoen. Feltet er skilletegn-bevisst og fleksibelt: du kan taste `1.1.2026` like gjerne som `01.01.2026` (eller `01012026` uten skilletegn). Teksten står urørt mens du skriver. Når feltet mister fokus, normaliserer det til `dd.mm.åååå` og nullutfyller enkeltsifret dag og måned (`1.1.2026` → `01.01.2026`). Året kan tastes med fire sifre (`2026`) eller to sifre som utvides til `20xx`, så `1.1.26` blir `01.01.2026`. Kalenderknappen til høyre åpner en kalender. Hvilken kalender brukeren får, avhenger av enheten:
+
+- **Mus eller styreflate, og minst 768 px bredt vindu:** Indeks-kalenderen i en popup under feltet, eller over hvis det er mer plass der.
+- **Touch, smalt vindu og 400 % zoom:** nettleserens egen velger. Den er laget for fingre og små skjermer.
+
+Klikk i feltet åpner ikke kalenderen, så brukeren kan skrive datoen uten at noe dekker feltet. Popupen lukkes når en dato er valgt, med Escape, ved klikk utenfor og når fokus forlater feltet. Fokus går da tilbake til knappen.
 
 <Tabs groupId="variant">
 <TabItem value="html" label="HTML">
@@ -40,7 +46,7 @@ I feltet taster brukeren datoen. Feltet er skilletegn-bevisst og fleksibelt: du 
   <ix-field>
     <label for="fodt-html">Fødselsdato</label>
     <span data-field="description">dd.mm.åååå</span>
-    <ix-date-field class="ix-date-field" data-open-label="Åpne kalender" name="fodt">
+    <ix-date-field class="ix-date-field" name="fodt">
       <div class="ix-text-field">
         <input id="fodt-html" inputmode="numeric" data-format="date" />
       </div>
@@ -60,13 +66,12 @@ Forfatteren skriver kun `.ix-text-field` med den synlige inputen (`data-format="
   <DateField
     label="Fødselsdato"
     description="dd.mm.åååå"
-    openLabel="Åpne kalender"
     name="fodt"
   />
 </VStack>
 ```
 
-`openLabel` blir `aria-label` på kalenderknappen og må sendes inn på riktig språk. `description` gir formathint som synlig tekst.
+Kalenderknappen og popupen har innebygde navn på bokmål, nynorsk og engelsk, ut fra nærmeste `lang`. `description` viser formatet som synlig tekst.
 
 </TabItem>
 </Tabs>
@@ -85,7 +90,7 @@ Startverdien settes i ISO (`åååå-mm-dd`) og vises som `dd.mm.åååå` i fel
   <ix-field>
     <label for="fodt-preselect">Fødselsdato</label>
     <span data-field="description">dd.mm.åååå</span>
-    <ix-date-field class="ix-date-field" data-open-label="Åpne kalender" name="fodt" value="1990-05-17">
+    <ix-date-field class="ix-date-field" name="fodt" value="1990-05-17">
       <div class="ix-text-field">
         <input id="fodt-preselect" inputmode="numeric" data-format="date" />
       </div>
@@ -105,7 +110,6 @@ Startverdien settes i ISO (`åååå-mm-dd`) og vises som `dd.mm.åååå` i fel
   <DateField
     label="Fødselsdato"
     description="dd.mm.åååå"
-    openLabel="Åpne kalender"
     defaultValue="1990-05-17"
   />
 </VStack>
@@ -116,7 +120,7 @@ Startverdien settes i ISO (`åååå-mm-dd`) og vises som `dd.mm.åååå` i fel
 
 ### Med min og maks
 
-`min` og `max` (ISO) speiles til den native date-inputen og sperrer datoer utenfor intervallet i OS-kalenderen.
+`min` og `max` (ISO) sperrer datoer utenfor grensene i begge kalenderne. I Indeks-kalenderen er de grå og kan ikke velges, og «I dag» skjules når dagens dato er utenfor.
 
 <Tabs groupId="variant">
 <TabItem value="html" label="HTML">
@@ -128,7 +132,7 @@ Startverdien settes i ISO (`åååå-mm-dd`) og vises som `dd.mm.åååå` i fel
     <span data-field="description">Velg en dato i 2020-tallet</span>
     <ix-date-field
       class="ix-date-field"
-      data-open-label="Åpne kalender"
+     
       name="dato"
       min="2020-01-01"
       max="2030-12-31"
@@ -150,7 +154,6 @@ Startverdien settes i ISO (`åååå-mm-dd`) og vises som `dd.mm.åååå` i fel
   <DateField
     label="Dato"
     description="Velg en dato i 2020-tallet"
-    openLabel="Åpne kalender"
     min="2020-01-01"
     max="2030-12-31"
   />
@@ -160,9 +163,91 @@ Startverdien settes i ISO (`åååå-mm-dd`) og vises som `dd.mm.åååå` i fel
 </TabItem>
 </Tabs>
 
+### Med sperrede datoer
+
+`disabledDates` (HTML: `data-disabled-dates`) sperrer enkeltdatoer i Indeks-kalenderen. Nettleserens egen velger på mobil kjenner dem ikke, og brukeren kan også skrive en sperret dato. Valider derfor datoene i koden din også.
+
+<Tabs groupId="variant">
+<TabItem value="html" label="HTML">
+
+```jsx live
+<ix-stack>
+  <ix-field>
+    <label for="levering-html">Leveringsdato</label>
+    <span data-field="description">dd.mm.åååå. Vi leverer ikke i julen.</span>
+    <ix-date-field
+      class="ix-date-field"
+      name="levering"
+      data-disabled-dates="2026-12-24,2026-12-25,2026-12-26"
+    >
+      <div class="ix-text-field">
+        <input id="levering-html" inputmode="numeric" data-format="date" />
+      </div>
+    </ix-date-field>
+    <span data-field="error" aria-live="polite"></span>
+  </ix-field>
+</ix-stack>
+```
+
+</TabItem>
+<TabItem value="react" label="React">
+
+```tsx live
+<VStack>
+  <DateField
+    label="Leveringsdato"
+    description="dd.mm.åååå. Vi leverer ikke i julen."
+    disabledDates={['2026-12-24', '2026-12-25', '2026-12-26']}
+  />
+</VStack>
+```
+
+</TabItem>
+</Tabs>
+
+### Velg kalender selv
+
+`picker` (HTML: `data-picker`) bestemmer hvilken kalender knappen åpner:
+
+- `auto` (standard): Indeks-kalenderen med mus og bredt vindu, ellers nettleserens egen.
+- `calendar`: alltid Indeks-kalenderen.
+- `native`: alltid nettleserens egen.
+
+Bruk `native` hvis andre datofelt i samme løsning bruker nettleserens velger, så brukeren møter samme kalender overalt.
+
+<Tabs groupId="variant">
+<TabItem value="html" label="HTML">
+
+```jsx live
+<ix-stack>
+  <ix-field>
+    <label for="avreise-html">Avreisedato</label>
+    <span data-field="description">dd.mm.åååå</span>
+    <ix-date-field class="ix-date-field" name="avreise" data-picker="calendar">
+      <div class="ix-text-field">
+        <input id="avreise-html" inputmode="numeric" data-format="date" />
+      </div>
+    </ix-date-field>
+    <span data-field="error" aria-live="polite"></span>
+  </ix-field>
+</ix-stack>
+```
+
+</TabItem>
+<TabItem value="react" label="React">
+
+```tsx live
+<VStack>
+  <DateField label="Avreisedato" description="dd.mm.åååå" picker="calendar" />
+</VStack>
+```
+
+</TabItem>
+</Tabs>
+
 ### Med feilmelding
 
-Formateringen validerer ikke — den avviser aldri tastetrykk. Valider på blur eller innsending og vis en egen `errorMessage`.
+DateField validerer ikke selv, akkurat som de andre skjemafeltene. En ugyldig dato, som `31.02.2026`, blir stående i feltet, og verdien blir tom. Valider når feltet mister fokus eller ved innsending, og vis feilen med `errorMessage`.
 
 <Tabs groupId="variant">
 <TabItem value="html" label="HTML">
@@ -172,7 +257,7 @@ Formateringen validerer ikke — den avviser aldri tastetrykk. Valider på blur 
   <ix-field>
     <label for="fodt-error">Fødselsdato</label>
     <span data-field="description">dd.mm.åååå</span>
-    <ix-date-field class="ix-date-field" data-open-label="Åpne kalender" name="fodt" data-state="error">
+    <ix-date-field class="ix-date-field" name="fodt" data-state="error">
       <div class="ix-text-field">
         <input id="fodt-error" inputmode="numeric" data-format="date" aria-invalid="true" />
       </div>
@@ -193,7 +278,6 @@ Formateringen validerer ikke — den avviser aldri tastetrykk. Valider på blur 
   <DateField
     label="Fødselsdato"
     description="dd.mm.åååå"
-    openLabel="Åpne kalender"
     errorMessage="Du må oppgi en gyldig dato"
   />
 </VStack>
@@ -212,7 +296,7 @@ Formateringen validerer ikke — den avviser aldri tastetrykk. Valider på blur 
   <ix-field>
     <label for="fodt-disabled">Fødselsdato</label>
     <span data-field="description">dd.mm.åååå</span>
-    <ix-date-field class="ix-date-field" data-open-label="Åpne kalender" name="fodt" disabled value="1990-05-17">
+    <ix-date-field class="ix-date-field" name="fodt" disabled value="1990-05-17">
       <div class="ix-text-field">
         <input id="fodt-disabled" inputmode="numeric" data-format="date" disabled />
       </div>
@@ -230,7 +314,6 @@ Formateringen validerer ikke — den avviser aldri tastetrykk. Valider på blur 
   <DateField
     label="Fødselsdato"
     description="dd.mm.åååå"
-    openLabel="Åpne kalender"
     disabled
     defaultValue="1990-05-17"
   />
@@ -242,7 +325,7 @@ Formateringen validerer ikke — den avviser aldri tastetrykk. Valider på blur 
 
 ### Mobilvelger på tapp
 
-Som standard fokuserer et tapp i feltet for manuell tasting, og kalenderen åpnes via knappen. Med `nativePickerOnMobile` (HTML: `data-native-picker-mobile`) åpner et tapp _hvor som helst_ i feltet enhetens innebygde datovelger i stedet. Flagget er **kun aktivt på touch-enheter** — på desktop har det ingen effekt, så du kan sette det uten å endre skrivbar-oppførselen der. Test det med mobil-emulering i nettleseren.
+Som standard gir et trykk i feltet tastaturet, og kalenderen åpnes med knappen. Med `nativePickerOnMobile` (HTML: `data-native-picker-mobile`) åpner et trykk hvor som helst i feltet nettleserens velger i stedet. Det virker bare på touch med nettleserens velger. På desktop gjør det ingenting. Test med mobil-emulering i nettleseren.
 
 <Tabs groupId="variant">
 <TabItem value="html" label="HTML">
@@ -252,7 +335,7 @@ Som standard fokuserer et tapp i feltet for manuell tasting, og kalenderen åpne
   <ix-field>
     <label for="fodt-mobile">Fødselsdato</label>
     <span data-field="description">dd.mm.åååå</span>
-    <ix-date-field class="ix-date-field" data-open-label="Åpne kalender" name="fodt" data-native-picker-mobile>
+    <ix-date-field class="ix-date-field" name="fodt" data-native-picker-mobile>
       <div class="ix-text-field">
         <input id="fodt-mobile" inputmode="numeric" data-format="date" />
       </div>
@@ -270,7 +353,6 @@ Som standard fokuserer et tapp i feltet for manuell tasting, og kalenderen åpne
   <DateField
     label="Fødselsdato"
     description="dd.mm.åååå"
-    openLabel="Åpne kalender"
     nativePickerOnMobile
   />
 </VStack>
@@ -288,7 +370,7 @@ DateField sperrer ikke for vanlige HTML-skjemaer. `name` når den genererte nati
   <ix-field>
     <label for="fodt-form">Fødselsdato</label>
     <span data-field="description">dd.mm.åååå</span>
-    <ix-date-field class="ix-date-field" data-open-label="Åpne kalender" name="fodt">
+    <ix-date-field class="ix-date-field" name="fodt">
       <div class="ix-text-field">
         <input id="fodt-form" inputmode="numeric" data-format="date" />
       </div>
@@ -305,7 +387,6 @@ DateField sperrer ikke for vanlige HTML-skjemaer. `name` når den genererte nati
 ```tsx
 <DateField
   label="Fødselsdato"
-  openLabel="Åpne kalender"
   {...register('fodselsdato')}
   errorMessage={errors.fodselsdato?.message}
 />
@@ -317,17 +398,17 @@ DateField sperrer ikke for vanlige HTML-skjemaer. `name` når den genererte nati
 
 Skriv `dd.mm.åååå` i `description`. Formateringen vises først når brukeren begynner å taste, så den er ikke et fullgodt format-hint alene. Ikke bruk placeholder til dette.
 
-### Bruk min og maks fremfor etterkontroll der det går
+### Bruk min og maks der datoene har en grense
 
-Når gyldige datoer har en naturlig grense (f.eks. ikke frem i tid), sett `min`/`max` slik at OS-kalenderen sperrer dem. Regler som ikke kan uttrykkes som et intervall, som enkeltdager eller helger, valideres på blur eller innsending med en `errorMessage`.
+Kan ikke datoen være fram i tid, eller må den være innenfor et år, sett `min` og `max`. Da sperres datoene utenfor i begge kalenderne. Sperr enkeltdager med `disabledDates`.
+
+### Valider datoen i koden din
+
+Brukeren kan skrive hvilken dato som helst, og nettleserens velger på mobil kjenner ikke `disabledDates`. Sjekk derfor alltid datoen når feltet mister fokus eller ved innsending, også når du har satt `min`, `max` eller `disabledDates`. Skriv feilmeldinger som sier hva som er galt, for eksempel «Datoen må være etter 01.01.2020».
 
 ### Én dato per felt
 
 Trenger du et intervall, bruk to separate datofelter med hver sin label («Fra» og «Til»).
-
-### Kjent begrensning (fase 1)
-
-Denne versjonen støtter `min`/`max`, men ikke sperring av enkeltdager eller helger, og bruker enhetens innebygde kalender. En egen kalendervelger for desktop med fler-års-navigasjon er planlagt i en senere fase. På desktop åpner kalenderknappen velgeren via `showPicker()`; på de eldste nettleserne i baselinen vår (Safari 15.4, Firefox 100) uten `showPicker()` kan desktop-brukeren i stedet navigere med tastatur og taste datoen direkte.
 
 ## Universell utforming
 
@@ -335,13 +416,16 @@ Denne versjonen støtter `min`/`max`, men ikke sperring av enkeltdager eller hel
 
 - **Skriv en beskrivende label.** «Fødselsdato», ikke «Velg dato». Alle datofelter må ha en label, synlig eller via `aria-label`.
 - **Oppgi formatet som synlig tekst** i `description` (`dd.mm.åååå`) — ikke som placeholder.
-- **Send inn oversatt `openLabel`** (HTML: `data-open-label`). Det blir kalenderknappens tilgjengelige navn og har ingen innebygd fallback.
-- **Skriv gode feilmeldinger.** Formateringen validerer ikke; valider på blur/innsending og forklar hva som er galt.
+- **Sett `lang`** på siden eller rundt feltet. Kalenderknappen, popupen og kalenderen får navn på bokmål, nynorsk eller engelsk ut fra den. Du kan overstyre navnene med `openLabel` og `dialogLabel` (HTML: `data-open-label` og `data-dialog-label`).
+- **Valider datoen og skriv gode feilmeldinger.** DateField validerer ikke selv. Forklar hva som er galt.
 
 ### Hva komponenten gjør automatisk
 
 - Kobler label til den synlige inputen via `for`/`id`, og hjelpetekst/feilmelding via `aria-describedby` (ix-field).
-- Genererer en `<button>` for kalenderen med tilgjengelig navn fra `openLabel`, og en `aria-hidden` native date-input som bærer ISO-verdien.
+- Genererer en `<button>` for kalenderen med innebygd navn («Åpne kalender»), og en `aria-hidden` native date-input som bærer ISO-verdien.
+- Åpner Indeks-kalenderen i en ikke-modal dialog med navnet «Velg dato». Fokus går til valgt dato, eller til dagens dato når feltet er tomt, og tilbake til knappen når dialogen lukkes.
+- Lukker dialogen med Escape, ved klikk utenfor og når fokus forlater feltet.
+- Lar sperrede datoer få fokus med piltastene, så brukeren hører at de finnes, men de kan ikke velges.
 - Reserverer plass til kalenderikonet i feltet og speiler `min`/`max`/`disabled`/`readonly` til den native inputen.
 - Synkroniserer den tastede `dd.mm.åååå`-verdien og den native ISO-verdien begge veier, og emitter én `change` per faktisk endring.
 - På touch-enheter skjules kalenderknappen fra skjermleser slik at tap på den native inputen er primær interaksjon.
@@ -361,14 +445,18 @@ Denne versjonen støtter `min`/`max`, men ikke sperring av enkeltdager eller hel
 
 | Attributt | Påkrevd | Beskrivelse |
 |-----------|---------|-------------|
-| `data-open-label` | Ja | aria-label på den genererte kalenderknappen (i18n) |
 | `name` | Nei | Navn på det innsendte feltet. Flyttes til den native ISO-inputen |
 | `value` | Nei | Startverdi i ISO (`åååå-mm-dd`). Seeder synlig + native input |
 | `min` | Nei | Tidligste valgbare dato i ISO. Speiles til native input |
 | `max` | Nei | Seneste valgbare dato i ISO. Speiles til native input |
 | `disabled` | Nei | Deaktiverer feltet |
 | `readonly` | Nei | Skrivebeskyttet felt |
-| `data-native-picker-mobile` | Nei | Lar et tapp hvor som helst i feltet åpne OS-velgeren. Kun aktivt på touch |
+| `data-disabled-dates` | Nei | Kommaseparerte ISO-datoer som ikke kan velges i Indeks-kalenderen |
+| `data-picker` | Nei | `auto` (standard), `calendar` eller `native`. Hvilken kalender knappen åpner |
+| `data-native-picker-mobile` | Nei | Lar et trykk hvor som helst i feltet åpne nettleserens velger. Bare på touch |
+| `data-open-label` | Nei | Overstyrer navnet på kalenderknappen («Åpne kalender») |
+| `data-dialog-label` | Nei | Overstyrer navnet på popupen («Velg dato») |
+| `data-prev-label`, `data-next-label`, `data-month-label`, `data-year-label`, `data-today-label` | Nei | Overstyrer tekstene i kalenderen. Sendes videre til `<ix-calendar>` |
 | `data-state` | Nei | `error` / `readonly` / `disabled` — visuell tilstand |
 
 ### Delelementer (light DOM)
@@ -378,6 +466,7 @@ Denne versjonen støtter `min`/`max`, men ikke sperring av enkeltdager eller hel
 | `.ix-text-field > input` | Ja | Synlig input. Skal ha `data-format="date"` og `inputmode="numeric"` |
 | `.ix-date-field__toggle` | Nei | Kalenderknapp. Genereres automatisk om den mangler |
 | `.ix-date-field__native` | Nei | Native `<input type="date">`. Genereres automatisk om den mangler |
+| `.ix-date-field__popup` | Nei | Popupen med `<ix-calendar>`. Genereres når kalenderen åpnes første gang |
 
 </TabItem>
 <TabItem value="react" label="React">
@@ -388,7 +477,6 @@ Denne versjonen støtter `min`/`max`, men ikke sperring av enkeltdager eller hel
 |------|------|---------|----------|-------------|
 | `label` | `string` | Nei* | | Synlig labeltekst. Anbefalt fremfor `aria-label` |
 | `aria-label` | `string` | Nei* | | Standard HTML-attributt: skjult label for skjermlesere. *Enten `label` eller `aria-label` må settes |
-| `openLabel` | `string` | Ja | | aria-label på kalenderknappen (i18n) |
 | `name` | `string` | Nei | | Navn på det innsendte feltet. Verdien er ISO (`åååå-mm-dd`) |
 | `value` | `string` | Nei | | Kontrollert verdi i ISO. Kombiner med `onChange` |
 | `defaultValue` | `string` | Nei | | Ukontrollert startverdi i ISO |
@@ -401,7 +489,11 @@ Denne versjonen støtter `min`/`max`, men ikke sperring av enkeltdager eller hel
 | `disabled` | `boolean` | Nei | | Deaktiverer feltet |
 | `readOnly` | `boolean` | Nei | | Skrivebeskyttet felt |
 | `required` | `boolean` | Nei | | Markerer feltet som påkrevd |
-| `nativePickerOnMobile` | `boolean` | Nei | `false` | Tapp åpner OS-velgeren hvor som helst i feltet. Kun aktivt på touch |
+| `disabledDates` | `string[]` | Nei | | ISO-datoer som ikke kan velges i Indeks-kalenderen |
+| `picker` | `'auto' \| 'calendar' \| 'native'` | Nei | `'auto'` | Hvilken kalender knappen åpner |
+| `nativePickerOnMobile` | `boolean` | Nei | `false` | Et trykk hvor som helst i feltet åpner nettleserens velger. Bare på touch |
+| `openLabel` | `string` | Nei | «Åpne kalender» | Overstyrer navnet på kalenderknappen |
+| `dialogLabel` | `string` | Nei | «Velg dato» | Overstyrer navnet på popupen |
 | `tooltip` | `string` | Nei | | Tooltip-tekst ved label |
 | `tooltipLabel` | `string` | Nei | | aria-label på tooltip-knappen (i18n) |
 | `tooltipPlacement` | `string` | Nei | | Plassering av tooltip |
@@ -427,6 +519,7 @@ Trenger du `ix-date-field`-stylingen på HTML du setter sammen selv, uten React-
 | Synlig input | `.ix-date-field .ix-text-field > input` |
 | Kalenderknapp (generert) | `.ix-date-field__toggle` |
 | Native date-input (generert) | `.ix-date-field__native` |
+| Popup med kalender (generert) | `.ix-date-field__popup` |
 | Label | `ix-field > label`, eller `.ix-label` utenfor `ix-field` |
 | Hjelpetekst | `[data-field="description"]` |
 | Feilmelding | `[data-field="error"]` |
