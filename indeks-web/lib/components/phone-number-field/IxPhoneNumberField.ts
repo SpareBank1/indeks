@@ -1,4 +1,5 @@
-import { type CountryOption, getDefaultCountries, normalizeLocale } from './countries.js';
+import { resolveLocale } from '@sb1/indeks-locale';
+import { type CountryOption, getDefaultCountries } from './countries.js';
 
 /**
  * IxPhoneNumberField — telefonnummer med landvelger.
@@ -49,7 +50,7 @@ import { type CountryOption, getDefaultCountries, normalizeLocale } from './coun
  *    overstyrer dem.
  *
  * 6. Fyller landvelgeren: injiserer .ix-combobox__option-markup i den tomme
- *    <ix-combobox>-lista fra en innebygd, lokaliserbar landliste (eller en
+ *    <ix-combobox>-lista fra en innebygd landliste i språket fra `lang` (eller en
  *    egendefinert `data-countries`-JSON), og setter aria-selected på
  *    forhåndsvalgt land (data-country-code / data-default-country-code).
  *
@@ -68,7 +69,7 @@ import { type CountryOption, getDefaultCountries, normalizeLocale } from './coun
  * krysser en shadow-grense.
  *
  * @example
- * <ix-phone-number-field data-locale="nb" data-default-country-code="47">
+ * <ix-phone-number-field lang="nb" data-default-country-code="47">
  *   <span data-field="legend">Mobilnummer</span>
  *   <span data-field="description">Vi bruker det kun til SMS-varsling</span>
  *   <div data-field="items">
@@ -121,7 +122,7 @@ export class IxPhoneNumberField extends HTMLElement {
         new WeakMap();
 
     static get observedAttributes(): string[] {
-        return ['disabled', 'readonly', 'required', 'data-locale', 'data-countries', 'data-country-code', 'data-default-country-code', 'data-error-field'];
+        return ['disabled', 'readonly', 'required', 'data-countries', 'data-country-code', 'data-default-country-code', 'data-error-field'];
     }
 
     connectedCallback(): void {
@@ -142,7 +143,7 @@ export class IxPhoneNumberField extends HTMLElement {
             this._syncHostStateToControls();
         } else if (attr === 'required') {
             this._syncRequired();
-        } else if (attr === 'data-locale' || attr === 'data-countries') {
+        } else if (attr === 'data-countries') {
             // Landlista endret seg → bygg våre injiserte options på nytt.
             this._refillCombobox();
         } else if (attr === 'data-country-code' || attr === 'data-default-country-code') {
@@ -477,7 +478,7 @@ export class IxPhoneNumberField extends HTMLElement {
             for (const opt of options) {
                 frag.appendChild(this._buildOption(opt, opt.value === preselect));
             }
-            // Marker at WC-en eier disse options, så en senere locale-endring kun
+            // Marker at WC-en eier disse options, så en senere countries-endring kun
             // rører våre egne (ikke forfatter-leverte) options.
             listbox.setAttribute('data-ix-injected', '');
             listbox.appendChild(frag);
@@ -486,7 +487,7 @@ export class IxPhoneNumberField extends HTMLElement {
         }
     }
 
-    // Bygger lista på nytt ved locale/countries-endring — men bare hvis WC-en
+    // Bygger lista på nytt ved countries-endring — men bare hvis WC-en
     // selv fylte den (data-ix-injected). Forfatter-leverte options røres aldri.
     private _refillCombobox(): void {
         const listbox = this._listbox();
@@ -560,7 +561,7 @@ export class IxPhoneNumberField extends HTMLElement {
     }
 
     // Løser landlista: egendefinert data-countries (JSON) om gyldig, ellers den
-    // innebygde lista i valgt locale.
+    // innebygde lista i språket fra `lang`.
     private _resolveCountryOptions(): CountryOption[] {
         const raw = this.getAttribute('data-countries');
         if (raw) {
@@ -578,7 +579,7 @@ export class IxPhoneNumberField extends HTMLElement {
                 }
             }
         }
-        return getDefaultCountries(normalizeLocale(this.getAttribute('data-locale')));
+        return getDefaultCountries(resolveLocale(this));
     }
 
     private _listbox(): HTMLElement | null {

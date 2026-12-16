@@ -27,6 +27,20 @@ const SIMPLE = `
 // Fullt combobox-scaffold med TOM listbox — slik forfatteren nå kan skrive den.
 // ix-combobox er ikke registrert i denne testfila, så den er inert; vi tester
 // injiseringen isolert (options + aria-selected havner i lista).
+const SCAFFOLD_NN = `
+<ix-phone-number-field>
+  <span data-field="legend">Mobilnummer</span>
+  <div data-field="items">
+    <ix-combobox data-field="country" class="ix-combobox">
+      <div class="ix-text-field"><input aria-label="Landkode" /></div>
+      <div class="ix-combobox__listbox" hidden></div>
+    </ix-combobox>
+    <div data-field="number"><div class="ix-text-field"><input /></div></div>
+  </div>
+  <span data-field="error"></span>
+</ix-phone-number-field>
+`;
+
 function scaffold(hostAttrs = '', numberInput = '<input />'): IxPhoneNumberField {
     return mount(`
         <ix-phone-number-field ${hostAttrs}>
@@ -366,10 +380,24 @@ describe('IxPhoneNumberField', () => {
             expect(el.querySelector('.ix-combobox__listbox')?.hasAttribute('data-ix-injected')).toBe(false);
         });
 
-        it('lokaliserer landnavn med data-locale="en"', () => {
+        it('bruker landnavn på bokmål uten lang', () => {
+            const el = scaffold();
+            expect(el.querySelector('.ix-combobox__option-description')?.textContent).toBe('Norge');
+        });
+
+        it('lokaliserer landnavn fra lang på komponenten', () => {
+            const el = scaffold('lang="en"');
+            expect(el.querySelector('.ix-combobox__option-description')?.textContent).toBe('Norway');
+        });
+
+        it('lokaliserer landnavn fra lang på en forelder (nynorsk)', () => {
+            const el = mount(`<div lang="nn">${SCAFFOLD_NN}</div>`);
+            expect(el.querySelector('.ix-combobox__option-description')?.textContent).toBe('Noreg');
+        });
+
+        it('ignorerer data-locale', () => {
             const el = scaffold('data-locale="en"');
-            const firstDesc = el.querySelector('.ix-combobox__option .ix-combobox__option-description');
-            expect(firstDesc?.textContent).toBe('Norway');
+            expect(el.querySelector('.ix-combobox__option-description')?.textContent).toBe('Norge');
         });
 
         it('overstyrer lista med gyldig data-countries (JSON)', () => {
@@ -413,13 +441,13 @@ describe('IxPhoneNumberField', () => {
             expect(el.querySelectorAll('.ix-combobox__option').length).toBe(before);
         });
 
-        it('bygger lista på nytt (lokalisert) når data-locale endres etter mount', async () => {
-            const el = scaffold('data-locale="nb"');
-            expect(el.querySelector('.ix-combobox__option-description')?.textContent).toBe('Norge');
-            el.setAttribute('data-locale', 'en');
-            await Promise.resolve();
-            expect(el.querySelector('.ix-combobox__option-description')?.textContent).toBe('Norway');
+        it('bygger lista på nytt når data-countries endres etter mount', async () => {
+            const el = scaffold();
             expect(el.querySelectorAll('.ix-combobox__option').length).toBe(32);
+            el.setAttribute('data-countries', JSON.stringify([{ value: '47', label: '+47', description: 'Bare Norge' }]));
+            await Promise.resolve();
+            expect(el.querySelector('.ix-combobox__option-description')?.textContent).toBe('Bare Norge');
+            expect(el.querySelectorAll('.ix-combobox__option').length).toBe(1);
         });
 
         it('fyller en combobox som legges til etter mount (ingen dobbel-injisering)', async () => {

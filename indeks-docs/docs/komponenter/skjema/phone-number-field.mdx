@@ -33,7 +33,7 @@ PhoneNumberField reimplementerer ingenting selv: den grupperer en [Combobox](./c
 <TabItem value="html" label="HTML">
 
 ```jsx live
-<ix-phone-number-field class="ix-phone-number-field" data-locale="nb" data-default-country-code="47">
+<ix-phone-number-field class="ix-phone-number-field" data-default-country-code="47">
   <span data-field="legend" id="tlf-html-legend">Mobilnummer</span>
   <div data-field="items">
     <div data-field="country">
@@ -59,7 +59,7 @@ PhoneNumberField reimplementerer ingenting selv: den grupperer en [Combobox](./c
 
 Du skriver minimal markup: en **tom** `<ix-combobox>` (bare input + chevron + tom `.ix-combobox__listbox`) og et bart nummer-`<input>`. `<ix-phone-number-field>` gjør resten:
 
-- **Fyller landlista** fra den innebygde, lokaliserbare lista (`data-locale`) eller fra din egen `data-countries`-JSON, og setter forhåndsvalg via `data-default-country-code`/`data-country-code`.
+- **Fyller landlista** fra den innebygde lista på språket fra `lang` eller fra din egen `data-countries`-JSON, og setter forhåndsvalg via `data-default-country-code`/`data-country-code`.
 - **Stamper nummer-feltet** med `type="tel"`, `inputmode="numeric"`, `autocomplete="tel-national"` og `data-format="phone"` når de mangler.
 - **Setter gruppe-ARIA:** `role="group"`, kobler `data-field="legend"` via `aria-labelledby`, `data-field="error"` via `aria-describedby` + `aria-live="polite"`, og propagerer `disabled`/`readonly`/`required` til begge kontrollene.
 - **Kobler feilen til feltet den gjelder:** med `data-error-field="country"` eller `"number"` får det feltet `aria-invalid="true"` og feilmeldingen i `aria-describedby`, og feilen tas ut av gruppens `aria-describedby`.
@@ -94,7 +94,7 @@ Landvelgeren bruker den innebygde landlista (Norge øverst, så Norden, så alfa
 <TabItem value="html" label="HTML">
 
 ```jsx live
-<ix-phone-number-field class="ix-phone-number-field" data-locale="nb" data-default-country-code="47">
+<ix-phone-number-field class="ix-phone-number-field" data-default-country-code="47">
   <span data-field="legend" id="tlf-desc-legend">Mobilnummer</span>
   <span data-field="description">Vi bruker nummeret kun til SMS-varsling. Format: 123 45 678</span>
   <div data-field="items">
@@ -172,7 +172,7 @@ function Skjema() {
 
 ### Egen landliste
 
-Utelates `countries` fyller web-komponenten inn den innebygde standardlista i språket fra `locale` (`nb` | `nn` | `en`). Send inn din egen `countries` for å begrense eller utvide: samme form som `Combobox`-options (`value` = landkode, `label` = kallekode `+kode` (vises som valgt verdi), `description` = landnavn). I ren HTML tilsvarer dette `data-countries` med en JSON-array av samme form.
+Utelates `countries` fyller web-komponenten inn den innebygde standardlista på språket fra `lang` (`nb`, `nn` eller `en`). Send inn din egen `countries` for å begrense eller utvide: samme form som `Combobox`-options (`value` = landkode, `label` = kallekode `+kode` (vises som valgt verdi), `description` = landnavn). I ren HTML tilsvarer dette `data-countries` med en JSON-array av samme form.
 
 ```tsx live
 <PhoneNumberField
@@ -191,11 +191,44 @@ Utelates `countries` fyller web-komponenten inn den innebygde standardlista i sp
 />
 ```
 
-### Engelsk landliste
+### Språk for landnavnene
+
+Landnavnene i den innebygde lista er på bokmål, nynorsk eller engelsk etter `lang` på komponenten eller nærmeste forelder, ellers bokmål. Se [Språk](/docs/kom-i-gang/sprak). Teksten på landvelgeren (`aria-label`, «Ingen treff» og så videre) skriver du selv, på samme språk.
+
+<Tabs groupId="variant">
+<TabItem value="html" label="HTML">
+
+```jsx live
+<ix-phone-number-field class="ix-phone-number-field" lang="en" data-default-country-code="47">
+  <span data-field="legend" id="tlf-en-legend">Mobile number</span>
+  <div data-field="items">
+    <div data-field="country">
+      <ix-combobox class="ix-combobox" data-no-hits-text="No matches" name="landkode-en">
+        <div class="ix-text-field">
+          <input aria-label="Country code" />
+          <button type="button" class="ix-combobox__toggle" aria-label="Show country codes"></button>
+        </div>
+        <div class="ix-combobox__listbox" hidden></div>
+      </ix-combobox>
+    </div>
+    <div data-field="number">
+      <ix-field class="ix-field">
+        <div class="ix-text-field">
+          <input aria-label="Phone number" name="tlf-en" />
+        </div>
+      </ix-field>
+    </div>
+  </div>
+  <span data-field="error"></span>
+</ix-phone-number-field>
+```
+
+</TabItem>
+<TabItem value="react" label="React">
 
 ```tsx live
 <PhoneNumberField
-  locale="en"
+  lang="en"
   label="Mobile number"
   description="Format: 123 45 678"
   countryLabel="Country code"
@@ -206,13 +239,16 @@ Utelates `countries` fyller web-komponenten inn den innebygde standardlista i sp
 />
 ```
 
+</TabItem>
+</Tabs>
+
 ### Med feilmelding
 
 <Tabs groupId="variant">
 <TabItem value="html" label="HTML">
 
 ```jsx live
-<ix-phone-number-field class="ix-phone-number-field" data-locale="nb" data-default-country-code="47" data-error-field="number">
+<ix-phone-number-field class="ix-phone-number-field" data-default-country-code="47" data-error-field="number">
   <span data-field="legend" id="tlf-error-legend">Mobilnummer</span>
   <div data-field="items">
     <div data-field="country">
@@ -268,7 +304,7 @@ Her har begge feltene feil, men bare «Velg landkode» vises, og bare landvelger
 <TabItem value="html" label="HTML">
 
 ```jsx live
-<ix-phone-number-field class="ix-phone-number-field" data-locale="nb" data-default-country-code="47" disabled>
+<ix-phone-number-field class="ix-phone-number-field" data-default-country-code="47" disabled>
   <span data-field="legend" id="tlf-disabled-legend">Mobilnummer</span>
   <div data-field="items">
     <div data-field="country">
@@ -369,7 +405,7 @@ Tab flytter fokus fra landvelger til nummerfelt (samme som leserekkefølgen). La
 
 ### Send inn oversatt tekst (i18n)
 
-`label`, `countryLabel`, `numberLabel`, `noHitsText` (påkrevd), `toggleLabel` og `resultsText` må sendes inn på riktig språk (bokmål, nynorsk, engelsk). Det finnes ingen fallback. Den innebygde landlista lokaliseres med `locale` (`data-locale` i ren HTML), men er også fullt overstyrbar via `countries` (`data-countries`).
+`label`, `countryLabel`, `numberLabel`, `noHitsText` (påkrevd), `toggleLabel` og `resultsText` må sendes inn på riktig språk (bokmål, nynorsk, engelsk). Det finnes ingen fallback. Landnavnene i den innebygde lista følger `lang` (se under), og lista kan overstyres via `countries` (`data-countries`).
 
 <KeyboardAndScreenReader data={a11yData} />
 
@@ -389,7 +425,6 @@ Tab flytter fokus fra landvelger til nummerfelt (samme som leserekkefølgen). La
 | `disabled` | Nei | Deaktiverer begge kontrollene |
 | `readonly` | Nei | Skrivebeskytter begge kontrollene |
 | `required` | Nei | Markerer begge de indre `<input>`-ene som påkrevd (propageres) |
-| `data-locale` | Nei | Språk for den innebygde landlista (`nb` \| `nn` \| `en`, standard `nb`) |
 | `data-countries` | Nei | JSON-array som overstyrer landlista (`{value,label,description}[]`) |
 | `data-country-code` | Nei | Kontrollert forhåndsvalgt landkode (uten `+`) |
 | `data-default-country-code` | Nei | Ukontrollert start-landkode (uten `+`) |
@@ -428,7 +463,6 @@ Tab flytter fokus fra landvelger til nummerfelt (samme som leserekkefølgen). La
 | `numberField` | `FieldRegistration` | Nei | | RHF-registrering for nummer: `register('tlf')`. `{ name, onChange, onBlur, ref }` — spres på nummerfeltet |
 | `defaultValue` | `string` | Nei | | Ukontrollert start-nummer (rå verdi) når `numberField` ikke eier verdien |
 | `countries` | `CountryOption[]` | Nei | innebygd liste | Overstyr landlista |
-| `locale` | `'nb' \| 'nn' \| 'en'` | Nei | `'nb'` | Språk for den innebygde standardlista |
 | `numberFormat` | `string \| FieldFormatter` | Nei | `'phone'` | Format for nummeret (norsk 8-sifret som standard) |
 | `numberFormatPattern` | `string` | Nei | | Pattern-streng (`0` = siffer). Alternativ til `numberFormat` |
 | `numberFormatLive` | `boolean` | Nei | | Overstyr formatterens live-modus |
@@ -454,7 +488,7 @@ Struktur-typen `countryField`/`numberField` tar. Matcher det React Hook Form `re
 
 ### CountryOption
 
-Samme form som `ComboboxOption`. Utelates `countries` fyller web-komponenten inn sin innebygde standardliste (lokalisert med `locale`).
+Samme form som `ComboboxOption`. Utelates `countries` fyller web-komponenten inn sin innebygde standardliste (landnavnene følger `lang`).
 
 | Felt | Type | Beskrivelse |
 |------|------|-------------|
