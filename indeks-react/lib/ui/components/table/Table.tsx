@@ -1,3 +1,5 @@
+import { createTexts } from '@sb1/indeks-locale';
+import { useLocale } from '@sb1/indeks-locale/react';
 import { cn } from '../../../cn';
 import {
     forwardRef,
@@ -24,6 +26,11 @@ import { TableHeader, TableHeaderCell } from './TableHeader';
 import { TableCell, TableRow } from './TableRow';
 import { TableSkeleton } from './TableSkeleton';
 import { TableToolbar } from './TableToolbar';
+
+// Teksten leses opp av web componenten, som har sin egen. Denne er den synlige.
+const TEXTS = createTexts({
+    loading: { nb: 'Laster', nn: 'Lastar', en: 'Loading' },
+});
 
 type TableTitleElement = 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span';
 
@@ -69,14 +76,15 @@ type TableBaseProps = {
     /** Kalles med neste sortering i syklusen ingen → stigende → synkende → ingen. */
     onSortChange?: (sort: TableSort) => void;
     /**
-     * Det som leses opp når sorteringen endres. `{column}` byttes ut med kolonnens
+     * Overstyrer det som leses opp når sorteringen endres. Uten den brukes en
+     * innebygd tekst på språket fra `lang`. `{column}` byttes ut med kolonnens
      * navn, f.eks. `{ ascending: 'Sortert etter {column}, stigende', descending:
      * 'Sortert etter {column}, synkende', none: 'Sortering fjernet' }`.
      */
     sortLabels?: TableSortLabels;
     /** Viser loading i radområdet og beholder overskrifter, toolbar, footer og paginering. */
     loading?: boolean;
-    /** Teksten som vises og leses opp mens tabellen laster, f.eks. «Laster». */
+    /** Overstyrer teksten som vises og leses opp mens tabellen laster. Standard er «Laster», «Lastar» eller «Loading» etter `lang`. */
     loadingLabel?: string;
     /** Vanligvis `<Table.Toolbar>`. */
     toolbar?: ReactNode;
@@ -133,6 +141,8 @@ export const Table = forwardRef<HTMLElement, TableProps>(function Table(
     ref
 ) {
     const hostRef = useRef<IxTableElement | null>(null);
+    const texts = TEXTS(useLocale(hostRef));
+    const loadingText = loadingLabel ?? texts.loading;
     const titleId = useId();
     // Radioene må dele name for å være én gruppe. Web componenten gir dem et navn
     // hvis det mangler, men React 19 fjerner attributter React ikke selv har satt
@@ -190,8 +200,8 @@ export const Table = forwardRef<HTMLElement, TableProps>(function Table(
     }, [keysSignature]);
 
     const context = useMemo(
-        () => ({ variant, sort, selectedKeys: selectedSet, selectAllLabel, name: groupName, loading, loadingLabel }),
-        [variant, sort, selectedSet, selectAllLabel, groupName, loading, loadingLabel]
+        () => ({ variant, sort, selectedKeys: selectedSet, selectAllLabel, name: groupName, loading, loadingLabel: loadingText }),
+        [variant, sort, selectedSet, selectAllLabel, groupName, loading, loadingText]
     );
 
     return (

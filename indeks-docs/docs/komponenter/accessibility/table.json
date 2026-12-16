@@ -19,7 +19,7 @@
     },
     {
       "summary": "Gi hver kontroll et navn som sier hvilken rad den gjelder",
-      "details": "Checkbox, radio og ekspanderingsknapp får navnet fra selectLabel, expandLabel og selectAllLabel i React, og fra labelen eller aria-label i HTML. «Velg Strømleverandør» og «Vis detaljer for Boliglån» kan forstås alene, «Velg» kan ikke det. Det samme gjelder InteractiveIcon og knapper i cellene: «Flere valg for Fjordkraft AS», ikke bare «Flere valg». Komponenten har ingen standardtekster, så du sender inn teksten på brukerens språk (bokmål, nynorsk eller engelsk).",
+      "details": "Checkbox, radio og ekspanderingsknapp får navnet fra selectLabel, expandLabel og selectAllLabel i React, og fra labelen eller aria-label i HTML. «Velg Strømleverandør» og «Vis detaljer for Boliglån» kan forstås alene, «Velg» kan ikke det. Det samme gjelder InteractiveIcon og knapper i cellene: «Flere valg for Fjordkraft AS», ikke bare «Flere valg». Komponenten har ingen standardtekster for disse, så du sender inn teksten på brukerens språk (bokmål, nynorsk eller engelsk).",
       "wcag": ["4.1.2", "2.4.6", "2.5.3"]
     },
     {
@@ -34,7 +34,7 @@
     },
     {
       "summary": "Fortell skjermleserbrukere hva søk og filter endret",
-      "details": "Når radene endres, ser seende brukere det med en gang. Legg en kort statusmelding i et eget role=\"status\"-element, f.eks. «12 treff» etter søk. Elementet må finnes fra start, og oppdater det når brukeren har tatt en pause i skrivingen, ikke for hvert tegn. Sorteringen leser tabellen opp selv med sortLabels, og det samme gjelder loadingLabel og teksten om utvalget («3 valgt») når den står i data-field=\"selected-label\", som Table.Toolbar gjør med selectedLabel.",
+      "details": "Når radene endres, ser seende brukere det med en gang. Legg en kort statusmelding i et eget role=\"status\"-element, f.eks. «12 treff» etter søk. Elementet må finnes fra start, og oppdater det når brukeren har tatt en pause i skrivingen, ikke for hvert tegn. Sorteringen og loading leser tabellen opp selv, med innebygde tekster etter lang. sortLabels og loadingLabel overstyrer dem. Det samme gjelder teksten om utvalget («3 valgt») når den står i data-field=\"selected-label\", som Table.Toolbar gjør med selectedLabel.",
       "wcag": ["4.1.3"]
     },
     {
@@ -43,8 +43,8 @@
       "wcag": ["1.3.1", "4.1.2"]
     },
     {
-      "summary": "Skriv tekstene for loading, sortering og ingen treff",
-      "details": "loadingLabel (loading-label i HTML) leses opp mens tabellen laster. sortLabels leses opp når sorteringen endres, med {column} der kolonnens navn skal stå, f.eks. «Sortert etter {column}, synkende» og «Sortering fjernet». Teksten for ingen treff skal si hva som skjedde og hvordan brukeren kommer videre: «Ingen treff. Prøv et annet søk eller endre filtrene.»",
+      "summary": "Skriv teksten for ingen treff, og sett lang riktig",
+      "details": "Tabellen leser opp «Laster» mens den laster, og en melding når sorteringen endres, på språket i lang. loadingLabel (loading-label i HTML) og sortLabels overstyrer dem, med {column} der kolonnens navn skal stå, f.eks. «Sortert etter {column}, synkende» og «Sortering fjernet». Teksten for ingen treff skal si hva som skjedde og hvordan brukeren kommer videre: «Ingen treff. Prøv et annet søk eller endre filtrene.»",
       "wcag": ["4.1.3", "3.3.1"]
     },
     {
@@ -79,7 +79,7 @@
     { "id": "3.2.2", "notes": "Valg av en rad endrer ikke konteksten. Handlinger for utvalget vises i toolbaren, men utføres først når brukeren velger en av dem." },
     { "id": "3.3.2", "notes": "Kontrollene i tabellen får ledeteksten fra raden og kolonnen de står i, og navnet fra selectLabel, selectAllLabel eller expandLabel. Felt i toolbaren er egne skjemakomponenter, se konsumentansvaret." },
     { "id": "4.1.2", "notes": "Alle kontroller er native elementer med riktig rolle og tilstand: knapp med aria-sort på kolonnen, checkbox med checked og indeterminate for «velg alle», radio, og knapp med aria-expanded. Tabellen advarer i utvikling når en kontroll eller tabellen mangler navn." },
-    { "id": "4.1.3", "notes": "Mens tabellen laster, leses loadingLabel opp fra ett role=\"status\"-element som alltid finnes. Det gir én annonsering per innlasting, ikke én per rad eller per spinner. Spinneren i radområdet er skjult for skjermlesere. Etter et valg leses teksten i data-field=\"selected-label\" opp fra samme element, f.eks. «3 valgt», også når «velg alle» endrer mange rader på én gang. Når sorteringen endres, leses sortLabels (sort-ascending-label, sort-descending-label og sort-none-label i HTML) opp fra samme element, etter at aria-sort er satt." }
+    { "id": "4.1.3", "notes": "Mens tabellen laster, leses «Laster» (eller loadingLabel) opp fra ett role=\"status\"-element som alltid finnes. Det gir én annonsering per innlasting, ikke én per rad eller per spinner. Spinneren i radområdet er skjult for skjermlesere. Etter et valg leses teksten i data-field=\"selected-label\" opp fra samme element, f.eks. «3 valgt», også når «velg alle» endrer mange rader på én gang. Når sorteringen endres, leses den innebygde sorteringsteksten, eller sortLabels (sort-ascending-label, sort-descending-label og sort-none-label i HTML) opp fra samme element, etter at aria-sort er satt." }
   ],
   "issues": [],
   "notRelevant": [
@@ -130,7 +130,7 @@
     "Valg: \"[selectLabel], avmerkingsboks, avmerket\" eller \"[selectLabel], alternativknapp, valgt\"",
     "Velg alle: \"[selectAllLabel], avmerkingsboks, delvis avmerket\" når noen, men ikke alle, er valgt",
     "Ekspandering: \"[expandLabel], knapp, skjult\" eller \"utvidet\"",
-    "Under innlasting: \"[loadingLabel]\", én gang",
+    "Under innlasting: \"Laster\" (eller loadingLabel), én gang",
     "Etter valg: \"[tekst om utvalget]\", f.eks. \"3 valgt\""
   ]
 }

@@ -569,6 +569,32 @@ describe('Table tilstander', () => {
         expect(screen.getAllByRole('columnheader')).toHaveLength(2);
     });
 
+    it.each([
+        ['nb', 'Laster'],
+        ['nn', 'Lastar'],
+        ['en', 'Loading'],
+    ])('har innebygd loading-tekst på %s uten loadingLabel', async (lang, text) => {
+        const { container } = render(
+            <div lang={lang}>
+                <Regninger loading />
+            </div>
+        );
+        expect(container.querySelector('.ix-table__loading .ix-spinner')!.textContent).toBe(text);
+        expect(container.querySelector('ix-table')!.hasAttribute('loading-label')).toBe(false);
+        await act(async () => {
+            await new Promise((resolve) => setTimeout(resolve, 120));
+        });
+        expect(screen.getByRole('status').textContent).toBe(text);
+    });
+
+    it('har bokmål uten lang, og loadingLabel vinner', () => {
+        const { container, rerender } = render(<Regninger loading />);
+        expect(container.querySelector('.ix-spinner')!.textContent).toBe('Laster');
+        rerender(<Regninger loading loadingLabel="Henter betalinger" />);
+        expect(container.querySelector('.ix-spinner')!.textContent).toBe('Henter betalinger');
+        expect(container.querySelector('ix-table')!.getAttribute('loading-label')).toBe('Henter betalinger');
+    });
+
     it('rendrer skeleton med valgfri header', () => {
         const { container } = render(
             <Table aria-label="Laster" loading loadingLabel="Laster">
