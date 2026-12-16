@@ -76,11 +76,8 @@ const TEXTS = createTexts({
         nn: 'Bruk piltastane for å navigere mellom valde alternativ',
         en: 'Use the arrow keys to move between selected options',
     },
-    removeChip: {
-        nb: (label: string) => `Fjern ${label}`,
-        nn: (label: string) => `Fjern ${label}`,
-        en: (label: string) => `Remove ${label}`,
-    },
+    // Etter valgnavnet, så den synlige teksten står først i navnet (WCAG 2.5.3).
+    removeChip: { nb: 'fjern', nn: 'fjern', en: 'remove' },
     results: {
         nb: (n: number) => `${n} treff`,
         nn: (n: number) => `${n} treff`,
@@ -953,7 +950,7 @@ export class IxCombobox extends HTMLElement {
         // Overstyringen er et suffiks («Norge, fjern»), som før. Uten den brukes
         // den innebygde setningen, der verdien står inni.
         const remove = this.getAttribute('data-remove-chip-label');
-        return remove ? `${label}, ${remove}` : TEXTS(resolveLocale(this)).removeChip(label);
+        return `${label}, ${remove || TEXTS(resolveLocale(this)).removeChip}`;
     }
 
     private _syncChipLabels(): void {

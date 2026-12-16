@@ -57,7 +57,7 @@ type ComboboxOwnProps = {
     noHitsText?: string;
     /** Overstyrer aria-label på chevron-knappen. Standard følger `lang`. */
     toggleLabel?: string;
-    /** Overstyrer chip-ens aria-label med et suffiks, f.eks. "fjern" → "Norge, fjern" (flervalg). Standard er «Fjern Norge» på `lang`. */
+    /** Overstyrer chip-ens aria-label med et suffiks, f.eks. "fjern" → "Norge, fjern" (flervalg). Standard er «fjern» på språket fra `lang`. */
     removeChipLabel?: string;
     /** Overstyrer aria-label på chip-gruppen (role="group", flervalg). Standard følger `lang`. */
     chipsLabel?: string;

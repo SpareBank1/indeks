@@ -98,7 +98,7 @@
     "Ved filtrering: antall treff annonseres via en skjult role=status (resultsText), f.eks. \"5 treff\"",
     "Flervalg: \"[label], kombinasjonsboks\" + skjult aria-describedby-hint som forklarer chip-navigasjon",
     "Ved 0 treff: aria-expanded blir false, og no-hits-teksten annonseres fra den skjulte statusregionen",
-    "Valgt chip: \"Fjern [alternativ], knapp\" i gruppen \"Valgte alternativer\"",
+    "Valgt chip: \"[alternativ], fjern, knapp\" i gruppen \"Valgte alternativer\"",
     "Ved feil: \"[label], ugyldig, kombinasjonsboks, [feilmelding]\""
   ]
 }

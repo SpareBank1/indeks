@@ -1054,7 +1054,7 @@ describe('IxCombobox', () => {
             expect(toggleOf(el).getAttribute('aria-label')).toBe('Vis alternativer');
             expect(chipsOf(el).getAttribute('aria-label')).toBe('Valgte alternativer');
             expect(hintOf(el).textContent).toBe('Bruk piltastene for å navigere mellom valgte alternativer');
-            expect(pick(el).getAttribute('aria-label')).toBe('Fjern Norge');
+            expect(pick(el).getAttribute('aria-label')).toBe('Norge, fjern');
             type(el, 'zzz');
             expect(noHitsOf(el).textContent).toBe('Ingen treff');
         });
@@ -1064,7 +1064,7 @@ describe('IxCombobox', () => {
             expect(toggleOf(el).getAttribute('aria-label')).toBe('Vis alternativ');
             expect(chipsOf(el).getAttribute('aria-label')).toBe('Valde alternativ');
             expect(hintOf(el).textContent).toBe('Bruk piltastane for å navigere mellom valde alternativ');
-            expect(pick(el).getAttribute('aria-label')).toBe('Fjern Norge');
+            expect(pick(el).getAttribute('aria-label')).toBe('Norge, fjern');
         });
 
         it('bruker engelsk fra nærmeste lang', () => {
@@ -1072,7 +1072,7 @@ describe('IxCombobox', () => {
             expect(toggleOf(el).getAttribute('aria-label')).toBe('Show options');
             expect(chipsOf(el).getAttribute('aria-label')).toBe('Selected options');
             expect(hintOf(el).textContent).toBe('Use the arrow keys to move between selected options');
-            expect(pick(el).getAttribute('aria-label')).toBe('Remove Norge');
+            expect(pick(el).getAttribute('aria-label')).toBe('Norge, remove');
             type(el, 'zzz');
             expect(noHitsOf(el).textContent).toBe('No matches');
         });
@@ -1103,7 +1103,7 @@ describe('IxCombobox', () => {
             el.setAttribute('lang', 'en');
             expect(toggleOf(el).getAttribute('aria-label')).toBe('Show options');
             expect(chipsOf(el).getAttribute('aria-label')).toBe('Selected options');
-            expect(el.querySelector('data.ix-chip')!.getAttribute('aria-label')).toBe('Remove Norge');
+            expect(el.querySelector('data.ix-chip')!.getAttribute('aria-label')).toBe('Norge, remove');
         });
 
         it('oppdaterer chip-labelen når overstyringen settes etterpå', () => {
