@@ -11,6 +11,7 @@ export type Preferences = {
     /** Viser «Migrering fra FFE» under tittelen på komponentsidene. */
     ffeMigrering: boolean;
     onboarded: boolean;
+    sesongtema: boolean;
 };
 
 export const defaultPreferences: Preferences = {
@@ -19,6 +20,7 @@ export const defaultPreferences: Preferences = {
     mobilbank: false,
     ffeMigrering: true,
     onboarded: false,
+    sesongtema: true,
 };
 
 // Ukjente/ugyldige felter faller tilbake til defaults — tåler skjema-utvidelser senere.
@@ -31,6 +33,7 @@ function normalize(raw: unknown): Preferences {
         mobilbank: typeof obj.mobilbank === 'boolean' ? obj.mobilbank : defaultPreferences.mobilbank,
         ffeMigrering: typeof obj.ffeMigrering === 'boolean' ? obj.ffeMigrering : defaultPreferences.ffeMigrering,
         onboarded: typeof obj.onboarded === 'boolean' ? obj.onboarded : defaultPreferences.onboarded,
+        sesongtema: typeof obj.sesongtema === 'boolean' ? obj.sesongtema : defaultPreferences.sesongtema,
     };
 }
 

@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { PreferencesProvider } from '@site/src/preferences/PreferencesContext';
+import Sesongtema from '@site/src/components/Sesongtema/Sesongtema';
 
 // Docusaurus tvinger et valgt tema (data-theme="dark"|"light" på <html>).
 // Vi speiler dette ved å sette enten .ix-light-mode eller .ix-dark-mode
@@ -20,7 +21,10 @@ export default function Root({ children }: { children: ReactNode }) {
     const className = mode ? `ix-body ix-${mode}-mode` : 'ix-body';
     return (
         <PreferencesProvider>
-            <div className={className}>{children}</div>
+            <div className={className}>
+                {children}
+                <Sesongtema />
+            </div>
         </PreferencesProvider>
     );
 }
