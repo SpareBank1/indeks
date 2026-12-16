@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { render } from '@testing-library/react';
-import { createElement } from 'react';
+import { createElement, createRef } from 'react';
 import { ProgressBar } from './ProgressBar';
 
 function host(container: HTMLElement): HTMLElement {
@@ -75,5 +75,15 @@ describe('ProgressBar', () => {
         const { container } = render(createElement(ProgressBar, { value: 100, state: 'success' }));
         expect(host(container).hasAttribute('role')).toBe(false);
         expect(host(container).getAttribute('data-status')).toBe('success');
+    });
+
+    it('sender ref til ix-progress-bar-elementet', () => {
+        const ref = createRef<HTMLElement>();
+        render(createElement(ProgressBar, { value: 25, ref }));
+        expect(ref.current?.tagName).toBe('IX-PROGRESS-BAR');
+    });
+
+    it('er en forwardRef-komponent', () => {
+        expect((ProgressBar as { $$typeof?: symbol }).$$typeof).toBe(Symbol.for('react.forward_ref'));
     });
 });

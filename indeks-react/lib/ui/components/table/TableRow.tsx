@@ -1,4 +1,4 @@
-import { useId, type HTMLAttributes, type JSX, type ReactNode, type TdHTMLAttributes } from 'react';
+import { forwardRef, useId, type HTMLAttributes, type JSX, type ReactNode, type TdHTMLAttributes } from 'react';
 import { Icon } from '../../icons/Icon';
 import { useTableContext } from './TableContext';
 
@@ -34,7 +34,8 @@ export type TableRowProps = TableRowSelectProps &
  * En rad. Med valg eller ekspandering får den kontrollen i første kolonne, og
  * klikk på raden aktiverer den.
  */
-export function TableRow({
+export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(function TableRow(
+    {
     value,
     selectLabel,
     expandedContent,
@@ -42,7 +43,9 @@ export function TableRow({
     defaultExpanded = false,
     children,
     ...rest
-}: TableRowProps): JSX.Element {
+},
+    ref
+) {
     const { variant, selectedKeys, name } = useTableContext();
     const controlId = useId();
     const selectable = variant === 'multi-select' || variant === 'single-select';
@@ -50,7 +53,7 @@ export function TableRow({
 
     return (
         <>
-            <tr {...rest}>
+            <tr ref={ref} {...rest}>
                 {selectable && (
                     <td className="ix-table__control">
                         <div className={variant === 'multi-select' ? 'ix-checkbox' : 'ix-radio'}>
@@ -93,7 +96,7 @@ export function TableRow({
             )}
         </>
     );
-}
+});
 
 export type TableCellProps = {
     /** Beskrivende tekst under innholdet, f.eks. et kontonummer. */
