@@ -3,13 +3,13 @@
   "lastReviewed": "2026-12-02",
   "consumerResponsibilities": [
     {
-      "summary": "Gi kun-ikon-faner et tilgjengelig navn med ariaLabel",
-      "details": "En fane som bare inneholder et ikon har ingen synlig tekst skjermlesere kan lese. Sett `ariaLabel` på `Tabs.Tab` (i HTML: `aria-label` på `<ix-tab>`) med en kort, beskrivende etikett på brukerens språk (bokmål, nynorsk eller engelsk). Komponenten har ingen hardkodet fallback.",
+      "summary": "Gi kun-ikon-faner et tilgjengelig navn med aria-label",
+      "details": "En fane som bare inneholder et ikon har ingen synlig tekst skjermlesere kan lese. Sett `aria-label` på `Tabs.Tab` (i HTML: `aria-label` på `<ix-tab>`) med en kort, beskrivende etikett på brukerens språk (bokmål, nynorsk eller engelsk). Komponenten har ingen hardkodet fallback.",
       "wcag": ["4.1.2", "2.4.4"]
     },
     {
-      "summary": "Merk fane-settet med ariaLabel når flere finnes på samme side",
-      "details": "Har siden flere uavhengige fane-sett, gi hver `Tabs.List` et eget `ariaLabel` (i HTML: `aria-label` på `<ix-tab-list>`) slik at skjermleserbrukere kan skille dem fra hverandre. Teksten er i18n-ansvaret til konsumenten.",
+      "summary": "Merk fane-settet med aria-label når flere finnes på samme side",
+      "details": "Har siden flere uavhengige fane-sett, gi hver `Tabs.List` et eget `aria-label` (i HTML: `aria-label` på `<ix-tab-list>`) slik at skjermleserbrukere kan skille dem fra hverandre. Teksten er i18n-ansvaret til konsumenten.",
       "wcag": ["1.3.1"]
     },
     {
@@ -43,7 +43,7 @@
   ],
   "issues": [],
   "notRelevant": [
-    { "id": "1.1.1", "reason": "Komponenten har ikke eget bildeinnhold. Et valgfritt prefiks-ikon i en fane er konsumentens ansvar (Icon-komponenten håndterer alt-tekst/aria-hidden), og kun-ikon-faner krever `ariaLabel` (se konsumentansvar)." },
+    { "id": "1.1.1", "reason": "Komponenten har ikke eget bildeinnhold. Et valgfritt prefiks-ikon i en fane er konsumentens ansvar (Icon-komponenten håndterer alt-tekst/aria-hidden), og kun-ikon-faner krever `aria-label` (se konsumentansvar)." },
     { "id": "1.2.1" },
     { "id": "1.2.2" },
     { "id": "1.2.3" },

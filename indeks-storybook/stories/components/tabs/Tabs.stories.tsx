@@ -19,7 +19,7 @@ type Story = StoryObj<typeof meta>;
 export const Standard: Story = {
     render: () => (
         <Tabs defaultValue="oversikt">
-            <Tabs.List ariaLabel="Kontoinformasjon">
+            <Tabs.List aria-label="Kontoinformasjon">
                 <Tabs.Tab value="oversikt">Oversikt</Tabs.Tab>
                 <Tabs.Tab value="transaksjoner">Transaksjoner</Tabs.Tab>
                 <Tabs.Tab value="innstillinger">Innstillinger</Tabs.Tab>
@@ -45,7 +45,7 @@ export const MedIkon: Story = {
     name: 'Med ikon',
     render: () => (
         <Tabs defaultValue="konto">
-            <Tabs.List ariaLabel="Bankoversikt">
+            <Tabs.List aria-label="Bankoversikt">
                 <Tabs.Tab value="konto">
                     <Icon name="account_balance" /> Konto
                 </Tabs.Tab>
@@ -70,21 +70,21 @@ export const MedIkon: Story = {
 };
 
 /**
- * Faner som kun viser et ikon må ha et tilgjengelig navn via `ariaLabel`
+ * Faner som kun viser et ikon må ha et tilgjengelig navn via `aria-label`
  * (oversettes av konsumenten) — ellers får skjermlesere ingen fane-etikett.
  */
 export const KunIkon: Story = {
     name: 'Kun ikon',
     render: () => (
         <Tabs defaultValue="hjem">
-            <Tabs.List ariaLabel="Navigasjon">
-                <Tabs.Tab value="hjem" ariaLabel="Hjem">
+            <Tabs.List aria-label="Navigasjon">
+                <Tabs.Tab value="hjem" aria-label="Hjem">
                     <Icon name="home" />
                 </Tabs.Tab>
-                <Tabs.Tab value="profil" ariaLabel="Profil">
+                <Tabs.Tab value="profil" aria-label="Profil">
                     <Icon name="person" />
                 </Tabs.Tab>
-                <Tabs.Tab value="innstillinger" ariaLabel="Innstillinger">
+                <Tabs.Tab value="innstillinger" aria-label="Innstillinger">
                     <Icon name="settings" />
                 </Tabs.Tab>
             </Tabs.List>

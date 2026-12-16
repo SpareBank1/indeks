@@ -1,6 +1,6 @@
 import { cn } from '../../../cn';
 import { forwardRef, useEffect, useRef, useState } from 'react';
-import type { ForwardRefExoticComponent, JSX, ReactNode, RefAttributes } from 'react';
+import type { HTMLAttributes, ForwardRefExoticComponent, JSX, ReactNode, RefAttributes } from 'react';
 import { TabsContext } from './TabsContext';
 import { TabsList } from './TabsList';
 import { TabsTab } from './TabsTab';
@@ -22,7 +22,7 @@ export type TabsProps = {
     /** `Tabs.List` og `Tabs.Panel`-elementer. */
     children?: ReactNode;
     className?: string;
-};
+} & Omit<HTMLAttributes<HTMLElement>, 'onChange' | 'defaultValue'>;
 
 // Compound-wrapper over web componentene ix-tabs/ix-tab-list/ix-tab/ix-tab-panel.
 // WC-en eier all ARIA-kabling, tastatur, roving tabindex og panel-visning.
@@ -30,7 +30,7 @@ export type TabsProps = {
 // og bro fra WC-ens `change`-event til `onChange`. Valgt-tilstand uttrykkes som
 // aria-selected på fanene — samme kilde WC-en leser fra.
 export const Tabs = forwardRef<HTMLElement, TabsProps>(function Tabs(
-    { value: controlledValue, defaultValue, onChange, children, className },
+    { value: controlledValue, defaultValue, onChange, children, className, ...rest },
     ref,
 ): JSX.Element {
     const hostRef = useRef<HTMLElement | null>(null);
@@ -69,6 +69,7 @@ export const Tabs = forwardRef<HTMLElement, TabsProps>(function Tabs(
     return (
         <TabsContext.Provider value={{ initialValue }}>
             <ix-tabs
+                {...rest}
                 ref={(node: HTMLElement | null) => {
                     hostRef.current = node;
                     if (typeof ref === 'function') ref(node);
