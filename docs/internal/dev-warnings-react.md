@@ -66,9 +66,6 @@ DOM-inspeksjonen web component gjør i dag:
   (`indeks-react/lib/ui/components/form/text-field|text-area/`): advar når verken
   `label` eller `aria-label` er satt. Dette gjenoppretter advarselen som ble fjernet i
   commit `278544a`, nå via `devWarn`.
-- **`tooltip` uten `tooltipLabel`** → `Field.tsx`
-  (`indeks-react/lib/ui/components/form/field/`): advar når `tooltip` er satt men
-  `tooltipLabel` mangler.
 - **Message uten MessageRegion** → `Message.tsx` (`.../message/Message.tsx:83`):
   bytt `import.meta.env.DEV` → `devWarn(...)`. Dette er allerede i React-laget.
 - **RadioGroup** (`.../radio-group/`): vurder advarsel for manglende legend dersom

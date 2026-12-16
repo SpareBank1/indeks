@@ -92,7 +92,6 @@ export const NettleserensVelger: Story = {
 export const MedTooltip: Story = {
     args: {
         tooltip: 'Vi bruker fødselsdato for å bekrefte identiteten din',
-        tooltipLabel: 'Mer informasjon om Fødselsdato',
     },
 };
 

@@ -63,13 +63,13 @@ Prøv å endre label eller description direkte i editoren. Komponenten kobler `f
 
 ### Med tooltip
 
-Bruk `tooltip` for å gi ekstra kontekst som ikke er kritisk for å fullføre oppgaven. Sett alltid `tooltipLabel` på riktig språk. Det er det tilgjengelige navnet på info-knappen.
+Bruk `tooltip` for å gi ekstra kontekst som ikke er kritisk for å fullføre oppgaven. Info-knappen får navn på sidens språk av seg selv. Se [Tooltip](/docs/komponenter/skjema/tooltip#språk-og-tekster).
 
 <Tabs groupId="variant">
 <TabItem value="html" label="HTML">
 
 ```jsx live
-<ix-field tooltip="Fullt juridisk navn som det står i passet" tooltip-label="Mer informasjon om Navn">
+<ix-field tooltip="Fullt juridisk navn som det står i passet">
   <label>Navn</label>
   <div class="ix-text-field">
     <input type="text" />
@@ -85,7 +85,6 @@ Bruk `tooltip` for å gi ekstra kontekst som ikke er kritisk for å fullføre op
 <TextField
   label="Navn"
   tooltip="Fullt juridisk navn som det står i passet"
-  tooltipLabel="Mer informasjon om Navn"
 />
 ```
 

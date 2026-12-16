@@ -13,6 +13,7 @@ type FieldOwnProps = {
     disabled?: boolean;
     readOnly?: boolean;
     tooltip?: string;
+    /** Overstyrer navnet på info-knappen. Standard er innebygd tekst fra `lang`. */
     tooltipLabel?: string;
     tooltipPlacement?: 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'right';
 };

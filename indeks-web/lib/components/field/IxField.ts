@@ -77,6 +77,7 @@
  * // → aria-invalid fjernes
  */
 
+import { createTexts, resolveLocale } from '@sb1/indeks-locale';
 import { createPatternFormatter, registerFormat, resolveFormat, type FieldFormatter } from './formats.js';
 
 type NativeControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
@@ -86,6 +87,20 @@ type TextControl = HTMLInputElement | HTMLTextAreaElement;
 // på siden. Enkel og deterministisk — ingen UUID-avhengighet nødvendig.
 let fieldCounter = 0;
 
+const TEXTS = createTexts({
+    // Med labelteksten i navnet kan knappene på en side skilles i knappelista.
+    moreInformation: {
+        nb: (label: string) => (label ? `Mer informasjon om ${label}` : 'Mer informasjon'),
+        nn: (label: string) => (label ? `Meir informasjon om ${label}` : 'Meir informasjon'),
+        en: (label: string) => (label ? `More information about ${label}` : 'More information'),
+    },
+    charsMinimum: {
+        nb: (current: number, min: string) => `${current} tegn (minimum ${min})`,
+        nn: (current: number, min: string) => `${current} teikn (minimum ${min})`,
+        en: (current: number, min: string) => `${current} characters (minimum ${min})`,
+    },
+});
+
 const ICON_URL = 'https://cdn.sparebank1.no/icons/info.svg';
 
 export class IxField extends HTMLElement {
@@ -93,6 +108,9 @@ export class IxField extends HTMLElement {
     // i disconnectedCallback og ikke lekke minne når elementet fjernes fra DOM.
     private _observer: MutationObserver | null = null;
     private _stateObserver: MutationObserver | null = null;
+    // Info-knappens navn inneholder labelteksten, så labelen må følges når appen endrer den.
+    private _labelObserver: MutationObserver | null = null;
+    private _observedLabel: HTMLLabelElement | null = null;
     private _charCountListener: (() => void) | null = null;
     private _charCountControl: TextControl | null = null;
 
@@ -172,6 +190,7 @@ export class IxField extends HTMLElement {
         this._observer = null;
         this._stateObserver?.disconnect();
         this._stateObserver = null;
+        this._unobserveLabel();
         this._teardownCharCount();
         this._teardownFormatting();
     }
@@ -374,7 +393,7 @@ export class IxField extends HTMLElement {
         if (max) {
             el.textContent = `${current}/${max}`;
         } else if (min) {
-            el.textContent = `${current} tegn (minimum ${min})`;
+            el.textContent = TEXTS(resolveLocale(this)).charsMinimum(current, min);
         }
     }
 
@@ -626,18 +645,17 @@ export class IxField extends HTMLElement {
     // Injiserer info-ikon-knapp i label-row når tooltip-attributt er satt.
     // label-row er alltid til stede etter _wire(), så her er det bare knappen som endres.
     private _setupTooltipBtn(content: string): void {
-        const tooltipLabel = this.getAttribute('tooltip-label');
-        if (import.meta.env.DEV && !tooltipLabel) {
-            console.warn('[ix-field] tooltip er satt uten tooltip-label. Knappen mangler tilgjengelig navn på riktig språk (WCAG 4.1.2). Sett tooltip-label="Mer informasjon" (bokmål), "Meir informasjon" (nynorsk) eller "More information" (engelsk).');
-        }
+        const labelEl = this.querySelector('label');
+        const labelText = labelEl?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+        this._observeLabel(labelEl);
+        const tooltipLabel = this.getAttribute('tooltip-label') || TEXTS(resolveLocale(this)).moreInformation(labelText);
 
         // Oppdater eksisterende knapp om den allerede finnes
         const existingBtn = this.querySelector<HTMLButtonElement>('.ix-field__tooltip-btn');
         if (existingBtn) {
             existingBtn.setAttribute('data-tooltip', content);
             existingBtn.setAttribute('data-tooltip-placement', this.getAttribute('tooltip-placement') ?? 'top');
-            if (tooltipLabel) existingBtn.setAttribute('aria-label', tooltipLabel);
-            else existingBtn.removeAttribute('aria-label');
+            existingBtn.setAttribute('aria-label', tooltipLabel);
             return;
         }
 
@@ -651,7 +669,7 @@ export class IxField extends HTMLElement {
         btn.className = 'ix-field__tooltip-btn';
         btn.setAttribute('data-tooltip', content);
         btn.setAttribute('data-tooltip-placement', this.getAttribute('tooltip-placement') ?? 'top');
-        if (tooltipLabel) btn.setAttribute('aria-label', tooltipLabel);
+        btn.setAttribute('aria-label', tooltipLabel);
 
         const icon = document.createElement('span');
         icon.className = 'ix-icon';
@@ -669,5 +687,22 @@ export class IxField extends HTMLElement {
     // Fjerner kun tooltip-knappen — label-row beholdes.
     private _teardownTooltipBtn(): void {
         this.querySelector('.ix-field__tooltip-btn')?.remove();
+        this._unobserveLabel();
+    }
+
+    // Knappen ligger utenfor labelen, så å oppdatere navnet utløser ikke observeren igjen.
+    private _observeLabel(label: HTMLLabelElement | null): void {
+        if (label === this._observedLabel) return;
+        this._unobserveLabel();
+        if (!label) return;
+        this._observedLabel = label;
+        this._labelObserver = new MutationObserver(() => this._syncTooltip());
+        this._labelObserver.observe(label, { childList: true, characterData: true, subtree: true });
+    }
+
+    private _unobserveLabel(): void {
+        this._labelObserver?.disconnect();
+        this._labelObserver = null;
+        this._observedLabel = null;
     }
 }

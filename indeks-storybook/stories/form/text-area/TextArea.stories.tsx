@@ -64,7 +64,6 @@ export const MedTooltip: Story = {
   args: {
     label: 'Tilbakemelding',
     tooltip: 'Maks 500 tegn, ingen HTML',
-    tooltipLabel: 'Mer informasjon om Tilbakemelding',
   },
   render: (args) => {
     return <TextArea {...args} />;
