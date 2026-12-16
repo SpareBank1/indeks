@@ -4,7 +4,7 @@
   "consumerResponsibilities": [
     {
       "summary": "Legg til aria-label for semantiske ikoner",
-      "details": "Ikoner er dekorative som standard og skjules for skjermlesere. Når et ikon formidler informasjon som ikke er tilgjengelig andre steder, må du sette aria-label på ix-icon eller Icon-komponenten.\n\nEksempel: `<Icon name=\"savings\" ariaLabel=\"Sparekonto\" />`",
+      "details": "Ikoner er dekorative som standard og skjules for skjermlesere. Når et ikon formidler informasjon som ikke er tilgjengelig andre steder, må du sette aria-label på ix-icon eller Icon-komponenten.\n\nEksempel: `<Icon name=\"savings\" aria-label=\"Sparekonto\" />`",
       "wcag": ["1.1.1"]
     },
     {

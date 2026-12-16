@@ -1,5 +1,5 @@
 import { cn } from '../../../cn';
-import { type JSX, type ReactNode } from 'react';
+import { forwardRef, type ComponentPropsWithoutRef, type JSX, type ReactNode } from 'react';
 import { useTableContext } from './TableContext';
 
 export type TableToolbarProps = {
@@ -15,22 +15,19 @@ export type TableToolbarProps = {
      */
     selectedLabel?: (count: number) => ReactNode;
     className?: string;
-};
+} & ComponentPropsWithoutRef<'div'>;
 
 /** Søk, filtre og handlinger over tabellen. Bryter til flere rader når det blir trangt. */
-export function TableToolbar({
-    filters,
-    actions,
-    selectionActions,
-    selectedLabel,
-    className,
-}: TableToolbarProps): JSX.Element {
+export const TableToolbar = forwardRef<HTMLDivElement, TableToolbarProps>(function TableToolbar(
+    { filters, actions, selectionActions, selectedLabel, className, ...rest },
+    ref,
+): JSX.Element {
     const { selectedKeys } = useTableContext();
     const count = selectedKeys.size;
     const hasSelection = selectionActions != null || selectedLabel != null;
 
     return (
-        <div className={cn('ix-table__toolbar', className)}>
+        <div {...rest} ref={ref} className={cn('ix-table__toolbar', className)}>
             {filters != null && <div className="ix-table__filters">{filters}</div>}
             {(actions != null || hasSelection) && (
                 <div className="ix-table__actions">
@@ -49,4 +46,4 @@ export function TableToolbar({
             )}
         </div>
     );
-}
+});

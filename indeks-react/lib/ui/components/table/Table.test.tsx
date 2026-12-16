@@ -580,3 +580,44 @@ describe('Table tilstander', () => {
         expect(container.querySelector('tbody tr')!.getAttribute('aria-hidden')).toBe('true');
     });
 });
+
+describe('Table HTML-attributter', () => {
+    it('sender attributter og ref videre til Body, Header, Toolbar og Empty', () => {
+        const body = createRef<HTMLTableSectionElement>();
+        const header = createRef<HTMLTableSectionElement>();
+        const toolbar = createRef<HTMLDivElement>();
+        const empty = createRef<HTMLTableRowElement>();
+        const { container } = render(
+            <Table title="Regninger">
+                <Table.Toolbar ref={toolbar} id="verktoy" className="ekstra" data-testid="tb" />
+                <Table.Header ref={header} id="topp" lang="nb">
+                    <Table.HeaderCell>Mottaker</Table.HeaderCell>
+                </Table.Header>
+                <Table.Body
+                    ref={body}
+                    id="rader"
+                    data-testid="body"
+                    empty={<Table.Empty ref={empty} title="Ingen treff" id="tom" className="min" />}
+                />
+            </Table>,
+        );
+        const tbody = container.querySelector('tbody')!;
+        expect(tbody.id).toBe('rader');
+        expect(tbody.getAttribute('data-testid')).toBe('body');
+        expect(body.current).toBe(tbody);
+        const thead = container.querySelector('thead')!;
+        expect(thead.id).toBe('topp');
+        expect(thead.getAttribute('lang')).toBe('nb');
+        expect(header.current).toBe(thead);
+        const tb = container.querySelector('.ix-table__toolbar')!;
+        expect(tb.id).toBe('verktoy');
+        expect(tb.getAttribute('data-testid')).toBe('tb');
+        expect(tb.className).toBe('ix-table__toolbar ekstra');
+        expect(toolbar.current).toBe(tb);
+        const tr = container.querySelector('.ix-table__empty')!;
+        expect(tr.id).toBe('tom');
+        expect(tr.className).toBe('ix-table__empty min');
+        expect(tr.getAttribute('title')).toBeNull();
+        expect(empty.current).toBe(tr);
+    });
+});

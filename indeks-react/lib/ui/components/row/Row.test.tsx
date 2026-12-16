@@ -271,3 +271,19 @@ describe('Row.TrailingLabel', () => {
         expect(container.querySelector('.ix-row__trailing-subtitle')).toBeNull();
     });
 });
+
+describe('Row.Leading HTML-attributter', () => {
+    it('sender attributter og ref videre og beholder klassene', () => {
+        const ref = createRef<HTMLSpanElement>();
+        const { container } = render(
+            <Row.Leading ref={ref} variant="image" src="a.png" alt="" id="ledd" data-testid="l" className="ekstra" />
+        );
+        const el = container.firstElementChild!;
+        expect(el.id).toBe('ledd');
+        expect(el.getAttribute('data-testid')).toBe('l');
+        expect(el.getAttribute('data-variant')).toBe('image');
+        expect(el.className).toBe('ix-row__leading ekstra');
+        expect(el.querySelector('img')!.getAttribute('src')).toBe('a.png');
+        expect(ref.current).toBe(el);
+    });
+});

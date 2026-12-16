@@ -1,5 +1,6 @@
 import { cn } from '../../../cn';
 import type {
+  ComponentPropsWithoutRef,
   ElementType,
   JSX,
   ReactNode,
@@ -13,7 +14,7 @@ export type ListElementProps<As extends ElementType> = {
   children?: ReactNode;
   className?: string;
   size?: ComponentSize;
-};
+} & Omit<ComponentPropsWithoutRef<'div'>, 'className' | 'children'>;
 
 export function ListElement<As extends ElementType = "div">(
   props: ListElementProps<As>
