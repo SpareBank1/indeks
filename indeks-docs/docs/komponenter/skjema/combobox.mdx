@@ -36,10 +36,10 @@ Combobox er en sammensatt komponent med en del markup. [Combobox i ren HTML](./c
 ```jsx live
 <ix-field>
   <label for="land-html">Land</label>
-  <ix-combobox class="ix-combobox" data-no-hits-text="Ingen treff" name="land">
+  <ix-combobox class="ix-combobox" name="land">
     <div class="ix-text-field">
       <input id="land-html" />
-      <button type="button" class="ix-combobox__toggle" aria-label="Vis alternativer"></button>
+      <button type="button" class="ix-combobox__toggle"></button>
     </div>
     <div class="ix-combobox__listbox" hidden>
       <div class="ix-combobox__option" data-value="47" aria-selected="true">
@@ -58,7 +58,7 @@ Combobox er en sammensatt komponent med en del markup. [Combobox i ren HTML](./c
         <span class="ix-combobox__option-description">+45</span>
       </div>
     </div>
-    <div class="ix-combobox__no-hits" role="status" hidden>Ingen treff</div>
+    <div class="ix-combobox__no-hits" role="status"></div>
     <select data-field="native" name="land" hidden></select>
   </ix-combobox>
   <span data-field="error" aria-live="polite"></span>
@@ -73,8 +73,6 @@ Combobox er en sammensatt komponent med en del markup. [Combobox i ren HTML](./c
 ```tsx live
 <Combobox
   label="Land"
-  noHitsText="Ingen treff"
-  toggleLabel="Vis alternativer"
   options={[
     { value: '47', label: 'Norge', description: '+47' },
     { value: '46', label: 'Sverige', description: '+46' },
@@ -100,10 +98,10 @@ I React setter du startverdi med `defaultValue` (ukontrollert) eller `value` (ko
 ```jsx live
 <ix-field>
   <label for="land-preselect">Land</label>
-  <ix-combobox class="ix-combobox" data-no-hits-text="Ingen treff" name="land">
+  <ix-combobox class="ix-combobox" name="land">
     <div class="ix-text-field">
       <input id="land-preselect" />
-      <button type="button" class="ix-combobox__toggle" aria-label="Vis alternativer"></button>
+      <button type="button" class="ix-combobox__toggle"></button>
     </div>
     <div class="ix-combobox__listbox" hidden>
       <div class="ix-combobox__option" data-value="47" aria-selected="true">
@@ -122,7 +120,7 @@ I React setter du startverdi med `defaultValue` (ukontrollert) eller `value` (ko
         <span class="ix-combobox__option-description">+45</span>
       </div>
     </div>
-    <div class="ix-combobox__no-hits" role="status" hidden>Ingen treff</div>
+    <div class="ix-combobox__no-hits" role="status"></div>
     <select data-field="native" name="land" hidden></select>
   </ix-combobox>
   <span data-field="error" aria-live="polite"></span>
@@ -137,8 +135,6 @@ Norge vises i feltet fra start fordi optionen har `aria-selected="true"`. Verken
 ```tsx live
 <Combobox
   label="Land"
-  noHitsText="Ingen treff"
-  toggleLabel="Vis alternativer"
   defaultValue="47"
   options={[
     { value: '47', label: 'Norge', description: '+47' },
@@ -169,8 +165,6 @@ function KontrollertLand() {
     <>
       <Combobox
         label="Land"
-        noHitsText="Ingen treff"
-        toggleLabel="Vis alternativer"
         value={land}
         onChange={(event) => setLand(event.target.value as string)}
         options={[
@@ -186,7 +180,7 @@ function KontrollertLand() {
 ```
 
 :::info Filtrering er ikke konfigurerbar
-Søk/filtrering skjer inne i web-komponenten (locale-bevisst, treffer label, verdi og beskrivelse) og kan ikke overstyres med en prop fra React. Ved 0 treff vises `noHitsText` under feltet, der lista ellers står. Skjermleseren får teksten fra den samme skjulte statusregionen som leser opp antall treff, litt over ett sekund etter at brukeren har sluttet å skrive.
+Søk/filtrering skjer inne i web-komponenten (locale-bevisst, treffer label, verdi og beskrivelse) og kan ikke overstyres med en prop fra React. Ved 0 treff vises «Ingen treff» (eller `noHitsText`) under feltet, der lista ellers står. Skjermleseren får teksten fra den samme skjulte statusregionen som leser opp antall treff, litt over ett sekund etter at brukeren har sluttet å skrive.
 :::
 
 ### Flervalg med chips
@@ -202,15 +196,12 @@ I flervalg holdes lista åpen etter valg, og valgte alternativer vises som chips
   <ix-combobox
     class="ix-combobox"
     multiple
-    data-no-hits-text="Ingen treff"
-    data-remove-chip-label="fjern"
-    data-arrow-hint-text="Bruk piltastene for å navigere mellom valgte alternativer"
     name="land"
   >
     <div data-field="chips"></div>
     <div class="ix-text-field">
       <input id="land-multi" />
-      <button type="button" class="ix-combobox__toggle" aria-label="Vis alternativer"></button>
+      <button type="button" class="ix-combobox__toggle"></button>
     </div>
     <div class="ix-combobox__listbox" hidden>
       <div class="ix-combobox__option" data-value="47" aria-selected="true">
@@ -229,7 +220,7 @@ I flervalg holdes lista åpen etter valg, og valgte alternativer vises som chips
         <span class="ix-combobox__option-description">+45</span>
       </div>
     </div>
-    <div class="ix-combobox__no-hits" role="status" hidden>Ingen treff</div>
+    <div class="ix-combobox__no-hits" role="status"></div>
     <select data-field="native" name="land" hidden></select>
   </ix-combobox>
   <span data-field="error" aria-live="polite"></span>
@@ -243,10 +234,6 @@ I flervalg holdes lista åpen etter valg, og valgte alternativer vises som chips
 <Combobox
   label="Land"
   multiple
-  noHitsText="Ingen treff"
-  toggleLabel="Vis alternativer"
-  removeChipLabel="fjern"
-  arrowHintText="Bruk piltastene for å navigere mellom valgte alternativer"
   defaultValue={['47', '46']}
   options={[
     { value: '47', label: 'Norge', description: '+47' },
@@ -268,10 +255,10 @@ I flervalg holdes lista åpen etter valg, og valgte alternativer vises som chips
 <ix-field>
   <label for="land-desc">Land</label>
   <span data-field="description">Søk og velg landet du bor i</span>
-  <ix-combobox class="ix-combobox" data-no-hits-text="Ingen treff" name="land">
+  <ix-combobox class="ix-combobox" name="land">
     <div class="ix-text-field">
       <input id="land-desc" />
-      <button type="button" class="ix-combobox__toggle" aria-label="Vis alternativer"></button>
+      <button type="button" class="ix-combobox__toggle"></button>
     </div>
     <div class="ix-combobox__listbox" hidden>
       <div class="ix-combobox__option" data-value="47" aria-selected="true">
@@ -290,7 +277,7 @@ I flervalg holdes lista åpen etter valg, og valgte alternativer vises som chips
         <span class="ix-combobox__option-description">+45</span>
       </div>
     </div>
-    <div class="ix-combobox__no-hits" role="status" hidden>Ingen treff</div>
+    <div class="ix-combobox__no-hits" role="status"></div>
     <select data-field="native" name="land" hidden></select>
   </ix-combobox>
   <span data-field="error" aria-live="polite"></span>
@@ -304,8 +291,6 @@ I flervalg holdes lista åpen etter valg, og valgte alternativer vises som chips
 <Combobox
   label="Land"
   description="Søk og velg landet du bor i"
-  noHitsText="Ingen treff"
-  toggleLabel="Vis alternativer"
   options={[
     { value: '47', label: 'Norge', description: '+47' },
     { value: '46', label: 'Sverige', description: '+46' },
@@ -325,10 +310,10 @@ I flervalg holdes lista åpen etter valg, og valgte alternativer vises som chips
 ```jsx live
 <ix-field>
   <label for="land-error">Land</label>
-  <ix-combobox class="ix-combobox" data-no-hits-text="Ingen treff" name="land">
+  <ix-combobox class="ix-combobox" name="land">
     <div class="ix-text-field">
       <input id="land-error" aria-invalid="true" />
-      <button type="button" class="ix-combobox__toggle" aria-label="Vis alternativer"></button>
+      <button type="button" class="ix-combobox__toggle"></button>
     </div>
     <div class="ix-combobox__listbox" hidden>
       <div class="ix-combobox__option" data-value="47" aria-selected="true">
@@ -347,7 +332,7 @@ I flervalg holdes lista åpen etter valg, og valgte alternativer vises som chips
         <span class="ix-combobox__option-description">+45</span>
       </div>
     </div>
-    <div class="ix-combobox__no-hits" role="status" hidden>Ingen treff</div>
+    <div class="ix-combobox__no-hits" role="status"></div>
     <select data-field="native" name="land" hidden></select>
   </ix-combobox>
   <span data-field="error">
@@ -364,8 +349,6 @@ I flervalg holdes lista åpen etter valg, og valgte alternativer vises som chips
 <Combobox
   label="Land"
   errorMessage="Du må velge et land for å fortsette"
-  noHitsText="Ingen treff"
-  toggleLabel="Vis alternativer"
   options={[
     { value: '47', label: 'Norge', description: '+47' },
     { value: '46', label: 'Sverige', description: '+46' },
@@ -385,10 +368,10 @@ I flervalg holdes lista åpen etter valg, og valgte alternativer vises som chips
 ```jsx live
 <ix-field>
   <label for="land-disabled">Land</label>
-  <ix-combobox class="ix-combobox" disabled data-no-hits-text="Ingen treff" name="land">
+  <ix-combobox class="ix-combobox" disabled name="land">
     <div class="ix-text-field">
       <input id="land-disabled" />
-      <button type="button" class="ix-combobox__toggle" aria-label="Vis alternativer"></button>
+      <button type="button" class="ix-combobox__toggle"></button>
     </div>
     <div class="ix-combobox__listbox" hidden>
       <div class="ix-combobox__option" data-value="47" aria-selected="true">
@@ -407,7 +390,7 @@ I flervalg holdes lista åpen etter valg, og valgte alternativer vises som chips
         <span class="ix-combobox__option-description">+45</span>
       </div>
     </div>
-    <div class="ix-combobox__no-hits" role="status" hidden>Ingen treff</div>
+    <div class="ix-combobox__no-hits" role="status"></div>
     <select data-field="native" name="land" hidden></select>
   </ix-combobox>
   <span data-field="error" aria-live="polite"></span>
@@ -422,8 +405,6 @@ I flervalg holdes lista åpen etter valg, og valgte alternativer vises som chips
   label="Land"
   disabled
   defaultValue="47"
-  noHitsText="Ingen treff"
-  toggleLabel="Vis alternativer"
   options={[
     { value: '47', label: 'Norge', description: '+47' },
     { value: '46', label: 'Sverige', description: '+46' },
@@ -478,11 +459,60 @@ Combobox er fullt opererbar med tastatur. Feltet nås med Tab, lista åpnes ved 
 
 Toggle-knappen er 44×44 px og alternativene er minst 44 px høye. Kravet er 24×24 px (WCAG 2.5.8).
 
-### i18n — send inn oversatt tekst
+### Språk og tekster
 
-Komponenten har ingen innebygde tekster. `noHitsText`, `toggleLabel`, `removeChipLabel`, `chipsLabel`, `arrowHintText` og `resultsText` må sendes inn på riktig språk (bokmål, nynorsk, engelsk). Det finnes ingen norsk fallback — det ville smittet over på andre språk.
+Combobox har innebygde tekster på bokmål, nynorsk og engelsk, og velger språk ut fra nærmeste `lang`. Det gjelder teksten ved 0 treff, navnet på toggle-knappen, «Norge, fjern» på chips, navnet på chip-gruppen, hintet om piltaster og annonseringen av antall treff. Du trenger ikke sende inn noe. Se [Språk](/docs/kom-i-gang/sprak).
 
-I utviklingsbygg (`import.meta.env.DEV`) varsler web-komponenten med `console.warn` når en påkrevd tekst mangler: toggle-knappen uten `aria-label` (React: `toggleLabel`), flervalg uten `data-remove-chip-label` (React: `removeChipLabel`) eller uten `data-chips-label` (React: `chipsLabel`), eller input uten tilgjengelig navn. `resultsText` er en forbedring — mangler den, annonseres antall treff ikke (ingen advarsel). Advarslene fjernes fra produksjonsbygg.
+Vil du bruke egne ord, sender du dem inn, og de vinner over standardteksten. Overstyringen av chip-teksten er et suffiks: `removeChipLabel="fjern"` gir «Norge, fjern».
+
+<Tabs groupId="variant">
+<TabItem value="html" label="HTML">
+
+```jsx live
+<section lang="en">
+  <ix-field>
+    <label for="land-en">Country</label>
+    <ix-combobox class="ix-combobox" multiple name="land-en">
+      <div data-field="chips"></div>
+      <div class="ix-text-field">
+        <input id="land-en" />
+        <button type="button" class="ix-combobox__toggle"></button>
+      </div>
+      <div class="ix-combobox__listbox" hidden>
+        <div class="ix-combobox__option" data-value="47">
+          <span class="ix-combobox__option-check" aria-hidden="true"></span>
+          <span class="ix-combobox__option-label">Norway</span>
+        </div>
+        <div class="ix-combobox__option" data-value="46">
+          <span class="ix-combobox__option-check" aria-hidden="true"></span>
+          <span class="ix-combobox__option-label">Sweden</span>
+        </div>
+      </div>
+      <div class="ix-combobox__no-hits" role="status"></div>
+      <select data-field="native" hidden></select>
+    </ix-combobox>
+  </ix-field>
+</section>
+```
+
+</TabItem>
+<TabItem value="react" label="React">
+
+```tsx live
+<section lang="en">
+  <Combobox
+    label="Country"
+    multiple
+    options={[
+      { value: '47', label: 'Norway' },
+      { value: '46', label: 'Sweden' },
+    ]}
+  />
+</section>
+```
+
+</TabItem>
+</Tabs>
 
 <KeyboardAndScreenReader data={a11yData} />
 
@@ -503,11 +533,11 @@ I utviklingsbygg (`import.meta.env.DEV`) varsler web-komponenten med `console.wa
 | `disabled` | Nei | Deaktiverer feltet |
 | `readonly` | Nei | Skrivebeskyttet felt |
 | `name` | Nei | Navn på skjult `<select>` for form-innsending |
-| `data-no-hits-text` | Nei | Tekst ved 0 treff |
-| `data-remove-chip-label` | Nei | Suffiks på chip aria-label (multi) |
-| `data-chips-label` | Nei | aria-label på chip-gruppen `role="group"` (multi) |
-| `data-arrow-hint-text` | Nei | Skjult hint (aria-describedby) for chip-navigasjon (multi) |
-| `data-results-text` | Nei | Mal for annonsering av antall treff, `{n}` = antall |
+| `data-no-hits-text` | Nei | Overstyrer teksten ved 0 treff |
+| `data-remove-chip-label` | Nei | Overstyrer chip-ens aria-label med et suffiks, f.eks. «Norge, fjern» (flervalg) |
+| `data-chips-label` | Nei | Overstyrer aria-label på chip-gruppen `role="group"` (flervalg) |
+| `data-arrow-hint-text` | Nei | Overstyrer det skjulte hintet (aria-describedby) for chip-navigasjon (flervalg) |
+| `data-results-text` | Nei | Overstyrer malen for annonsering av antall treff, `{n}` = antall |
 
 ### Delelementer (light DOM)
 
@@ -533,7 +563,7 @@ I utviklingsbygg (`import.meta.env.DEV`) varsler web-komponenten med `console.wa
 | `label` | `string` | Nei* | | Synlig labeltekst. Anbefalt fremfor `aria-label` |
 | `aria-label` | `string` | Nei* | | Standard HTML-attributt: skjult label for skjermlesere. *Enten `label` eller `aria-label` må settes |
 | `options` | `ComboboxOption[]` | Ja | | Alternativene i lista |
-| `noHitsText` | `string` | Ja | | Tekst i lista når filteret gir 0 treff (i18n) |
+| `noHitsText` | `string` | Nei | følger `lang` | Overstyrer teksten i lista når filteret gir 0 treff |
 | `multiple` | `boolean` | Nei | `false` | Flervalg med chips |
 | `value` | `string \| string[]` | Nei | | Kontrollert verdi. `string` i single, `string[]` i multi |
 | `defaultValue` | `string \| string[]` | Nei | | Ukontrollert startverdi. Virker kun ved mount |
@@ -544,11 +574,11 @@ I utviklingsbygg (`import.meta.env.DEV`) varsler web-komponenten med `console.wa
 | `disabled` | `boolean` | Nei | | Deaktiverer feltet |
 | `readOnly` | `boolean` | Nei | | Skrivebeskyttet felt |
 | `required` | `boolean` | Nei | | Markerer feltet som påkrevd |
-| `toggleLabel` | `string` | Nei | | aria-label på chevron-knappen (i18n) |
-| `removeChipLabel` | `string` | Nei | | Suffiks på chip-ens aria-label, f.eks. "fjern" (i18n, multi) |
-| `chipsLabel` | `string` | Nei | | aria-label på chip-gruppen (`role="group"`), f.eks. "Valgte alternativer" (i18n, multi) |
-| `arrowHintText` | `string` | Nei | | Skjult hint (aria-describedby) som forklarer chip-navigasjon (i18n, multi) |
-| `resultsText` | `string` | Nei | | Mal for skjermleser-annonsering av antall treff. `{n}` byttes med antallet, f.eks. `"{n} alternativer"` (i18n) |
+| `toggleLabel` | `string` | Nei | følger `lang` | Overstyrer aria-label på chevron-knappen |
+| `removeChipLabel` | `string` | Nei | følger `lang` | Overstyrer chip-ens aria-label med et suffiks, f.eks. "fjern" gir «Norge, fjern» (flervalg) |
+| `chipsLabel` | `string` | Nei | følger `lang` | Overstyrer aria-label på chip-gruppen (`role="group"`, flervalg) |
+| `arrowHintText` | `string` | Nei | følger `lang` | Overstyrer det skjulte hintet (aria-describedby) som forklarer chip-navigasjon (flervalg) |
+| `resultsText` | `string` | Nei | følger `lang` | Overstyrer malen for annonsering av antall treff. `{n}` byttes med antallet, f.eks. `"{n} alternativer"` |
 | `name` | `string` | Nei | | Navn på skjult `<select>` for form-innsending |
 | `className` | `string` | Nei | | CSS-klasse på ytterste wrapper (`.ix-field`) |
 | `ref` | `Ref<IxCombobox>` | Nei | | Ref videresendes til `<ix-combobox>`-elementet |

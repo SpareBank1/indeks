@@ -53,22 +53,21 @@ type ComboboxOwnProps = {
     tooltip?: string;
     tooltipLabel?: string;
     tooltipPlacement?: 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'right';
-    /** Tekst i lista når filteret gir 0 treff (i18n — konsumenten oversetter). */
-    noHitsText: string;
-    /** aria-label på chevron-knappen (i18n). */
+    /** Overstyrer teksten i lista når filteret gir 0 treff. Standard følger `lang`. */
+    noHitsText?: string;
+    /** Overstyrer aria-label på chevron-knappen. Standard følger `lang`. */
     toggleLabel?: string;
-    /** Suffiks på chip-ens aria-label, f.eks. "fjern" → "Norge, fjern" (i18n, multi). */
+    /** Overstyrer chip-ens aria-label med et suffiks, f.eks. "fjern" → "Norge, fjern" (flervalg). Standard er «fjern» på språket fra `lang`. */
     removeChipLabel?: string;
-    /** aria-label på chip-gruppen (role="group"), f.eks. "Valgte alternativer" (i18n, multi). */
+    /** Overstyrer aria-label på chip-gruppen (role="group", flervalg). Standard følger `lang`. */
     chipsLabel?: string;
-    /** Skjult hint (aria-describedby) på input i multi som forklarer piltast-navigasjon i chips (i18n). */
+    /** Overstyrer det skjulte hintet (aria-describedby) som forklarer piltast-navigasjon i chips (flervalg). Standard følger `lang`. */
     arrowHintText?: string;
     /**
-     * Mal for skjermleser-annonsering av antall treff ved filtrering (i18n).
-     * `{n}` byttes ut med antallet, f.eks. "{n} alternativer". Utelates → ingen annonsering.
+     * Overstyrer malen for skjermleser-annonsering av antall treff. `{n}` byttes
+     * ut med antallet, f.eks. "{n} alternativer". Standard følger `lang`.
      */
     resultsText?: string;
-    /** aria-label på toggle-knappen. */
     id?: string;
 };
 

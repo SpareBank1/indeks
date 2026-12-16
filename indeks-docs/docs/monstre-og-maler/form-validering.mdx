@@ -52,7 +52,7 @@ Alle Indeks sine form-komponenter kobles på samme måte: **spre `register('felt
 <TextArea label="Melding" {...register('melding')} errorMessage={errors.melding?.message} />
 <RadioGroup legend="Kontotype" options={kontotypeOptions} {...register('kontotype')} errorMessage={errors.kontotype?.message} />
 <CheckboxGroup legend="Tjenester" options={tjenesteOptions} {...register('tjenester')} errorMessage={errors.tjenester?.message} />
-<Combobox label="Land" options={landOptions} noHitsText="Ingen treff" {...register('land')} errorMessage={errors.land?.message} />
+<Combobox label="Land" options={landOptions} {...register('land')} errorMessage={errors.land?.message} />
 ```
 
 Dette holder for de aller fleste skjemaer. `register()` gir én-veis binding (UI → skjema) — verdien flyter inn i RHF, og RHF validerer og sender inn. De to avsnittene under dekker to spesialtilfeller du kan møte: gruppevalg (radio/checkbox) og felt som trenger to-veis binding.
@@ -142,7 +142,6 @@ import { Combobox } from '@sb1/indeks-react';
         <Combobox
             label="Land"
             options={landOptions}
-            noHitsText="Ingen treff"
             value={field.value}
             onChange={(event) => field.onChange(event.target.value)}
             onBlur={field.onBlur}

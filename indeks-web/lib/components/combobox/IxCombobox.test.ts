@@ -416,12 +416,11 @@ describe('IxCombobox', () => {
             vi.useRealTimers();
         });
 
-        it('plasserer meldingen når teksten byttes mens lista er åpen med 0 treff', () => {
+        it('oppdaterer meldingen når teksten byttes mens lista er åpen med 0 treff', () => {
             const el = single();
             const noHits = el.querySelector<HTMLElement>('.ix-combobox__no-hits')!;
-            el.setAttribute('data-no-hits-text', '');
             type(el, 'zzzzz');
-            expect(noHits.style.top).toBe('');
+            expect(noHits.textContent).toBe('Ingen treff');
 
             el.setAttribute('data-no-hits-text', 'No matches');
             expect(noHits.textContent).toBe('No matches');
@@ -749,13 +748,12 @@ describe('IxCombobox', () => {
             vi.useRealTimers();
         });
 
-        it('annonserer ikke uten data-results-text', () => {
+        it('annonserer antall treff med innebygd tekst uten data-results-text', () => {
             vi.useFakeTimers();
             const el = single(); // ingen data-results-text
             type(el, 'nor');
             vi.advanceTimersByTime(1500);
-            const results = el.querySelector<HTMLElement>('.ix-sr-only[role="status"]');
-            expect(results?.textContent ?? '').toBe('');
+            expect(el.querySelector<HTMLElement>('.ix-sr-only[role="status"]')!.textContent).toBe('1 treff');
             vi.useRealTimers();
         });
     });
@@ -1020,60 +1018,105 @@ describe('IxCombobox', () => {
         });
     });
 
-    describe('i18n — ingen hardkodet tekst', () => {
-        it('setter ingen fallback-aria-label på toggle, men advarer i DEV', () => {
-            const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
-            const el = mount(`
-              <ix-combobox data-no-hits-text="Ingen treff">
+    describe('innebygde tekster', () => {
+        // Ingen tekster fra konsumenten: alt kommer fra komponenten, på språket fra nærmeste lang.
+        function bare(lang?: string, multiple = false): IxCombobox {
+            const attrs = multiple ? 'multiple' : '';
+            const wrapper = document.createElement('div');
+            if (lang) wrapper.lang = lang;
+            wrapper.innerHTML = `
+              <ix-combobox ${attrs}>
+                ${multiple ? '<div data-field="chips"></div>' : ''}
                 <div class="ix-text-field">
                   <input aria-label="Land" />
                   <button class="ix-combobox__toggle"></button>
                 </div>
                 <div class="ix-combobox__listbox">${OPTIONS}</div>
+                <div class="ix-combobox__no-hits" role="status"></div>
                 <select data-field="native" hidden></select>
-              </ix-combobox>`);
-            const toggle = el.querySelector<HTMLButtonElement>('.ix-combobox__toggle')!;
-            // Ingen hardkodet norsk fallback — konsumenten må selv sette teksten.
-            expect(toggle.getAttribute('aria-label')).toBeNull();
-            expect(spy).toHaveBeenCalled();
-            spy.mockRestore();
-        });
+              </ix-combobox>`;
+            document.body.appendChild(wrapper);
+            return wrapper.querySelector('ix-combobox')!;
+        }
+        const toggleOf = (el: IxCombobox) => el.querySelector('.ix-combobox__toggle')!;
+        const chipsOf = (el: IxCombobox) => el.querySelector('[data-field="chips"]')!;
+        const noHitsOf = (el: IxCombobox) => el.querySelector('.ix-combobox__no-hits')!;
+        const hintOf = (el: IxCombobox) => el.querySelector(`#${input(el).getAttribute('aria-describedby')}`)!;
 
-        it('advarer i DEV når data-chips-label mangler i multi', () => {
-            const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
-            mount(`
-              <ix-combobox multiple data-no-hits-text="Ingen treff" data-remove-chip-label="fjern">
-                <div data-field="chips"></div>
-                <div class="ix-text-field">
-                  <input aria-label="Land" />
-                  <button class="ix-combobox__toggle" aria-label="Vis alternativer"></button>
-                </div>
-                <div class="ix-combobox__listbox">${OPTIONS}</div>
-                <select data-field="native" name="land" hidden></select>
-              </ix-combobox>`);
-            expect(spy).toHaveBeenCalledWith(expect.stringContaining('data-chips-label'));
-            spy.mockRestore();
-        });
-
-        it('chip-aria-label er bare label uten data-remove-chip-label (+ DEV-warn)', () => {
-            const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
-            const el = mount(`
-              <ix-combobox multiple data-no-hits-text="Ingen treff">
-                <div data-field="chips"></div>
-                <div class="ix-text-field">
-                  <input aria-label="Land" />
-                  <button class="ix-combobox__toggle" aria-label="Vis alternativer"></button>
-                </div>
-                <div class="ix-combobox__listbox">${OPTIONS}</div>
-                <select data-field="native" name="land" hidden></select>
-              </ix-combobox>`);
+        function pick(el: IxCombobox): Element {
             press(el, 'ArrowDown');
             options(el)[0].click();
-            const chip = el.querySelector('data.ix-chip')!;
-            // Uten suffiks-tekst: ingen hardkodet «, fjern» — bare label-teksten.
-            expect(chip.getAttribute('aria-label')).toBe('Norge');
-            expect(spy).toHaveBeenCalled();
-            spy.mockRestore();
+            return el.querySelector('data.ix-chip')!;
+        }
+
+        it('bruker bokmål uten lang', () => {
+            const el = bare(undefined, true);
+            expect(toggleOf(el).getAttribute('aria-label')).toBe('Vis alternativer');
+            expect(chipsOf(el).getAttribute('aria-label')).toBe('Valgte alternativer');
+            expect(hintOf(el).textContent).toBe('Bruk piltastene for å navigere mellom valgte alternativer');
+            expect(pick(el).getAttribute('aria-label')).toBe('Norge, fjern');
+            type(el, 'zzz');
+            expect(noHitsOf(el).textContent).toBe('Ingen treff');
+        });
+
+        it('bruker nynorsk fra nærmeste lang', () => {
+            const el = bare('nn', true);
+            expect(toggleOf(el).getAttribute('aria-label')).toBe('Vis alternativ');
+            expect(chipsOf(el).getAttribute('aria-label')).toBe('Valde alternativ');
+            expect(hintOf(el).textContent).toBe('Bruk piltastane for å navigere mellom valde alternativ');
+            expect(pick(el).getAttribute('aria-label')).toBe('Norge, fjern');
+        });
+
+        it('bruker engelsk fra nærmeste lang', () => {
+            const el = bare('en', true);
+            expect(toggleOf(el).getAttribute('aria-label')).toBe('Show options');
+            expect(chipsOf(el).getAttribute('aria-label')).toBe('Selected options');
+            expect(hintOf(el).textContent).toBe('Use the arrow keys to move between selected options');
+            expect(pick(el).getAttribute('aria-label')).toBe('Norge, remove');
+            type(el, 'zzz');
+            expect(noHitsOf(el).textContent).toBe('No matches');
+        });
+
+        it('annonserer antall treff på språket', () => {
+            vi.useFakeTimers();
+            const el = bare('en');
+            type(el, 'a');
+            vi.advanceTimersByTime(1500);
+            expect(el.querySelector('.ix-sr-only[role="status"]')!.textContent).toBe('2 matches');
+            type(el, 'nor');
+            vi.advanceTimersByTime(1500);
+            expect(el.querySelector('.ix-sr-only[role="status"]')!.textContent).toBe('1 match');
+            vi.useRealTimers();
+        });
+
+        it('overstyringene vinner, og remove-suffikset beholder formen «Norge, fjern»', () => {
+            const el = multi();
+            expect(chipsOf(el).getAttribute('aria-label')).toBe('Valgte alternativer');
+            expect(hintOf(el).textContent).toBe('Bruk piltast');
+            expect(pick(el).getAttribute('aria-label')).toBe('Norge, fjern');
+            expect(toggleOf(el).getAttribute('aria-label')).toBe('Vis alternativer');
+        });
+
+        it('bytter språk når lang settes på komboboksen', () => {
+            const el = bare(undefined, true);
+            pick(el);
+            el.setAttribute('lang', 'en');
+            expect(toggleOf(el).getAttribute('aria-label')).toBe('Show options');
+            expect(chipsOf(el).getAttribute('aria-label')).toBe('Selected options');
+            expect(el.querySelector('data.ix-chip')!.getAttribute('aria-label')).toBe('Norge, remove');
+        });
+
+        it('oppdaterer chip-labelen når overstyringen settes etterpå', () => {
+            const el = bare(undefined, true);
+            const chip = pick(el);
+            el.setAttribute('data-remove-chip-label', 'fjern');
+            expect(chip.getAttribute('aria-label')).toBe('Norge, fjern');
+        });
+
+        it('rører ikke en aria-label forfatteren har satt på toggle', () => {
+            const el = single();
+            el.setAttribute('lang', 'en');
+            expect(toggleOf(el).getAttribute('aria-label')).toBe('Vis alternativer');
         });
     });
 });

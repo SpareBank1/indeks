@@ -13,11 +13,11 @@ Combobox er en **ARIA-lim-komponent**: web-komponenten eier ikke innholdet, den 
 Et fullstendig combobox-markup ser slik ut. Hver del har en fast rolle:
 
 ```html
-<ix-combobox class="ix-combobox" name="land" data-no-hits-text="Ingen treff">
+<ix-combobox class="ix-combobox" name="land">
   <div data-field="chips"></div>
   <div class="ix-text-field">
     <input />
-    <button type="button" class="ix-combobox__toggle" aria-label="Vis alternativer"></button>
+    <button type="button" class="ix-combobox__toggle"></button>
   </div>
   <div class="ix-combobox__listbox" hidden>
     <div class="ix-combobox__option" data-value="47">
@@ -27,7 +27,7 @@ Et fullstendig combobox-markup ser slik ut. Hver del har en fast rolle:
     </div>
     <!-- flere alternativer … -->
   </div>
-  <div class="ix-combobox__no-hits" role="status" hidden>Ingen treff</div>
+  <div class="ix-combobox__no-hits" role="status"></div>
   <select data-field="native" name="land" hidden></select>
 </ix-combobox>
 ```
@@ -71,10 +71,10 @@ Skal ett eller flere alternativer være valgt når siden lastes, markerer du dem
 ```jsx live
 <ix-field>
   <label for="land-preselect-single">Land</label>
-  <ix-combobox class="ix-combobox" data-no-hits-text="Ingen treff" name="land">
+  <ix-combobox class="ix-combobox" name="land">
     <div class="ix-text-field">
       <input id="land-preselect-single" />
-      <button type="button" class="ix-combobox__toggle" aria-label="Vis alternativer"></button>
+      <button type="button" class="ix-combobox__toggle"></button>
     </div>
     <div class="ix-combobox__listbox" hidden>
       <div class="ix-combobox__option" data-value="47" aria-selected="true">
@@ -93,7 +93,7 @@ Skal ett eller flere alternativer være valgt når siden lastes, markerer du dem
         <span class="ix-combobox__option-description">+45</span>
       </div>
     </div>
-    <div class="ix-combobox__no-hits" role="status" hidden>Ingen treff</div>
+    <div class="ix-combobox__no-hits" role="status"></div>
     <select data-field="native" name="land" hidden></select>
   </ix-combobox>
   <span data-field="error" aria-live="polite"></span>
@@ -112,17 +112,12 @@ I flervalg gir du hvert forhåndsvalgt alternativ `aria-selected="true"` og lar 
   <ix-combobox
     class="ix-combobox"
     multiple
-    data-no-hits-text="Ingen treff"
-    data-remove-chip-label="fjern"
-    data-chips-label="Valgte alternativer"
-    data-arrow-hint-text="Bruk piltastene for å navigere mellom valgte alternativer"
-    data-results-text="{n} alternativer"
     name="land"
   >
     <div data-field="chips"></div>
     <div class="ix-text-field">
       <input id="land-preselect-multi" />
-      <button type="button" class="ix-combobox__toggle" aria-label="Vis alternativer"></button>
+      <button type="button" class="ix-combobox__toggle"></button>
     </div>
     <div class="ix-combobox__listbox" hidden>
       <div class="ix-combobox__option" data-value="47" aria-selected="true">
@@ -141,7 +136,7 @@ I flervalg gir du hvert forhåndsvalgt alternativ `aria-selected="true"` og lar 
         <span class="ix-combobox__option-description">+45</span>
       </div>
     </div>
-    <div class="ix-combobox__no-hits" role="status" hidden>Ingen treff</div>
+    <div class="ix-combobox__no-hits" role="status"></div>
     <select data-field="native" name="land" hidden></select>
   </ix-combobox>
   <span data-field="error" aria-live="polite"></span>
@@ -194,10 +189,10 @@ Du skriver den semantiske strukturen. Komponenten legger på ARIA og IDer. Her e
 **Før** (det du skriver):
 
 ```html
-<ix-combobox class="ix-combobox" data-no-hits-text="Ingen treff" name="land">
+<ix-combobox class="ix-combobox" name="land">
   <div class="ix-text-field">
     <input aria-label="Land" />
-    <button type="button" class="ix-combobox__toggle" aria-label="Vis alternativer"></button>
+    <button type="button" class="ix-combobox__toggle"></button>
   </div>
   <div class="ix-combobox__listbox">
     <div class="ix-combobox__option" data-value="47" aria-selected="true">
@@ -205,14 +200,14 @@ Du skriver den semantiske strukturen. Komponenten legger på ARIA og IDer. Her e
       <span class="ix-combobox__option-label">Norge</span>
     </div>
   </div>
-  <div class="ix-combobox__no-hits" role="status">Ingen treff</div>
+  <div class="ix-combobox__no-hits" role="status"></div>
 </ix-combobox>
 ```
 
 **Etter** (det som er i DOM etter at `ix-combobox` har kjørt):
 
 ```html
-<ix-combobox class="ix-combobox" data-no-hits-text="Ingen treff" name="land">
+<ix-combobox class="ix-combobox" name="land">
   <div class="ix-text-field">
     <input aria-label="Land"
            id="ix-combobox-input-1" role="combobox" aria-autocomplete="list"
