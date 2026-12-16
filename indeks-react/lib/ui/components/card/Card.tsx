@@ -1,3 +1,5 @@
+import { createTexts } from '@sb1/indeks-locale';
+import { useLocale } from '@sb1/indeks-locale/react';
 import { cn } from '../../../cn';
 import {
     type AnchorHTMLAttributes,
@@ -5,12 +7,18 @@ import {
     type ElementType,
     type FC,
     forwardRef,
+    useCallback,
+    useRef,
     type HTMLAttributes,
     type JSX,
     type ReactNode,
     type RefAttributes,
 } from 'react';
 import { Icon } from '../../icons';
+
+const TEXTS = createTexts({
+    external: { nb: '(åpnes i ny fane)', nn: '(opnar i ny fane)', en: '(opens in a new tab)' },
+});
 
 type CardTitleElement = 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'span';
 
@@ -39,8 +47,8 @@ interface CardInternalProps {
 
 interface CardExternalProps {
     external: true;
-    /** Skjult tekst lagt til lenkenavnet, f.eks. "(åpnes i ny fane)". Må oversettes av konsumenten. */
-    externalLabel: string;
+    /** Overstyrer den skjulte teksten som legges til lenkenavnet. @default «(åpnes i ny fane)» på språket fra `lang` */
+    externalLabel?: string;
     linkAs?: never;
 }
 
@@ -137,12 +145,23 @@ export const Card: CardComponent = forwardRef<HTMLDivElement, CardProps | CardLi
             ...rest
         } = props;
 
+        const cardRef = useRef<HTMLDivElement>(null);
+        const setRef = useCallback(
+            (node: HTMLDivElement | null) => {
+                cardRef.current = node;
+                if (typeof ref === 'function') ref(node);
+                else if (ref) ref.current = node;
+            },
+            [ref]
+        );
+        const texts = TEXTS(useLocale(cardRef));
+
         const isSmall = variant === 'small';
         const Link = (linkAs ?? 'a') as ElementType;
 
         return (
             <div
-                ref={ref}
+                ref={setRef}
                 className={cn('ix-card', className)}
                 data-variant={variant}
                 data-appearance={isSmall && appearance === 'dashed' ? 'dashed' : undefined}
@@ -172,7 +191,7 @@ export const Card: CardComponent = forwardRef<HTMLDivElement, CardProps | CardLi
                                 {external && (
                                     <>
                                         {' '}
-                                        <span className="ix-sr-only">{externalLabel}</span>
+                                        <span className="ix-sr-only">{externalLabel ?? texts.external}</span>
                                     </>
                                 )}
                             </Link>

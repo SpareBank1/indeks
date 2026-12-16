@@ -271,7 +271,7 @@ Bruk `image` for fotografier som skal fylle hele flaten, og `illustration` for g
 
 ### Ekstern lenke
 
-Leder kortet til et annet nettsted, åpnes lenken i ny fane og navigasjonsikonet byttes til `open_in_new`. Teksten som forteller skjermleserbrukere at lenken åpnes i ny fane, må du sende inn selv på brukerens språk.
+Leder kortet til et annet nettsted, åpnes lenken i ny fane og navigasjonsikonet byttes til `open_in_new`. I React legger komponenten selv til en skjult tekst som forteller skjermleserbrukere at lenken åpnes i ny fane. I HTML skriver du den selv.
 
 <Tabs groupId="variant">
 <TabItem value="html" label="HTML">
@@ -301,7 +301,6 @@ Leder kortet til et annet nettsted, åpnes lenken i ny fane og navigasjonsikonet
   title="Les mer hos SpareBank 1"
   subtitle="sparebank1.no"
   external
-  externalLabel="(åpnes i ny fane)"
 />
 ```
 
@@ -323,6 +322,46 @@ import NextLink from 'next/link';
 
 <Card linkAs={NextLink} href="/konto" title="Brukskonto" />;
 ```
+
+### Språk og tekster
+
+Den skjulte teksten på eksterne lenker må være på sidens språk. Står kortet i en seksjon på et annet språk, setter du `lang` på seksjonen. Se [Språk](/docs/kom-i-gang/sprak).
+
+<Tabs groupId="variant">
+<TabItem value="html" label="HTML">
+
+I HTML skriver du teksten selv, på språket i `lang`.
+
+```jsx live
+<section lang="en-GB">
+  <div class="ix-card" data-variant="small">
+    <div class="ix-card__content">
+      <div class="ix-card__heading">
+        <h3 class="ix-card__title">
+          <a class="ix-card__link" href="https://www.sparebank1.no" target="_blank" rel="noopener noreferrer">
+            Read more at SpareBank 1 <span class="ix-sr-only">(opens in a new tab)</span>
+          </a>
+        </h3>
+        <ix-icon class="ix-card__nav-icon" name="open_in_new" aria-hidden="true"></ix-icon>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+</TabItem>
+<TabItem value="react" label="React">
+
+I React har komponenten teksten på bokmål, nynorsk og engelsk, og velger ut fra nærmeste `lang`. `externalLabel` overstyrer den.
+
+```tsx live
+<section lang="en-GB">
+  <Card href="https://www.sparebank1.no" title="Read more at SpareBank 1" external />
+</section>
+```
+
+</TabItem>
+</Tabs>
 
 ## Retningslinjer
 
@@ -352,7 +391,7 @@ Den stiplede varianten skiller «legg til»-kort fra eksisterende innhold. Bruk 
 
 - Skriv en tittel som forteller hvor kortet leder. Tittelen er lenkenavnet skjermlesere leser opp, og må være unik og beskrivende uten resten av kortet.
 - Velg overskriftsnivå som passer i sidens struktur (`titleAs` i React).
-- Send inn `externalLabel` på brukerens språk når kortet leder til en ekstern side, f.eks. «(åpnes i ny fane)», «(opnar i ny fane)» eller «(opens in a new tab)». Komponenten har ingen innebygd tekst.
+- Sett riktig `lang`. React-komponenten legger til «(åpnes i ny fane)», «(opnar i ny fane)» eller «(opens in a new tab)» på eksterne lenker ut fra den. I HTML skriver du teksten selv.
 - Gi bilder alt-tekst. Dekorative bilder og illustrasjoner skal ha `alt=""`.
 - Ikke legg andre interaktive elementer inni kortet.
 
@@ -362,7 +401,7 @@ Den stiplede varianten skiller «legg til»-kort fra eksisterende innhold. Bruk 
 - **Hele kortet er klikkflaten** — lenkens klikkflate strekkes over hele kortet med CSS.
 - **Fokusring rundt hele kortet** ved `:focus-visible`, ikke bare rundt tittelteksten.
 - **Navigasjonsikonet er skjult for skjermlesere** (`aria-hidden`), så det ikke forstyrrer lenkenavnet.
-- **Ekstern lenke** får `target="_blank"` og `rel="noopener noreferrer"`, og `externalLabel` legges til lenkenavnet som skjult tekst.
+- **Ekstern lenke** får `target="_blank"` og `rel="noopener noreferrer"`, og en skjult tekst («åpnes i ny fane» på språket fra `lang`, eller `externalLabel`) legges til lenkenavnet.
 - **Redusert bevegelse** — overganger slås av når brukeren har valgt det i operativsystemet.
 - **Høykontrastmodus** — kant og fokusring bruker systemfarger i Windows høykontrast.
 
@@ -389,7 +428,7 @@ Den stiplede varianten skiller «legg til»-kort fra eksisterende innhold. Bruk 
 | `description` | `ReactNode` | | Kun `large-*`. Lengre beskrivelse |
 | `tag` | `ReactNode` | | Kun `large-*`. Én eller flere [Tag](./tag) |
 | `external` | `boolean` | `false` | Åpner lenken i ny fane og viser `open_in_new`-ikonet |
-| `externalLabel` | `string` | | Påkrevd når `external` er satt. Skjult tekst lagt til lenkenavnet |
+| `externalLabel` | `string` | «(åpnes i ny fane)» på språket fra `lang` | Overstyrer den skjulte teksten som legges til lenkenavnet. Bare med `external` |
 | `linkAs` | `ElementType` | | Router-lenke i stedet for `<a>`, f.eks. `Link` fra React Router eller Next. Kan ikke kombineres med `external` |
 | `linkProps` | `AnchorHTMLAttributes` / props til `linkAs` | | Ekstra props til lenken, f.eks. `onClick`, `aria-current` eller `to`. Typen følger `linkAs`, og den er påkrevd når `linkAs` har påkrevde props |
 
