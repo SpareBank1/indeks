@@ -36,15 +36,15 @@ export type TableRowProps = TableRowSelectProps &
  */
 export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(function TableRow(
     {
-    value,
-    selectLabel,
-    expandedContent,
-    expandLabel,
-    defaultExpanded = false,
-    children,
-    ...rest
-},
-    ref
+        value,
+        selectLabel,
+        expandedContent,
+        expandLabel,
+        defaultExpanded = false,
+        children,
+        ...rest
+    },
+    ref,
 ) {
     const { variant, selectedKeys, name } = useTableContext();
     const controlId = useId();
