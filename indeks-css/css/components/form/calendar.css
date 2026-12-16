@@ -265,14 +265,6 @@ ix-calendar,
         outline-style: solid;
         outline-color: var(--ix-outline-color-focus, var(--ix-color-border-focus-default));
     }
-
-    /* I dag er sperret eller utenfor min/max. */
-    &[aria-disabled='true'] {
-        background-color: transparent;
-        color: var(--ix-color-foreground-main-disabled);
-        /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
-        cursor: not-allowed;
-    }
 }
 
 @media (forced-colors: active) {
@@ -284,10 +276,6 @@ ix-calendar,
 
     :is(.ix-calendar__prev, .ix-calendar__next)[aria-disabled='true']::after {
         background-color: GrayText;
-    }
-
-    .ix-calendar__footer > button[aria-disabled='true'] {
-        color: GrayText;
     }
 
     :is(ix-calendar, .ix-calendar) td > button[aria-pressed='true'],

@@ -4,6 +4,7 @@
  * DOM-generator: forfatteren skriver bare `<ix-calendar>` med attributter. Web
  * componenten lager hodet (forrige/neste og måned/år-`<select>`) og en tabell
  * med én `<button>` per dag, og under den en «I dag»-knapp som velger dagens dato.
+ * Knappen vises bare når dagens dato kan velges.
  *
  * Tabell med knapper, ikke `role="grid"`. Skjermlesere leser knapper i tabell
  * stabilt, mens grid-mønsteret krever at de bytter modus. Samme valg som
@@ -109,6 +110,7 @@ export class IxCalendar extends HTMLElement {
     private _weekdays: HTMLTableRowElement | null = null;
     private _body: HTMLTableSectionElement | null = null;
     private _live: HTMLDivElement | null = null;
+    private _footer: HTMLDivElement | null = null;
     private _today: HTMLButtonElement | null = null;
 
     /** Datoen som har tabstoppet, og som bestemmer hvilken måned som vises. */
@@ -202,13 +204,13 @@ export class IxCalendar extends HTMLElement {
         this._live.className = 'ix-sr-only';
         this._live.setAttribute('aria-live', 'polite');
 
-        const footer = document.createElement('div');
-        footer.className = 'ix-calendar__footer';
+        this._footer = document.createElement('div');
+        this._footer.className = 'ix-calendar__footer';
         this._today = document.createElement('button');
         this._today.type = 'button';
-        footer.append(this._today);
+        this._footer.append(this._today);
 
-        this.append(header, table, footer, this._live);
+        this.append(header, table, this._footer, this._live);
     }
 
     private _createNavButton(className: string): HTMLButtonElement {
@@ -278,7 +280,8 @@ export class IxCalendar extends HTMLElement {
         const now = today();
         const unavailable = this._disabledDates().has(toIso(now)) || this._isOutOfRange(now);
         this._today!.textContent = localizedText(this, 'data-today-label', TEXTS, 'today');
-        this._today!.setAttribute('aria-disabled', String(unavailable));
+        // Skjult, ikke deaktivert: en knapp som aldri kan brukes i dette feltet, er bare støy.
+        this._footer!.hidden = unavailable;
     }
 
     private _renderHeader(locale: string): void {
@@ -408,7 +411,7 @@ export class IxCalendar extends HTMLElement {
         }
 
         if (this._today && target.closest('button') === this._today) {
-            if (this._today.getAttribute('aria-disabled') !== 'true') this._select(toIso(today()));
+            if (!this._footer?.hidden) this._select(toIso(today()));
             return;
         }
 
