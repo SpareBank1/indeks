@@ -17,7 +17,7 @@ import {
 import { Icon } from '../../icons';
 
 const TEXTS = createTexts({
-    external: { nb: '(åpnes i ny fane)', nn: '(opnar i ny fane)', en: '(opens in a new tab)' },
+    external: { nb: '(åpnes i ny fane)', nn: '(opnast i ny fane)', en: '(opens in a new tab)' },
 });
 
 type CardTitleElement = 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'span';

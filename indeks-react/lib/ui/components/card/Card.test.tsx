@@ -159,7 +159,7 @@ describe('Card innebygd tekst for eksterne lenker', () => {
                 <Card href="https://example.com" title="Les meir" external />
             </div>
         );
-        expect(linkName(container)).toBe('Les meir (opnar i ny fane)');
+        expect(linkName(container)).toBe('Les meir (opnast i ny fane)');
     });
 
     it('bruker engelsk fra lang på en forelder', () => {
