@@ -108,6 +108,9 @@ export class IxField extends HTMLElement {
     // i disconnectedCallback og ikke lekke minne når elementet fjernes fra DOM.
     private _observer: MutationObserver | null = null;
     private _stateObserver: MutationObserver | null = null;
+    // Info-knappens navn inneholder labelteksten, så labelen må følges når appen endrer den.
+    private _labelObserver: MutationObserver | null = null;
+    private _observedLabel: HTMLLabelElement | null = null;
     private _charCountListener: (() => void) | null = null;
     private _charCountControl: TextControl | null = null;
 
@@ -187,6 +190,7 @@ export class IxField extends HTMLElement {
         this._observer = null;
         this._stateObserver?.disconnect();
         this._stateObserver = null;
+        this._unobserveLabel();
         this._teardownCharCount();
         this._teardownFormatting();
     }
@@ -641,7 +645,9 @@ export class IxField extends HTMLElement {
     // Injiserer info-ikon-knapp i label-row når tooltip-attributt er satt.
     // label-row er alltid til stede etter _wire(), så her er det bare knappen som endres.
     private _setupTooltipBtn(content: string): void {
-        const labelText = this.querySelector('label')?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+        const labelEl = this.querySelector('label');
+        const labelText = labelEl?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+        this._observeLabel(labelEl);
         const tooltipLabel = this.getAttribute('tooltip-label') || TEXTS(resolveLocale(this)).moreInformation(labelText);
 
         // Oppdater eksisterende knapp om den allerede finnes
@@ -681,5 +687,22 @@ export class IxField extends HTMLElement {
     // Fjerner kun tooltip-knappen — label-row beholdes.
     private _teardownTooltipBtn(): void {
         this.querySelector('.ix-field__tooltip-btn')?.remove();
+        this._unobserveLabel();
+    }
+
+    // Knappen ligger utenfor labelen, så å oppdatere navnet utløser ikke observeren igjen.
+    private _observeLabel(label: HTMLLabelElement | null): void {
+        if (label === this._observedLabel) return;
+        this._unobserveLabel();
+        if (!label) return;
+        this._observedLabel = label;
+        this._labelObserver = new MutationObserver(() => this._syncTooltip());
+        this._labelObserver.observe(label, { childList: true, characterData: true, subtree: true });
+    }
+
+    private _unobserveLabel(): void {
+        this._labelObserver?.disconnect();
+        this._labelObserver = null;
+        this._observedLabel = null;
     }
 }

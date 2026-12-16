@@ -1044,15 +1044,33 @@ describe('IxField', () => {
             expect(en.querySelector('.ix-field__tooltip-btn')!.getAttribute('aria-label')).toBe('More information about Name');
         });
 
-        it('bruker bare «Mer informasjon» når feltet ikke har label', () => {
-            const nb = createField(`<ix-field tooltip="Hjelp"><input aria-label="Navn" /></ix-field>`);
-            expect(nb.querySelector('.ix-field__tooltip-btn')).toBeNull();
+        it('lager ingen knapp når feltet ikke har label', () => {
+            const field = createField(`<ix-field tooltip="Hjelp"><input aria-label="Navn" /></ix-field>`);
+            expect(field.querySelector('.ix-field__tooltip-btn')).toBeNull();
+        });
+
+        it('bruker bare «Mer informasjon» når labelen er tom', () => {
             const withLabel = createField(`<ix-field tooltip="Hjelp"><label>  </label><input /></ix-field>`);
             expect(withLabel.querySelector('.ix-field__tooltip-btn')!.getAttribute('aria-label')).toBe('Mer informasjon');
             const en = createField(`<div lang="en"><ix-field tooltip="Help"><label> </label><input /></ix-field></div>`);
             expect(en.querySelector('.ix-field__tooltip-btn')!.getAttribute('aria-label')).toBe('More information');
             const nn = createField(`<div lang="nn"><ix-field tooltip="Hjelp"><label> </label><input /></ix-field></div>`);
             expect(nn.querySelector('.ix-field__tooltip-btn')!.getAttribute('aria-label')).toBe('Meir informasjon');
+        });
+
+        it('oppdaterer navnet når labelteksten endres', async () => {
+            const field = createField(`<ix-field tooltip="Hjelp"><label>Navn</label><input /></ix-field>`);
+            field.querySelector('label')!.textContent = 'Etternavn';
+            await new Promise((r) => setTimeout(r, 0));
+            expect(field.querySelector('.ix-field__tooltip-btn')!.getAttribute('aria-label')).toBe('Mer informasjon om Etternavn');
+        });
+
+        it('slutter å følge labelen når tooltip fjernes', async () => {
+            const field = createField(`<ix-field tooltip="Hjelp"><label>Navn</label><input /></ix-field>`);
+            field.removeAttribute('tooltip');
+            field.querySelector('label')!.textContent = 'Etternavn';
+            await new Promise((r) => setTimeout(r, 0));
+            expect(field.querySelector('.ix-field__tooltip-btn')).toBeNull();
         });
 
         it('setter innebygd tekst også når tooltip legges til etter oppstart', () => {
