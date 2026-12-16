@@ -547,7 +547,7 @@ export const migrering: MigreringsRad[] = [
             { navn: 'ChipRemovable', url: 'https://sparebank1.github.io/designsystem/?path=/docs/komponenter-chips--docs' },
         ],
         til: { type: 'komponent', komponenter: [{ navn: 'RemovableChip', href: '/docs/komponenter/chip/removable', tittel: 'Removable chip' }] },
-        hvaEndres: <><code>removeLabel</code> er påkrevd.</>,
+        hvaEndres: <>Fjern-teksten er innebygd. Send <code>removeLabel</code> bare for å overstyre den.</>,
     },
     {
         område: 'Ikoner og annet',

@@ -69,7 +69,7 @@ export const HTML: Story = {
 export const Removable: Story = {
     name: 'Removable chip',
     render: () => (
-        <RemovableChip removeLabel="fjern" onRemove={() => {}}>
+        <RemovableChip onRemove={() => {}}>
             Sparing
         </RemovableChip>
     ),
@@ -78,7 +78,7 @@ export const Removable: Story = {
 export const RemovableLiten: Story = {
     name: 'Removable chip – liten',
     render: () => (
-        <RemovableChip size="sm" removeLabel="fjern" onRemove={() => {}}>
+        <RemovableChip size="sm" onRemove={() => {}}>
             Sparing
         </RemovableChip>
     ),
@@ -88,13 +88,13 @@ export const RemovableGruppe: Story = {
     name: 'Removable chip – gruppe',
     render: () => (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--ix-spacing-sm)' }}>
-            <RemovableChip removeLabel="fjern" onRemove={() => {}}>
+            <RemovableChip onRemove={() => {}}>
                 Sparing
             </RemovableChip>
-            <RemovableChip removeLabel="fjern" onRemove={() => {}}>
+            <RemovableChip onRemove={() => {}}>
                 Lån
             </RemovableChip>
-            <RemovableChip removeLabel="fjern" onRemove={() => {}}>
+            <RemovableChip onRemove={() => {}}>
                 Forsikring
             </RemovableChip>
         </div>
@@ -104,7 +104,7 @@ export const RemovableGruppe: Story = {
 export const RemovableDeaktivert: Story = {
     name: 'Removable chip – deaktivert',
     render: () => (
-        <RemovableChip disabled removeLabel="fjern" onRemove={() => {}}>
+        <RemovableChip disabled onRemove={() => {}}>
             Sparing
         </RemovableChip>
     ),
@@ -113,7 +113,7 @@ export const RemovableDeaktivert: Story = {
 export const RemovableFeilmelding: Story = {
     name: 'Removable chip – feilmelding',
     render: () => (
-        <RemovableChip error removeLabel="fjern" onRemove={() => {}}>
+        <RemovableChip error onRemove={() => {}}>
             Sparing
         </RemovableChip>
     ),
@@ -122,7 +122,7 @@ export const RemovableFeilmelding: Story = {
 export const RemovableSkrivebeskyttet: Story = {
     name: 'Removable chip – skrivebeskyttet',
     render: () => (
-        <RemovableChip readOnly removeLabel="fjern" onRemove={() => {}}>
+        <RemovableChip readOnly onRemove={() => {}}>
             Sparing
         </RemovableChip>
     ),
@@ -359,7 +359,7 @@ export const LangTekst: Story = {
     render: () => (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'var(--ix-spacing-sm)' }}>
             <Chip>Boliglån med fast rente i ti år eller mer</Chip>
-            <RemovableChip removeLabel="fjern" onRemove={() => {}}>
+            <RemovableChip onRemove={() => {}}>
                 Boliglån med fast rente i ti år eller mer
             </RemovableChip>
             <RadioGroup variant="chip" legend="Velg lån" name="lan-lang" defaultValue="fast">

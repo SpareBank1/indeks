@@ -1,3 +1,4 @@
+import { createRef } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { RemovableChip } from './RemovableChip';
@@ -126,5 +127,47 @@ describe('RemovableChip error- og read-only-tilstand', () => {
         );
         fireEvent.click(screen.getByRole('button', { name: 'Sparing fjern' }));
         expect(onRemove).not.toHaveBeenCalled();
+    });
+});
+
+describe('RemovableChip innebygd tekst', () => {
+    const labelOf = (container: HTMLElement) => container.querySelector('button')?.getAttribute('aria-label');
+
+    it('bruker bokmål uten lang', () => {
+        const { container } = render(<RemovableChip>Sparing</RemovableChip>);
+        expect(labelOf(container)).toBe('Sparing fjern');
+    });
+
+    it('bruker nynorsk fra lang på en forelder', () => {
+        const { container } = render(
+            <div lang="nn">
+                <RemovableChip>Sparing</RemovableChip>
+            </div>
+        );
+        expect(labelOf(container)).toBe('Sparing fjern');
+    });
+
+    it('bruker engelsk fra lang på en forelder', () => {
+        const { container } = render(
+            <div lang="en">
+                <RemovableChip>Savings</RemovableChip>
+            </div>
+        );
+        expect(labelOf(container)).toBe('Savings remove');
+    });
+
+    it('removeLabel vinner over innebygd tekst', () => {
+        const { container } = render(
+            <div lang="en">
+                <RemovableChip removeLabel="delete">Savings</RemovableChip>
+            </div>
+        );
+        expect(labelOf(container)).toBe('Savings delete');
+    });
+
+    it('beholder ref til knappen', () => {
+        const ref = createRef<HTMLButtonElement>();
+        render(<RemovableChip ref={ref}>Sparing</RemovableChip>);
+        expect(ref.current?.tagName).toBe('BUTTON');
     });
 });

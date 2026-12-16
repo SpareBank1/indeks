@@ -14,7 +14,7 @@ En removable chip representerer et aktivt valg eller en verdi som brukeren kan f
 
 **Hele chipen er fjern-knappen.** Et klikk hvor som helst på chipen fjerner den, og Enter eller Mellomrom gjør det samme når den har fokus. Krysset er et dekorativt CSS-ikon uten eget fokus, så det blir kun ett tab-stopp per chip. Dette følger mønsteret i Aksel og Designsystemet.
 
-Det tilgjengelige navnet settes sammen av label og et fjern-suffiks, f.eks. «Sparing fjern». I React sender du suffikset via `removeLabel`; i ren HTML setter du hele `aria-label` selv. Suffikset må være på brukerens språk — komponenten har ingen hardkodet fallback.
+Det tilgjengelige navnet settes sammen av label og et fjern-suffiks, f.eks. «Sparing fjern». I React har komponenten suffikset på bokmål, nynorsk og engelsk, og velger ut fra nærmeste `lang`. `removeLabel` overstyrer det. I ren HTML setter du hele `aria-label` selv, på sidens språk.
 
 ## Bruk
 
@@ -31,7 +31,7 @@ Det tilgjengelige navnet settes sammen av label og et fjern-suffiks, f.eks. «Sp
 <TabItem value="react" label="React">
 
 ```tsx live
-<RemovableChip removeLabel="fjern" onRemove={() => {}}>
+<RemovableChip onRemove={() => {}}>
   Sparing
 </RemovableChip>
 ```
@@ -59,9 +59,9 @@ Det tilgjengelige navnet settes sammen av label og et fjern-suffiks, f.eks. «Sp
 
 ```tsx live
 <HStack gap="sm">
-  <RemovableChip removeLabel="fjern" onRemove={() => {}}>Sparing</RemovableChip>
-  <RemovableChip removeLabel="fjern" onRemove={() => {}}>Lån</RemovableChip>
-  <RemovableChip removeLabel="fjern" onRemove={() => {}}>Forsikring</RemovableChip>
+  <RemovableChip onRemove={() => {}}>Sparing</RemovableChip>
+  <RemovableChip onRemove={() => {}}>Lån</RemovableChip>
+  <RemovableChip onRemove={() => {}}>Forsikring</RemovableChip>
 </HStack>
 ```
 
@@ -83,7 +83,7 @@ Det tilgjengelige navnet settes sammen av label og et fjern-suffiks, f.eks. «Sp
 <TabItem value="react" label="React">
 
 ```tsx live
-<RemovableChip size="sm" removeLabel="fjern" onRemove={() => {}}>
+<RemovableChip size="sm" onRemove={() => {}}>
   Sparing
 </RemovableChip>
 ```
@@ -114,9 +114,40 @@ Vis alltid en feilmelding i tekst ved siden av chipene. Fargen på chipen fortel
 
 ```tsx live
 <HStack gap="sm">
-  <RemovableChip error removeLabel="fjern" onRemove={() => {}}>Sparing</RemovableChip>
-  <RemovableChip readOnly removeLabel="fjern" onRemove={() => {}}>Lån</RemovableChip>
+  <RemovableChip error onRemove={() => {}}>Sparing</RemovableChip>
+  <RemovableChip readOnly onRemove={() => {}}>Lån</RemovableChip>
 </HStack>
+```
+
+</TabItem>
+</Tabs>
+
+## Språk og tekster
+
+Suffikset i det tilgjengelige navnet må være på sidens språk. Står chipen i en seksjon på et annet språk, setter du `lang` på seksjonen. Se [Språk](/docs/kom-i-gang/sprak).
+
+<Tabs groupId="variant">
+<TabItem value="html" label="HTML">
+
+I HTML skriver du hele `aria-label` selv, på språket i `lang`.
+
+```jsx live
+<section lang="en-GB">
+  <button class="ix-chip" data-removable aria-label="Savings remove">
+    Savings
+  </button>
+</section>
+```
+
+</TabItem>
+<TabItem value="react" label="React">
+
+I React har komponenten teksten på bokmål, nynorsk og engelsk, og velger ut fra nærmeste `lang`. `removeLabel` overstyrer den.
+
+```tsx live
+<section lang="en-GB">
+  <RemovableChip onRemove={() => {}}>Savings</RemovableChip>
+</section>
 ```
 
 </TabItem>
@@ -126,7 +157,7 @@ Vis alltid en feilmelding i tekst ved siden av chipene. Fargen på chipen fortel
 
 ### Hva du selv må sørge for
 
-- Gi removable chip et tilgjengelig fjern-navn. Send `removeLabel` (React) eller sett hele `aria-label` (HTML), f.eks. «Sparing fjern». Uten det hører skjermleserbrukeren bare «Sparing, knapp» og vet ikke at klikk fjerner den. Bruk riktig språk (bokmål «fjern», nynorsk «fjern», engelsk «remove») — ingen hardkodet fallback.
+- Sett riktig `lang`. React-komponenten gir chipen et fjern-navn på det språket (bokmål «fjern», nynorsk «fjern», engelsk «remove»). I HTML må du sette hele `aria-label` selv, f.eks. «Sparing fjern». Uten fjern-navn hører skjermleserbrukeren bare «Sparing, knapp» og vet ikke at klikk fjerner den.
 - Gi chipen en kort og tydelig label. Teksten beskriver verdien som kan fjernes og inngår i det tilgjengelige navnet.
 - Bruk chips i grupper. Removable chips viser aktive valg og gir mest mening presentert sammen.
 - Ikke stol på farge alene. Teksten må alltid være den primære informasjonsbæreren.
@@ -151,7 +182,7 @@ Vis alltid en feilmelding i tekst ved siden av chipene. Fargen på chipen fortel
 | Prop | Type | Standard | Beskrivelse |
 |------|------|----------|-------------|
 | `children` | `string` | | Etiketten på chipen. Inngår i det tilgjengelige navnet |
-| `removeLabel` | `string` | | **Påkrevd.** Suffiks i det tilgjengelige navnet, f.eks. `"fjern"` gir «Sparing fjern». i18n — ingen fallback |
+| `removeLabel` | `string` | «fjern» på språket fra `lang` | Overstyrer suffikset i det tilgjengelige navnet, f.eks. `"slett"` gir «Sparing slett» |
 | `onRemove` | `() => void` | | Kalles når chipen fjernes (klikk / Enter / Mellomrom) |
 | `size` | `'sm' \| 'md'` | `'md'` | Størrelse |
 | `disabled` | `boolean` | | Deaktiverer chipen (nativ HTML-attributt) |
