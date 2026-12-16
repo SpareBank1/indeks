@@ -229,7 +229,6 @@ export default function FormValidering() {
                     <DateField
                         label="Fødselsdato"
                         description="Format: dd.mm.åååå"
-                        openLabel="Åpne kalender"
                         {...register('fodselsdato')}
                         errorMessage={errors.fodselsdato?.message}
                     />

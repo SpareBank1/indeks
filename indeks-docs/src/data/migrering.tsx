@@ -219,7 +219,7 @@ export const migrering: MigreringsRad[] = [
             { navn: 'DateInput', url: 'https://sparebank1.github.io/designsystem/?path=/docs/komponenter-datepicker-datepicker--docs' },
         ],
         til: { type: 'komponent', komponenter: ['DateField'] },
-        hvaEndres: <>Verdien er en ISO-dato som streng. <code>openLabel</code> er påkrevd.</>,
+        hvaEndres: <>Verdien er en ISO-dato som streng. Kalenderknappen har innebygd tekst på nb, nn og en.</>,
     },
     {
         område: 'Skjema',

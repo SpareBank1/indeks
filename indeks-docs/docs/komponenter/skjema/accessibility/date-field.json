@@ -13,8 +13,8 @@
       "wcag": ["3.3.1", "3.3.2"]
     },
     {
-      "summary": "Send inn oversatt tekst for kalenderknappen",
-      "details": "openLabel (HTML: data-open-label) blir aria-label på kalenderknappen og leses av skjermlesere. Komponenten har ingen innebygd fallback — send inn riktig streng for språket ditt (bokmål, nynorsk, engelsk), f.eks. \"Åpne kalender\". Uten tekst varsler web-komponenten i utviklingsbygg.",
+      "summary": "Sett riktig språk for kalenderknappen",
+      "details": "Knappens aria-label er innebygd på bokmål, nynorsk og engelsk og følger lang på feltet eller nærmeste forelder. Sett lang riktig, også på seksjoner på et annet språk. openLabel (HTML: data-open-label) overstyrer teksten.",
       "wcag": ["3.1.1", "4.1.2"]
     },
     {
@@ -46,7 +46,7 @@
     { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: kalenderknappen er minst 44×44 px, og den overlagte native inputen dekker samme flate." },
     { "id": "3.2.1", "notes": "Fokus alene trigger ingen kontekstendring — kalenderen åpnes først ved klikk/tap på kalenderknappen (eller den overlagte native inputen)." },
     { "id": "3.2.2", "notes": "Feltet endrer aldri teksten mens brukeren skriver; det normaliserer til dd.mm.åååå først når feltet mister fokus, og bytter aldri fokus eller side. Kalendervalg fyller feltet uten uventet kontekstendring." },
-    { "id": "4.1.2", "notes": "Native tekst-input og native date-input med implisitte roller. Kalenderknappen er en native button med tilgjengelig navn fra openLabel/data-open-label. Tilstander (disabled, readonly, invalid) eksponeres korrekt." }
+    { "id": "4.1.2", "notes": "Native tekst-input og native date-input med implisitte roller. Kalenderknappen er en native button med tilgjengelig navn (innebygd per språk, overstyrt av openLabel/data-open-label). Tilstander (disabled, readonly, invalid) eksponeres korrekt." }
   ],
   "notRelevant": [
     { "id": "1.1.1", "reason": "Kalenderikonet er en dekorativ CSS-maske med aria-hidden; knappen har eget tekstnavn." },

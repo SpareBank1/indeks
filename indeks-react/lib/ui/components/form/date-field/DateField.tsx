@@ -38,8 +38,8 @@ type DateFieldOwnProps = {
      * bruk ISO-streng.
      */
     max?: string | number;
-    /** aria-label på kalenderknappen (i18n — konsumenten oversetter). */
-    openLabel: string;
+    /** Overstyrer aria-label på kalenderknappen. Standardteksten følger `lang`. */
+    openLabel?: string;
     /**
      * Lar et tapp hvor som helst i feltet åpne enhetens innebygde datovelger.
      * Kun aktivt på touch-enheter; på desktop har flagget ingen effekt. Standard

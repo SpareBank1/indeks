@@ -242,15 +242,37 @@ describe('IxDateField', () => {
         expect(() => toggle.click()).not.toThrow();
     });
 
-    it('advarer i DEV når data-open-label mangler', () => {
-        const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
-        mount(`
-            <ix-date-field>
-                <div class="ix-text-field"><input data-format="date" /></div>
-            </ix-date-field>
-        `);
-        expect(spy).toHaveBeenCalled();
-        spy.mockRestore();
+    describe('tekster', () => {
+        const FIELD = '<div class="ix-text-field"><input data-format="date" /></div>';
+        const label = (el: IxDateField) =>
+            el.querySelector('button.ix-date-field__toggle')!.getAttribute('aria-label');
+
+        it('bruker innebygd bokmål uten lang og uten data-open-label', () => {
+            expect(label(mount(`<ix-date-field>${FIELD}</ix-date-field>`))).toBe('Åpne kalender');
+        });
+
+        it('bruker nynorsk fra nærmeste lang', () => {
+            const el = mount(`<div lang="nn"><ix-date-field>${FIELD}</ix-date-field></div>`);
+            expect(label(el)).toBe('Opne kalender');
+        });
+
+        it('bruker engelsk fra nærmeste lang', () => {
+            const el = mount(`<div lang="en-GB"><ix-date-field>${FIELD}</ix-date-field></div>`);
+            expect(label(el)).toBe('Open calendar');
+        });
+
+        it('data-open-label overstyrer den innebygde teksten', () => {
+            const el = mount(`<div lang="en"><ix-date-field data-open-label="Velg dato">${FIELD}</ix-date-field></div>`);
+            expect(label(el)).toBe('Velg dato');
+        });
+
+        it('oppdaterer teksten når data-open-label endres', () => {
+            const el = mount(`<ix-date-field data-open-label="A">${FIELD}</ix-date-field>`);
+            el.setAttribute('data-open-label', 'B');
+            expect(label(el)).toBe('B');
+            el.removeAttribute('data-open-label');
+            expect(label(el)).toBe('Åpne kalender');
+        });
     });
 
     it('advarer i DEV når .ix-text-field mangler, uten å krasje', () => {

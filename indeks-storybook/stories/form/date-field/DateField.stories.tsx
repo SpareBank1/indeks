@@ -8,7 +8,6 @@ const meta = {
     tags: ['autodocs'],
     args: {
         label: 'Fødselsdato',
-        openLabel: 'Åpne kalender',
         placeholder: 'dd.mm.åååå',
         description: 'dd.mm.åååå',
     },
@@ -83,7 +82,7 @@ export const HTML: Story = {
         <ix-field>
             <label htmlFor="fodt-html">Fødselsdato</label>
             <span data-field="description">dd.mm.åååå</span>
-            <ix-date-field class="ix-date-field" data-open-label="Åpne kalender" name="fodt">
+            <ix-date-field class="ix-date-field" name="fodt">
                 <div className="ix-text-field">
                     <input id="fodt-html" inputMode="numeric" data-format="date" placeholder="dd.mm.åååå" />
                 </div>

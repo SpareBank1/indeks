@@ -5,7 +5,7 @@ import { lastEvent } from '../test-events';
 import { DateField } from './DateField';
 
 function renderDateField(props: Partial<React.ComponentProps<typeof DateField>> = {}) {
-    return render(<DateField label="Fødselsdato" openLabel="Åpne kalender" {...props} />);
+    return render(<DateField label="Fødselsdato" {...props} />);
 }
 
 describe('DateField', () => {
@@ -40,6 +40,11 @@ describe('DateField', () => {
         const host = container.querySelector('ix-date-field');
         expect(host?.getAttribute('min')).toBe('2020-01-01');
         expect(host?.getAttribute('max')).toBe('2030-12-31');
+    });
+
+    it('sender ikke data-open-label uten openLabel', () => {
+        const { container } = renderDateField();
+        expect(container.querySelector('ix-date-field')?.hasAttribute('data-open-label')).toBe(false);
     });
 
     it('setter data-open-label på host (i18n)', () => {

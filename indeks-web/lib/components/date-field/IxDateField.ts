@@ -31,11 +31,16 @@
  *   - .ix-date-field__toggle               → kalenderknapp (WC genererer)
  *   - .ix-date-field__native (input[date]) → skjult ISO-input (WC genererer)
  *
+ * ## Språk
+ *
+ * Navnet på kalenderknappen er innebygd på bokmål, nynorsk og engelsk, valgt fra
+ * `lang` på elementet eller nærmeste forelder. `data-open-label` overstyrer det.
+ *
  * @example
  * <ix-field>
  *   <label>Fødselsdato</label>
  *   <span data-field="description">dd.mm.åååå</span>
- *   <ix-date-field data-open-label="Åpne kalender" name="fodt">
+ *   <ix-date-field name="fodt">
  *     <div class="ix-text-field">
  *       <input inputmode="numeric" data-format="date" />
  *     </div>
@@ -44,7 +49,13 @@
  * </ix-field>
  */
 
+import { createTexts } from '@sb1/indeks-locale';
+import { localizedText } from '../../utils/locale.js';
 import { isoFromDate } from '../field/formats.js';
+
+const TEXTS = createTexts({
+    open: { nb: 'Åpne kalender', nn: 'Opne kalender', en: 'Open calendar' },
+});
 
 // Enkel touch-plattform-sniff (samme idé som ix-combobox): på touch skjuler vi
 // kalenderknappen fra skjermleser — den gjennomsiktige native-inputen over
@@ -282,17 +293,7 @@ export class IxDateField extends HTMLElement {
 
     private _syncToggleLabel(): void {
         if (!this._toggle) return;
-        const label = this.getAttribute('data-open-label');
-        if (label) {
-            this._toggle.setAttribute('aria-label', label);
-        } else {
-            this._toggle.removeAttribute('aria-label');
-            // i18n: ingen hardkodet fallback — konsumenten må sende inn tekst på
-            // riktig språk. Advar i DEV, som ix-combobox sin toggle-advarsel.
-            if (import.meta.env.DEV) {
-                console.warn('[ix-date-field] Kalenderknappen mangler tilgjengelig navn. Sett data-open-label (React: openLabel) på riktig språk.');
-            }
-        }
+        this._toggle.setAttribute('aria-label', localizedText(this, 'data-open-label', TEXTS, 'open'));
         // Skjul knappen fra skjermleser på touch — native-tap er primær der —
         // og ta den ut av tab-rekkefølgen (et aria-hidden-element skal ikke
         // kunne fokuseres med tastatur). På desktop er knappen tastaturets
