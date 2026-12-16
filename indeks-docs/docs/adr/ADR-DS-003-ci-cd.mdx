@@ -41,7 +41,7 @@ Docs bygges fra release-taggen fordi `package.json` i det treet *er* den publise
 
 ### Publisering til CDN
 
-CDN-artefaktene bygges av et eget, internt repo (`sparebank1utvikling/sb1-indeks`) som poller Releases-API-et her, kloner de nye release-taggene, kjører CDN-bygget og laster opp til S3. Det skjer også på schedule, mellom npm-publiseringen og docs-deployen.
+CDN-artefaktene bygges av et eget, internt repo som poller Releases-API-et her, kloner de nye release-taggene, kjører CDN-bygget og laster opp til S3. Det skjer også på schedule, mellom npm-publiseringen og docs-deployen.
 
 Kjeden er polling-basert og ikke event-basert fordi de to repoene ligger i ulike GitHub-organisasjoner — en webhook ville krevd at en credential med skrivetilgang til det interne repoet lå lagret i dette, som er offentlig.
 

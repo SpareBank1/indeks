@@ -6,9 +6,9 @@ Oversikt over workflowene i Indeks. Navngiving, SHA-pinning og øvrige krav til 
 ## Release-kjeden
 
 Indeks publiseres til tre steder: npm, CDN (`cdn.sparebank1.no/indeks`) og dokumentasjonsnettstedet.
-CDN-en bygges av et annet repo, [`sparebank1utvikling/sb1-indeks`](https://github.com/sparebank1utvikling/sb1-indeks),
-som poller Releases-API-et her. Kjeden er derfor cron-basert, ikke event-basert — de to repoene ligger
-i ulike organisasjoner, og en webhook ville krevd en cross-org-credential i et offentlig repo.
+CDN-en bygges av et eget, internt repo som poller Releases-API-et her. Kjeden er derfor cron-basert,
+ikke event-basert — de to repoene ligger i ulike organisasjoner, og en webhook ville krevd en
+cross-org-credential i et offentlig repo.
 
 ```
 Merge av feature-PR til main
@@ -23,7 +23,7 @@ release-publiser.yml                                cron :05
   npm (Trusted Publishing) + git-tags + GitHub-releaser
         │
         ▼
-sb1-indeks: sync-indeks-releases.yml                cron :20
+CDN-repoet (internt)                                cron :20
   kloner nye release-tags → bygger CDN-artefakter → S3 (test + prod)
         │
         ▼
@@ -37,7 +37,7 @@ sommeren:
 | Klokke (UTC) | Steg               | Repo         |
 | ------------ | ------------------ | ------------ |
 | `:05`        | publiser til npm   | `indeks`     |
-| `:20`        | bygg og synk CDN   | `sb1-indeks` |
+| `:20`        | bygg og synk CDN   | internt      |
 | `:40`        | bygg og deploy docs | `indeks`     |
 
 **Hvert steg oppdager tilstand, det antar den ikke.** Publiseringen er en no-op når versjonene
@@ -68,7 +68,7 @@ Publiseringen gjør tre ting fordi `changeset publish` bare gjør de to første:
    `changeset publish` tagger bare lokalt, og de lokale taggene pushes ikke. Med immutable releases
    er taggen låst fra den lages: den kan ikke flyttes eller slettes så lenge releasen finnes, og
    navnet kan aldri gjenbrukes. Finnes taggen fra før uten release, må den peke på versjons-commiten,
-   ellers stopper jobben. `sb1-indeks` finner nye versjoner via Releases-API-et, så uten release
+   ellers stopper jobben. CDN-bygget finner nye versjoner via Releases-API-et, så uten release
    oppdateres CDN-en aldri.
 
 Manuell kjøring tar `dry_run` (viser publiseringsplanen uten å publisere) og `ref` (publiser fra en
