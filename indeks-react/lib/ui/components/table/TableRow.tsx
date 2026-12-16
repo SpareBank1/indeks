@@ -1,4 +1,4 @@
-import { forwardRef, useId, type HTMLAttributes, type JSX, type ReactNode, type TdHTMLAttributes } from 'react';
+import { forwardRef, useId, type HTMLAttributes, type ReactNode, type TdHTMLAttributes } from 'react';
 import { Icon } from '../../icons/Icon';
 import { useTableContext } from './TableContext';
 
@@ -109,12 +109,15 @@ export type TableCellProps = {
 } & Omit<TdHTMLAttributes<HTMLTableCellElement>, 'align' | 'children'>;
 
 /** En celle. Justeringen arves fra kolonnens `Table.HeaderCell`. */
-export function TableCell({ description, align, rowHeader = false, children, ...rest }: TableCellProps): JSX.Element {
+export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(function TableCell(
+    { description, align, rowHeader = false, children, ...rest },
+    ref,
+) {
     const Tag = rowHeader ? 'th' : 'td';
     return (
-        <Tag scope={rowHeader ? 'row' : undefined} data-align={align} {...rest}>
+        <Tag ref={ref} scope={rowHeader ? 'row' : undefined} data-align={align} {...rest}>
             {children}
             {description != null && <span className="ix-table__description">{description}</span>}
         </Tag>
     );
-}
+});

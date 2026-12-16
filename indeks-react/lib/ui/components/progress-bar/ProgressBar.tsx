@@ -1,5 +1,6 @@
+import type { IxProgressBar } from '@sb1/indeks-web';
 import { forwardRef } from 'react';
-import type { ComponentPropsWithoutRef } from 'react';
+import type { ComponentPropsWithoutRef, Ref } from 'react';
 import { cn } from '../../../cn';
 
 export type ProgressBarState = 'active' | 'success' | 'error';
@@ -64,8 +65,7 @@ export const ProgressBar = forwardRef<HTMLElement, ProgressBarProps>(function Pr
 ) {
     return (
         <ix-progress-bar
-            // Det intrinsiske elementet typer ref mot IxProgressBar; HTMLElement er det React-laget kjenner.
-            ref={ref as never}
+            ref={ref as Ref<IxProgressBar>}
             class={cn('ix-progress-bar', className)}
             value={value}
             data-state={state !== 'active' ? state : undefined}
