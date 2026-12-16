@@ -10,8 +10,8 @@
         "docker:run-tests": "docker compose run --name pw-test playwright; docker cp pw-test:/repo/indeks-storybook/playwright-report playwright-report 2>/dev/null; docker cp pw-test:/repo/indeks-storybook/test-results test-results 2>/dev/null; docker rm pw-test",
         "test:playwright": "pnpm -w build && pnpm run build-storybook && pnpm run docker:run-tests; pnpm run docker:fix-ownership",
         "docker:clear-snapshots": "docker run --rm -v ./tests:/tests alpine rm -rf /tests/scanAll.dtest.ts-snapshots",
-        "docker:run-update-snapshots": "docker compose run --name pw-update playwright --update-snapshots; docker cp pw-update:/repo/indeks-storybook/tests/scanAll.dtest.ts-snapshots tests/ 2>/dev/null; docker rm pw-update",
-        "docker:fix-snapshot-ownership": "docker run --rm -v ./tests:/tests alpine chown -R $(id -u) /tests/scanAll.dtest.ts-snapshots",
+        "docker:run-update-snapshots": "docker compose run --name pw-update playwright --update-snapshots; docker cp pw-update:/repo/indeks-storybook/tests/scanAll.dtest.ts-snapshots tests/ 2>/dev/null; docker cp pw-update:/repo/indeks-storybook/tests/date-field.dtest.ts-snapshots tests/ 2>/dev/null; docker rm pw-update",
+        "docker:fix-snapshot-ownership": "docker run --rm -v ./tests:/tests alpine chown -R $(id -u) /tests/scanAll.dtest.ts-snapshots /tests/date-field.dtest.ts-snapshots 2>/dev/null; true",
         "update-snapshots": "pnpm -w build && pnpm run build-storybook && pnpm run docker:run-update-snapshots; pnpm run docker:fix-snapshot-ownership",
         "lint": "oxlint -c ../.oxlintrc.json . && node ../scripts/check-css-variables.js .",
         "update-packages": "npx npm-check-updates --groupBy major && pnpm install"

@@ -105,14 +105,31 @@ ix-calendar,
 /* stylelint-enable plugin/no-unsupported-browser-features */
 
 :is(ix-calendar, .ix-calendar) table {
+    /* Display, margin og overflow nullstilles fordi vertens tabellregler (som Docusaurus) ellers gir scrollbar og luft under. */
+    display: table;
     width: 100%;
+    margin: 0;
+    overflow: visible;
     table-layout: fixed;
     border-collapse: collapse;
 }
 
+:is(ix-calendar, .ix-calendar) thead {
+    background-color: transparent;
+}
+
+/* Sterk nok til å slå vertens sebrastriper (`table tr:nth-child(2n)`). */
+:is(ix-calendar, .ix-calendar) table :is(thead, tbody) > tr {
+    border: 0;
+    background-color: transparent;
+}
+
 :is(ix-calendar, .ix-calendar) th {
     padding-block: var(--ix-spacing-2xs);
-    border-block-end: var(--ix-border-width-default) solid var(--ix-color-border-main-default);
+    padding-inline: 0;
+    border: 0;
+    background-color: transparent;
+    border-block-end: var(--ix-border-width-default) solid var(--ix-color-border-main-emphasis);
     font-size: var(--ix-font-size-sm);
     font-weight: var(--ix-font-weight-regular);
     color: var(--ix-color-foreground-main-subtle);
@@ -126,6 +143,7 @@ ix-calendar,
 /* Luft mellom dagene, så fokusringen kan ligge utenpå. */
 :is(ix-calendar, .ix-calendar) td {
     padding: calc(var(--ix-spacing-2xs) / 2);
+    border: 0;
     text-align: center;
 }
 
@@ -211,7 +229,7 @@ ix-calendar,
 .ix-calendar__footer {
     margin-block-start: var(--ix-spacing-xs);
     padding-block-start: var(--ix-spacing-xs);
-    border-block-start: var(--ix-border-width-default) solid var(--ix-color-border-main-default);
+    border-block-start: var(--ix-border-width-default) solid var(--ix-color-border-main-emphasis);
 }
 
 .ix-calendar__footer > button {
@@ -247,14 +265,6 @@ ix-calendar,
         outline-style: solid;
         outline-color: var(--ix-outline-color-focus, var(--ix-color-border-focus-default));
     }
-
-    /* I dag er sperret eller utenfor min/max. */
-    &[aria-disabled='true'] {
-        background-color: transparent;
-        color: var(--ix-color-foreground-main-disabled);
-        /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
-        cursor: not-allowed;
-    }
 }
 
 @media (forced-colors: active) {
@@ -266,10 +276,6 @@ ix-calendar,
 
     :is(.ix-calendar__prev, .ix-calendar__next)[aria-disabled='true']::after {
         background-color: GrayText;
-    }
-
-    .ix-calendar__footer > button[aria-disabled='true'] {
-        color: GrayText;
     }
 
     :is(ix-calendar, .ix-calendar) td > button[aria-pressed='true'],

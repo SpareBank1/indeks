@@ -73,7 +73,10 @@ declare module 'react' {
                 disabled?: boolean | '';
                 readonly?: boolean | '';
                 'data-state'?: 'error' | 'readonly' | 'disabled';
+                'data-disabled-dates'?: string;
+                'data-picker'?: 'auto' | 'native' | 'calendar';
                 'data-open-label'?: string;
+                'data-dialog-label'?: string;
                 'data-native-picker-mobile'?: boolean | '';
             };
             'ix-dropdown': React.DetailedHTMLProps<React.HTMLAttributes<IxDropdown>, IxDropdown> & {

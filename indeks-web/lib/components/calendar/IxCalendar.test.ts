@@ -298,14 +298,23 @@ describe('IxCalendar', () => {
             expect(day(el, '2026-12-07').getAttribute('aria-pressed')).toBe('true');
         });
 
-        it('er sperret når dagens dato ikke kan velges', () => {
+        it('er skjult når dagens dato ikke kan velges', () => {
+            const footer = (el: IxCalendar) => el.querySelector<HTMLElement>('.ix-calendar__footer')!;
             const el = mount('data-disabled-dates="2026-12-07"');
             const listener = vi.fn();
             el.addEventListener('change', listener);
-            expect(todayButton(el).getAttribute('aria-disabled')).toBe('true');
+            expect(footer(el).hidden).toBe(true);
             todayButton(el).click();
             expect(listener).not.toHaveBeenCalled();
-            expect(todayButton(mount('max="2026-12-01"')).getAttribute('aria-disabled')).toBe('true');
+            expect(footer(mount('max="2026-12-01"')).hidden).toBe(true);
+            expect(footer(mount('min="2026-12-08"')).hidden).toBe(true);
+            expect(footer(mount()).hidden).toBe(false);
+        });
+
+        it('vises igjen når dagens dato blir tillatt', () => {
+            const el = mount('max="2026-12-01"');
+            el.setAttribute('max', '2026-12-31');
+            expect(el.querySelector<HTMLElement>('.ix-calendar__footer')!.hidden).toBe(false);
         });
     });
 

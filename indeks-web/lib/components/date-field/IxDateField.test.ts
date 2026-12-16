@@ -1,8 +1,12 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import { IxDateField } from './IxDateField';
+import { IxCalendar } from '../calendar/IxCalendar';
 
 if (!customElements.get('ix-date-field')) {
     customElements.define('ix-date-field', IxDateField);
+}
+if (!customElements.get('ix-calendar')) {
+    customElements.define('ix-calendar', IxCalendar);
 }
 
 function mount(html: string): IxDateField {
@@ -22,7 +26,37 @@ function nativeInput(el: IxDateField): HTMLInputElement {
 
 afterEach(() => {
     document.body.innerHTML = '';
+    vi.unstubAllGlobals();
 });
+
+/** matchMedia som svarer `matches` på kalender-spørringen, og kan endres etterpå. */
+function stubMedia(matches: boolean) {
+    const listeners = new Set<() => void>();
+    const media = {
+        matches,
+        media: '',
+        addEventListener: (_: string, fn: () => void) => listeners.add(fn),
+        removeEventListener: (_: string, fn: () => void) => listeners.delete(fn),
+    };
+    vi.stubGlobal('matchMedia', () => media);
+    return {
+        set(next: boolean) {
+            media.matches = next;
+            listeners.forEach((fn) => fn());
+        },
+        listeners,
+    };
+}
+
+const FIELD = `<div class="ix-text-field"><input data-format="date" /></div>`;
+
+function toggleOf(el: IxDateField): HTMLButtonElement {
+    return el.querySelector<HTMLButtonElement>('button.ix-date-field__toggle')!;
+}
+
+function popupOf(el: IxDateField): HTMLElement | null {
+    return el.querySelector<HTMLElement>('.ix-date-field__popup');
+}
 
 describe('IxDateField', () => {
     it('injiserer kalenderknapp og native date-input i .ix-text-field', () => {
@@ -242,15 +276,131 @@ describe('IxDateField', () => {
         expect(() => toggle.click()).not.toThrow();
     });
 
-    it('advarer i DEV når data-open-label mangler', () => {
-        const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
-        mount(`
-            <ix-date-field>
-                <div class="ix-text-field"><input data-format="date" /></div>
-            </ix-date-field>
-        `);
-        expect(spy).toHaveBeenCalled();
-        spy.mockRestore();
+    it('har innebygd navn på knappen ut fra nærmeste lang', () => {
+        expect(toggleOf(mount(`<ix-date-field>${FIELD}</ix-date-field>`)).getAttribute('aria-label')).toBe('Åpne kalender');
+        expect(toggleOf(mount(`<div lang="nn-NO"><ix-date-field>${FIELD}</ix-date-field></div>`)).getAttribute('aria-label')).toBe('Opne kalender');
+        expect(toggleOf(mount(`<ix-date-field lang="en-GB">${FIELD}</ix-date-field>`)).getAttribute('aria-label')).toBe('Open calendar');
+    });
+
+    describe('kalendermodus', () => {
+        it('bruker nettleserens velger når matchMedia mangler eller ikke treffer', () => {
+            const el = mount(`<ix-date-field>${FIELD}</ix-date-field>`);
+            expect(el.picker).toBe('native');
+            expect(toggleOf(el).hasAttribute('aria-haspopup')).toBe(false);
+            stubMedia(false);
+            expect(mount(`<ix-date-field>${FIELD}</ix-date-field>`).picker).toBe('native');
+        });
+
+        it('auto bruker kalenderen ved presis peker og bred skjerm, og følger endringer', () => {
+            const media = stubMedia(true);
+            const el = mount(`<ix-date-field>${FIELD}</ix-date-field>`);
+            expect(el.picker).toBe('calendar');
+            expect(toggleOf(el).getAttribute('aria-haspopup')).toBe('dialog');
+            expect(toggleOf(el).getAttribute('aria-expanded')).toBe('false');
+            media.set(false);
+            expect(el.picker).toBe('native');
+        });
+
+        it('data-picker tvinger valget', () => {
+            stubMedia(true);
+            expect(mount(`<ix-date-field data-picker="native">${FIELD}</ix-date-field>`).picker).toBe('native');
+            vi.unstubAllGlobals();
+            stubMedia(false);
+            const el = mount(`<ix-date-field data-picker="calendar">${FIELD}</ix-date-field>`);
+            expect(el.picker).toBe('calendar');
+            el.removeAttribute('data-picker');
+            expect(el.picker).toBe('native');
+        });
+
+        it('åpner popup med kalender på valgt dato og flytter fokus inn', () => {
+            stubMedia(true);
+            const el = mount(`<ix-date-field value="2026-03-14" min="2026-01-01" data-disabled-dates="2026-03-20" data-prev-label="Tilbake">${FIELD}</ix-date-field>`);
+            toggleOf(el).click();
+            const popup = popupOf(el)!;
+            expect(popup.hidden).toBe(false);
+            expect(popup.getAttribute('role')).toBe('dialog');
+            expect(popup.getAttribute('aria-label')).toBe('Velg dato');
+            expect(toggleOf(el).getAttribute('aria-expanded')).toBe('true');
+            expect(toggleOf(el).getAttribute('aria-controls')).toBe(popup.id);
+            const calendar = popup.querySelector('ix-calendar')!;
+            expect(calendar.getAttribute('value')).toBe('2026-03-14');
+            expect(calendar.getAttribute('min')).toBe('2026-01-01');
+            expect(calendar.getAttribute('data-disabled-dates')).toBe('2026-03-20');
+            expect(calendar.getAttribute('data-prev-label')).toBe('Tilbake');
+            expect((document.activeElement as HTMLElement).dataset.date).toBe('2026-03-14');
+        });
+
+        it('valg i kalenderen gir ISO, synlig dd.mm.åååå, én change uten detail, og lukker', () => {
+            stubMedia(true);
+            const el = mount(`<ix-date-field name="dato">${FIELD}</ix-date-field>`);
+            const events: Event[] = [];
+            el.addEventListener('change', (e) => events.push(e));
+            toggleOf(el).click();
+            popupOf(el)!.querySelector<HTMLButtonElement>('button[data-date]')!.click();
+            const iso = nativeInput(el).value;
+            expect(iso).toMatch(/^\d{4}-\d{2}-01$/);
+            expect(visibleInput(el).value).toBe(`01.${iso.slice(5, 7)}.${iso.slice(0, 4)}`);
+            expect(events).toHaveLength(1);
+            expect((events[0] as CustomEvent).detail).toBeNull();
+            expect(popupOf(el)!.hidden).toBe(true);
+            expect(document.activeElement).toBe(toggleOf(el));
+        });
+
+        it('Escape lukker og gir fokus tilbake til knappen', () => {
+            stubMedia(true);
+            const el = mount(`<ix-date-field>${FIELD}</ix-date-field>`);
+            toggleOf(el).click();
+            const event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+            document.activeElement!.dispatchEvent(event);
+            expect(event.defaultPrevented).toBe(true);
+            expect(popupOf(el)!.hidden).toBe(true);
+            expect(document.activeElement).toBe(toggleOf(el));
+        });
+
+        it('klikk utenfor lukker uten å flytte fokus', () => {
+            stubMedia(true);
+            const el = mount(`<ix-date-field>${FIELD}</ix-date-field>`);
+            toggleOf(el).click();
+            document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+            expect(popupOf(el)!.hidden).toBe(true);
+            expect(toggleOf(el).getAttribute('aria-expanded')).toBe('false');
+        });
+
+        it('knappen lukker en åpen popup', () => {
+            stubMedia(true);
+            const el = mount(`<ix-date-field>${FIELD}</ix-date-field>`);
+            toggleOf(el).click();
+            toggleOf(el).click();
+            expect(popupOf(el)!.hidden).toBe(true);
+        });
+
+        it('åpner ikke når feltet er disabled eller readonly', () => {
+            stubMedia(true);
+            const el = mount(`<ix-date-field disabled>${FIELD}</ix-date-field>`);
+            toggleOf(el).click();
+            expect(popupOf(el)).toBeNull();
+            const ro = mount(`<ix-date-field readonly>${FIELD}</ix-date-field>`);
+            toggleOf(ro).click();
+            expect(popupOf(ro)).toBeNull();
+        });
+
+        it('lukker når fokus forlater feltet', async () => {
+            stubMedia(true);
+            const el = mount(`<ix-date-field>${FIELD}</ix-date-field><button id="etter">Etter</button>`);
+            toggleOf(el).click();
+            document.getElementById('etter')!.focus();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            expect(popupOf(el)!.hidden).toBe(true);
+        });
+
+        it('rydder opp popup og lyttere ved fjerning', () => {
+            const media = stubMedia(true);
+            const el = mount(`<ix-date-field>${FIELD}</ix-date-field>`);
+            toggleOf(el).click();
+            el.remove();
+            expect(media.listeners.size).toBe(0);
+            expect(popupOf(el)).toBeNull();
+        });
     });
 
     it('advarer i DEV når .ix-text-field mangler, uten å krasje', () => {
