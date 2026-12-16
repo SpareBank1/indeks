@@ -21,7 +21,7 @@
   "handled": [
     { "id": "1.3.1", "notes": "Native <button>-element med implisitt rolle=button. aria-label gir tilgjengelig navn." },
     { "id": "1.4.1", "notes": "Status-farge er kun visuell forsterkning ved hover/pressed — handlingen kommuniseres via aria-label, ikke farge alene." },
-    { "id": "1.4.10", "notes": "Knappen har fast 44×44 px klikkflate og reflower korrekt ned til 320 px viewport." },
+    { "id": "1.4.10", "notes": "Knappen har fast størrelse (24 til 48 px, etter `size`) og reflower korrekt ned til 320 px viewport." },
     { "id": "1.4.11", "notes": "Fokusindikator via :focus-visible oppfyller 3:1 kontrastkrav mot bakgrunnen." },
     { "id": "2.1.1", "notes": "Native <button> aktiveres med Enter og Space. Fullt opererbart med tastatur." },
     { "id": "2.1.2", "notes": "Fokus kan navigeres ut med Tab og Shift+Tab — ingen tastaturfelle." },

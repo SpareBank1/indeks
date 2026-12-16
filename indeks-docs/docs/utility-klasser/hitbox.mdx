@@ -5,8 +5,8 @@ description: Hitbox utvider det klikkbare arealet til et element uten å endre l
 # Hitbox
 
 Hitbox utvider det klikkbare arealet til et element uten å påvirke layout. Nyttig for å oppfylle
-WCAG 2.5.5 (44×44 px minimum touch target) på små ikonknapper, lenker og andre klikkbare elementer
-der visuell størrelse er satt av designet.
+kravet til klikkflate (WCAG 2.5.8, minst 24×24 px) på små ikonknapper, lenker og andre klikkbare
+elementer der visuell størrelse er satt av designet. Utility-klassen kan også brukes for å nå 44×44 px (WCAG 2.5.5, AAA), men det er ikke et krav i Indeks.
 
 Teknikken bruker `::before`-pseudo-elementet til å utvide det interaktive arealet. Elementet selv
 beholder sin visuelle størrelse og layout-påvirkning. Inspirert av [bazza.dev/craft/2026/hit-area](https://bazza.dev/craft/2026/hit-area).
