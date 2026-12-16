@@ -446,6 +446,34 @@ describe('run — rapport', () => {
         expect(output()).toContain('@sb1/indeks-react@99.0.0');
     });
 
+    test('nevner karantene når nyeste versjon er ny', () => {
+        writeFileSync(join(tmp, 'index.html'), `<link href="/lokal.css">`);
+        const output = fangConsole();
+        const now = Date.parse('2026-12-17T12:00:00Z');
+
+        run(['node', 'bin', 'sync-cdn', '--root', tmp], {
+            latest: '99.0.0',
+            latestPublishedAt: Date.parse('2026-12-15T09:00:00Z'),
+            now,
+        });
+
+        expect(output()).toContain('99.0.0 ble publisert for 2 dager siden');
+        expect(output()).toContain('ETARGET');
+    });
+
+    test('nevner ikke karantene når nyeste versjon er eldre enn en uke', () => {
+        writeFileSync(join(tmp, 'index.html'), `<link href="/lokal.css">`);
+        const output = fangConsole();
+
+        run(['node', 'bin', 'sync-cdn', '--root', tmp], {
+            latest: '99.0.0',
+            latestPublishedAt: Date.parse('2026-12-01T09:00:00Z'),
+            now: Date.parse('2026-12-17T12:00:00Z'),
+        });
+
+        expect(output()).not.toContain('karantene');
+    });
+
     test('advarer når CDN ikke har versjonen ennå', () => {
         writeFileSync(join(tmp, 'index.html'), `<link href="/lokal.css">`);
         const output = fangConsole();
