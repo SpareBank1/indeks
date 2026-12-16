@@ -43,6 +43,11 @@ const IGNORED_LIST_LIMIT = 10;
 // Hvor mange filnavn vi navngir per pakke i Pakkestatus før vi bare teller.
 const FILE_LIST_LIMIT = 3;
 
+// Vi vet ikke hvor lang karantene organisasjonen har på nye versjoner, så vi
+// nevner den for alt som er yngre enn den vanligste innstillingen.
+const QUARANTINE_HINT_DAYS = 7;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
 // Utvikler-guiden. Dette er den midlertidige docs-URL-en — `url` i
 // indeks-docs/docusaurus.config.ts peker på design.sparebank1.no, som i dag
 // serverer et annet nettsted og gir 404 på denne stien. Når docsene flytter dit,
@@ -263,14 +268,18 @@ function formatCheck(change) {
 // Begge er «best effort»: returnerer undefined hvis noe går galt, og påvirker
 // aldri exit-koden. Uten nett (eller med --offline) hopper vi bare over dem.
 
-export async function fetchLatestVersion(name, { timeoutMs = NETWORK_TIMEOUT_MS } = {}) {
+// Hele pakkedokumentet, fordi `/latest` ikke har publiseringstidspunktet.
+export async function fetchLatestRelease(name, { timeoutMs = NETWORK_TIMEOUT_MS } = {}) {
     try {
         // Scope-skilletegnet må kodes for registry-API-et: @sb1/x → @sb1%2fx.
-        const url = `https://registry.npmjs.org/${name.replaceAll('/', '%2f')}/latest`;
+        const url = `https://registry.npmjs.org/${name.replaceAll('/', '%2f')}`;
         const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
         if (!res.ok) return undefined;
         const body = await res.json();
-        return typeof body.version === 'string' ? body.version : undefined;
+        const version = body['dist-tags']?.latest;
+        if (typeof version !== 'string') return undefined;
+        const publishedAt = Date.parse(body.time?.[version]);
+        return { version, publishedAt: Number.isNaN(publishedAt) ? undefined : publishedAt };
     } catch {
         return undefined;
     }
@@ -428,7 +437,18 @@ function formatCdnUsage(type, hits, targetVersion) {
     return `CDN ${versionText} (${fileText})`;
 }
 
-function printPackageStatus({ version, cdnHits, root, latest, cdnHas, offline, syncCommand, nodeModulesRoot }) {
+function printPackageStatus({
+    version,
+    cdnHits,
+    root,
+    latest,
+    latestPublishedAt,
+    now,
+    cdnHas,
+    offline,
+    syncCommand,
+    nodeModulesRoot,
+}) {
     const rows = [[REACT_PACKAGE, `npm ${version} — installert, styrer versjonen under`]];
     for (const type of SYNCED_TYPES) {
         const name = PACKAGE_NAMES[type];
@@ -457,6 +477,13 @@ function printPackageStatus({ version, cdnHits, root, latest, cdnHas, offline, s
         // skriver vi URL-ene til versjonen du er i ferd med å forlate.
         console.log('    Oppgrader og synk i én operasjon:');
         console.log(`        npm install ${REACT_PACKAGE}@${latest} && ${syncCommand}`);
+        const ageDays = latestPublishedAt === undefined ? undefined : Math.floor((now - latestPublishedAt) / DAY_MS);
+        if (ageDays !== undefined && ageDays < QUARANTINE_HINT_DAYS) {
+            const age = ageDays === 0 ? 'i dag' : ageDays === 1 ? 'for 1 dag siden' : `for ${ageDays} dager siden`;
+            console.log(`    ${latest} ble publisert ${age}. Har organisasjonen din karantene på nye versjoner`);
+            console.log('    (min-release-age i npm, minimumReleaseAge i pnpm), feiler installasjonen med');
+            console.log('    ETARGET til karantenen er over. Bli på versjonen du har til da.');
+        }
     }
 
     const missing = SYNCED_TYPES.filter((type) => cdnHas[type] === false);
@@ -542,7 +569,10 @@ URL-er til indeks-tokens og indeks-utils har egne versjoner og røres ikke.
 Dokumentasjon: ${DOCS_URL}`);
 }
 
-export function run(argv, { cwd = process.cwd(), write = true, latest, cdnHas = {} } = {}) {
+export function run(
+    argv,
+    { cwd = process.cwd(), write = true, latest, latestPublishedAt, now = Date.now(), cdnHas = {} } = {}
+) {
     const args = parseArgs(argv);
     if (args.help) {
         printHelp();
@@ -639,6 +669,8 @@ export function run(argv, { cwd = process.cwd(), write = true, latest, cdnHas = 
         cdnHits,
         root,
         latest,
+        latestPublishedAt,
+        now,
         cdnHas,
         offline: args.offline,
         syncCommand,
@@ -739,12 +771,16 @@ export async function main(argv) {
         return run(argv);
     }
     const version = readOwnVersion();
-    const [latest, cssOnCdn, webOnCdn] = await Promise.all([
-        fetchLatestVersion(REACT_PACKAGE),
+    const [release, cssOnCdn, webOnCdn] = await Promise.all([
+        fetchLatestRelease(REACT_PACKAGE),
         cdnHasVersion('css', version),
         cdnHasVersion('web', version),
     ]);
-    return run(argv, { latest, cdnHas: { css: cssOnCdn, web: webOnCdn } });
+    return run(argv, {
+        latest: release?.version,
+        latestPublishedAt: release?.publishedAt,
+        cdnHas: { css: cssOnCdn, web: webOnCdn },
+    });
 }
 
 // Kjør kun når scriptet kalles direkte, ikke når det importeres av tester.
