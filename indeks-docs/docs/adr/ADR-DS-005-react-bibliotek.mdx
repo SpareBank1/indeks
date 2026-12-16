@@ -1,6 +1,6 @@
 ---
 title: ADR-DS-005 React-bibliotek
-description: React-biblioteket bygges med Vite i library mode, distribueres som ESM-only, og støtter React 18 og 19 som peer dependency.
+description: React-biblioteket bygges med Vite i library mode, distribueres som ESM-only, og støtter React 18 og 19 som peer dependency. Alle komponenter tar imot standard HTML-attributter og ref og sender dem videre til DOM-en.
 ---
 
 import AdrStatusLogg from '@site/src/components/adr/AdrStatusLogg';
@@ -27,9 +27,22 @@ Library mode med `vite-plugin-dts` for TypeScript declarations. React defineres 
 
 Peer dependency `"react": "^18.0.0 || ^19.0.0"` (samme for `react-dom`) — støtter både React 18 og 19. Det senker terskelen for konsumenter som fortsatt er på React 18, samtidig som React 19 anbefales. Vi holder oss til API-er som finnes i begge for å unngå å utestenge React 18-konsumenter.
 
+### HTML-attributter og ref
+
+Alle komponenter, også delene av sammensatte komponenter som `Accordion.Item` og `Table.Body`, tar imot standard HTML-attributter og sender dem videre til DOM-en, som et vanlig HTML-element:
+
+- **Typen** tar med attributtene til elementet som rendres, med `ComponentPropsWithoutRef<'nav'>` eller tilsvarende. Egne props som bruker et navn HTML har, som `title`, tas ut med `Omit`.
+- **Attributtene havner på rotelementet.** Unntaket er skjemafelt, der de havner på `<input>`, `<select>` eller `<textarea>`, fordi det er der `name`, `required` og hendelsene hører hjemme.
+- **Ingen egne props for HTML-attributter.** Konsumenten skriver `aria-label`, ikke `ariaLabel`. Skal navnet på et indre element, som `<input>` i en web component eller `<table>` i Table, sender komponenten `aria-label` dit.
+- **Komponenten overskriver ikke det konsumenten sender inn.** Bare attributter komponenten må eie for å virke, som `role` eller koblingen mellom en tittel og en dialog, settes etter de andre.
+- **Ref** går gjennom `forwardRef` til det samme elementet. `ref` som vanlig prop virker bare i React 19.
+
+Da virker `id`, `lang`, `data-testid`, `aria-*`, `style` og hendelser på komponentene uten at hver komponent må ha en egen prop for dem.
+
 ### Drivere for beslutningen
 
 - Rask build og hot-reload for god utvikleropplevelse
+- Komponentene skal oppføre seg som HTML-elementene de bygger på, så konsumenten ikke må lære et eget API for `id`, `lang` og testattributter
 - ESM er moderne JavaScript-standard og støtter optimal tree-shaking
 - Bred React-støtte (18 og 19) senker adopsjonsterskelen for early adopters
 
@@ -61,6 +74,7 @@ kan bruke biblioteket direkte.
 
 - De fleste moderne bundlere (webpack, Vite, Parcel) håndterer ESM uten konfigurasjon
 - React 19-spesifikke API-er brukes bare der de har en trygg fallback på React 18
+- Enhetstestene for hver komponent sjekker at `id` og `data-*` når elementet, så en komponent som slutter å sende attributtene videre, blir fanget før release
 
 ## Forkastede alternativer
 
