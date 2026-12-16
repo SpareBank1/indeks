@@ -29,9 +29,9 @@
  *   `.ix-table__scroll` `data-menu-open`, så menyen ikke havner under faste
  *   celler eller innhold lenger ned på siden.
  * - Loading: mens tabellen har `aria-busy="true"`, står «Laster», eller
- *   `loading-label`, i et
- *   skjult `role="status"`-element. Elementet finnes hele tiden, så teksten
- *   annonseres én gang per innlasting.
+ *   `loading-label`, i et skjult `role="status"`-element. Elementet lages
+ *   første gang tabellen laster og blir stående, så teksten annonseres én
+ *   gang per innlasting.
  *
  * Hver tilstand har én skriver. Komponenten eier utvalg og ekspandering, og
  * React rendrer bare startverdiene. Med `data-sort-controlled` eier den som
@@ -849,7 +849,6 @@ export class IxTable extends HTMLElement {
             }
         }
         this._lastBusy = busy;
-
     }
 
     // ── Menyer ────────────────────────────────────────────────────────────
