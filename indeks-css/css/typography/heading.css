@@ -1,6 +1,6 @@
 .ix-heading {
     color: var(--ix-color-foreground-main-emphasis);
-    line-height: 1.2;
+    line-height: var(--ix-line-height-short);
     /* Lange sammensatte ord brytes i stedet for å gi horisontal scroll ved
        320 px (WCAG 1.4.10). Ord brytes bare når de ikke får plass på linja.
        anywhere og ikke break-word: med break-word er minstebredden fortsatt

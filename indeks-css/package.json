@@ -38,8 +38,8 @@
         "build:npm": "rm -rf ./dist/npm && postcss ./index.css -o ./dist/npm/index.css",
         "build:tailwind": "postcss ./tailwind.css -o ./dist/npm/tailwind.css",
         "build:cdn": "rm -rf ./dist/cdn && postcss ./css/index.css -o ./dist/cdn/components.css --env cdn && postcss ./index.css -o ./dist/cdn/index.css --env cdn",
-        "lint": "stylelint \"css/**/*.css\" && node ../scripts/check-css-variables.js . && node ../scripts/check-css-selektorer.ts css && node ../scripts/check-css-fokusring.ts css",
-        "test": "node --test ../scripts/check-css-selektorer.test.ts ../scripts/check-css-fokusring.test.ts"
+        "lint": "stylelint \"css/**/*.css\" && node ../scripts/check-css-variables.js . && node ../scripts/check-css-selektorer.ts css && node ../scripts/check-css-fokusring.ts css && node ../scripts/check-css-linjehoyde.ts css",
+        "test": "node --test ../scripts/check-css-selektorer.test.ts ../scripts/check-css-fokusring.test.ts ../scripts/check-css-linjehoyde.test.ts"
     },
     "author": "",
     "license": "MIT",

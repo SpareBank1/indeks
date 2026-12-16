@@ -47,7 +47,7 @@
     min-height: var(--ii-checkbox-size);
     cursor: pointer;
     font-size: var(--ix-font-size-md);
-    line-height: 1.5;
+    line-height: var(--ix-line-height-component);
     color: var(--ix-color-foreground-main-default);
     user-select: none;
     transition: 

@@ -16,7 +16,7 @@
     font-size: var(--ix-font-size-md);
     color: var(--ix-color-foreground-main-subtle);
     /* Samme som label, så de er like høye. */
-    line-height: 1.2;
+    line-height: var(--ix-line-height-short);
 
     /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
     &:empty {

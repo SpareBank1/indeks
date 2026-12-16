@@ -49,6 +49,7 @@
     min-height: 44px;
     font-size: var(--ix-font-size-md);
     font-weight: var(--ix-font-weight-medium);
+    line-height: var(--ix-line-height-component);
     cursor: pointer;
     transition:
         background-color var(--ix-transition-duration) var(--ix-transition-animation),

@@ -21,7 +21,7 @@
     padding: var(--ix-spacing-md);
     border-block-end: var(--ix-border-width-default) solid var(--ix-color-border-main-default);
     font-size: var(--ix-font-size-md);
-    line-height: 1.2;
+    line-height: var(--ix-line-height-short);
     overflow-wrap: break-word;
 }
 
