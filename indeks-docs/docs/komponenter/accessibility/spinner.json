@@ -3,8 +3,8 @@
   "lastReviewed": "2026-05-28",
   "consumerResponsibilities": [
     {
-      "summary": "Gi en kontekstuell loadingLabel",
-      "details": "Standard-labelen ('Laster...') gir ingen kontekst om hva som lastes. Bruk loadingLabel='Henter kontooversikt...' e.l. slik at skjermleser-brukere forstår hva operasjonen gjelder.",
+      "summary": "Sett riktig lang, og gi en kontekstuell loadingLabel",
+      "details": "Standardteksten (React velger «Laster...», «Lastar...» eller «Loading...» fra lang) gir ingen kontekst om hva som lastes. Bruk loadingLabel='Henter kontooversikt...' e.l. slik at skjermleser-brukere forstår hva operasjonen gjelder.",
       "wcag": ["4.1.3", "2.4.6"]
     },
     {
