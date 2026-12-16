@@ -16,7 +16,7 @@ const readVersion = (pkg: string): string =>
 
 // Changelogene kopieres inn som docs-sider, så de havner i llms-full.txt. `format: md` fordi
 // changeset-tekst kan inneholde < og { som MDX ikke tåler. Filene er gitignorert.
-const endringsloggPakker = ['indeks-css', 'indeks-react', 'indeks-web', 'indeks-tokens', 'indeks-utils'];
+const endringsloggPakker = ['indeks-css', 'indeks-react', 'indeks-web', 'indeks-tokens', 'indeks-utils', 'indeks-locale'];
 const endringsloggMappe = path.resolve(__dirname, 'docs/endringslogg');
 mkdirSync(endringsloggMappe, { recursive: true });
 for (const pkg of endringsloggPakker) {

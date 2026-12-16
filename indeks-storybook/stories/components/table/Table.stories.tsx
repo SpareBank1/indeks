@@ -310,7 +310,7 @@ export const FooterOgPaginering: Story = {
                 page={2}
                 count={10}
                 onPageChange={() => {}}
-                ariaLabel="Sider med regninger"
+                aria-label="Sider med regninger"
                 previousLabel="Forrige side"
                 nextLabel="Neste side"
                 pageLabel={(p) => `Side ${p}`}

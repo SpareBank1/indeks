@@ -8,7 +8,7 @@ const defaultProps = {
     onPageChange: () => {},
     previousLabel: 'Forrige',
     nextLabel: 'Neste',
-    ariaLabel: 'Sidenavigering',
+    'aria-label': 'Sidenavigering',
     pageLabel: (page: number) => `Side ${page}`,
 };
 
@@ -150,5 +150,66 @@ describe('Pagination', () => {
             );
             expect(getLayout(container)).toEqual([1, 2, 3, 4, 5, 6, 7]);
         });
+    });
+
+    describe('språk', () => {
+        const base = { page: 1, count: 3, onPageChange: () => {} };
+
+        it('bruker lang satt på komponenten', () => {
+            render(<Pagination {...base} lang="en-GB" />);
+            expect(screen.getByRole('navigation', { name: 'Pagination' }).getAttribute('lang')).toBe('en-GB');
+        });
+
+        it('har innebygde tekster på bokmål uten lang', () => {
+            render(<Pagination {...base} />);
+            expect(screen.getByRole('navigation', { name: 'Sidenavigering' })).toBeTruthy();
+            expect(screen.getByRole('button', { name: 'Neste side' })).toBeTruthy();
+            expect(screen.getByRole('button', { name: 'Side 2' })).toBeTruthy();
+        });
+
+        it('følger nærmeste lang', () => {
+            render(
+                <div lang="nn-NO">
+                    <Pagination {...base} />
+                </div>,
+            );
+            expect(screen.getByRole('button', { name: 'Førre side' })).toBeTruthy();
+        });
+
+        it('gir hver seksjon sitt språk', () => {
+            render(<div lang="nb-NO"><Pagination {...base} /></div>);
+            const nav = screen.getByRole('navigation');
+            render(
+                <div lang="en-GB">
+                    <Pagination {...base} />
+                </div>,
+            );
+            expect(nav.getAttribute('aria-label')).toBe('Sidenavigering');
+            expect(screen.getByRole('navigation', { name: 'Pagination' })).toBeTruthy();
+            expect(screen.getByRole('button', { name: 'Page 2' })).toBeTruthy();
+        });
+
+        it('lar konsumenten overstyre én og én tekst', () => {
+            render(
+                <div lang="en-GB">
+                    <Pagination {...base} nextLabel="Videre" />
+                </div>,
+            );
+            expect(screen.getByRole('button', { name: 'Videre' })).toBeTruthy();
+            expect(screen.getByRole('button', { name: 'Previous page' })).toBeTruthy();
+        });
+
+        it('sender ref videre', () => {
+            const ref = { current: null as HTMLElement | null };
+            render(<Pagination {...base} ref={ref} />);
+            expect(ref.current?.tagName).toBe('NAV');
+        });
+    });
+
+    it('sender HTML-attributter videre til nav', () => {
+        render(<Pagination page={1} count={3} onPageChange={() => {}} id="sider" data-testid="paginering" aria-label="Resultater" />);
+        const nav = screen.getByTestId('paginering');
+        expect(nav.id).toBe('sider');
+        expect(nav.getAttribute('aria-label')).toBe('Resultater');
     });
 });

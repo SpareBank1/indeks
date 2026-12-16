@@ -1,6 +1,19 @@
-import { forwardRef, type JSX } from 'react';
+import { createTexts } from '@sb1/indeks-locale';
+import { useLocale } from '@sb1/indeks-locale/react';
+import { forwardRef, useCallback, useRef, type ComponentPropsWithoutRef, type JSX } from 'react';
 import { cn } from '../../../cn';
 import { Icon } from '../../icons/Icon';
+
+const TEXTS = createTexts({
+    previous: { nb: 'Forrige side', nn: 'Førre side', en: 'Previous page' },
+    next: { nb: 'Neste side', nn: 'Neste side', en: 'Next page' },
+    nav: { nb: 'Sidenavigering', nn: 'Sidenavigering', en: 'Pagination' },
+    page: {
+        nb: (page: number) => `Side ${page}`,
+        nn: (page: number) => `Side ${page}`,
+        en: (page: number) => `Page ${page}`,
+    },
+});
 
 export type PaginationProps = {
     /** Nåværende side (1-indeksert). */
@@ -15,17 +28,15 @@ export type PaginationProps = {
     boundaryCount?: number;
     /** Vis tekst på forrige/neste-knapper. @default false */
     prevNextTexts?: boolean;
-    /** Tilgjengelig navn på forrige-knapp. */
-    previousLabel: string;
-    /** Tilgjengelig navn på neste-knapp. */
-    nextLabel: string;
-    /** Tilgjengelig navn på nav-elementet. */
-    ariaLabel: string;
-    /** Funksjon som genererer tilgjengelig navn for sidetall. */
-    pageLabel: (page: number) => string;
+    /** Overstyrer teksten på forrige-knappen. @default «Forrige side» på språket fra `lang` */
+    previousLabel?: string;
+    /** Overstyrer teksten på neste-knappen. @default «Neste side» på språket fra `lang` */
+    nextLabel?: string;
+    /** Overstyrer navnet på sideknappene. @default «Side {n}» på språket fra `lang` */
+    pageLabel?: (page: number) => string;
     /** CSS-klasse på rot-elementet. */
     className?: string;
-};
+} & Omit<ComponentPropsWithoutRef<'nav'>, 'children'>;
 
 type Step = number | 'ellipsis-start' | 'ellipsis-end';
 
@@ -82,12 +93,27 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
         prevNextTexts = false,
         previousLabel,
         nextLabel,
-        ariaLabel,
         pageLabel,
         className,
+        'aria-label': ariaLabel,
+        ...rest
     },
     ref,
 ): JSX.Element | null {
+    const navRef = useRef<HTMLElement>(null);
+    const setRef = useCallback(
+        (node: HTMLElement | null) => {
+            navRef.current = node;
+            if (typeof ref === 'function') ref(node);
+            else if (ref) ref.current = node;
+        },
+        [ref],
+    );
+    const texts = TEXTS(useLocale(navRef));
+    const previous = previousLabel ?? texts.previous;
+    const next = nextLabel ?? texts.next;
+    const labelForPage = pageLabel ?? texts.page;
+
     if (count <= 1) {
         return null;
     }
@@ -97,7 +123,12 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
     const isLastPage = page === count;
 
     return (
-        <nav ref={ref} className={cn('ix-pagination', className)} aria-label={ariaLabel}>
+        <nav
+            {...rest}
+            ref={setRef}
+            className={cn('ix-pagination', className)}
+            aria-label={ariaLabel ?? texts.nav}
+        >
             <ul className="ix-pagination__list">
                 <li>
                     <button
@@ -106,11 +137,11 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
                         data-type="prev"
                         data-show-text={prevNextTexts || undefined}
                         disabled={isFirstPage}
-                        aria-label={prevNextTexts ? undefined : previousLabel}
+                        aria-label={prevNextTexts ? undefined : previous}
                         onClick={() => onPageChange(page - 1)}
                     >
                         <Icon name="chevron_left" aria-hidden="true" />
-                        {prevNextTexts && previousLabel}
+                        {prevNextTexts && previous}
                     </button>
                 </li>
                 {steps.map((step) =>
@@ -126,7 +157,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
                                 type="button"
                                 className="ix-pagination__button"
                                 aria-current={page === step ? 'page' : undefined}
-                                aria-label={pageLabel(step)}
+                                aria-label={labelForPage(step)}
                                 onClick={() => onPageChange(step)}
                             >
                                 {step}
@@ -141,10 +172,10 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
                         data-type="next"
                         data-show-text={prevNextTexts || undefined}
                         disabled={isLastPage}
-                        aria-label={prevNextTexts ? undefined : nextLabel}
+                        aria-label={prevNextTexts ? undefined : next}
                         onClick={() => onPageChange(page + 1)}
                     >
-                        {prevNextTexts && nextLabel}
+                        {prevNextTexts && next}
                         <Icon name="chevron_right" aria-hidden="true" />
                     </button>
                 </li>

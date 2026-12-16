@@ -1,4 +1,5 @@
 packages:
+    - 'indeks-locale'
     - 'indeks-tokens'
     - 'indeks-utils'
     - 'indeks-css'

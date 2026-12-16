@@ -13,7 +13,8 @@ export default defineConfig(({ mode }) => {
             : [
                   dts({
                       include: ['lib', 'index.ts'],
-                      exclude: ['**/*.test.ts'],
+                      // locale.ts er intern og importerer typer fra språkpakka, som ikke er en avhengighet for konsumenten.
+                      exclude: ['**/*.test.ts', 'lib/utils/locale.ts'],
                       compilerOptions: {
                           allowImportingTsExtensions: false,
                       },

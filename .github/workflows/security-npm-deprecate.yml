@@ -10,6 +10,7 @@ on:
                 options:
                     - '@sb1/indeks-tokens'
                     - '@sb1/indeks-utils'
+                    - '@sb1/indeks-locale'
                     - '@sb1/indeks-css'
                     - '@sb1/indeks-components'
                     - '@sb1/indeks-react'

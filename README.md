@@ -95,6 +95,7 @@ Dette monorepoet inneholder flere pakker som jobber sammen for å tilby SpareBan
 -   **indeks-css**: CSS bibliotek bygget fra tokens og utils, publisert til npm og CDN
 -   **indeks-web**: Web components (custom elements), publisert som npm pakke og til CDN
 -   **indeks-react**: React komponentbibliotek (tynne wrappere over indeks-web) publisert som npm pakke
+-   **indeks-locale**: Språket på siden fra `lang`, og tekster på bokmål, nynorsk og engelsk. Uten avhengigheter, kan brukes uten resten av Indeks
 -   **indeks-storybook**: Komponentworkshop og visuelle/a11y-tester (privat, publiseres ikke)
 -   **indeks-docs**: Dokumentasjonsside publisert til GitHub Pages
 -   **indeks-eksempel**: Eksempelimplementasjoner publisert til GitHub Pages
@@ -169,6 +170,6 @@ Versjonsbumping og npm-publisering gjøres manuelt lokalt for kontroll.
 
 ### Versjoneringsregler
 
--   **indeks-tokens** og **indeks-utils**: Independent versioning (kan ha ulike versjoner)
+-   **indeks-tokens**, **indeks-utils** og **indeks-locale**: Independent versioning (kan ha ulike versjoner)
 -   **indeks-css**, **indeks-web** og **indeks-react**: Fixed versioning (alltid samme versjon)
 -   Interne avhengigheter: når tokens/utils oppdateres, får indeks-css et patch-bump automatisk (`updateInternalDependencies: "patch"`), og web/react følger med som del av fixed-gruppa

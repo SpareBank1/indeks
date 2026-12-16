@@ -1,51 +1,113 @@
 ---
-title: Språk i komponentene
-description: Komponentene har innebygde tekster på bokmål, nynorsk og engelsk. Setter du lang riktig, trenger du ikke gjøre noe mer.
+title: Språk
+description: Komponentene har innebygde tekster på bokmål, nynorsk og engelsk og følger lang på siden. Sett lang på <html>, så er du ferdig. Appens egne tekster følger samme språk med createTexts og useLocale fra @sb1/indeks-react, uten noen ekstra pakke.
 ---
 
-# Språk i komponentene
+# Språk
 
-Noen komponenter har egne tekster, som «Forrige måned» på en kalenderknapp. Mange av dem leses bare av skjermleseren. Indeks har disse tekstene på bokmål, nynorsk og engelsk, og velger språk ut fra siden. Beslutningen står i [ADR-DS-014](/docs/adr/ADR-DS-014-sprak-i-komponentene).
+Komponentene har innebygde tekster på bokmål, nynorsk og engelsk, for eksempel «Forrige måned» på knappen i kalenderen. Mange av dem leses bare av skjermleseren. Komponentene velger språk ut fra `lang` på siden. Setter du `lang` riktig, trenger du ikke gjøre noe mer.
 
-## Sett `lang` riktig, så er du ferdig
+## Sett `lang` på `<html>`
 
-Komponentene leser nærmeste `lang` i dokumentet. Står det riktig på `<html>`, trenger du ikke gjøre noe mer:
-
-```html
-<html lang="nn-NO">
-```
-
-| `lang` | Språk i komponentene |
-|---|---|
-| `nb-NO`, `nb`, `no`, `no-nb` | Bokmål |
-| `nn-NO`, `nn`, `no-nn` | Nynorsk |
-| `en-GB`, `en`, `en-US` | Engelsk |
-| Alt annet, eller ingen `lang` | Bokmål |
-
-Har en del av siden et annet språk, setter du `lang` på den delen. Da får komponentene der det språket, og skjermleseren uttaler teksten riktig (WCAG 3.1.2).
+Åpne `index.html`, eller malen som lager HTML-en til appen, og se at `<html>` har språket på siden:
 
 ```html
-<section lang="en-GB">
-  <!-- komponentene her får engelske tekster -->
-</section>
+<html lang="nb">
 ```
 
-Det samme gjelder én komponent: `lang="nn-NO"` på komponenten gir den nynorsk, uansett hva som står lenger opp. I React setter du den vanlige `lang`-propen.
+Bruk `nb` for bokmål, `nn` for nynorsk og `en` for engelsk. Det er det samme WCAG krever ([3.1.1 Språk på siden](https://www.w3.org/WAI/WCAG21/Understanding/language-of-page.html)), og skjermleseren bruker det til å uttale teksten riktig.
 
-Sjekk `lang` i malen appen er laget fra. Mange maler har `lang="en"`, og da får brukerne engelske knappetekster i en norsk app.
+:::warning Sjekk malen
 
-## Overstyr en tekst
+Mange maler og startprosjekter har `lang="en"`. Da får brukerne engelske knappetekster og engelsk uttale i en norsk app.
 
-Du kan alltid bytte ut én og én tekst, for eksempel for å bruke et annet ord eller et språk Indeks ikke har. Teksten du sender inn, vinner over `lang`. Attributtene heter `data-<tekst>-label`, og komponentsiden lister hvilke tekster komponenten har.
+:::
 
-Tekster om innholdet sender du alltid inn selv: labelen på et felt, `aria-label` på et ikon, navnet på en tabell. Indeks kan ikke vite hva feltet ditt heter.
+Velger brukeren språk selv, setter du `lang` fra det valget, for eksempel `<html lang="nn">` for en kunde som har valgt nynorsk.
 
-## Komponenter som ennå krever tekster
+## Sett `lang` på tekst på et annet språk
 
-Disse komponentene er laget før regelen kom, og bruker fortsatt bare tekstene du sender inn. De flyttes over én og én:
+Står noe på et annet språk enn resten av siden, setter du `lang` på elementet rundt (WCAG [3.1.2 Språk på deler av innholdet](https://www.w3.org/WAI/WCAG21/Understanding/language-of-parts.html)). Vanlige eksempler er språknavnene i en språkvelger og vilkår som bare finnes på bokmål:
+
+```html
+<html lang="en">
+  …
+  <div lang="nb">
+    <!-- vilkårene, og komponentene her, er på bokmål -->
+  </div>
+</html>
+```
+
+Komponentene bruker nærmeste `lang` over seg, så de følger med.
+
+## Dette sender du alltid inn selv
+
+Indeks vet ikke hva innholdet ditt heter. Labelen på et felt, `aria-label` på en ikonknapp og navnet på en tabell skriver du selv, på sidens språk.
+
+## Komponenter som ikke følger `lang` ennå
+
+Disse komponentene er laget før de innebygde tekstene kom. Her sender du inn tekstene selv til de er flyttet over:
 
 - **Combobox:** `data-remove-chip-label` og `data-chips-label`
 - **DateField:** `data-open-label`
 - **Field:** `tooltip-label`
 - **Table:** `sort-ascending-label`, `sort-descending-label`, `sort-none-label` og `loading-label`
 - **PhoneNumberField:** landnavnene er innebygde, men velges med `data-locale`, ikke `lang`
+- **Button:** `loadingLabel` når `loading` er satt
+- **RemovableChip:** `removeLabel`
+- **Card:** `externalLabel` på eksterne lenker
+- **Spinner:** standardteksten er alltid på bokmål
+
+## Bytte ut én tekst
+
+Trenger du et annet ord enn det Indeks bruker, kan du bytte ut én og én tekst. Komponentsiden viser hvilke tekster komponenten har og hva attributtet eller propen heter, for eksempel `nextLabel` på [Pagination](/docs/komponenter/pagination). Teksten du sender inn, brukes i stedet for den innebygde, uansett `lang`.
+
+## Appens egne tekster
+
+Appens egne tekster kan følge `lang` på samme måte som komponentene. **Bruker du `@sb1/indeks-react`, følger alt du trenger med. Du skal ikke installere noe mer.**
+
+Skriv tekstene i en fil ved siden av komponenten. Hver tekst har alle tre språkene, og mangler ett, feiler bygget. Trenger teksten en verdi, skriver du den som en funksjon:
+
+```ts
+// src/kvittering/kvittering.texts.ts
+import { createTexts } from '@sb1/indeks-react';
+
+export const texts = createTexts({
+  tittel: { nb: 'Betalingen er sendt', nn: 'Betalinga er send', en: 'The payment has been sent' },
+  mottaker: {
+    nb: (navn: string) => `Sendt til ${navn}`,
+    nn: (navn: string) => `Send til ${navn}`,
+    en: (navn: string) => `Sent to ${navn}`,
+  },
+});
+```
+
+Hent språket med `useLocale()` i komponenten:
+
+```tsx
+// src/kvittering/Kvittering.tsx
+import { useLocale } from '@sb1/indeks-react';
+import { texts } from './kvittering.texts';
+
+export function Kvittering({ mottaker }: { mottaker: string }) {
+  const t = texts(useLocale());
+  return (
+    <section>
+      <h2>{t.tittel}</h2>
+      <p>{t.mottaker(mottaker)}</p>
+    </section>
+  );
+}
+```
+
+Datoer og tall formaterer du med `intlLocale()`, så de følger samme språk:
+
+```ts
+import { intlLocale } from '@sb1/indeks-react';
+
+new Intl.DateTimeFormat(intlLocale(), { dateStyle: 'long' }).format(dato);
+```
+
+Det er alt de fleste apper trenger. Uten React, med serverrendering, språk fra en kundeinnstilling eller i18next, se [indeks-locale](/docs/verktoy/indeks-locale).
+
+Bakgrunnen for valgene står i [ADR-DS-014](/docs/adr/ADR-DS-014-sprak-i-komponentene).
