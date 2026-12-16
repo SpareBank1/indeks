@@ -95,7 +95,7 @@ jobs:
 
             # Taggen lages av gh release create sammen med releasen, ikke pushet først. Med
             # immutable releases er taggen da låst fra første øyeblikk, og navnet kan aldri
-            # gjenbrukes. sb1-indeks finner nye versjoner via Releases-API-et, så uten release
+            # gjenbrukes. CDN-bygget finner nye versjoner via Releases-API-et, så uten release
             # oppdateres CDN-en aldri.
             - name: Opprett tags og GitHub-releaser
               if: ${{ !inputs.dry_run }}

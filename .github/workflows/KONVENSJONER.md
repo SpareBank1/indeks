@@ -91,7 +91,7 @@ schedule:
     - cron: '5 7-14 * * 1-5'
 ```
 
-Minuttet er stegets plass i kjeden: `:05` npm, `:20` CDN (i `sb1-indeks`), `:40` docs. Fire regler
+Minuttet er stegets plass i kjeden: `:05` npm, `:20` CDN (i det interne CDN-repoet), `:40` docs. Fire regler
 gjelder for alt som legges inn i den kjeden:
 
 1. **Steget må oppdage tilstand, ikke anta den.** GitHub kan forsinke en cron-kjøring 5–30 minutter
