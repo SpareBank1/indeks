@@ -1,8 +1,25 @@
+import { createRef } from 'react';
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { LinkText } from './LinkText';
 
 describe('LinkText', () => {
+    it('sender ref til elementet', () => {
+        const ref = createRef<HTMLElement>();
+        const { container } = render(<LinkText href="#" ref={ref}>Lenke</LinkText>);
+        expect(ref.current).toBe(container.firstElementChild);
+    });
+
+    it('sender ref til elementet fra as', () => {
+        const ref = createRef<HTMLElement>();
+        render(<LinkText as="button" ref={ref}>Lenke</LinkText>);
+        expect(ref.current?.tagName).toBe('BUTTON');
+    });
+
+    it('er en forwardRef-komponent', () => {
+        expect((LinkText as { $$typeof?: symbol }).$$typeof).toBe(Symbol.for('react.forward_ref'));
+    });
+
     it('has neither data-active nor data-no-underline by default', () => {
         const { container } = render(<LinkText href="#">Lenke</LinkText>);
         const a = container.querySelector('a.ix-link-text')!;
