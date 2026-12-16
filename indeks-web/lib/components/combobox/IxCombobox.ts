@@ -64,6 +64,30 @@
  * </ix-combobox>
  */
 
+import { createTexts, resolveLocale } from '@sb1/indeks-locale';
+import { localizedText } from '../../utils/locale.js';
+
+const TEXTS = createTexts({
+    noHits: { nb: 'Ingen treff', nn: 'Ingen treff', en: 'No matches' },
+    toggle: { nb: 'Vis alternativer', nn: 'Vis alternativ', en: 'Show options' },
+    chips: { nb: 'Valgte alternativer', nn: 'Valde alternativ', en: 'Selected options' },
+    arrowHint: {
+        nb: 'Bruk piltastene for å navigere mellom valgte alternativer',
+        nn: 'Bruk piltastane for å navigere mellom valde alternativ',
+        en: 'Use the arrow keys to move between selected options',
+    },
+    removeChip: {
+        nb: (label: string) => `Fjern ${label}`,
+        nn: (label: string) => `Fjern ${label}`,
+        en: (label: string) => `Remove ${label}`,
+    },
+    results: {
+        nb: (n: number) => `${n} treff`,
+        nn: (n: number) => `${n} treff`,
+        en: (n: number) => (n === 1 ? '1 match' : `${n} matches`),
+    },
+});
+
 // Modul-teller for stabile, unike IDer på tvers av instanser.
 let comboboxCounter = 0;
 
@@ -118,6 +142,7 @@ export class IxCombobox extends HTMLElement {
     static get observedAttributes(): string[] {
         return [
             'multiple',
+            'lang',
             'disabled',
             'readonly',
             'name',
@@ -193,8 +218,9 @@ export class IxCombobox extends HTMLElement {
         } else if (name === 'data-no-hits-text') {
             this._noHitsText = (newValue || '').trim();
             this._updateNoHits();
-            // Var teksten tom, er meldingen aldri plassert. Skjer ved språkbytte.
             if (this._isOpen) this._position();
+        } else if (name === 'lang') {
+            this._syncTexts();
         }
     }
 
@@ -340,12 +366,7 @@ export class IxCombobox extends HTMLElement {
         if (this._toggle) {
             this._toggle.type = 'button';
             this._toggle.setAttribute('tabindex', '-1');
-            // Ingen hardkodet fallback-tekst (i18n): konsumenten må sette et
-            // tilgjengelig navn via aria-label (React: toggleLabel) — advar i DEV
-            // hvis det mangler, slik at norsk bokmål ikke smitter over på andre språk.
-            if (import.meta.env.DEV && !this._toggle.getAttribute('aria-label') && !this._toggle.getAttribute('aria-labelledby')) {
-                console.warn('[ix-combobox] Toggle-knappen mangler tilgjengelig navn. Sett aria-label (React: toggleLabel) på riktig språk.');
-            }
+            this._syncToggleLabel();
             // Skjul fra skjermleser på touch så swipe-navigasjon ikke lukker lista.
             if (IS_TOUCH) this._toggle.setAttribute('aria-hidden', 'true');
         }
@@ -630,12 +651,40 @@ export class IxCombobox extends HTMLElement {
         return false;
     }
 
+    // Rekkefølge: attributtet, så teksten forfatteren skrev i markupen, så innebygd.
+    private _noHitsMessage(): string {
+        return this._noHitsText || TEXTS(resolveLocale(this)).noHits;
+    }
+
+    // Aria-label på toggle-knappen. Konsumentens egen label (attributt eller
+    // aria-labelledby) står urørt; bare vår egen tekst følger språket.
+    private _toggleLabelIsOurs = false;
+    private _syncToggleLabel(): void {
+        const toggle = this._toggle;
+        if (!toggle) return;
+        const own = toggle.getAttribute('aria-label') || toggle.getAttribute('aria-labelledby');
+        if (own && !this._toggleLabelIsOurs) return;
+        toggle.setAttribute('aria-label', TEXTS(resolveLocale(this)).toggle);
+        this._toggleLabelIsOurs = true;
+    }
+
+    // Språket kan byttes etter oppstart; setter alt som følger `lang` på nytt.
+    private _syncTexts(): void {
+        this._syncToggleLabel();
+        this._syncChipLabels();
+        this._syncChipsGroup();
+        this._syncArrowHint();
+        this._updateNoHits();
+        if (this._isOpen) this._position();
+        this._resetResults();
+    }
+
     private _updateNoHits(): void {
         if (!this._noHits) return;
         // Vis kun når lista er åpen og filteret gir 0 treff. Toggle tekst, ikke
         // synlighet, så live-regionen annonseres når teksten dukker opp.
         const show = this._isOpen && this._shownOptions.length === 0;
-        this._noHits.textContent = show ? this._noHitsText : '';
+        this._noHits.textContent = show ? this._noHitsMessage() : '';
         // Den tomme lista er bare en ramme. Skjul den, og la meldingen ta plassen.
         this._listbox?.toggleAttribute('data-empty', show);
         // Som i APG: ved 0 treff er lista lukket for skjermleseren, og meldingen
@@ -901,11 +950,10 @@ export class IxCombobox extends HTMLElement {
     }
 
     private _chipLabel(label: string): string {
-        // Ingen hardkodet fallback (i18n): mangler suffikset, beholder chip-en
-        // bare label-teksten som tilgjengelig navn. _warnMissingChipLabel advarer
-        // i DEV. Konsumenten sender data-remove-chip-label (React: removeChipLabel).
+        // Overstyringen er et suffiks («Norge, fjern»), som før. Uten den brukes
+        // den innebygde setningen, der verdien står inni.
         const remove = this.getAttribute('data-remove-chip-label');
-        return remove ? `${label}, ${remove}` : label;
+        return remove ? `${label}, ${remove}` : TEXTS(resolveLocale(this)).removeChip(label);
     }
 
     private _syncChipLabels(): void {
@@ -960,30 +1008,20 @@ export class IxCombobox extends HTMLElement {
         if (this._listbox) {
             this._listbox.setAttribute('aria-multiselectable', multiple ? 'true' : 'false');
         }
-        // i18n: chip-ens "fjern"-suffiks har ingen hardkodet fallback. Advar i DEV
-        // hvis det mangler i multi, så skjermleser-teksten blir korrekt på språket.
-        if (import.meta.env.DEV && multiple && !this.getAttribute('data-remove-chip-label')) {
-            console.warn('[ix-combobox] Mangler data-remove-chip-label (React: removeChipLabel). Chips får ingen "fjern"-tekst for skjermleser.');
-        }
         this._syncChipsGroup();
         this._syncArrowHint();
         this._syncSelect();
     }
 
     // Chips-wrapperen er en role="group" så chip-knappene har en gyldig, navngitt
-    // gruppekontekst for skjermleser (i18n-navn fra data-chips-label). Kun multi —
+    // gruppekontekst for skjermleser (navn fra data-chips-label, ellers innebygd). Kun multi —
     // wrapperen finnes ikke i single.
     private _syncChipsGroup(): void {
         const chips = this._chips;
         if (!chips) return;
         if (this.multiple) {
             chips.setAttribute('role', 'group');
-            const label = this.getAttribute('data-chips-label');
-            if (label) chips.setAttribute('aria-label', label);
-            else chips.removeAttribute('aria-label');
-            if (import.meta.env.DEV && !label) {
-                console.warn('[ix-combobox] Mangler data-chips-label (React: chipsLabel). Chip-gruppen får ingen tilgjengelig gruppenavn for skjermleser.');
-            }
+            chips.setAttribute('aria-label', localizedText(this, 'data-chips-label', TEXTS, 'chips'));
         } else {
             chips.removeAttribute('role');
             chips.removeAttribute('aria-label');
@@ -997,10 +1035,9 @@ export class IxCombobox extends HTMLElement {
     private _syncArrowHint(): void {
         const input = this._input;
         if (!input) return;
-        const hint = this.getAttribute('data-arrow-hint-text');
-        if (this.multiple && hint) {
+        if (this.multiple) {
             const el = this._ensureArrowHintEl();
-            el.textContent = hint;
+            el.textContent = localizedText(this, 'data-arrow-hint-text', TEXTS, 'arrowHint');
             this._addDescribedBy(el.id);
         } else if (this._arrowHint) {
             this._arrowHint.textContent = '';
@@ -1070,13 +1107,12 @@ export class IxCombobox extends HTMLElement {
         this._announceTimer = null;
         if (count === this._lastAnnouncedCount) return;
         const template = this.getAttribute('data-results-text');
-        // Ingen hardkodet fallback (i18n): uten tekst er dette en stille no-op.
-        const text = count === 0 ? this._noHitsText : (template?.replace('{n}', String(count)) ?? '');
-        if (!text) {
-            // Husk antallet, så «Ingen treff» annonseres igjen etter treff uten mal.
-            this._lastAnnouncedCount = count;
-            return;
-        }
+        const text =
+            count === 0
+                ? this._noHitsMessage()
+                : template
+                  ? template.replace('{n}', String(count))
+                  : TEXTS(resolveLocale(this)).results(count);
         this._announceTimer = setTimeout(() => {
             if (!this.isConnected) return;
             el.textContent = text;

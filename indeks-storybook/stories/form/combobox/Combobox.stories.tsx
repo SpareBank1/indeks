@@ -20,9 +20,6 @@ const meta = {
         label: 'Land',
         options: landOptions,
         placeholder: 'Søk etter land …',
-        noHitsText: 'Ingen treff',
-        toggleLabel: 'Vis alternativer',
-        resultsText: '{n} alternativer',
     },
 } satisfies Meta<typeof Combobox>;
 
@@ -62,7 +59,7 @@ export const OpenDark: Story = {
 };
 
 /**
- * Søket gir 0 treff: lista er skjult, og `noHitsText` står i et panel der lista
+ * Søket gir 0 treff: lista er skjult, og teksten «Ingen treff» står i et panel der lista
  * ellers står. Skjermleseren får teksten fra den skjulte statusregionen.
  */
 export const IngenTreff: Story = {
@@ -117,18 +114,12 @@ export const MedBeskrivelse: Story = {
 export const Flervalg: Story = {
     args: {
         multiple: true,
-        removeChipLabel: 'fjern',
-        chipsLabel: 'Valgte alternativer',
-        arrowHintText: 'Bruk piltastene for å navigere mellom valgte alternativer',
     },
 };
 
 export const FlervalgMedForhåndsvalgte: Story = {
     args: {
         multiple: true,
-        removeChipLabel: 'fjern',
-        chipsLabel: 'Valgte alternativer',
-        arrowHintText: 'Bruk piltastene for å navigere mellom valgte alternativer',
         defaultValue: ['47', '46'],
     },
 };
@@ -176,13 +167,13 @@ export const HTML: Story = {
     render: () => (
         <ix-field>
             <label htmlFor="land-html">Land</label>
-            <ix-combobox class="ix-combobox" data-no-hits-text="Ingen treff" name="land">
+            <ix-combobox class="ix-combobox" name="land">
                 <div className="ix-text-field">
                     <input
                         id="land-html"
                         placeholder="Søk etter land …"
                     />
-                    <button type="button" className="ix-combobox__toggle" aria-label="Vis alternativer" />
+                    <button type="button" className="ix-combobox__toggle" />
                 </div>
                 <div className="ix-combobox__listbox" hidden>
                     <div className="ix-combobox__option" data-value="47">
@@ -201,9 +192,7 @@ export const HTML: Story = {
                         <span className="ix-combobox__option-description">+45</span>
                     </div>
                 </div>
-                <div className="ix-combobox__no-hits" role="status" hidden>
-                    Ingen treff
-                </div>
+                <div className="ix-combobox__no-hits" role="status" />
                 <select data-field="native" name="land" hidden />
             </ix-combobox>
             <span data-field="error" aria-live="polite" />

@@ -18,7 +18,7 @@ const OPTIONS: ComboboxOption[] = [
 ];
 
 function renderCombobox(props: Partial<React.ComponentProps<typeof Combobox>> = {}) {
-    return render(<Combobox label="Land" options={OPTIONS} noHitsText="Ingen treff" {...props} />);
+    return render(<Combobox label="Land" options={OPTIONS} {...props} />);
 }
 
 describe('Combobox', () => {
@@ -101,6 +101,24 @@ describe('Combobox', () => {
         expect(host?.getAttribute('data-chips-label')).toBe('Valgte alternativer');
         expect(host?.getAttribute('data-arrow-hint-text')).toBe('Bruk piltast');
         expect(container.querySelector('.ix-combobox__toggle')?.getAttribute('aria-label')).toBe('Vis liste');
+    });
+
+    it('har egne tekster fra web-komponenten uten tekst-props, og følger lang', () => {
+        const { container } = render(
+            <div lang="nn">
+                <Combobox label="Land" options={OPTIONS} multiple />
+            </div>
+        );
+        const host = container.querySelector('ix-combobox')!;
+        expect(host.hasAttribute('data-no-hits-text')).toBe(false);
+        expect(host.hasAttribute('data-chips-label')).toBe(false);
+        expect(container.querySelector('.ix-combobox__toggle')?.getAttribute('aria-label')).toBe('Vis alternativ');
+        expect(container.querySelector('[data-field="chips"]')?.getAttribute('aria-label')).toBe('Valde alternativ');
+    });
+
+    it('lar toggleLabel overstyre den innebygde teksten', () => {
+        const { container } = renderCombobox({ toggleLabel: 'Vis land' });
+        expect(container.querySelector('.ix-combobox__toggle')?.getAttribute('aria-label')).toBe('Vis land');
     });
 
     it('sender resultsText til data-results-text', () => {
