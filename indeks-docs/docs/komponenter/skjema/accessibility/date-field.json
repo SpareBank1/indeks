@@ -10,22 +10,22 @@
     {
       "summary": "Oppgi forventet format som synlig tekst",
       "details": "Feltet normaliserer det brukeren taster til dd.mm.åååå når feltet mister fokus, men formatet må også stå som synlig hjelpetekst i description (f.eks. \"dd.mm.åååå\"). Normaliseringen alene er ikke nok — den skjer først på blur, og teksten står urørt underveis. Ikke bruk placeholder til dette; den forsvinner idet brukeren skriver og har svak kontrast.",
-      "wcag": ["3.3.1",  "3.3.2"]
+      "wcag": ["3.3.1", "3.3.2"]
     },
     {
       "summary": "Sett språket med lang",
       "details": "Kalenderknappen, popupen og kalenderen har innebygde navn på bokmål, nynorsk og engelsk, ut fra nærmeste lang. Uten lang blir det bokmål. Trenger du andre navn, overstyr dem med openLabel og dialogLabel (HTML: data-open-label og data-dialog-label).",
-      "wcag": ["3.1.1",  "3.1.2",  "4.1.2"]
+      "wcag": ["3.1.1", "3.1.2", "4.1.2"]
     },
     {
       "summary": "Skriv gode feilmeldinger",
       "details": "Feilmeldingen må si hva som er galt og hva brukeren skal gjøre. \"Datoen må være etter 01.01.2020\", ikke \"Ugyldig dato\". DateField validerer ikke selv: feltet avviser aldri tastetrykk, og en ugyldig dato gir tom verdi. Valider når feltet mister fokus eller ved innsending, og vis feilen med errorMessage.",
-      "wcag": ["3.3.1",  "3.3.3"]
+      "wcag": ["3.3.1", "3.3.3"]
     },
     {
       "summary": "Avgrens datoene, og valider dem likevel",
       "details": "min og max (ISO, åååå-mm-dd) sperrer datoer utenfor grensene i begge kalenderne. disabledDates (HTML: data-disabled-dates) sperrer enkeltdatoer i Indeks-kalenderen, men ikke i nettleserens velger på mobil, og brukeren kan alltid skrive en sperret dato. Valider derfor datoen i koden din også.",
-      "wcag": ["3.3.1",  "3.3.3"]
+      "wcag": ["3.3.1", "3.3.3"]
     }
   ],
   "issues": [],
