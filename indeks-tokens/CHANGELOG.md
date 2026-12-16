@@ -1,5 +1,15 @@
 # @sb1/indeks-tokens
 
+## 0.13.0
+
+### Minor Changes
+
+- 6009fc9: Nye tokens for linjehøyde: `--ix-line-height-short` (1.2) er standard, `--ix-line-height-long` (1.5) er for brødtekst over flere linjer, og `--ix-line-height-component` (1.5) er for labels i komponenter, som knapper og faner. I Tailwind heter de `leading-short`, `leading-long` og `leading-component`.
+
+### Patch Changes
+
+- aa691d0: `--ix-color-background-tinted` i lys modus er nå brand-200 (`#d3e9ff`), som i Figma. Mørk modus er uendret.
+
 ## 0.12.0
 
 ### Minor Changes
