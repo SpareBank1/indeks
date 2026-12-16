@@ -46,8 +46,8 @@ export const MedBeskrivelse: Story = {
 export const UtenLabel: Story = {
     render: () => (
         <div className="ix-flex ix-gap-md">
-            <ToggleSwitch ariaLabel="Wifi" />
-            <ToggleSwitch ariaLabel="Bluetooth" defaultChecked />
+            <ToggleSwitch aria-label="Wifi" />
+            <ToggleSwitch aria-label="Bluetooth" defaultChecked />
         </div>
     ),
 };

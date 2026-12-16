@@ -3,7 +3,6 @@ import { Field } from '../field/Field';
 
 type TextAreaOwnProps = {
     label?: string;
-    ariaLabel?: string;
     /** CSS-klasse på wrapperen (`<ix-field>`). */
     className?: string;
     description?: string;
@@ -17,7 +16,7 @@ export type TextAreaProps = TextAreaOwnProps &
     Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, keyof TextAreaOwnProps>;
 
 export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea(
-    { label, ariaLabel, className, id, description, errorMessage, tooltip, tooltipLabel, tooltipPlacement, disabled, readOnly, ...inputAttrs },
+    { label, className, id, description, errorMessage, tooltip, tooltipLabel, tooltipPlacement, disabled, readOnly, ...inputAttrs },
     ref
 ) {
     const generatedId = useId();
@@ -43,7 +42,6 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
                     id={textareaId}
                     disabled={disabled}
                     readOnly={readOnly}
-                    aria-label={ariaLabel}
                 />
             </div>
         </Field>

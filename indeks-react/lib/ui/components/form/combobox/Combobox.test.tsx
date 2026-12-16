@@ -235,10 +235,11 @@ describe('Combobox', () => {
         expect(container.querySelector('ix-combobox')?.hasAttribute('disabled')).toBe(true);
     });
 
-    it('rendrer ikke label-element når kun ariaLabel er satt', () => {
-        renderCombobox({ label: undefined, ariaLabel: 'Velg land' });
+    it('rendrer ikke label-element når kun aria-label er satt', () => {
+        const { container } = renderCombobox({ label: undefined, 'aria-label': 'Velg land' });
         expect(document.querySelector('label')).toBeNull();
         expect(screen.getByRole('combobox').getAttribute('aria-label')).toBe('Velg land');
+        expect(container.querySelector('ix-combobox')?.hasAttribute('aria-label')).toBe(false);
     });
 
     it('sender className videre til ix-field', () => {

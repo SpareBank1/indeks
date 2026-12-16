@@ -196,9 +196,9 @@ const verktoylinje = (
     <Table.Toolbar
         filters={
             <>
-                <TextField ariaLabel="Søk i tabell" type="search" />
+                <TextField aria-label="Søk i tabell" type="search" />
                 <Select
-                    ariaLabel="Filtrer på status"
+                    aria-label="Filtrer på status"
                     options={[
                         { value: 'alle', label: 'Alle' },
                         { value: 'betalt', label: 'Betalt' },
@@ -325,7 +325,7 @@ export const IngenTreff: Story = {
     args: {
         toolbar: (
             <Table.Toolbar
-                filters={<TextField ariaLabel="Søk i tabell" type="search" defaultValue="glassmagasinet" />}
+                filters={<TextField aria-label="Søk i tabell" type="search" defaultValue="glassmagasinet" />}
             />
         ),
     },

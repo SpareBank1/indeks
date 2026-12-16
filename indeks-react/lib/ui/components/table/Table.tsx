@@ -48,8 +48,6 @@ type TableBaseProps = {
     title?: ReactNode;
     /** Elementet tittelen rendres som. Velg nivå etter overskriften over tabellen. @default "h3" */
     titleAs?: TableTitleElement;
-    /** Navn på tabellen når den ikke har `title`. */
-    ariaLabel?: string;
     /** Fest første kolonne eller handlingskolonnen ved vannrett rulling. */
     sticky?: 'first' | 'last';
     density?: 'compact' | 'comfortable';
@@ -110,7 +108,7 @@ export const Table = forwardRef<HTMLElement, TableProps>(function Table(
     {
         title,
         titleAs: TitleTag = 'h3',
-        ariaLabel,
+        'aria-label': ariaLabel,
         variant,
         sticky,
         density,

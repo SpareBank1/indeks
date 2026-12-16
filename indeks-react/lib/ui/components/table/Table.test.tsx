@@ -49,18 +49,28 @@ describe('Table', () => {
         expect(screen.getByRole('table', { name: 'Regninger' })).toBeTruthy();
     });
 
-    it('bruker titleAs, og ariaLabel når tittelen mangler', () => {
+    it('bruker titleAs, og aria-label når tittelen mangler', () => {
         const { rerender } = render(<Regninger titleAs="h2" />);
         expect(screen.getByRole('heading', { level: 2 })).toBeTruthy();
-        rerender(<Regninger title={undefined} ariaLabel="Betalinger" />);
+        rerender(<Regninger title={undefined} aria-label="Betalinger" />);
         expect(screen.queryByRole('heading')).toBeNull();
         expect(screen.getByRole('table', { name: 'Betalinger' })).toBeTruthy();
+    });
+
+    it('setter ikke aria-label på ix-table, bare på table', () => {
+        const { container } = render(
+            <Table aria-label="Betalinger">
+                <Table.Body />
+            </Table>
+        );
+        expect(host(container).hasAttribute('aria-label')).toBe(false);
+        expect(container.querySelector('table')?.getAttribute('aria-label')).toBe('Betalinger');
     });
 
     it('setter data-sticky og data-density, og sender ref og native props til ix-table', () => {
         const ref = createRef<HTMLElement>();
         const { container } = render(
-            <Table ref={ref} ariaLabel="T" sticky="first" density="compact" data-testid="t">
+            <Table ref={ref} aria-label="T" sticky="first" density="compact" data-testid="t">
                 <Table.Body />
             </Table>
         );
@@ -83,7 +93,7 @@ describe('Table', () => {
     it('lar celler med egen align beholde den, også når den settes etter mount', () => {
         function T({ align }: { align?: 'start' | 'end' }) {
             return (
-                <Table ariaLabel="T">
+                <Table aria-label="T">
                     <Table.Header>
                         <Table.HeaderCell align="end">Beløp</Table.HeaderCell>
                     </Table.Header>
@@ -115,7 +125,7 @@ describe('Table', () => {
 
     it('legger beskrivelse og radoverskrift i cellen', () => {
         render(
-            <Table ariaLabel="Kontoer">
+            <Table aria-label="Kontoer">
                 <Table.Body>
                     <Table.Row>
                         <Table.Cell rowHeader description="•••• 12345">
@@ -393,7 +403,7 @@ describe('Table valg', () => {
         const onSelectionChange = vi.fn();
         render(
             <Table
-                ariaLabel="T"
+                aria-label="T"
                 variant="multi-select"
                 selectAllLabel="Velg alle"
                 selectedKeys={['a', 'b']}
@@ -453,7 +463,7 @@ describe('Table valg', () => {
     });
     it('krysser ikke av andre rader uten value når én av dem velges', () => {
         render(
-            <Table ariaLabel="T" variant="multi-select" selectAllLabel="Velg alle">
+            <Table aria-label="T" variant="multi-select" selectAllLabel="Velg alle">
                 <Table.Body>
                     {/* @ts-expect-error -- typen krever value med selectLabel. Testen sjekker at det tåles likevel. */}
                     <Table.Row selectLabel="Velg A">
@@ -486,7 +496,7 @@ describe('Table valg', () => {
 describe('Table ekspandering', () => {
     function Lan(props: { defaultExpanded?: boolean }) {
         return (
-            <Table ariaLabel="Lån" variant="expandable">
+            <Table aria-label="Lån" variant="expandable">
                 <Table.Header>
                     <Table.HeaderCell>Lån</Table.HeaderCell>
                 </Table.Header>
@@ -534,7 +544,7 @@ describe('Table ekspandering', () => {
 describe('Table tilstander', () => {
     it('viser empty når det ikke er rader', () => {
         render(
-            <Table ariaLabel="Treff">
+            <Table aria-label="Treff">
                 <Table.Header>
                     <Table.HeaderCell>Mottaker</Table.HeaderCell>
                 </Table.Header>
@@ -561,7 +571,7 @@ describe('Table tilstander', () => {
 
     it('rendrer skeleton med valgfri header', () => {
         const { container } = render(
-            <Table ariaLabel="Laster" loading loadingLabel="Laster">
+            <Table aria-label="Laster" loading loadingLabel="Laster">
                 <Table.Skeleton columns={4} rows={2} header />
             </Table>
         );

@@ -4,10 +4,8 @@ import { Field } from '../field/Field';
 import { createFieldEvent } from '../synthetic-events';
 
 type DateFieldOwnProps = {
-    /** Synlig label over feltet. Utelates hvis `ariaLabel` brukes i stedet. */
+    /** Synlig label over feltet. Utelates hvis `aria-label` brukes i stedet. */
     label?: string;
-    /** Tilgjengelig navn når det ikke finnes en synlig label. */
-    ariaLabel?: string;
     /** Navn på det innsendte feltet. Verdien som sendes inn er ISO (åååå-mm-dd). */
     name?: string;
     /**
@@ -76,7 +74,7 @@ export type DateFieldProps = DateFieldOwnProps &
 export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(function DateField(
     {
         label,
-        ariaLabel,
+        'aria-label': ariaLabel,
         name,
         value: controlledValue,
         defaultValue,

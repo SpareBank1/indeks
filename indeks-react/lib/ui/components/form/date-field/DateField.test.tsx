@@ -96,9 +96,10 @@ describe('DateField', () => {
         expect(document.querySelector<HTMLInputElement>('.ix-text-field input')?.disabled).toBe(true);
     });
 
-    it('rendrer ikke label-element når kun ariaLabel er satt', () => {
-        renderDateField({ label: undefined, ariaLabel: 'Fødselsdato' });
+    it('rendrer ikke label-element når kun aria-label er satt', () => {
+        const { container } = renderDateField({ label: undefined, 'aria-label': 'Fødselsdato' });
         expect(document.querySelector('label')).toBeNull();
+        expect(container.querySelector('ix-date-field')?.hasAttribute('aria-label')).toBe(false);
         expect(document.querySelector<HTMLInputElement>('.ix-text-field input')?.getAttribute('aria-label')).toBe('Fødselsdato');
     });
 

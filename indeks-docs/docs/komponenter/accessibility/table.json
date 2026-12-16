@@ -9,7 +9,7 @@
     },
     {
       "summary": "Gi tabellen et navn og velg riktig overskriftsnivå",
-      "details": "Tittelen er h3 som standard og blir også tabellens navn. Står tabellen rett under sidens h1, bruk titleAs=\"h2\". Uten tittel, gi tabellen navn med ariaLabel i React eller aria-label på table i HTML. I HTML kobler du tittelen til tabellen med aria-labelledby selv.",
+      "details": "Tittelen er h3 som standard og blir også tabellens navn. Står tabellen rett under sidens h1, bruk titleAs=\"h2\". Uten tittel, gi tabellen navn med aria-label på table. I HTML kobler du tittelen til tabellen med aria-labelledby selv.",
       "wcag": ["1.3.1", "2.4.6"]
     },
     {

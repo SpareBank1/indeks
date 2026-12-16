@@ -3,7 +3,6 @@ import { Field } from '../field/Field';
 
 type CheckboxOwnProps = {
     label: ReactNode;
-    ariaLabel?: string;
     className?: string;
     description?: string;
     errorMessage?: string;
@@ -19,7 +18,6 @@ export type CheckboxProps = CheckboxOwnProps &
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
     {
         label,
-        ariaLabel,
         className,
         id,
         description,
@@ -57,7 +55,6 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
                 type="checkbox"
                 id={inputId}
                 disabled={disabled}
-                aria-label={ariaLabel}
                 aria-invalid={errorMessage?.trim() ? 'true' : undefined}
             />
             <label htmlFor={inputId}>{label}</label>

@@ -530,8 +530,8 @@ I utviklingsbygg (`import.meta.env.DEV`) varsler web-komponenten med `console.wa
 
 | Prop | Type | Påkrevd | Standard | Beskrivelse |
 |------|------|---------|----------|-------------|
-| `label` | `string` | Nei* | | Synlig labeltekst. Anbefalt fremfor `ariaLabel` |
-| `ariaLabel` | `string` | Nei* | | Skjult label for skjermlesere. *Enten `label` eller `ariaLabel` må settes |
+| `label` | `string` | Nei* | | Synlig labeltekst. Anbefalt fremfor `aria-label` |
+| `aria-label` | `string` | Nei* | | Standard HTML-attributt: skjult label for skjermlesere. *Enten `label` eller `aria-label` må settes |
 | `options` | `ComboboxOption[]` | Ja | | Alternativene i lista |
 | `noHitsText` | `string` | Ja | | Tekst i lista når filteret gir 0 treff (i18n) |
 | `multiple` | `boolean` | Nei | `false` | Flervalg med chips |

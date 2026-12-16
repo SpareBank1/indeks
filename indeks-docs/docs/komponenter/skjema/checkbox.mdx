@@ -355,7 +355,7 @@ Trenger checkboxen hjelpetekst, feilmelding eller tooltip, legger du den inni `<
 | Prop | Type | Påkrevd | Standard | Beskrivelse |
 |------|------|---------|----------|-------------|
 | `label` | `ReactNode` | Ja | | Synlig labeltekst. Kobles til input via `for`/`id` med generert ID |
-| `ariaLabel` | `string` | Nei | | Skjult navn på input. Brukes kun når en synlig label ikke er mulig |
+| `aria-label` | `string` | Nei | | Standard HTML-attributt: skjult navn på input. Brukes kun når en synlig label ikke er mulig |
 | `description` | `string` | Nei | | Hjelpetekst. Kobles via `aria-describedby` |
 | `errorMessage` | `string` | Nei | | Feilmelding. Setter `aria-invalid="true"` på input når den har innhold |
 | `indeterminate` | `boolean` | Nei | `false` | Delvis valgt. Settes som DOM-property på input |

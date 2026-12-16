@@ -4,7 +4,7 @@
   "consumerResponsibilities": [
     {
       "summary": "Skriv beskrivende labeltekst",
-      "details": "Labelen skal forklare hva brukeren skal velge — ikke handlingen. \"Land\" er bedre enn \"Søk og velg land\". Alle combobox-felter må ha en label, enten synlig eller via ariaLabel.",
+      "details": "Labelen skal forklare hva brukeren skal velge — ikke handlingen. \"Land\" er bedre enn \"Søk og velg land\". Alle combobox-felter må ha en label, enten synlig eller via aria-label.",
       "wcag": ["2.4.6", "3.3.2"]
     },
     {

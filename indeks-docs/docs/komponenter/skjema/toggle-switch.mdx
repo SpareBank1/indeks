@@ -137,7 +137,7 @@ I tette oppsett, der det er tydelig fra sammenhengen hva switchen styrer, kan du
 <TabItem value="react" label="React">
 
 ```tsx live
-<ToggleSwitch ariaLabel="Kortet er aktivt" defaultChecked />
+<ToggleSwitch aria-label="Kortet er aktivt" defaultChecked />
 ```
 
 </TabItem>
@@ -240,7 +240,7 @@ En deaktivert switch sier ikke hvorfor brukeren ikke kan endre den. Forklar års
 ### Hva du selv må sørge for
 
 - Skriv en label som beskriver tilstanden, ikke handlingen. Ikke bytt labelteksten til «På» eller «Av», skjermleseren leser tilstanden selv.
-- Uten synlig label må switchen ha `aria-label` (`ariaLabel` i React) på brukerens språk.
+- Uten synlig label må switchen ha `aria-label` på brukerens språk.
 - Bruk switch bare når endringen gjelder med en gang.
 - Endrer switchen innhold et annet sted på siden, må du si fra om resultatet, for eksempel med en statusmelding.
 - Forklar hvorfor en switch er deaktivert.
@@ -301,8 +301,8 @@ En deaktivert switch sier ikke hvorfor brukeren ikke kan endre den. Forklar års
 
 | Prop | Type | Påkrevd | Standard | Beskrivelse |
 |------|------|---------|----------|-------------|
-| `label` | `ReactNode` | Ja, eller `ariaLabel` | | Synlig labeltekst |
-| `ariaLabel` | `string` | Ja, uten `label` | | Tilgjengelig navn når labelen ikke vises |
+| `label` | `ReactNode` | Ja, eller `aria-label` | | Synlig labeltekst |
+| `aria-label` | `string` | Ja, uten `label` | | Standard HTML-attributt: tilgjengelig navn når labelen ikke vises |
 | `description` | `string` | Nei | | Hjelpetekst under labelen. Pakker switchen i `<ix-field>` |
 | `labelPlacement` | `'left' \| 'right'` | Nei | `'left'` | Hvilken side av switchen labelen står på |
 | `checked` | `boolean` | Nei | | Kontrollert tilstand. Bruk sammen med `onChange` |

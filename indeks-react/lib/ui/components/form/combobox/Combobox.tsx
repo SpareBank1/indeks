@@ -12,10 +12,8 @@ export type ComboboxOption = {
 };
 
 type ComboboxOwnProps = {
-    /** Synlig label over feltet. Utelates hvis `ariaLabel` brukes i stedet. */
+    /** Synlig label over feltet. Utelates hvis `aria-label` brukes i stedet. */
     label?: string;
-    /** Tilgjengelig navn når det ikke finnes en synlig label. */
-    ariaLabel?: string;
     /** Alternativer i lista. */
     options: ComboboxOption[];
     /** Navn på det skjulte <select>-feltet for form-innsending. */
@@ -110,7 +108,7 @@ function toValueArray(value: string | string[] | undefined): string[] {
 export const Combobox = forwardRef<IxCombobox, ComboboxProps>(function Combobox(
     {
         label,
-        ariaLabel,
+        'aria-label': ariaLabel,
         options,
         name,
         multiple,

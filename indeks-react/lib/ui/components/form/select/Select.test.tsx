@@ -122,14 +122,14 @@ describe('Select', () => {
         expect(select.hasAttribute('aria-invalid')).toBe(false);
     });
 
-    it('setter aria-label når ariaLabel er satt', () => {
-        render(<Select ariaLabel="Velg land" options={basicOptions} />);
+    it('setter aria-label på input når aria-label er satt', () => {
+        render(<Select aria-label="Velg land" options={basicOptions} />);
         const select = screen.getByRole('combobox');
         expect(select.getAttribute('aria-label')).toBe('Velg land');
     });
 
-    it('rendrer ikke label-element når kun ariaLabel er satt', () => {
-        render(<Select ariaLabel="Velg land" options={basicOptions} />);
+    it('rendrer ikke label-element når kun aria-label er satt', () => {
+        render(<Select aria-label="Velg land" options={basicOptions} />);
         const label = document.querySelector('label');
         expect(label).toBeNull();
     });

@@ -6,12 +6,12 @@ type ToggleSwitchName =
           /** Synlig label. Beskriv tilstanden som slås av eller på, f.eks. «Motta varsler». */
           label: ReactNode;
           /** Den synlige labelen er navnet, så `aria-label` ville overstyrt den (WCAG 2.5.3). */
-          ariaLabel?: never;
+          'aria-label'?: never;
       }
     | {
           label?: never;
           /** Tilgjengelig navn når labelen ikke er synlig. */
-          ariaLabel: string;
+          'aria-label': string;
       };
 
 type ToggleSwitchOwnProps = {
@@ -25,10 +25,10 @@ type ToggleSwitchOwnProps = {
 
 export type ToggleSwitchProps = ToggleSwitchName &
     ToggleSwitchOwnProps &
-    Omit<React.InputHTMLAttributes<HTMLInputElement>, keyof ToggleSwitchOwnProps | 'label' | 'type' | 'role' | 'size'>;
+    Omit<React.InputHTMLAttributes<HTMLInputElement>, keyof ToggleSwitchOwnProps | 'label' | 'aria-label' | 'type' | 'role' | 'size'>;
 
 export const ToggleSwitch = forwardRef<HTMLInputElement, ToggleSwitchProps>(function ToggleSwitch(
-    { label, ariaLabel, className, id, description, labelPlacement = 'left', disabled, ...inputAttrs },
+    { label, className, id, description, labelPlacement = 'left', disabled, ...inputAttrs },
     ref
 ) {
     const generatedId = useId();
@@ -46,7 +46,6 @@ export const ToggleSwitch = forwardRef<HTMLInputElement, ToggleSwitchProps>(func
                 role="switch"
                 id={inputId}
                 disabled={disabled}
-                aria-label={ariaLabel}
             />
             <label htmlFor={inputId}>{label}</label>
             {description && <span data-field="description">{description}</span>}
