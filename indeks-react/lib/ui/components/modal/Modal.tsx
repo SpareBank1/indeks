@@ -1,6 +1,6 @@
 import { cn } from '../../../cn';
 import { forwardRef, useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { ForwardRefExoticComponent, JSX, ReactNode, RefAttributes } from 'react';
+import type { ComponentPropsWithoutRef, ForwardRefExoticComponent, JSX, ReactNode, RefAttributes } from 'react';
 import { ModalContext } from './ModalContext';
 import type { ModalContextValue } from './ModalContext';
 import { ModalHeader } from './ModalHeader';
@@ -47,7 +47,7 @@ export type ModalProps = {
     /** Innhold — typisk `Modal.Header`, `Modal.Body` og `Modal.Footer`. */
     children?: ReactNode;
     className?: string;
-};
+} & Omit<ComponentPropsWithoutRef<'dialog'>, 'open'>;
 
 type ModalComponent = ForwardRefExoticComponent<ModalProps & RefAttributes<HTMLDialogElement>> & {
     Header: typeof ModalHeader;
@@ -111,6 +111,11 @@ export const Modal = forwardRef<HTMLDialogElement, ModalProps>(function Modal(
         closeOnBackdropClick = true,
         children,
         className,
+        onCancel: onCancelProp,
+        onClose: onCloseProp,
+        'aria-labelledby': ariaLabelledby,
+        'aria-describedby': ariaDescribedby,
+        ...rest
     },
     forwardedRef,
 ): JSX.Element {
@@ -202,17 +207,19 @@ export const Modal = forwardRef<HTMLDialogElement, ModalProps>(function Modal(
 
     return (
         <dialog
+            {...rest}
             ref={setRef}
             className={cn('ix-modal', className)}
             data-size={SIZE_ATTR[size]}
             data-no-close-on-backdrop={closeOnBackdropClick ? undefined : ''}
-            aria-labelledby={titleId ?? undefined}
-            aria-describedby={descriptionId ?? undefined}
+            aria-labelledby={titleId ?? ariaLabelledby}
+            aria-describedby={descriptionId ?? ariaDescribedby}
             // `cancel` kommer synkront, `close` først i en senere oppgave. Vi stopper
             // lukkingen og lar `open` lukke, så `setOpen(true)` rett etter virker.
             // `cancel` og `close` bobler ikke i DOM, men React sender dem opp
             // komponenttreet. Ignorer hendelser fra en Modal inni denne.
             onCancel={(e) => {
+                onCancelProp?.(e);
                 if (e.target !== e.currentTarget || !open) return;
                 if (e.cancelable) {
                     e.preventDefault();
@@ -224,6 +231,7 @@ export const Modal = forwardRef<HTMLDialogElement, ModalProps>(function Modal(
             }}
             // Reserve for lukkinger uten `cancel`, f.eks. data-modal-close.
             onClose={(e) => {
+                onCloseProp?.(e);
                 if (e.target !== e.currentTarget) return;
                 // Nullstill begge: etter en uavbrytbar `cancel` kan cleanup lukke først,
                 // og da gjelder begge flaggene samme `close`.

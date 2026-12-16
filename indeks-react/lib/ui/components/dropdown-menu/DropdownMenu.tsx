@@ -26,10 +26,10 @@ export type DropdownMenuProps = {
     placement?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
     children?: ReactNode;
     className?: string;
-};
+} & HTMLAttributes<HTMLElement>;
 
 export const DropdownMenu = forwardRef<HTMLElement, DropdownMenuProps>(function DropdownMenu(
-    { open: controlledOpen, defaultOpen, onOpenChange, placement = 'bottom-start', children, className },
+    { open: controlledOpen, defaultOpen, onOpenChange, placement = 'bottom-start', children, className, ...rest },
     ref,
 ): JSX.Element {
     const hostRef = useRef<HTMLElement | null>(null);
@@ -86,6 +86,7 @@ export const DropdownMenu = forwardRef<HTMLElement, DropdownMenuProps>(function 
 
     return (
         <ix-dropdown
+            {...rest}
             ref={(node: HTMLElement | null) => {
                 hostRef.current = node;
                 if (typeof ref === 'function') ref(node);
@@ -229,10 +230,10 @@ export type DropdownMenuSubProps = {
     onOpenChange?: (open: boolean) => void;
     children?: ReactNode;
     className?: string;
-};
+} & HTMLAttributes<HTMLElement>;
 
 const DropdownMenuSub = forwardRef<HTMLElement, DropdownMenuSubProps>(function DropdownMenuSub(
-    { open: controlledOpen, onOpenChange, children, className },
+    { open: controlledOpen, onOpenChange, children, className, ...rest },
     ref,
 ): JSX.Element {
     const hostRef = useRef<HTMLElement | null>(null);
@@ -280,6 +281,7 @@ const DropdownMenuSub = forwardRef<HTMLElement, DropdownMenuSubProps>(function D
 
     return (
         <ix-dropdown
+            {...rest}
             ref={(node: HTMLElement | null) => {
                 hostRef.current = node;
                 if (typeof ref === 'function') ref(node);

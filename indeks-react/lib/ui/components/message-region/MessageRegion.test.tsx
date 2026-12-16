@@ -1,6 +1,6 @@
 import { render, act } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { useEffect } from 'react';
+import { createRef, useEffect } from 'react';
 import { MessageRegion } from './MessageRegion';
 import { useMessageRegion } from './MessageRegionContext';
 
@@ -106,5 +106,16 @@ describe('MessageRegion', () => {
             </MessageRegion>,
         );
         expect(getRegion(container)?.textContent).toBe('SSR-resultat');
+    });
+
+    it('sender HTML-attributter, klasse og ref videre til live-regionen', () => {
+        const ref = createRef<HTMLDivElement>();
+        const { container } = render(<MessageRegion ref={ref} id="r" data-testid="reg" className="egen" />);
+        const region = getRegion(container)!;
+        expect(region.id).toBe('r');
+        expect(region.getAttribute('data-testid')).toBe('reg');
+        expect(region.className).toBe('ix-sr-only egen');
+        expect(region.getAttribute('role')).toBe('status');
+        expect(ref.current).toBe(region);
     });
 });

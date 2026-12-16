@@ -386,6 +386,9 @@ Noen meldinger er server-rendret eller til stede ved sidelast og skal *likevel* 
 | Prop | Type | Standard | Beskrivelse |
 |------|------|----------|-------------|
 | `children` | `ReactNode` | | Innholdet regionen omslutter, typisk én eller flere `<Message>`. Regionen rendrer i tillegg én skjult live-region |
+| `className` | `string` | | Ekstra CSS-klasser på den skjulte live-regionen |
+
+MessageRegion tar også imot standard HTML-attributter, som `id`, `lang` og `data-*`, og setter dem på den skjulte live-regionen. `role` og `aria-live` styres av komponenten. `ref` peker på det samme elementet.
 
 ## Tilpasning med CSS
 

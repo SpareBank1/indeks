@@ -1,4 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
+import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { DropdownMenu } from './DropdownMenu';
 
@@ -319,5 +320,29 @@ describe('DropdownMenu', () => {
 
             expect(onOpenChange).toHaveBeenCalledWith(false);
         });
+    });
+
+    it('sender HTML-attributter og ref videre til DropdownMenu og Sub', () => {
+        const ref = createRef<HTMLElement>();
+        const subRef = createRef<HTMLElement>();
+        const { container } = render(
+            <DropdownMenu ref={ref} id="d" lang="nb" className="egen">
+                <DropdownMenu.Content>
+                    <DropdownMenu.Sub ref={subRef} id="s" data-testid="sub" className="egen-sub">
+                        <DropdownMenu.SubTrigger>Mer</DropdownMenu.SubTrigger>
+                    </DropdownMenu.Sub>
+                </DropdownMenu.Content>
+            </DropdownMenu>,
+        );
+        const [root, sub] = Array.from(container.querySelectorAll('ix-dropdown'));
+        expect(root.id).toBe('d');
+        expect(root.getAttribute('lang')).toBe('nb');
+        expect(root.className).toBe('ix-dropdown egen');
+        expect(ref.current).toBe(root);
+        expect(sub.id).toBe('s');
+        expect(sub.getAttribute('data-testid')).toBe('sub');
+        expect(sub.className).toBe('ix-dropdown egen-sub');
+        expect(sub.hasAttribute('data-submenu')).toBe(true);
+        expect(subRef.current).toBe(sub);
     });
 });
