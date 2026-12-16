@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => {
               ],
         build: {
             lib: {
-                entry: resolve(__dirname, 'index.ts'),
+                entry: resolve(import.meta.dirname, 'index.ts'),
                 formats: ['es'],
                 fileName: 'index',
             },
@@ -32,7 +32,7 @@ export default defineConfig(({ mode }) => {
         },
         resolve: {
             alias: {
-                '@': resolve(__dirname, 'lib'),
+                '@': resolve(import.meta.dirname, 'lib'),
             },
         },
     });

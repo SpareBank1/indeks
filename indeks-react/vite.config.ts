@@ -19,7 +19,7 @@ export default mergeConfig(sharedConfig, {
     ],
     build: {
         lib: {
-            entry: resolve(__dirname, 'lib/main.ts'),
+            entry: resolve(import.meta.dirname, 'lib/main.ts'),
             formats: ['es'],
             fileName: 'main',
         },
@@ -38,8 +38,8 @@ export default mergeConfig(sharedConfig, {
     },
     resolve: {
         alias: {
-            '@': resolve(__dirname, 'lib'),
-            '@sb1/indeks-css': resolve(__dirname, '../indeks-css'),
+            '@': resolve(import.meta.dirname, 'lib'),
+            '@sb1/indeks-css': resolve(import.meta.dirname, '../indeks-css'),
         },
     },
 });
