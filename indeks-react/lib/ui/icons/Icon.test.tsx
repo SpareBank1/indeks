@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { createElement } from 'react';
+import { createElement, createRef } from 'react';
 import { Icon } from './Icon';
 
 describe('Icon', () => {
@@ -37,5 +37,23 @@ describe('Icon', () => {
         expect(el.getAttribute('title')).toBe('Hjem');
         expect(el.getAttribute('data-testid')).toBe('i');
         expect(el.className).toBe('ix-icon ekstra');
+    });
+});
+
+describe('Icon ref', () => {
+    it('sender ref til elementet', () => {
+        const ref = createRef<HTMLElement>();
+        const { container } = render(<Icon name="home" ref={ref} />);
+        expect(ref.current).toBe(container.firstElementChild);
+    });
+
+    it('sender ref til elementet fra as', () => {
+        const ref = createRef<HTMLElement>();
+        render(<Icon name="home" as="span" ref={ref} />);
+        expect(ref.current?.tagName).toBe('SPAN');
+    });
+
+    it('er en forwardRef-komponent', () => {
+        expect((Icon as { $$typeof?: symbol }).$$typeof).toBe(Symbol.for('react.forward_ref'));
     });
 });
