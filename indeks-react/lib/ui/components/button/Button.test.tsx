@@ -1,3 +1,4 @@
+import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { Icon } from '../../icons';
@@ -171,5 +172,49 @@ describe('Button bredde', () => {
         render(<Button width="full">Full Width Button</Button>);
         const button = screen.getByRole('button', { name: 'Full Width Button' });
         expect(button.classList).toContain('ix-w-full');
+    });
+});
+
+describe('Button innebygd tekst', () => {
+    const label = (container: HTMLElement) => container.querySelector('button')?.getAttribute('aria-label');
+
+    it('bruker bokmål uten lang', () => {
+        const { container } = render(<Button loading>Send inn</Button>);
+        expect(label(container)).toBe('Laster');
+    });
+
+    it('bruker nynorsk fra lang på en forelder', () => {
+        const { container } = render(
+            <div lang="nn">
+                <Button loading>Send inn</Button>
+            </div>
+        );
+        expect(label(container)).toBe('Lastar');
+    });
+
+    it('bruker engelsk fra lang på en forelder', () => {
+        const { container } = render(
+            <div lang="en">
+                <Button loading>Send inn</Button>
+            </div>
+        );
+        expect(label(container)).toBe('Loading');
+    });
+
+    it('loadingLabel vinner over innebygd tekst', () => {
+        const { container } = render(
+            <div lang="en">
+                <Button loading loadingLabel="Sender">
+                    Send inn
+                </Button>
+            </div>
+        );
+        expect(label(container)).toBe('Sender');
+    });
+
+    it('beholder ref til knappen', () => {
+        const ref = createRef<HTMLButtonElement>();
+        render(<Button ref={ref}>Send inn</Button>);
+        expect(ref.current?.tagName).toBe('BUTTON');
     });
 });

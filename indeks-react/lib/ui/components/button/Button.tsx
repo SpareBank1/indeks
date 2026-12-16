@@ -1,5 +1,7 @@
+import { createTexts } from '@sb1/indeks-locale';
+import { useLocale } from '@sb1/indeks-locale/react';
 import { cn } from '../../../cn';
-import { forwardRef } from 'react';
+import { forwardRef, useCallback, useRef } from 'react';
 import type {
     ButtonHTMLAttributes,
     ComponentPropsWithRef,
@@ -11,26 +13,29 @@ import type {
 } from 'react';
 import { Spinner } from '../spinner/Spinner';
 
-type LoadingProps =
-    | { loading?: false; loadingLabel?: string }
-    | { loading: true; loadingLabel: string };
+const TEXTS = createTexts({
+    loading: { nb: 'Laster', nn: 'Lastar', en: 'Loading' },
+});
 
-export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> &
-    LoadingProps & {
-        /** Visuell variant. @default "primary" */
-        variant?: 'primary' | 'secondary' | 'tertiary';
-        /** Bruk fare-farger for destruktive handlinger. */
-        danger?: boolean;
-        /** @default "md" */
-        size?: 'sm' | 'md' | 'lg';
-        /** @default "auto" */
-        width?: 'full' | 'auto';
-        /** Gjør knappen rund — bruk kun når innholdet er et enkelt ikon. Krever aria-label. */
-        iconOnly?: boolean;
-        children?: ReactNode;
-        /** Render som annet element eller komponent, f.eks. "a". */
+export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+    /** Viser spinner og deaktiverer knappen. */
+    loading?: boolean;
+    /** Overstyrer navnet på knappen mens den laster. @default «Laster» på språket fra `lang` */
+    loadingLabel?: string;
+    /** Visuell variant. @default "primary" */
+    variant?: 'primary' | 'secondary' | 'tertiary';
+    /** Bruk fare-farger for destruktive handlinger. */
+    danger?: boolean;
+    /** @default "md" */
+    size?: 'sm' | 'md' | 'lg';
+    /** @default "auto" */
+    width?: 'full' | 'auto';
+    /** Gjør knappen rund — bruk kun når innholdet er et enkelt ikon. Krever aria-label. */
+    iconOnly?: boolean;
+    children?: ReactNode;
+    /** Render som annet element eller komponent, f.eks. "a". */
         as?: ElementType;
-    };
+};
 
 interface OverridableComponent<Component, Element extends HTMLElement> {
     (props: Component & RefAttributes<Element>): ReturnType<FC>;
@@ -62,16 +67,26 @@ export const Button: OverridableComponent<ButtonProps, HTMLButtonElement> = forw
     ref,
 ): JSX.Element {
     const Component = (as ?? 'button') as ElementType;
+    const buttonRef = useRef<HTMLElement>(null);
+    const setRef = useCallback(
+        (node: HTMLElement | null) => {
+            buttonRef.current = node;
+            if (typeof ref === 'function') ref(node as HTMLButtonElement | null);
+            else if (ref) ref.current = node as HTMLButtonElement | null;
+        },
+        [ref],
+    );
+    const texts = TEXTS(useLocale(buttonRef));
     return (
         <Component
-            ref={ref}
+            ref={setRef}
             className={cn('ix-button', width === 'full' && 'ix-w-full', className)}
             data-variant={variant}
             data-size={size !== 'md' ? size : undefined}
             data-danger={danger ? 'true' : undefined}
             data-loading={loading ? 'true' : undefined}
             data-icon-only={iconOnly ? '' : undefined}
-            aria-label={loading ? loadingLabel : ariaLabel}
+            aria-label={loading ? (loadingLabel ?? texts.loading) : ariaLabel}
             disabled={loading ? true : disabled}
             type={Component === 'button' ? (type ?? 'button') : type}
             {...props}

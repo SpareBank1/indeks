@@ -57,7 +57,7 @@ export const migrering: MigreringsRad[] = [
             { navn: 'TertiaryButton', url: 'https://sparebank1.github.io/designsystem/?path=/docs/komponenter-buttons-tertiarybutton--docs' },
         ],
         til: { type: 'komponent', komponenter: ['Button'] },
-        hvaEndres: <>Én komponent med <code>variant="primary"</code>, <code>"secondary"</code> eller <code>"tertiary"</code>. <code>isLoading</code> blir <code>loading</code>, og da er <code>loadingLabel</code> påkrevd. <code>isDisabled</code> blir <code>disabled</code>. <code>leftIcon</code> og <code>rightIcon</code> finnes ikke: legg <code>Icon</code> i children.</>,
+        hvaEndres: <>Én komponent med <code>variant="primary"</code>, <code>"secondary"</code> eller <code>"tertiary"</code>. <code>isLoading</code> blir <code>loading</code>. <code>isDisabled</code> blir <code>disabled</code>. <code>leftIcon</code> og <code>rightIcon</code> finnes ikke: legg <code>Icon</code> i children.</>,
     },
     {
         område: 'Knapper',

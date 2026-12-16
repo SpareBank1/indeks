@@ -56,7 +56,7 @@ export const Disabled: Story = {
 };
 
 export const Loading: Story = {
-    args: { loading: true, loadingLabel: 'Sender inn...' },
+    args: { loading: true },
     name: 'Laster',
 };
 
@@ -68,13 +68,13 @@ export const LoadingVariants: Story = {
     name: 'Laster (alle varianter)',
     render: () => (
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-            <Button loading loadingLabel="Sender...">
+            <Button loading>
                 Primary
             </Button>
-            <Button variant="secondary" loading loadingLabel="Sender...">
+            <Button variant="secondary" loading>
                 Secondary
             </Button>
-            <Button variant="tertiary" loading loadingLabel="Sender...">
+            <Button variant="tertiary" loading>
                 Tertiary
             </Button>
             <Button danger loading loadingLabel="Sletter...">
