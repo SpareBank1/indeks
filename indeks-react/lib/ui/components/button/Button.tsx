@@ -34,7 +34,7 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
     iconOnly?: boolean;
     children?: ReactNode;
     /** Render som annet element eller komponent, f.eks. "a". */
-        as?: ElementType;
+    as?: ElementType;
 };
 
 interface OverridableComponent<Component, Element extends HTMLElement> {
