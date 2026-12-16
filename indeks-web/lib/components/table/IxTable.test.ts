@@ -224,10 +224,37 @@ describe('IxTable sortering', () => {
         expect(el.querySelector('[data-field="status"]')!.textContent).toBe('Sortert etter Dato, stigende');
     });
 
-    it('advarer når sorterbare kolonner mangler tekstene for opplesning', () => {
-        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-        mount(SORTABLE);
-        expect(warn.mock.calls.filter(([m]) => String(m).includes('sort-ascending-label'))).toHaveLength(1);
+    it.each([
+        ['nb', 'Sortert etter Mottaker, stigende', 'Sortert etter Mottaker, synkende', 'Sortering fjernet'],
+        ['nn', 'Sortert etter Mottaker, stigande', 'Sortert etter Mottaker, synkande', 'Sortering fjerna'],
+        ['en', 'Sorted by Mottaker, ascending', 'Sorted by Mottaker, descending', 'Sorting removed'],
+    ])('leser opp innebygd tekst på %s uten overstyring', async (lang, asc, desc, none) => {
+        const el = mount(`<div lang="${lang}">${SORTABLE}</div>`);
+        const button = el.querySelector<HTMLButtonElement>('.ix-table__sort')!;
+        const status = () => el.querySelector('[data-field="status"]')!.textContent;
+        button.click();
+        await flush();
+        expect(status()).toBe(asc);
+        button.click();
+        await flush();
+        expect(status()).toBe(desc);
+        button.click();
+        await flush();
+        expect(status()).toBe(none);
+    });
+
+    it('bruker bokmål uten lang, og overstyringen for én retning vinner', async () => {
+        const el = mount(
+            SORTABLE.replace('<ix-table class="ix-table">', '<ix-table class="ix-table" sort-ascending-label="Fra A til Å, {column}">')
+        );
+        const button = el.querySelector<HTMLButtonElement>('.ix-table__sort')!;
+        const status = () => el.querySelector('[data-field="status"]')!.textContent;
+        button.click();
+        await flush();
+        expect(status()).toBe('Fra A til Å, Mottaker');
+        button.click();
+        await flush();
+        expect(status()).toBe('Sortert etter Mottaker, synkende');
     });
 
     it('sender sort-change etter at den har sortert selv', () => {
@@ -857,10 +884,22 @@ describe('IxTable loading', () => {
         expect(el.querySelector('[data-field="status"]')!.textContent).toBe('1 valgt');
     });
 
-    it('advarer når tabellen laster uten loading-label', () => {
-        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-        mount('<ix-table><table aria-label="T" aria-busy="true"><tbody></tbody></table></ix-table>');
-        expect(warn).toHaveBeenCalledWith(expect.stringContaining('loading-label'));
+    it.each([
+        ['nb', 'Laster'],
+        ['nn', 'Lastar'],
+        ['en', 'Loading'],
+    ])('bruker innebygd tekst på %s når loading-label mangler', async (lang, text) => {
+        const el = mount(
+            `<div lang="${lang}"><ix-table><table aria-label="T" aria-busy="true"><tbody></tbody></table></ix-table></div>`
+        );
+        await new Promise((resolve) => setTimeout(resolve, 120));
+        expect(el.querySelector('[data-field="status"]')!.textContent).toBe(text);
+    });
+
+    it('bruker bokmål uten lang', async () => {
+        const el = mount('<ix-table><table aria-label="T" aria-busy="true"><tbody></tbody></table></ix-table>');
+        await new Promise((resolve) => setTimeout(resolve, 120));
+        expect(el.querySelector('[data-field="status"]')!.textContent).toBe('Laster');
     });
 });
 

@@ -131,19 +131,14 @@ React er tabellen alltid styrt: du sorterer dataene ut fra `onSortChange`, og `s
 `aria-sort`.
 
 Rekkefølgen endres uten at fokus flytter seg, så tabellen leser opp hva som skjedde, for eksempel
-«Sortert etter Beløp, synkende» og «Sortering fjernet». Du skriver tekstene, med `{column}` der
-kolonnens navn skal stå.
+«Sortert etter Beløp, synkende» og «Sortering fjernet». Tabellen har tekstene på bokmål, nynorsk og
+engelsk, og velger språk ut fra `lang`. Se [Språk og tekster](#språk-og-tekster).
 
 <Tabs groupId="variant">
 <TabItem value="html" label="HTML">
 
 ```jsx live
-<ix-table
-  class="ix-table"
-  sort-ascending-label="Sortert etter {column}, stigende"
-  sort-descending-label="Sortert etter {column}, synkende"
-  sort-none-label="Sortering fjernet"
->
+<ix-table class="ix-table">
   <h3 class="ix-table__heading" id="sort-transaksjoner">Transaksjoner</h3>
   <div class="ix-table__frame">
     <div class="ix-table__scroll">
@@ -192,11 +187,6 @@ function Transaksjoner() {
       title="Transaksjoner"
       sort={sort}
       onSortChange={setSort}
-      sortLabels={{
-        ascending: 'Sortert etter {column}, stigende',
-        descending: 'Sortert etter {column}, synkende',
-        none: 'Sortering fjernet',
-      }}
     >
       <Table.Header>
         <Table.HeaderCell sortKey="dato">Dato</Table.HeaderCell>
@@ -239,10 +229,6 @@ hentingen, lar du `aria-sort` stå, og ingenting leses opp.
   class="ix-table"
   id="server-transaksjoner"
   data-sort-controlled
-  loading-label="Laster transaksjoner"
-  sort-ascending-label="Sortert etter {column}, stigende"
-  sort-descending-label="Sortert etter {column}, synkende"
-  sort-none-label="Sortering fjernet"
 >
   <h3 class="ix-table__heading" id="server-tittel">Transaksjoner</h3>
   <div class="ix-table__frame">
@@ -325,7 +311,7 @@ function lagRad(t) {
 ```
 
 Mens radene hentes, står [loading](#loading) i radområdet med samme høyde som radene hadde, og
-tabellen leser opp `loading-label`.
+tabellen leser opp «Laster».
 
 ### Single select
 
@@ -1057,13 +1043,13 @@ igjen, så brukeren kan endre kriteriene med en gang.
 
 Mens nye rader lastes, står kolonneoverskriftene, toolbaren, footeren og pagineringen igjen.
 Radområdet beholder høyden det hadde, så innholdet under ikke hopper. Teksten i
-`loading-label` leses opp én gang.
+«Laster» leses opp én gang, eller teksten du har satt i `loading-label` (`loadingLabel` i React).
 
 <Tabs groupId="variant">
 <TabItem value="html" label="HTML">
 
 ```jsx live
-<ix-table class="ix-table" loading-label="Laster regninger">
+<ix-table class="ix-table">
   <h3 class="ix-table__heading" id="last-regninger">Regninger</h3>
   <div class="ix-table__frame">
     <div class="ix-table__scroll">
@@ -1086,7 +1072,7 @@ Radområdet beholder høyden det hadde, så innholdet under ikke hopper. Teksten
 <TabItem value="react" label="React">
 
 ```tsx live
-<Table title="Regninger" loading loadingLabel="Laster regninger">
+<Table title="Regninger" loading>
   <Table.Header>
     <Table.HeaderCell>Mottaker</Table.HeaderCell>
     <Table.HeaderCell>Status</Table.HeaderCell>
@@ -1102,14 +1088,13 @@ Radområdet beholder høyden det hadde, så innholdet under ikke hopper. Teksten
 ### Skeleton
 
 Når hele tabellen lastes og kolonnene ikke er kjent ennå, viser skeleton omtrent hvordan
-tabellen vil se ut. Raden er skjult for skjermlesere, og innlastingen leses opp fra
-`loading-label` som over.
+tabellen vil se ut. Raden er skjult for skjermlesere, og innlastingen leses opp som over.
 
 <Tabs groupId="variant">
 <TabItem value="html" label="HTML">
 
 ```jsx live
-<ix-table class="ix-table" loading-label="Laster regninger">
+<ix-table class="ix-table">
   <h3 class="ix-table__heading" id="skel-regninger">Regninger</h3>
   <div class="ix-table__frame">
     <div class="ix-table__scroll">
@@ -1131,9 +1116,77 @@ tabellen vil se ut. Raden er skjult for skjermlesere, og innlastingen leses opp 
 <TabItem value="react" label="React">
 
 ```tsx live
-<Table title="Regninger" loading loadingLabel="Laster regninger">
+<Table title="Regninger" loading>
   <Table.Skeleton columns={3} rows={2} header />
 </Table>
+```
+
+</TabItem>
+</Tabs>
+
+### Språk og tekster
+
+Teksten som leses opp ved sortering og loading er innebygd på bokmål, nynorsk og engelsk. Tabellen
+velger språk ut fra nærmeste `lang`. Står tabellen i en seksjon på et annet språk, setter du `lang`
+på seksjonen. Se [Språk](/docs/kom-i-gang/sprak). Tabellnavnet, kolonneoverskriftene og navnene på
+valg- og ekspanderingsknappene er innhold, så dem skriver du selv, på samme språk.
+
+Vil du ha andre ord, overstyrer du enkeltstående tekster. `{column}` byttes ut med kolonnens navn.
+
+<Tabs groupId="variant">
+<TabItem value="html" label="HTML">
+
+```jsx live
+<section lang="en-GB">
+  <ix-table class="ix-table" sort-ascending-label="Sorted by {column}, from low to high">
+    <h3 class="ix-table__heading" id="sprak-tittel">Payments</h3>
+    <div class="ix-table__frame">
+      <div class="ix-table__scroll">
+        <table aria-labelledby="sprak-tittel">
+          <thead>
+            <tr>
+              <th scope="col">
+                <button type="button" class="ix-table__sort">Recipient</button>
+              </th>
+              <th scope="col" data-align="end">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Fjordkraft</td><td>1 249,00</td></tr>
+            <tr><td>Telenor</td><td>599,00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </ix-table>
+</section>
+```
+
+</TabItem>
+<TabItem value="react" label="React">
+
+```tsx live
+<section lang="en-GB">
+  <Table
+    title="Payments"
+    sortLabels={{
+      ascending: 'Sorted by {column}, from low to high',
+      descending: 'Sorted by {column}, descending',
+      none: 'Sorting removed',
+    }}
+  >
+    <Table.Header>
+      <Table.HeaderCell sortKey="mottaker">Recipient</Table.HeaderCell>
+      <Table.HeaderCell align="end">Amount</Table.HeaderCell>
+    </Table.Header>
+    <Table.Body>
+      <Table.Row>
+        <Table.Cell>Fjordkraft</Table.Cell>
+        <Table.Cell align="end">1 249,00</Table.Cell>
+      </Table.Row>
+    </Table.Body>
+  </Table>
+</section>
 ```
 
 </TabItem>
@@ -1493,7 +1546,7 @@ egne regler for tetthet.
 - Ekspanderingsknappen har `aria-expanded` og peker på innholdet med `aria-controls`.
 - Ruller tabellen, kan rulleområdet få fokus og har navn fra tittelen.
 - Med fast kolonne havner ikke et element som får fokus, skjult under den.
-- Mens tabellen laster, leses `loading-label` opp én gang.
+- Mens tabellen laster, leses «Laster» opp én gang, på språket i `lang`.
 - Etter et valg leses teksten om utvalget opp, for eksempel «3 valgt».
 
 <KeyboardAndScreenReader data={a11yData} />
@@ -1512,8 +1565,8 @@ egne regler for tetthet.
 | `data-sticky` | `ix-table` | `first` eller `last`. Fester første kolonne eller handlingskolonnen |
 | `data-density` | `ix-table` | `compact` eller `comfortable`. Utelatt gir default |
 | `data-sort-controlled` | `ix-table` | Du sorterer selv. Tabellen sender `sort-request` og rører verken radene eller `aria-sort` |
-| `loading-label` | `ix-table` | Teksten som leses opp mens tabellen har `aria-busy="true"` |
-| `sort-ascending-label`, `sort-descending-label`, `sort-none-label` | `ix-table` | Det som leses opp når sorteringen endres. `{column}` byttes ut med kolonnens navn |
+| `loading-label` | `ix-table` | Overstyrer teksten som leses opp mens tabellen har `aria-busy="true"`. Standard er «Laster», «Lastar» eller «Loading» etter `lang` |
+| `sort-ascending-label`, `sort-descending-label`, `sort-none-label` | `ix-table` | Overstyrer det som leses opp når sorteringen endres. Standard følger `lang`. `{column}` byttes ut med kolonnens navn |
 | `aria-labelledby` | `table` | Id-en til tittelen, så tabellen får navn |
 | `aria-busy` | `table` | `true` mens rader lastes |
 | `aria-sort` | `th` | `ascending` eller `descending` på kolonnen som er sortert |
@@ -1558,9 +1611,9 @@ En rad som er avkrysset i markupen når den dukker opp, legges til.
 | `onSelectionChange` | `(keys: string[]) => void` | | Kalles med hele utvalget når brukeren endrer det |
 | `sort` / `defaultSort` | `{ key, direction } \| null` | | Kontrollert eller ukontrollert sortering |
 | `onSortChange` | `(sort) => void` | | Kalles med neste sortering. Tabellen sorterer ikke radene |
-| `sortLabels` | `{ ascending, descending, none }` | | Det som leses opp når sorteringen endres. `{column}` byttes ut med kolonnens navn |
+| `sortLabels` | `{ ascending, descending, none }` | Innebygd tekst etter `lang` | Overstyrer det som leses opp når sorteringen endres. `{column}` byttes ut med kolonnens navn |
 | `loading` | `boolean` | `false` | Viser loading i radområdet |
-| `loadingLabel` | `string` | | Teksten som vises og leses opp mens tabellen laster |
+| `loadingLabel` | `string` | Innebygd tekst etter `lang` | Overstyrer teksten som vises og leses opp mens tabellen laster |
 | `toolbar` | `ReactNode` | | Vanligvis `<Table.Toolbar>` |
 | `footer` | `ReactNode` | | Innhold i footeren |
 | `pagination` | `ReactNode` | | Vanligvis `<Pagination>` |
@@ -1626,7 +1679,7 @@ få samme utseende og atferd så lenge `ix-table` er lastet.
 ### Eksempel: ren HTML
 
 ```html
-<ix-table class="ix-table" loading-label="Laster regninger">
+<ix-table class="ix-table">
   <h2 class="ix-table__heading" id="mine-regninger">Mine regninger</h2>
   <div class="ix-table__frame">
     <div class="ix-table__scroll">

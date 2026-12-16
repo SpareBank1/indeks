@@ -7,9 +7,10 @@
  *   ingen. Som standard setter komponenten `aria-sort`, sorterer radene og
  *   sender `sort-change`. Med `data-sort-controlled` sender den bare
  *   `sort-request`, og den som eier radene setter `aria-sort` og rekkefølgen.
- *   Når `aria-sort` har endret seg etter et klikk, leses `sort-ascending-label`,
- *   `sort-descending-label` eller `sort-none-label` opp, med `{column}` byttet
- *   ut med kolonnens navn.
+ *   Når `aria-sort` har endret seg etter et klikk, leses en innebygd tekst
+ *   opp, på språket fra nærmeste `lang`. `sort-ascending-label`,
+ *   `sort-descending-label` og `sort-none-label` overstyrer den, med
+ *   `{column}` byttet ut med kolonnens navn.
  * - Valg: komponenten eier utvalget, en mengde av `value` på radkontrollene.
  *   Utvalget gjelder også rader som er skjult eller ikke finnes i DOM-en (en
  *   annen side). Checkbox i headeren velger radene som vises og blir
@@ -27,7 +28,8 @@
  * - Menyer: mens en `ix-dropdown` i en celle er åpen, har cellen og
  *   `.ix-table__scroll` `data-menu-open`, så menyen ikke havner under faste
  *   celler eller innhold lenger ned på siden.
- * - Loading: mens tabellen har `aria-busy="true"`, står `loading-label` i et
+ * - Loading: mens tabellen har `aria-busy="true"`, står «Laster», eller
+ *   `loading-label`, i et
  *   skjult `role="status"`-element. Elementet finnes hele tiden, så teksten
  *   annonseres én gang per innlasting.
  *
@@ -46,6 +48,24 @@
  *   </div>
  * </ix-table>
  */
+
+import { createTexts, resolveLocale } from '@sb1/indeks-locale';
+import { localizedText } from '../../utils/locale.js';
+
+const TEXTS = createTexts({
+    loading: { nb: 'Laster', nn: 'Lastar', en: 'Loading' },
+    ascending: {
+        nb: (column: string) => `Sortert etter ${column}, stigende`,
+        nn: (column: string) => `Sortert etter ${column}, stigande`,
+        en: (column: string) => `Sorted by ${column}, ascending`,
+    },
+    descending: {
+        nb: (column: string) => `Sortert etter ${column}, synkende`,
+        nn: (column: string) => `Sortert etter ${column}, synkande`,
+        en: (column: string) => `Sorted by ${column}, descending`,
+    },
+    none: { nb: 'Sortering fjernet', nn: 'Sortering fjerna', en: 'Sorting removed' },
+});
 
 export type IxTableSortDirection = 'ascending' | 'descending' | 'none';
 
@@ -201,7 +221,6 @@ export class IxTable extends HTMLElement {
     private _warned = new WeakSet<Element>();
     // Attributtene vi satte på rulleområdet, så vi bare fjerner våre egne.
     private _warnedSticky: string | null = null;
-    private _warnedLoadingLabel = false;
     private _lastBusy: boolean | null = null;
     private _announceTimer: ReturnType<typeof setTimeout> | null = null;
     private _loadingTimer: ReturnType<typeof setTimeout> | null = null;
@@ -209,7 +228,6 @@ export class IxTable extends HTMLElement {
     private _seenStatus = new WeakSet<HTMLElement>();
     /** Kolonnen brukeren nettopp valgte, og aria-sort før klikket. Leses opp når den endres. */
     private _pendingSort: { th: HTMLTableCellElement; before: string | null } | null = null;
-    private _warnedSortLabels = false;
 
     static get observedAttributes(): string[] {
         return ['data-sticky', 'loading-label'];
@@ -519,14 +537,17 @@ export class IxTable extends HTMLElement {
         if (now === pending.before) return;
         this._pendingSort = null;
         const direction = (now as IxTableSortDirection | null) ?? 'none';
-        const template = this.getAttribute(`sort-${direction}-label`);
-        if (!template) return;
         const column = (
             pending.th.querySelector('.ix-table__sort')?.textContent ??
             pending.th.textContent ??
             ''
         ).trim();
-        this._announce(template.replaceAll('{column}', column));
+        // Overstyringen er en mal med {column}. Den innebygde teksten tar kolonnen som argument.
+        const override = this.getAttribute(`sort-${direction}-label`);
+        const built = TEXTS(resolveLocale(this))[direction];
+        this._announce(
+            override ? override.replaceAll('{column}', column) : typeof built === 'function' ? built(column) : built
+        );
     }
 
     /** Flytter radene, med ekspandert innhold, i ny rekkefølge innenfor hver tbody. */
@@ -801,9 +822,10 @@ export class IxTable extends HTMLElement {
     }
 
     private _syncStatus(table: HTMLTableElement): void {
-        const label = this.getAttribute('loading-label');
+        const label = localizedText(this, 'loading-label', TEXTS, 'loading');
         const busy = table.getAttribute('aria-busy') === 'true';
-        const hasCandidates = label || busy || this.querySelector('[data-field="selected-label"]');
+        // Uten overstyring lages elementet først når tabellen laster, så ikke hver tabell får et statuselement.
+        const hasCandidates = this.hasAttribute('loading-label') || busy || this.querySelector('[data-field="selected-label"]');
         const status = hasCandidates ? this._statusElement() : null;
         // Nytt for komponenten, enten det ble laget nå eller rendret av React i samme runde.
         const created = !!status && !this._seenStatus.has(status);
@@ -811,7 +833,7 @@ export class IxTable extends HTMLElement {
         // Teksten skrives bare når loading starter eller slutter. Ellers ville hver
         // synk visket ut meldingen om utvalget.
         if (status && busy !== this._lastBusy) {
-            const text = busy && label ? label : '';
+            const text = busy ? label : '';
             if (this._loadingTimer) clearTimeout(this._loadingTimer);
             this._loadingTimer = null;
             if (created && text) {
@@ -828,10 +850,6 @@ export class IxTable extends HTMLElement {
         }
         this._lastBusy = busy;
 
-        if (import.meta.env.DEV && busy && !label && !this._warnedLoadingLabel) {
-            this._warnedLoadingLabel = true;
-            console.warn('[ix-table] Tabellen laster, men mangler loading-label, så skjermlesere får ikke vite det.');
-        }
     }
 
     // ── Menyer ────────────────────────────────────────────────────────────
@@ -977,14 +995,6 @@ export class IxTable extends HTMLElement {
 
         if (!table.getAttribute('aria-labelledby') && !table.getAttribute('aria-label') && !table.caption) {
             warnOnce(table, 'Tabellen mangler navn. Sett aria-labelledby til overskriften, eller aria-label.');
-        }
-        const sortable = !!table.tHead?.querySelector('.ix-table__sort');
-        const hasSortLabels = ['ascending', 'descending', 'none'].some((d) => this.hasAttribute(`sort-${d}-label`));
-        if (sortable && !hasSortLabels && !this._warnedSortLabels) {
-            this._warnedSortLabels = true;
-            console.warn(
-                '[ix-table] Sorterbare kolonner uten sort-ascending-label, sort-descending-label og sort-none-label. Skjermlesere får ikke vite at rekkefølgen endret seg.'
-            );
         }
         const selectAll = this._selectAll(table);
         if (selectAll && !hasAccessibleName(selectAll)) {

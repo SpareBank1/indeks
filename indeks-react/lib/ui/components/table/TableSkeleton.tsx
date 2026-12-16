@@ -11,8 +11,8 @@ export type TableSkeletonProps = {
 
 /**
  * Plassholder mens hele tabellen lastes og strukturen ikke er kjent. Brukes i
- * stedet for `Table.Header` og `Table.Body`, sammen med `loading` og
- * `loadingLabel` på `Table`, så innlastingen leses opp.
+ * stedet for `Table.Header` og `Table.Body`, sammen med `loading` på `Table`,
+ * så innlastingen leses opp.
  */
 export function TableSkeleton({ columns, rows = 3, header = false }: TableSkeletonProps): JSX.Element {
     const cells = Array.from({ length: columns }, (_, i) => i);
