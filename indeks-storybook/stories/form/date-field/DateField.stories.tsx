@@ -8,7 +8,6 @@ const meta = {
     tags: ['autodocs'],
     args: {
         label: 'Fødselsdato',
-        openLabel: 'Åpne kalender',
         placeholder: 'dd.mm.åååå',
         description: 'dd.mm.åååå',
     },
@@ -66,6 +65,30 @@ export const MobilVelger: Story = {
     },
 };
 
+/**
+ * Kalenderknappen åpner Indeks-kalenderen på alle enheter. Standard er `auto`:
+ * kalenderen ved presis peker og minst 768 px bred skjerm, ellers nettleserens.
+ * Datoen er fast, så skjermbildetestene blir like hver dag.
+ */
+export const Kalender: Story = {
+    args: {
+        label: 'Avreisedato',
+        description: 'dd.mm.åååå',
+        picker: 'calendar',
+        defaultValue: '2025-03-14',
+        min: '2025-03-03',
+        max: '2025-06-30',
+        disabledDates: ['2025-03-17', '2025-03-18', '2025-03-19'],
+    },
+};
+
+/** Alltid nettleserens egen velger, også på desktop. */
+export const NettleserensVelger: Story = {
+    args: {
+        picker: 'native',
+    },
+};
+
 export const MedTooltip: Story = {
     args: {
         tooltip: 'Vi bruker fødselsdato for å bekrefte identiteten din',
@@ -83,7 +106,7 @@ export const HTML: Story = {
         <ix-field>
             <label htmlFor="fodt-html">Fødselsdato</label>
             <span data-field="description">dd.mm.åååå</span>
-            <ix-date-field class="ix-date-field" data-open-label="Åpne kalender" name="fodt">
+            <ix-date-field class="ix-date-field" name="fodt">
                 <div className="ix-text-field">
                     <input id="fodt-html" inputMode="numeric" data-format="date" placeholder="dd.mm.åååå" />
                 </div>
