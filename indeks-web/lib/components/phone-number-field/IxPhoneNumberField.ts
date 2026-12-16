@@ -122,7 +122,7 @@ export class IxPhoneNumberField extends HTMLElement {
         new WeakMap();
 
     static get observedAttributes(): string[] {
-        return ['disabled', 'readonly', 'required', 'data-countries', 'data-country-code', 'data-default-country-code', 'data-error-field'];
+        return ['disabled', 'readonly', 'required', 'data-countries', 'data-country-code', 'data-default-country-code', 'data-error-field', 'lang'];
     }
 
     connectedCallback(): void {
@@ -143,8 +143,8 @@ export class IxPhoneNumberField extends HTMLElement {
             this._syncHostStateToControls();
         } else if (attr === 'required') {
             this._syncRequired();
-        } else if (attr === 'data-countries') {
-            // Landlista endret seg → bygg våre injiserte options på nytt.
+        } else if (attr === 'data-countries' || attr === 'lang') {
+            // Landlista eller språket endret seg → bygg våre injiserte options på nytt.
             this._refillCombobox();
         } else if (attr === 'data-country-code' || attr === 'data-default-country-code') {
             // Kun forhåndsvalget endret seg → flytt aria-selected, ikke rebuild.

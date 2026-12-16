@@ -441,6 +441,15 @@ describe('IxPhoneNumberField', () => {
             expect(el.querySelectorAll('.ix-combobox__option').length).toBe(before);
         });
 
+        it('bygger lista på nytt (lokalisert) når lang endres etter mount', async () => {
+            const el = scaffold();
+            expect(el.querySelector('.ix-combobox__option-description')?.textContent).toBe('Norge');
+            el.setAttribute('lang', 'en');
+            await Promise.resolve();
+            expect(el.querySelector('.ix-combobox__option-description')?.textContent).toBe('Norway');
+            expect(el.querySelectorAll('.ix-combobox__option').length).toBe(32);
+        });
+
         it('bygger lista på nytt når data-countries endres etter mount', async () => {
             const el = scaffold();
             expect(el.querySelectorAll('.ix-combobox__option').length).toBe(32);
