@@ -38,7 +38,7 @@
         "access": "public"
     },
     "scripts": {
-        "build": "rm -rf ./dist && pnpm run build:npm",
+        "build": "rm -rf ./dist && tsc --noEmit && pnpm run build:npm",
         "build:npm": "rm -rf ./dist/npm && vite build --mode npm",
         "build:cdn": "rm -rf ./dist/cdn && vite build --mode cdn",
         "lint": "oxlint -c ../.oxlintrc.json .",

@@ -28,7 +28,7 @@ describe('IxPopover', () => {
         `);
 
         const trigger = el.querySelector('button')!;
-        const content = el.querySelector('.ix-popover__content')!;
+        const content = el.querySelector<HTMLElement>('.ix-popover__content')!;
 
         expect(trigger.getAttribute('aria-haspopup')).toBe('dialog');
         expect(trigger.getAttribute('aria-expanded')).toBe('false');
@@ -68,7 +68,7 @@ describe('IxPopover', () => {
             </ix-popover>
         `);
 
-        const content = el.querySelector('.ix-popover__content')!;
+        const content = el.querySelector<HTMLElement>('.ix-popover__content')!;
         expect(content.id).toBe('min-popover');
     });
 
@@ -81,7 +81,7 @@ describe('IxPopover', () => {
         `);
 
         const trigger = el.querySelector('button')!;
-        const content = el.querySelector('.ix-popover__content')!;
+        const content = el.querySelector<HTMLElement>('.ix-popover__content')!;
 
         trigger.click();
 
@@ -117,7 +117,7 @@ describe('IxPopover', () => {
         `);
 
         const trigger = el.querySelector('button')!;
-        const content = el.querySelector('.ix-popover__content')!;
+        const content = el.querySelector<HTMLElement>('.ix-popover__content')!;
 
         trigger.click();
         expect(el.hasAttribute('open')).toBe(true);
@@ -211,7 +211,7 @@ describe('IxPopover', () => {
         `);
 
         const trigger = el.querySelector('button')!;
-        const content = el.querySelector('.ix-popover__content')!;
+        const content = el.querySelector<HTMLElement>('.ix-popover__content')!;
 
         trigger.click();
 
