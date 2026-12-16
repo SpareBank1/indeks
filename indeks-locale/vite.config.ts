@@ -18,8 +18,8 @@ export default defineConfig(
         build: {
             lib: {
                 entry: {
-                    index: resolve(__dirname, 'lib/index.ts'),
-                    react: resolve(__dirname, 'lib/react.tsx'),
+                    index: resolve(import.meta.dirname, 'lib/index.ts'),
+                    react: resolve(import.meta.dirname, 'lib/react.tsx'),
                 },
                 formats: ['es'],
             },
