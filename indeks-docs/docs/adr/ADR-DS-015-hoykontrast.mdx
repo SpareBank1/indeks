@@ -1,0 +1,134 @@
+---
+title: ADR-DS-015 Høykontrast
+description: Komponentene skal virke i Windows høykontrast (forced colors). Et eget høykontrasttema kan slås på med en klasse, på samme måte som lys og mørk modus.
+---
+
+import AdrStatusLogg from '@site/src/components/adr/AdrStatusLogg';
+import AdrDeltakere from '@site/src/components/adr/AdrDeltakere';
+
+# ADR-DS-015: Høykontrast
+
+<AdrStatusLogg historikk={[{ status: 'Utkast', dato: '2026-12-14' }]} />
+
+## Bakgrunn
+
+«Høykontrast» betyr to forskjellige ting i nettleseren:
+
+- **Tvungne farger** (`forced-colors: active`). Med et kontrasttema i Windows bytter Edge, Chrome og Firefox ut fargene på siden med en håndfull systemfarger. Nettleseren gjør dette, ikke siden. Bakgrunnsfarger blir systembakgrunnen, `box-shadow` og gradienter fjernes, og kantlinjer og outline får systemets tekstfarge, også de som er `transparent`.
+- **Ønske om mer kontrast** (`prefers-contrast: more`). «Øk kontrast» i macOS og iOS, og tilsvarende innstillinger andre steder. Her endrer nettleseren ingenting. Den sier bare fra, og det er opp til siden å svare.
+
+Indeks har regler for tvungne farger i sju filer (Checkbox, Radio, Icon, Card, Row, Table og docs), men ingen felles regel og ingen tester. En sjekk i Chromium med tvungne farger viste at:
+
+- valgt fane i Tabs ikke kan skilles fra de andre, fordi streken under er en bakgrunnsfarge.
+- ProgressBar og Spinner er usynlige, av samme grunn.
+- ikonene i Message og Tag forsvinner.
+- fokusringen, som ligger som en gjennomsiktig outline i hviletilstand, blir en synlig ramme på knapper, faner og chips. Fokus ser da nesten likt ut som hvile.
+
+De to erstatter ikke hverandre. Med tvungne farger vinner systemfargene over alt siden setter, så et eget tema hjelper ikke de brukerne. Et tema kan heller ikke brukes til å teste tvungne farger.
+
+For `prefers-contrast: more` har Indeks ingenting. Tokenene finnes bare i lys og mørk variant.
+
+## Problemstilling
+
+Hvordan sikrer vi at komponentene virker med tvungne farger, og skal Indeks ha et eget høykontrasttema som kan slås på slik som lys og mørk modus?
+
+## Beslutning
+
+Anbefalingen har to deler. Del 1 kan gjennomføres uten design. Del 2 starter først når design har godkjent utseendet.
+
+### Del 1: Komponentene tåler tvungne farger
+
+Det er et krav for alle komponenter, på linje med dark mode og 320 px bredde.
+
+- **Ikke la informasjon ligge bare i `background-color`, `box-shadow` eller `background-image`.** Valgt tilstand, fremdrift, fyll og skillelinjer må også vises med kant, outline, tekst eller ikon. Når det ikke går, legger komponenten til en `@media (forced-colors: active)`-regel med systemfarger (`Canvas`, `CanvasText`, `Highlight`, `HighlightText`, `ButtonText`, `LinkText`, `GrayText`).
+- **`forced-color-adjust: none` bare på små, avgrensede deler** som ikoner og statusglyfer, og da alltid med systemfarger inni. Aldri på en hel komponent.
+- **Fokusringen er usynlig i hvile også med tvungne farger.** Hvordan er ikke valgt. En felles regel i `reset.css` virker ikke, fordi reset har spesifisitet null og taper mot komponentene. Det er to muligheter:
+    - Hver komponent med fokusring får en `forced-colors`-regel som setter `outline-style: none` i hvile, slik Row og Table har i dag.
+    - Et felles token for outline-stilen i hvile, som er `solid` normalt og `none` med tvungne farger. Fokusregelen setter da også `outline-style: solid`.
+- **Testes automatisk.** Storybook-testene får et Playwright-prosjekt med `forcedColors: 'active'` i Chromium, med mørkt systemtema. Det dekker et utvalg stories per komponent, ikke alle.
+
+### Del 2: Et eget høykontrasttema
+
+Temaet styres med klasser, på samme måte som [fargemodus](/docs/retningslinjer/farger/fargemodus):
+
+- **`.ix-high-contrast`** slår på høykontrast for alt under elementet.
+- **`.regard-contrast-preference`** følger brukerens innstilling via `prefers-contrast: more`.
+
+Høykontrast er en egen palett innenfor lys og mørk modus, ikke en egen dimensjon. Lys eller mørk velges som før, og nøsting følger de samme reglene. For å følge brukeren på begge settes begge klassene:
+
+```html
+<body class="ix-body regard-color-scheme-preference regard-contrast-preference">
+```
+
+Temaet lages i kode, ikke i Figma. Vi prøver ut to varianter før vi velger:
+
+- **AAA.** Dagens tokens flyttes langs sin egen skala til tekst har 7:1, kanter med vekt og fokus 4.5:1 og andre kanter 3:1 mot bakgrunnene de står på. Hover og active flyttes like mye som grunntokenet, så forskjellen mellom tilstandene beholdes. Merkevaren er den samme, bare skarpere. Rundt 45 tokens endres per modus.
+- **Windows-lik.** Fem farger per modus (bakgrunn, tekst, lenke, aksent og dempet), samme palett som Chromium bruker når tvungne farger emuleres. Regler per tokenkategori kobler hvert semantisk token til en av dem: alle overflater blir bakgrunn, alle kanter blir tekst, valgt og fylt blir aksent. Skygger fjernes. Status vises med ikon, ikke farge.
+
+Begge genereres fra de semantiske tokenene, så nye tokens dekkes uten ekstra arbeid.
+
+Nettleseren har bare ett signal for dette, `prefers-contrast: more`, og det kan bare peke på ett tema. Vi foreslår AAA, fordi de som slår på «Øk kontrast» har bedt om skarpere, ikke om et annet utseende. Skal Windows-lik også tilbys, må brukeren velge det i appen.
+
+Med tvungne farger har temaet ingen virkning, fordi systemfargene vinner uansett.
+
+### Drivere for beslutningen
+
+- Brukere med nedsatt syn eller lysømfintlighet bruker kontrasttemaer i Windows. Mister de valgt fane eller fremdrift, mister de informasjon (WCAG 1.4.1, 1.4.11 og 2.4.7).
+- Del 1 er billig: få komponenter er berørt, og testverktøyet har vi allerede.
+- Samme mekanisme som fargemodus. Konsumentene kjenner den, og den virker uten JavaScript.
+- Brukerens innstilling skal virke uten at hver app må bygge sin egen bryter.
+
+## Konsekvenser
+
+### Hvem påvirkes?
+
+- **Team Designsystem** retter Tabs, ProgressBar og Spinner, legger inn fokusregelen og testprosjektet, og tar regelen inn i oppskriften for nye komponenter.
+- **Design** må godkjenne paletten og utseendet for del 2, både lys og mørk.
+- **Produktteamene** trenger ikke gjøre noe for del 1. For del 2 legger de til én klasse. Egne komponenter i appene bør følge de samme reglene.
+
+### Ulemper
+
+- Fire varianter å teste i stedet for to.
+- Temaet ligger utenfor Figma, så designfilene viser det ikke.
+- Klassene kan blandes i DOM-en, for eksempel høykontrast på `<body>` og `.ix-dark-mode` på en del av siden. Kombinasjonene må testes.
+- Firefox støtter ikke `prefers-contrast` før versjon 101, og vi støtter fra 100. Der virker klassen, men ikke automatikken.
+- Flere skjermbilder i testene gjør CI tregere.
+
+### Tiltak mot ulemper
+
+- Temaet genereres fra de semantiske tokenene, og en test sjekker at hvert token enten treffer en regel eller er bevisst utelatt.
+- Testprosjektet for tvungne farger tar bare et utvalg stories.
+
+## Forkastede alternativer
+
+### En klasse som slår på tvungne farger
+
+En klasse som skrur på Windows-høykontrast, eller etterligner den, for testing eller for brukere.
+
+**Forkastet fordi:** Bare nettleseren kan slå på tvungne farger. En etterligning i CSS ville vist noe annet enn det brukeren faktisk ser.
+
+### Data-attributt i stedet for klasse
+
+`data-contrast="more"` på `<body>`.
+
+**Forkastet fordi:** Fargemodus styres med klasser. To mekanismer for samme slags valg er forvirrende. Bytter vi, bør begge byttes samtidig.
+
+### Høykontrastfarger designet i Figma
+
+En egen Figma-modus ved siden av Light og Dark, med verdier for hvert token.
+
+**Forkastet fordi:** Det er mye mer arbeid å lage og vedlikeholde, og begge variantene kan regnes ut fra tokenene vi har.
+
+### Høykontrast som en tredje fargemodus
+
+`.ix-high-contrast-mode` ved siden av `.ix-light-mode` og `.ix-dark-mode`, med ett høykontrastsett.
+
+**Forkastet fordi:** Brukere kan trenge både mørk modus og høy kontrast. Med én tredje modus må de velge.
+
+### Bare del 1
+
+Komponentene tåler tvungne farger, men Indeks har ikke eget tema.
+
+**Ikke avgjort.** Dette er det minste vi kan gjøre, og alternativet hvis design ikke ser behov for del 2.
+
+<AdrDeltakere utarbeidetAv="Team Designsystem" />

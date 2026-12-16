@@ -207,6 +207,7 @@ const sidebars: SidebarsConfig = {
                         'adr/ADR-DS-011-dokumentasjon',
                         'adr/ADR-DS-012-tilgjengelighetskrav',
                         'adr/ADR-DS-014-sprak-i-komponentene',
+                        'adr/ADR-DS-015-hoykontrast',
                     ],
                 },
             ],

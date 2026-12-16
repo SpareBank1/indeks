@@ -48,9 +48,11 @@ const preview: Preview = {
         // - `noValidate` + `preventDefault` nøytraliserer utilsiktet submit fra en <button>
         //   uten `type` som nå havner inni en form.
         (Story, context) => {
-            const { scheme, device, lang } = context.globals;
+            const { scheme, device, lang, contrast } = context.globals;
 
-            const classname = `${device === 'mobile' ? 'indeks-mobile' : 'indeks-desktop'}`;
+            // PROBE (ADR-DS-015): høykontrasttema som klasse på hver modus-kopi.
+            const contrastClass = contrast === 'aaa' || contrast === 'windows' ? ` ix-contrast-${contrast}` : '';
+            const classname = `${device === 'mobile' ? 'indeks-mobile' : 'indeks-desktop'}${contrastClass}`;
 
             // Iframen har `lang="en"`. Komponenter som henter tekst fra nærmeste `lang`,
             // skal vise språket som er valgt i verktøylinja, standard bokmål.
@@ -77,6 +79,20 @@ const preview: Preview = {
         },
     ],
     globalTypes: {
+        contrast: {
+            name: 'Kontrast',
+            description: 'PROBE: høykontrasttema (ADR-DS-015)',
+            defaultValue: 'standard',
+            toolbar: {
+                icon: 'contrast',
+                items: [
+                    { value: 'standard', title: 'Standard kontrast' },
+                    { value: 'aaa', title: 'Høykontrast: AAA' },
+                    { value: 'windows', title: 'Høykontrast: Windows-lik' },
+                ],
+                dynamicTitle: true,
+            },
+        },
         scheme: {
             name: 'Scheme',
             description: 'Select light or dark theme',

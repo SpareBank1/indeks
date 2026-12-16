@@ -22,3 +22,23 @@ export function themeStylesheetHref(value: string | null): string {
     const match = themes.find((t) => t.value === value) ?? themes[0];
     return `./themes/${match.value}.css`;
 }
+
+// PROBE (ADR-DS-015): høykontrasttema.
+export const contrastOptions = [
+    { value: 'standard', label: 'Standard' },
+    { value: 'system', label: 'Følg system (AAA ved økt kontrast)' },
+    { value: 'aaa', label: 'Høykontrast: AAA' },
+    { value: 'windows', label: 'Høykontrast: Windows-lik' },
+] as const;
+export type ContrastValue = (typeof contrastOptions)[number]['value'];
+export const isContrast = (v: string | null): v is ContrastValue => contrastOptions.some((o) => o.value === v);
+
+export const colorSchemeOptions = [
+    { value: 'system', label: 'Følg system', className: 'regard-color-scheme-preference' },
+    { value: 'light', label: 'Lys', className: 'ix-light-mode' },
+    { value: 'dark', label: 'Mørk', className: 'ix-dark-mode' },
+] as const;
+export type ColorSchemeValue = (typeof colorSchemeOptions)[number]['value'];
+export const isColorScheme = (v: string | null): v is ColorSchemeValue => colorSchemeOptions.some((o) => o.value === v);
+export const colorSchemeClass = (v: ColorSchemeValue) =>
+    colorSchemeOptions.find((o) => o.value === v)?.className ?? 'regard-color-scheme-preference';

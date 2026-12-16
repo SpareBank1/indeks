@@ -24,6 +24,7 @@
     "exports": {
         ".": "./dist/index.css",
         "./tailwind.css": "./dist/tailwind.css",
+        "./hoykontrast.css": "./dist/hoykontrast.css",
         "./generate": {
             "types": "./dist/scripts/build-colors/generate.d.ts",
             "import": "./dist/generate.js"
@@ -44,11 +45,12 @@
         "lib": "lib"
     },
     "scripts": {
-        "build": "rm -rf ./dist ./.build && pnpm run build:tokens:css && pnpm run build:colors:web && pnpm run build:colors:figma && pnpm run build:bundle && pnpm run build:tailwind && pnpm run build:cli && pnpm run build:generate && pnpm run build:types",
+        "build": "rm -rf ./dist ./.build && pnpm run build:tokens:css && pnpm run build:colors:web && pnpm run build:colors:figma && pnpm run build:bundle && pnpm run build:tailwind && pnpm run build:cli && pnpm run build:generate && pnpm run build:types && pnpm run build:hoykontrast",
         "build:cli": "pnpm exec esbuild scripts/build-colors/cli.ts --bundle --platform=node --format=esm --outfile=dist/cli.js --banner:js='#!/usr/bin/env node' --define:__PKG_VERSION__=\"\\\"$npm_package_version\\\"\"",
         "build:generate": "pnpm exec esbuild scripts/build-colors/generate.ts --bundle --platform=neutral --format=esm --outfile=dist/generate.js",
         "build:types": "pnpm exec tsc -p tsconfig.generate.json",
         "test": "vitest run",
+        "build:hoykontrast": "tsx scripts/build-colors/hoykontrast.ts ./dist/hoykontrast.css",
         "build:colors:web": "tsx ./scripts/build-colors/index platform=web path=./.build/css",
         "build:colors:figma": "tsx ./scripts/build-colors/index platform=figma path=./tokens/colors/from-code",
         "build:colors:ios": "tsx ./scripts/build-colors/index platform=ios path=./dist/ios",

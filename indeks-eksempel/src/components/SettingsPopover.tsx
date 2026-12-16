@@ -2,12 +2,16 @@ import { Accordion, Icon, VStack } from '@sb1/indeks-react';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ColorScaleControls } from './ColorScaleControls';
-import { themes } from './themeConfig';
+import { colorSchemeOptions, contrastOptions, themes } from './themeConfig';
 
 interface SettingsPopoverProps {
     onDensityChange: (event: React.ChangeEvent<HTMLSelectElement>) => void;
     onFontSizeChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
     onThemeChange: (event: React.ChangeEvent<HTMLSelectElement>) => void;
+    onContrastChange: (event: React.ChangeEvent<HTMLSelectElement>) => void;
+    onColorSchemeChange: (event: React.ChangeEvent<HTMLSelectElement>) => void;
+    colorScheme: string;
+    contrast: string;
     onNativeChange: (enabled: boolean) => void;
     onResetColors: () => void;
     fontSize: number;
@@ -19,6 +23,10 @@ export const SettingsPopover: React.FC<SettingsPopoverProps> = ({
     onDensityChange,
     onFontSizeChange,
     onThemeChange,
+    onContrastChange,
+    onColorSchemeChange,
+    colorScheme,
+    contrast,
     onNativeChange,
     onResetColors,
     fontSize,
@@ -93,6 +101,38 @@ export const SettingsPopover: React.FC<SettingsPopoverProps> = ({
                                 {themes.map((t) => (
                                     <option key={t.value} value={t.value}>
                                         {t.label}
+                                    </option>
+                                ))}
+                            </select>
+                        </label>
+
+                        <label htmlFor="colorScheme">
+                            Fargemodus:
+                            <select
+                                id="colorScheme"
+                                className="ix-border-default"
+                                value={colorScheme}
+                                onChange={onColorSchemeChange}
+                            >
+                                {colorSchemeOptions.map((o) => (
+                                    <option key={o.value} value={o.value}>
+                                        {o.label}
+                                    </option>
+                                ))}
+                            </select>
+                        </label>
+
+                        <label htmlFor="contrast">
+                            Kontrast:
+                            <select
+                                id="contrast"
+                                className="ix-border-default"
+                                value={contrast}
+                                onChange={onContrastChange}
+                            >
+                                {contrastOptions.map((o) => (
+                                    <option key={o.value} value={o.value}>
+                                        {o.label}
                                     </option>
                                 ))}
                             </select>

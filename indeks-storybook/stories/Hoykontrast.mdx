@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Probe/Høykontrast" />
+
+# Høykontrast (probe)
+
+Denne siden finnes bare på probe-branchen for ADR-DS-015. Den skal ikke merges.
+
+Vi prøver ut tre ting:
+
+| | Hva det er | Slik prøver du |
+| --- | --- | --- |
+| **Windows høykontrast** | Windows bytter fargene med systemets egne. Siden kan ikke slå det på. | Se under |
+| **Høykontrast: AAA** | Dagens farger, flyttet langs sin egen skala til tekst har 7:1, kanter med vekt og fokus 4.5:1 og andre kanter 3:1. | «Kontrast» i verktøylinja |
+| **Høykontrast: Windows-lik** | Fem farger per modus, samme palett som Chromium bruker når Windows høykontrast emuleres. | «Kontrast» i verktøylinja |
+
+Begge temaene finnes i lys og mørk. Bruk valget for lys og mørk i verktøylinja som før.
+
+## Slik slår du på Windows høykontrast
+
+- **Chrome eller Edge, alle operativsystemer:** DevTools → ⋮ → More tools → Rendering → «Emulate CSS media feature forced-colors» → `active`. Velg `prefers-color-scheme: dark` eller `light` like over for mørkt eller lyst tema.
+- **Firefox:** Innstillinger → Språk og utseende → Farger → «Overstyr farger» → Alltid.
+- **Windows:** Innstillinger → Tilgjengelighet → Kontrasttemaer. Prøv Natthimmel (mørkt) og Ørken (lyst). Hurtigtast: venstre Alt + venstre Shift + Print Screen.
+
+Kjente feil med Windows høykontrast rettes for seg selv, ikke på denne branchen:
+
+- Fokusringen synes i hvile på knapper, chips og faner.
+- Valgt fane kan ikke skilles fra de andre.
+- ProgressBar og Spinner er usynlige.
+- Ikonene i Message og Tag forsvinner.
+
+## Hva vi vil vite
+
+- Gir AAA nok forskjell til at det er verdt et eget tema?
+- Er Windows-lik for langt fra merkevaren, eller er det nettopp poenget?
+- Hva savner du i Windows-lik: rødt for fare, hover-farger, skygger?
+- Hvilket tema bør vi vise når brukeren har slått på «Øk kontrast» i macOS eller iOS? Nettleseren har bare ett signal (`prefers-contrast: more`), så det andre temaet må i så fall være et valg i appen.
+- Gir «Tekst med høy kontrast» på Android `prefers-contrast: more`? Det må testes på en telefon.
+
+I eksempel-appen ligger samme valg under Innstillinger → Kontrast. Der kan du også velge «Følg system», som gir AAA når operativsystemet ber om mer kontrast.
