@@ -1,5 +1,6 @@
 import { cn } from '../../../cn';
-import type { ComponentPropsWithoutRef, ElementType, JSX, ReactNode } from 'react';
+import { forwardRef } from 'react';
+import type { ComponentPropsWithoutRef, ElementType, ForwardedRef, JSX, ReactNode } from 'react';
 import {
     extractSpacingClassnameFromProps,
     type Border,
@@ -30,6 +31,10 @@ export type SurfaceProps<As extends ElementType = 'div'> = {
 } & SpacingProps &
     ComponentPropsWithoutRef<As>;
 
+interface SurfaceComponent {
+    <As extends ElementType = 'div'>(props: SurfaceProps<As>): JSX.Element;
+}
+
 const justifyClass: Record<NonNullable<SurfaceProps['justifyContent']>, string> = {
     start: 'ix-justify-start',
     end: 'ix-justify-end',
@@ -42,7 +47,10 @@ const justifyClass: Record<NonNullable<SurfaceProps['justifyContent']>, string> 
  * surface-farge. Den er bevisst enklere enn Card (ingen lenke eller
  * klikk-affordanse), og bygger i sin helhet på utility-klasser.
  */
-export function Surface<As extends ElementType = 'div'>(props: SurfaceProps<As>): JSX.Element {
+export const Surface = forwardRef(function Surface(
+    props: SurfaceProps<ElementType>,
+    ref: ForwardedRef<HTMLElement>,
+): JSX.Element {
     const {
         border,
         radius,
@@ -79,5 +87,5 @@ export function Surface<As extends ElementType = 'div'>(props: SurfaceProps<As>)
     // Statustema kobles via data-status (som Message): CSS leser
     // --ix-color-status-surface. "neutral" er nøytral-gruppen i status-colors.css
     // og gir den nøytrale flaten på elementet, uansett forelder.
-    return <Component {...propsWitoutSpacingProps} className={_className} data-status={status} />;
-}
+    return <Component {...propsWitoutSpacingProps} ref={ref} className={_className} data-status={status} />;
+}) as SurfaceComponent;

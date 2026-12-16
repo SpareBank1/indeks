@@ -1,8 +1,25 @@
+import { createRef } from 'react';
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { Grid } from './Grid';
 
 describe('Grid', () => {
+    it('sender ref til elementet', () => {
+        const ref = createRef<HTMLElement>();
+        const { container } = render(<Grid ref={ref}>test</Grid>);
+        expect(ref.current).toBe(container.firstElementChild);
+    });
+
+    it('sender ref til elementet fra as', () => {
+        const ref = createRef<HTMLElement>();
+        render(<Grid as="section" ref={ref}>test</Grid>);
+        expect(ref.current?.tagName).toBe('SECTION');
+    });
+
+    it('er en forwardRef-komponent', () => {
+        expect((Grid as { $$typeof?: symbol }).$$typeof).toBe(Symbol.for('react.forward_ref'));
+    });
+
     it('rendrer uten feil', () => {
         const { container } = render(<Grid>Innhold</Grid>);
         expect(container.querySelector('ix-grid')).toBeTruthy();
@@ -146,6 +163,16 @@ describe('Grid', () => {
 });
 
 describe('Grid.Item', () => {
+    it('sender ref til elementet', () => {
+        const ref = createRef<HTMLElement>();
+        render(<Grid.Item ref={ref}>test</Grid.Item>);
+        expect(ref.current?.tagName).toBe('DIV');
+    });
+
+    it('er en forwardRef-komponent', () => {
+        expect((Grid.Item as { $$typeof?: symbol }).$$typeof).toBe(Symbol.for('react.forward_ref'));
+    });
+
     it('rendrer uten feil', () => {
         const { container } = render(<Grid.Item>Innhold</Grid.Item>);
         expect(container.querySelector('div')).toBeTruthy();
