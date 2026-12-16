@@ -131,7 +131,7 @@ export const RemovableSkrivebeskyttet: Story = {
 export const RemovableHTML: Story = {
     name: 'Removable chip – HTML',
     render: () => (
-        <button type="button" className="ix-chip" data-removable="" aria-label="Sparing fjern">
+        <button type="button" className="ix-chip" data-removable="" aria-label="Sparing, fjern">
             Sparing
         </button>
     ),

@@ -6,7 +6,7 @@ import { RemovableChip } from './RemovableChip';
 describe('RemovableChip', () => {
     it('skal rendre som button med ix-chip og data-removable', () => {
         render(<RemovableChip removeLabel="fjern">Sparing</RemovableChip>);
-        const chip = screen.getByRole('button', { name: 'Sparing fjern' });
+        const chip = screen.getByRole('button', { name: 'Sparing, fjern' });
         expect(chip.tagName).toBe('BUTTON');
         expect(chip.classList).toContain('ix-chip');
         expect(chip.hasAttribute('data-removable')).toBe(true);
@@ -14,13 +14,13 @@ describe('RemovableChip', () => {
 
     it('skal sette tilgjengelig navn som "{label} {removeLabel}"', () => {
         render(<RemovableChip removeLabel="fjern">Sparing</RemovableChip>);
-        const chip = screen.getByRole('button', { name: 'Sparing fjern' });
-        expect(chip.getAttribute('aria-label')).toBe('Sparing fjern');
+        const chip = screen.getByRole('button', { name: 'Sparing, fjern' });
+        expect(chip.getAttribute('aria-label')).toBe('Sparing, fjern');
     });
 
     it('skal sette type=button som standard', () => {
         render(<RemovableChip removeLabel="fjern">Sparing</RemovableChip>);
-        const chip = screen.getByRole('button', { name: 'Sparing fjern' });
+        const chip = screen.getByRole('button', { name: 'Sparing, fjern' });
         expect(chip.getAttribute('type')).toBe('button');
     });
 
@@ -32,7 +32,7 @@ describe('RemovableChip', () => {
                 Sparing
             </RemovableChip>
         );
-        fireEvent.click(screen.getByRole('button', { name: 'Sparing fjern' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Sparing, fjern' }));
         expect(onClick).toHaveBeenCalledTimes(1);
         expect(onRemove).toHaveBeenCalledTimes(1);
     });
@@ -44,7 +44,7 @@ describe('RemovableChip', () => {
                 Sparing
             </RemovableChip>
         );
-        fireEvent.click(screen.getByRole('button', { name: 'Sparing fjern' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Sparing, fjern' }));
         expect(onRemove).toHaveBeenCalledTimes(1);
     });
 });
@@ -52,7 +52,7 @@ describe('RemovableChip', () => {
 describe('RemovableChip størrelser', () => {
     it('skal ikke sette data-size for medium (standard)', () => {
         render(<RemovableChip removeLabel="fjern">Sparing</RemovableChip>);
-        const chip = screen.getByRole('button', { name: 'Sparing fjern' });
+        const chip = screen.getByRole('button', { name: 'Sparing, fjern' });
         expect(chip.hasAttribute('data-size')).toBe(false);
     });
 
@@ -62,7 +62,7 @@ describe('RemovableChip størrelser', () => {
                 Sparing
             </RemovableChip>
         );
-        const chip = screen.getByRole('button', { name: 'Sparing fjern' });
+        const chip = screen.getByRole('button', { name: 'Sparing, fjern' });
         expect(chip.getAttribute('data-size')).toBe('sm');
     });
 });
@@ -74,7 +74,7 @@ describe('RemovableChip disabled-tilstand', () => {
                 Sparing
             </RemovableChip>
         );
-        const chip = screen.getByRole('button', { name: 'Sparing fjern' });
+        const chip = screen.getByRole('button', { name: 'Sparing, fjern' });
         expect(chip).toHaveProperty('disabled', true);
     });
 });
@@ -82,7 +82,7 @@ describe('RemovableChip disabled-tilstand', () => {
 describe('RemovableChip error- og read-only-tilstand', () => {
     it('skal ikke sette data-state uten error eller readOnly', () => {
         render(<RemovableChip removeLabel="fjern">Sparing</RemovableChip>);
-        const chip = screen.getByRole('button', { name: 'Sparing fjern' });
+        const chip = screen.getByRole('button', { name: 'Sparing, fjern' });
         expect(chip.hasAttribute('data-state')).toBe(false);
         expect(chip.hasAttribute('aria-disabled')).toBe(false);
     });
@@ -93,7 +93,7 @@ describe('RemovableChip error- og read-only-tilstand', () => {
                 Sparing
             </RemovableChip>
         );
-        const chip = screen.getByRole('button', { name: 'Sparing fjern' });
+        const chip = screen.getByRole('button', { name: 'Sparing, fjern' });
         expect(chip.getAttribute('data-state')).toBe('error');
     });
 
@@ -103,7 +103,7 @@ describe('RemovableChip error- og read-only-tilstand', () => {
                 Sparing
             </RemovableChip>
         );
-        const chip = screen.getByRole('button', { name: 'Sparing fjern' });
+        const chip = screen.getByRole('button', { name: 'Sparing, fjern' });
         expect(chip.getAttribute('data-state')).toBe('readonly');
         expect(chip.getAttribute('aria-disabled')).toBe('true');
     });
@@ -114,7 +114,7 @@ describe('RemovableChip error- og read-only-tilstand', () => {
                 Sparing
             </RemovableChip>
         );
-        const chip = screen.getByRole('button', { name: 'Sparing fjern' });
+        const chip = screen.getByRole('button', { name: 'Sparing, fjern' });
         expect(chip.getAttribute('data-state')).toBe('error');
     });
 
@@ -125,7 +125,7 @@ describe('RemovableChip error- og read-only-tilstand', () => {
                 Sparing
             </RemovableChip>
         );
-        fireEvent.click(screen.getByRole('button', { name: 'Sparing fjern' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Sparing, fjern' }));
         expect(onRemove).not.toHaveBeenCalled();
     });
 });
@@ -135,7 +135,7 @@ describe('RemovableChip innebygd tekst', () => {
 
     it('bruker bokmål uten lang', () => {
         const { container } = render(<RemovableChip>Sparing</RemovableChip>);
-        expect(labelOf(container)).toBe('Sparing fjern');
+        expect(labelOf(container)).toBe('Sparing, fjern');
     });
 
     it('bruker nynorsk fra lang på en forelder', () => {
@@ -144,7 +144,7 @@ describe('RemovableChip innebygd tekst', () => {
                 <RemovableChip>Sparing</RemovableChip>
             </div>
         );
-        expect(labelOf(container)).toBe('Sparing fjern');
+        expect(labelOf(container)).toBe('Sparing, fjern');
     });
 
     it('bruker engelsk fra lang på en forelder', () => {
@@ -153,7 +153,7 @@ describe('RemovableChip innebygd tekst', () => {
                 <RemovableChip>Savings</RemovableChip>
             </div>
         );
-        expect(labelOf(container)).toBe('Savings remove');
+        expect(labelOf(container)).toBe('Savings, remove');
     });
 
     it('removeLabel vinner over innebygd tekst', () => {
@@ -162,7 +162,7 @@ describe('RemovableChip innebygd tekst', () => {
                 <RemovableChip removeLabel="delete">Savings</RemovableChip>
             </div>
         );
-        expect(labelOf(container)).toBe('Savings delete');
+        expect(labelOf(container)).toBe('Savings, delete');
     });
 
     it('beholder ref til knappen', () => {

@@ -4,7 +4,7 @@ import { cn } from '../../../cn';
 import { forwardRef, useCallback, useRef } from 'react';
 import type { ButtonHTMLAttributes, JSX, MouseEvent } from 'react';
 
-// Suffiks etter chip-teksten («Sparing fjern»), så overstyringen har samme form.
+// Suffiks etter chip-teksten («Sparing, fjern»), så overstyringen har samme form.
 const TEXTS = createTexts({
     remove: { nb: 'fjern', nn: 'fjern', en: 'remove' },
 });
@@ -17,7 +17,7 @@ export interface RemovableChipProps
     size?: 'sm' | 'md';
     /**
      * Overstyrer suffikset som legges til det tilgjengelige navnet, f.eks.
-     * "fjern" gir «Sparing fjern». @default «fjern» på språket fra `lang`
+     * "fjern" gir «Sparing, fjern». @default «fjern» på språket fra `lang`
      */
     removeLabel?: string;
     /** Kalles når chipen fjernes (klikk / Enter / Mellomrom). */
@@ -85,7 +85,7 @@ export const RemovableChip = forwardRef<HTMLButtonElement, RemovableChipProps>(
                 data-size={size !== 'md' ? size : undefined}
                 data-state={dataState}
                 aria-disabled={readOnly ? 'true' : undefined}
-                aria-label={`${children} ${removeLabel ?? texts.remove}`}
+                aria-label={`${children}, ${removeLabel ?? texts.remove}`}
                 onClick={handleClick}
                 {...props}
             >

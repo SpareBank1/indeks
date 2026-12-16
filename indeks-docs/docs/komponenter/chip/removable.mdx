@@ -14,7 +14,7 @@ En removable chip representerer et aktivt valg eller en verdi som brukeren kan f
 
 **Hele chipen er fjern-knappen.** Et klikk hvor som helst på chipen fjerner den, og Enter eller Mellomrom gjør det samme når den har fokus. Krysset er et dekorativt CSS-ikon uten eget fokus, så det blir kun ett tab-stopp per chip. Dette følger mønsteret i Aksel og Designsystemet.
 
-Det tilgjengelige navnet settes sammen av label og et fjern-suffiks, f.eks. «Sparing fjern». I React har komponenten suffikset på bokmål, nynorsk og engelsk, og velger ut fra nærmeste `lang`. `removeLabel` overstyrer det. I ren HTML setter du hele `aria-label` selv, på sidens språk.
+Det tilgjengelige navnet settes sammen av label og et fjern-suffiks, f.eks. «Sparing, fjern». I React har komponenten suffikset på bokmål, nynorsk og engelsk, og velger ut fra nærmeste `lang`. `removeLabel` overstyrer det. I ren HTML setter du hele `aria-label` selv, på sidens språk.
 
 ## Bruk
 
@@ -22,7 +22,7 @@ Det tilgjengelige navnet settes sammen av label og et fjern-suffiks, f.eks. «Sp
 <TabItem value="html" label="HTML">
 
 ```jsx live
-<button class="ix-chip" data-removable aria-label="Sparing fjern">
+<button class="ix-chip" data-removable aria-label="Sparing, fjern">
   Sparing
 </button>
 ```
@@ -48,9 +48,9 @@ Det tilgjengelige navnet settes sammen av label og et fjern-suffiks, f.eks. «Sp
 
 ```jsx live
 <ix-stack horizontal gap="sm">
-  <button class="ix-chip" data-removable aria-label="Sparing fjern">Sparing</button>
-  <button class="ix-chip" data-removable aria-label="Lån fjern">Lån</button>
-  <button class="ix-chip" data-removable aria-label="Forsikring fjern">Forsikring</button>
+  <button class="ix-chip" data-removable aria-label="Sparing, fjern">Sparing</button>
+  <button class="ix-chip" data-removable aria-label="Lån, fjern">Lån</button>
+  <button class="ix-chip" data-removable aria-label="Forsikring, fjern">Forsikring</button>
 </ix-stack>
 ```
 
@@ -74,7 +74,7 @@ Det tilgjengelige navnet settes sammen av label og et fjern-suffiks, f.eks. «Sp
 <TabItem value="html" label="HTML">
 
 ```jsx live
-<button class="ix-chip" data-size="sm" data-removable aria-label="Sparing fjern">
+<button class="ix-chip" data-size="sm" data-removable aria-label="Sparing, fjern">
   Sparing
 </button>
 ```
@@ -104,8 +104,8 @@ Vis alltid en feilmelding i tekst ved siden av chipene. Fargen på chipen fortel
 
 ```jsx live
 <ix-stack horizontal gap="sm">
-  <button class="ix-chip" data-removable data-state="error" aria-label="Sparing fjern">Sparing</button>
-  <button class="ix-chip" data-removable data-state="readonly" aria-disabled="true" aria-label="Lån fjern">Lån</button>
+  <button class="ix-chip" data-removable data-state="error" aria-label="Sparing, fjern">Sparing</button>
+  <button class="ix-chip" data-removable data-state="readonly" aria-disabled="true" aria-label="Lån, fjern">Lån</button>
 </ix-stack>
 ```
 
@@ -157,14 +157,14 @@ I React har komponenten teksten på bokmål, nynorsk og engelsk, og velger ut fr
 
 ### Hva du selv må sørge for
 
-- Sett riktig `lang`. React-komponenten gir chipen et fjern-navn på det språket (bokmål «fjern», nynorsk «fjern», engelsk «remove»). I HTML må du sette hele `aria-label` selv, f.eks. «Sparing fjern». Uten fjern-navn hører skjermleserbrukeren bare «Sparing, knapp» og vet ikke at klikk fjerner den.
+- Sett riktig `lang`. React-komponenten gir chipen et fjern-navn på det språket (bokmål «fjern», nynorsk «fjern», engelsk «remove»). I HTML må du sette hele `aria-label` selv, f.eks. «Sparing, fjern». Uten fjern-navn hører skjermleserbrukeren bare «Sparing, knapp» og vet ikke at klikk fjerner den.
 - Gi chipen en kort og tydelig label. Teksten beskriver verdien som kan fjernes og inngår i det tilgjengelige navnet.
 - Bruk chips i grupper. Removable chips viser aktive valg og gir mest mening presentert sammen.
 - Ikke stol på farge alene. Teksten må alltid være den primære informasjonsbæreren.
 
 ### Hva komponenten gjør automatisk
 
-- **Tilgjengelig navn** settes til «[label] [removeLabel]».
+- **Tilgjengelig navn** settes til «[label], [removeLabel]».
 - **Fjern-krysset er dekorativt:** det rendres med CSS (`::after`) og ligger ikke i tilgjengelighetstreet. Hele chipen er fjern-knappen, så det blir kun ett tab-stopp.
 - **`type="button"`** settes som standard så chipen ikke sender inn skjema utilsiktet.
 - **Fokusindikator** via `:focus-visible` — synlig for tastaturbrukere, ikke for mus.
@@ -182,7 +182,7 @@ I React har komponenten teksten på bokmål, nynorsk og engelsk, og velger ut fr
 | Prop | Type | Standard | Beskrivelse |
 |------|------|----------|-------------|
 | `children` | `string` | | Etiketten på chipen. Inngår i det tilgjengelige navnet |
-| `removeLabel` | `string` | «fjern» på språket fra `lang` | Overstyrer suffikset i det tilgjengelige navnet, f.eks. `"slett"` gir «Sparing slett» |
+| `removeLabel` | `string` | «fjern» på språket fra `lang` | Overstyrer suffikset i det tilgjengelige navnet, f.eks. `"slett"` gir «Sparing, slett» |
 | `onRemove` | `() => void` | | Kalles når chipen fjernes (klikk / Enter / Mellomrom) |
 | `size` | `'sm' \| 'md'` | `'md'` | Størrelse |
 | `disabled` | `boolean` | | Deaktiverer chipen (nativ HTML-attributt) |
@@ -212,11 +212,11 @@ Trenger du removable chip-stylingen på HTML du setter sammen selv, kan du bruke
 ### Eksempel: ren HTML
 
 ```html
-<button class="ix-chip" data-removable aria-label="Sparing fjern">
+<button class="ix-chip" data-removable aria-label="Sparing, fjern">
   Sparing
 </button>
 
-<button class="ix-chip" data-size="sm" data-removable aria-label="Lån fjern">
+<button class="ix-chip" data-size="sm" data-removable aria-label="Lån, fjern">
   Lån
 </button>
 ```
