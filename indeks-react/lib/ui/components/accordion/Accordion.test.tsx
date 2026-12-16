@@ -110,4 +110,39 @@ describe('Accordion', () => {
         expect(screen.getByTestId('ikon')).toBeTruthy();
         expect(screen.getByText(/Tittel/)).toBeTruthy();
     });
+
+    it('sender HTML-attributter videre til alle delene', () => {
+        render(
+            <Accordion data-testid="acc" lang="en-GB" id="faq">
+                <Accordion.Item data-testid="item" id="item-1">
+                    <Accordion.Header data-testid="header" aria-describedby="hint">
+                        Tittel
+                    </Accordion.Header>
+                    <Accordion.Content data-testid="content" style={{ color: 'red' }}>
+                        Innhold
+                    </Accordion.Content>
+                </Accordion.Item>
+            </Accordion>,
+        );
+        expect(screen.getByTestId('acc').getAttribute('lang')).toBe('en-GB');
+        expect(screen.getByTestId('acc').id).toBe('faq');
+        expect(screen.getByTestId('item').id).toBe('item-1');
+        expect(screen.getByTestId('header').getAttribute('aria-describedby')).toBe('hint');
+        expect(screen.getByTestId('content').style.color).toBe('red');
+    });
+
+    it('beholder klassene når className sendes inn', () => {
+        render(
+            <Accordion data-testid="acc" className="egen">
+                <Accordion.Item>
+                    <Accordion.Header>Tittel</Accordion.Header>
+                    <Accordion.Content data-testid="content" className="egen">
+                        Innhold
+                    </Accordion.Content>
+                </Accordion.Item>
+            </Accordion>,
+        );
+        expect(screen.getByTestId('acc').className).toBe('ix-accordion egen');
+        expect(screen.getByTestId('content').className).toBe('ix-accordion__content egen');
+    });
 });

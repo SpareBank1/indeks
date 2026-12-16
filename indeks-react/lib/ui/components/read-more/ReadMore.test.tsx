@@ -51,4 +51,17 @@ describe('ReadMore', () => {
         );
         expect(ref.current?.classList.contains('ix-read-more')).toBe(true);
     });
+
+    it('sender HTML-attributter videre til details', () => {
+        const { container } = render(
+            <ReadMore label="Les mer" id="vilkar" lang="nb" data-testid="rm" onToggle={() => {}}>
+                Innhold
+            </ReadMore>,
+        );
+        const details = container.querySelector('details')!;
+        expect(details.id).toBe('vilkar');
+        expect(details.getAttribute('lang')).toBe('nb');
+        expect(details.getAttribute('data-testid')).toBe('rm');
+        expect(details.className).toBe('ix-read-more');
+    });
 });

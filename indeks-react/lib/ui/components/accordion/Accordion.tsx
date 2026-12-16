@@ -1,6 +1,6 @@
 import { cn } from '../../../cn';
 import { forwardRef } from 'react';
-import type { ForwardRefExoticComponent, JSX, ReactNode, RefAttributes } from 'react';
+import type { ComponentPropsWithoutRef, ForwardRefExoticComponent, JSX, ReactNode, RefAttributes } from 'react';
 import { AccordionItem } from './AccordionItem';
 import { AccordionHeader } from './AccordionHeader';
 import { AccordionContent } from './AccordionContent';
@@ -15,7 +15,7 @@ export type AccordionProps = {
      */
     children?: ReactNode;
     className?: string;
-};
+} & ComponentPropsWithoutRef<'div'>;
 
 /**
  * Accordion viser og skjuler innhold i seksjoner. Bygger på native
@@ -34,11 +34,11 @@ export type AccordionProps = {
  * </Accordion>
  */
 export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
-    { children, className },
+    { children, className, ...rest },
     ref,
 ): JSX.Element {
     return (
-        <div ref={ref} className={cn('ix-accordion', className)}>
+        <div {...rest} ref={ref} className={cn('ix-accordion', className)}>
             {children}
         </div>
     );
