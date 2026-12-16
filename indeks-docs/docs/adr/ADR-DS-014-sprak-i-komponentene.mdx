@@ -21,7 +21,7 @@ Noen komponenter har tekster som ikke handler om innholdet på siden, men om sel
 
 Til nå har regelen vært at Indeks ikke har noen tekster selv. Konsumenten sender inn hver tekst som attributt eller prop, på sitt eget språk. Det holdt så lenge en komponent hadde én eller to slike tekster. DateField med kalender ville trengt fem, og de samme fem må skrives inn i hvert eneste datofelt i hver app. Glemmer du én, får skjermleseren en knapp uten navn.
 
-Indeks brukes på bokmål, nynorsk og engelsk. PhoneNumberField har allerede innebygde landnavn på de tre språkene, valgt med `data-locale`.
+Indeks brukes på bokmål, nynorsk og engelsk. PhoneNumberField hadde innebygde landnavn på de tre språkene, valgt med `data-locale`. Det er fjernet, og landnavnene følger nå `lang`.
 
 Appene har det samme problemet med sine egne tekster. Hver app finner språket på sin egen måte, ofte ikke fra `lang`. Komponentene og appen kan da vise ulike språk på samme side.
 
@@ -131,7 +131,7 @@ Appen setter språket én gang, for eksempel med `setLanguage('nn')`.
 
 ### Eget attributt for språk (`data-locale`)
 
-Komponenten får språket fra et eget attributt med korte koder (`nb`, `nn`, `en`), slik PhoneNumberField gjør, eventuelt med `lang` som reserve.
+Komponenten får språket fra et eget attributt med korte koder (`nb`, `nn`, `en`), slik PhoneNumberField gjorde, eventuelt med `lang` som reserve.
 
 **Forkastet fordi:** Det gir to måter å si det samme på, med ulike verdier. `lang` på komponenten gjør det samme, bruker verdiene appen allerede har på `<html>`, og gir i tillegg skjermleseren riktig uttale.
 
