@@ -8,7 +8,12 @@ import AdrDeltakere from '@site/src/components/adr/AdrDeltakere';
 
 # ADR-DS-014: Språk i komponentene
 
-<AdrStatusLogg historikk={[{ status: 'Forslag', dato: '2026-12-07' }]} />
+<AdrStatusLogg
+    historikk={[
+        { status: 'Forslag', dato: '2026-12-07' },
+        { status: 'Besluttet', dato: '2026-12-16' },
+    ]}
+/>
 
 ## Bakgrunn
 
@@ -16,7 +21,7 @@ Noen komponenter har tekster som ikke handler om innholdet på siden, men om sel
 
 Til nå har regelen vært at Indeks ikke har noen tekster selv. Konsumenten sender inn hver tekst som attributt eller prop, på sitt eget språk. Det holdt så lenge en komponent hadde én eller to slike tekster. DateField med kalender ville trengt fem, og de samme fem må skrives inn i hvert eneste datofelt i hver app. Glemmer du én, får skjermleseren en knapp uten navn.
 
-Indeks brukes på bokmål, nynorsk og engelsk. PhoneNumberField har allerede innebygde landnavn på de tre språkene, valgt med `data-locale`.
+Indeks brukes på bokmål, nynorsk og engelsk. PhoneNumberField hadde innebygde landnavn på de tre språkene, valgt med `data-locale`. Det er fjernet, og landnavnene følger nå `lang`.
 
 Appene har det samme problemet med sine egne tekster. Hver app finner språket på sin egen måte, ofte ikke fra `lang`. Komponentene og appen kan da vise ulike språk på samme side.
 
@@ -60,7 +65,7 @@ Pakka har fire funksjoner:
 
 En app kan bruke pakka til sine egne tekster uten noe annet fra Indeks. Den kan også gi språket videre til komponenter fra andre biblioteker, for eksempel som `locale={resolveLocale()}`.
 
-Eksisterende komponenter som krever tekster i dag, flyttes over én og én. Til de er flyttet, gjelder den gamle regelen for dem.
+Alle komponenter med tekster som handler om komponenten, følger regelen. Nye komponenter skal også gjøre det.
 
 ### Drivere for beslutningen
 
@@ -76,7 +81,7 @@ Eksisterende komponenter som krever tekster i dag, flyttes over én og én. Til 
 
 - **Produktteamene** slipper å skrive inn tekster for bokmål, nynorsk og engelsk. Har appen et annet språk, overstyrer de tekstene som før. De kan bruke `@sb1/indeks-locale` til sine egne tekster, også før de tar i bruk komponentene.
 - **Team Designsystem** må skrive og vedlikeholde tekstene på tre språk, og få dem lest av noen som kan nynorsk. Teamet får også en pakke til å release, med et API som må holde seg stabilt.
-- **Komponenter som allerede har påkrevde tekster** (Combobox, DateField, Field med tooltip, Table, og komponentene som bare finnes i React, som Pagination) får tekstene som valgfrie overstyringer når de flyttes over. Det er ikke breaking, fordi tekster som sendes inn, fortsatt vinner.
+- **Komponenter som hadde påkrevde tekster** (Combobox, DateField, Field med tooltip, Table, og komponentene som bare finnes i React, som Pagination og Button) har fått tekstene som valgfrie overstyringer. Det var ikke breaking, fordi tekster som sendes inn, fortsatt vinner. Unntaket er PhoneNumberField, der `data-locale` er fjernet til fordel for `lang`.
 
 ### Ulemper
 
@@ -126,7 +131,7 @@ Appen setter språket én gang, for eksempel med `setLanguage('nn')`.
 
 ### Eget attributt for språk (`data-locale`)
 
-Komponenten får språket fra et eget attributt med korte koder (`nb`, `nn`, `en`), slik PhoneNumberField gjør, eventuelt med `lang` som reserve.
+Komponenten får språket fra et eget attributt med korte koder (`nb`, `nn`, `en`), slik PhoneNumberField gjorde, eventuelt med `lang` som reserve.
 
 **Forkastet fordi:** Det gir to måter å si det samme på, med ulike verdier. `lang` på komponenten gjør det samme, bruker verdiene appen allerede har på `<html>`, og gir i tillegg skjermleseren riktig uttale.
 

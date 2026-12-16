@@ -44,20 +44,6 @@ Komponentene bruker nærmeste `lang` over seg, så de følger med.
 
 Indeks vet ikke hva innholdet ditt heter. Labelen på et felt, `aria-label` på en ikonknapp og navnet på en tabell skriver du selv, på sidens språk.
 
-## Komponenter som ikke følger `lang` ennå
-
-Disse komponentene er laget før de innebygde tekstene kom. Her sender du inn tekstene selv til de er flyttet over:
-
-- **Combobox:** `data-remove-chip-label` og `data-chips-label`
-- **DateField:** `data-open-label`
-- **Field:** `tooltip-label`
-- **Table:** `sort-ascending-label`, `sort-descending-label`, `sort-none-label` og `loading-label`
-- **PhoneNumberField:** landnavnene er innebygde, men velges med `data-locale`, ikke `lang`
-- **Button:** `loadingLabel` når `loading` er satt
-- **RemovableChip:** `removeLabel`
-- **Card:** `externalLabel` på eksterne lenker
-- **Spinner:** standardteksten er alltid på bokmål
-
 ## Bytte ut én tekst
 
 Trenger du et annet ord enn det Indeks bruker, kan du bytte ut én og én tekst. Komponentsiden viser hvilke tekster komponenten har og hva attributtet eller propen heter, for eksempel `nextLabel` på [Pagination](/docs/komponenter/pagination). Teksten du sender inn, brukes i stedet for den innebygde, uansett `lang`.
