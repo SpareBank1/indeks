@@ -168,7 +168,6 @@ export const MedDeaktivertAlternativ: Story = {
 export const MedTooltip: Story = {
     args: {
         tooltip: 'Vi trenger landet ditt for å beregne fraktkostnad',
-        tooltipLabel: 'Mer informasjon om Land',
     },
 };
 

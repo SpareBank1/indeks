@@ -73,7 +73,6 @@ export const MedTooltip: Story = {
     args: {
         label: 'Lagre betalingsinformasjon',
         tooltip: 'Kortinformasjonen lagres sikkert og kryptert',
-        tooltipLabel: 'Mer informasjon om lagring',
     },
 };
 
@@ -86,7 +85,6 @@ export const LangLabel: Story = {
         label: 'Jeg bekrefter at jeg har lest og forstått vilkårene for lånet, og at opplysningene jeg har gitt er korrekte',
         defaultChecked: true,
         tooltip: 'Vilkårene finner du under Dokumenter',
-        tooltipLabel: 'Mer informasjon om vilkårene',
     },
     decorators: [
         (Story) => (

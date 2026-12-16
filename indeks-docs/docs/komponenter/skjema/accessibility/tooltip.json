@@ -3,8 +3,8 @@
   "lastReviewed": "2026-12-02",
   "consumerResponsibilities": [
     {
-      "summary": "Send alltid inn tooltipLabel på riktig språk",
-      "details": "Info-knappen har ingen hardkodet aria-label — konsumenten er ansvarlig for å sende inn riktig tekst. Bruk tooltipLabel (React) / tooltip-label (HTML) med verdien for appens språk: \"Mer informasjon\" (bokmål), \"Meir informasjon\" (nynorsk) eller \"More information\" (engelsk). Mangler tooltip-label vil knappen stå uten tilgjengelig navn og bryte WCAG 4.1.2.",
+      "summary": "Sett lang på siden og på seksjoner med et annet språk",
+      "details": "Info-knappen får aria-label fra nærmeste lang: \"Mer informasjon\" (bokmål), \"Meir informasjon\" (nynorsk) eller \"More information\" (engelsk). Mangler lang, brukes bokmål, og det kan bryte WCAG 3.1.2 på andre språk. tooltipLabel (React) / tooltip-label (HTML) er en valgfri overstyring.",
       "wcag": ["4.1.2", "3.1.2"]
     },
     {
@@ -83,7 +83,7 @@
     { "key": "Escape", "action": "Lukker tooltip uten å flytte fokus" }
   ],
   "screenReader": [
-    "Ved fokus på info-knappen: \"[tooltipLabel], knapp\" — f.eks. \"Mer informasjon, knapp\"",
+    "Ved fokus på info-knappen: \"[navn på info-knappen], knapp\" — f.eks. \"Mer informasjon, knapp\"",
     "Tooltip-innhold leses som tilleggsbeskrivelse: \"[label], tekstfelt, [tooltip-innhold]\" når aria-describedby er satt",
     "Tooltip-innholdet annonseres ikke ved åpning — det er tilgjengelig via aria-describedby og leses ved fokus på trigger"
   ]

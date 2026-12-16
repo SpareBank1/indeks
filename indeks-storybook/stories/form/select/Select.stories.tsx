@@ -101,7 +101,6 @@ export const MedDeaktivertAlternativ: Story = {
 export const MedTooltip: Story = {
     args: {
         tooltip: 'Vi trenger denne informasjonen for å beregne skatt',
-        tooltipLabel: 'Mer informasjon om Land',
     },
 };
 

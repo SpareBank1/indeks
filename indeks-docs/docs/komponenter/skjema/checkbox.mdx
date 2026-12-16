@@ -343,7 +343,7 @@ Trenger checkboxen hjelpetekst, feilmelding eller tooltip, legger du den inni `<
 | `checked` | `<input>` | Avkrysset |
 | `disabled` | `<input>` | Deaktivert. Labelen får markør og nedtonet farge av seg selv |
 | `aria-invalid="true"` | `<input>` | Feiltilstand. Settes automatisk av `<ix-field>` når feilmeldingen har innhold |
-| `tooltip` / `tooltip-label` / `tooltip-placement` | `<ix-field>` | Info-knapp i label-raden. `tooltip-label` er knappens tilgjengelige navn og må oppgis |
+| `tooltip` / `tooltip-label` / `tooltip-placement` | `<ix-field>` | Info-knapp i label-raden. `tooltip-label` overstyrer knappens innebygde navn (standard «Mer informasjon», følger `lang`) |
 
 `indeterminate` finnes ikke som HTML-attributt. Sett det som DOM-property: `checkbox.indeterminate = true`.
 
@@ -360,7 +360,7 @@ Trenger checkboxen hjelpetekst, feilmelding eller tooltip, legger du den inni `<
 | `errorMessage` | `string` | Nei | | Feilmelding. Setter `aria-invalid="true"` på input når den har innhold |
 | `indeterminate` | `boolean` | Nei | `false` | Delvis valgt. Settes som DOM-property på input |
 | `tooltip` | `string` | Nei | | Tooltip-innhold. Gir en info-knapp i label-raden |
-| `tooltipLabel` | `string` | Nei | | Tilgjengelig navn på info-knappen. Må settes når `tooltip` er satt, og skal oversettes |
+| `tooltipLabel` | `string` | Nei | | Overstyrer navnet på info-knappen. Standard er «Mer informasjon» på nb, «Meir informasjon» på nn og «More information» på en, fra `lang` |
 | `tooltipPlacement` | `'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' \| 'left' \| 'right'` | Nei | `'top'` | Plassering av tooltipen |
 | `className` | `string` | Nei | | CSS-klasse på ytterste element: `<ix-field>` når komponenten har en field-wrapper (se under), ellers direkte på `.ix-checkbox`-wrapperen |
 | `ref` | `Ref<HTMLInputElement>` | Nei | | Ref videresendes til `<input>`-elementet |

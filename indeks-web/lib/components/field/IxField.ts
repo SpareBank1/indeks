@@ -77,6 +77,8 @@
  * // → aria-invalid fjernes
  */
 
+import { createTexts, resolveLocale } from '@sb1/indeks-locale';
+import { localizedText } from '../../utils/locale.js';
 import { createPatternFormatter, registerFormat, resolveFormat, type FieldFormatter } from './formats.js';
 
 type NativeControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
@@ -85,6 +87,15 @@ type TextControl = HTMLInputElement | HTMLTextAreaElement;
 // Globalt teller for å garantere unike IDer på tvers av alle ix-field-instanser
 // på siden. Enkel og deterministisk — ingen UUID-avhengighet nødvendig.
 let fieldCounter = 0;
+
+const TEXTS = createTexts({
+    moreInformation: { nb: 'Mer informasjon', nn: 'Meir informasjon', en: 'More information' },
+    charsMinimum: {
+        nb: (current: number, min: string) => `${current} tegn (minimum ${min})`,
+        nn: (current: number, min: string) => `${current} teikn (minimum ${min})`,
+        en: (current: number, min: string) => `${current} characters (minimum ${min})`,
+    },
+});
 
 const ICON_URL = 'https://cdn.sparebank1.no/icons/info.svg';
 
@@ -374,7 +385,7 @@ export class IxField extends HTMLElement {
         if (max) {
             el.textContent = `${current}/${max}`;
         } else if (min) {
-            el.textContent = `${current} tegn (minimum ${min})`;
+            el.textContent = TEXTS(resolveLocale(this)).charsMinimum(current, min);
         }
     }
 
@@ -626,18 +637,14 @@ export class IxField extends HTMLElement {
     // Injiserer info-ikon-knapp i label-row når tooltip-attributt er satt.
     // label-row er alltid til stede etter _wire(), så her er det bare knappen som endres.
     private _setupTooltipBtn(content: string): void {
-        const tooltipLabel = this.getAttribute('tooltip-label');
-        if (import.meta.env.DEV && !tooltipLabel) {
-            console.warn('[ix-field] tooltip er satt uten tooltip-label. Knappen mangler tilgjengelig navn på riktig språk (WCAG 4.1.2). Sett tooltip-label="Mer informasjon" (bokmål), "Meir informasjon" (nynorsk) eller "More information" (engelsk).');
-        }
+        const tooltipLabel = localizedText(this, 'tooltip-label', TEXTS, 'moreInformation');
 
         // Oppdater eksisterende knapp om den allerede finnes
         const existingBtn = this.querySelector<HTMLButtonElement>('.ix-field__tooltip-btn');
         if (existingBtn) {
             existingBtn.setAttribute('data-tooltip', content);
             existingBtn.setAttribute('data-tooltip-placement', this.getAttribute('tooltip-placement') ?? 'top');
-            if (tooltipLabel) existingBtn.setAttribute('aria-label', tooltipLabel);
-            else existingBtn.removeAttribute('aria-label');
+            existingBtn.setAttribute('aria-label', tooltipLabel);
             return;
         }
 
@@ -651,7 +658,7 @@ export class IxField extends HTMLElement {
         btn.className = 'ix-field__tooltip-btn';
         btn.setAttribute('data-tooltip', content);
         btn.setAttribute('data-tooltip-placement', this.getAttribute('tooltip-placement') ?? 'top');
-        if (tooltipLabel) btn.setAttribute('aria-label', tooltipLabel);
+        btn.setAttribute('aria-label', tooltipLabel);
 
         const icon = document.createElement('span');
         icon.className = 'ix-icon';

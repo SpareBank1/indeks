@@ -62,13 +62,13 @@ Komponenten kobler `for`/`id` og `aria-describedby` automatisk.
 
 ### Med tooltip
 
-Bruk `tooltip` for å gi ekstra kontekst som ikke er kritisk for å fullføre oppgaven. Sett alltid `tooltipLabel` på riktig språk — det er det tilgjengelige navnet på info-knappen.
+Bruk `tooltip` for å gi ekstra kontekst som ikke er kritisk for å fullføre oppgaven. Info-knappen får navn på sidens språk av seg selv. Se [Tooltip](/docs/komponenter/skjema/tooltip#språk-og-tekster).
 
 <Tabs groupId="variant">
 <TabItem value="html" label="HTML">
 
 ```jsx live
-<ix-field tooltip="Maks 500 tegn, ingen HTML" tooltip-label="Mer informasjon om Beskrivelse">
+<ix-field tooltip="Maks 500 tegn, ingen HTML">
   <label>Beskrivelse</label>
   <div class="ix-text-area">
     <textarea></textarea>
@@ -84,7 +84,7 @@ Bruk `tooltip` for å gi ekstra kontekst som ikke er kritisk for å fullføre op
 <TextArea
   label="Beskrivelse"
   tooltip="Maks 500 tegn, ingen HTML"
-  tooltipLabel="Mer informasjon om Beskrivelse"
+ 
 />
 ```
 

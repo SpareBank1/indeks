@@ -79,7 +79,6 @@ export const MinMaxLength: Story = {
 export const MedTooltip: Story = {
   args: {
     tooltip: 'Fullt juridisk navn som det står i passet',
-    tooltipLabel: 'Mer informasjon om Navn',
   },
   render: (args) => {
     return <TextField {...args} />;
@@ -89,10 +88,10 @@ export const MedTooltip: Story = {
 export const TooltipPlassering: Story = {
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', padding: '3rem' }}>
-      <TextField label="Top (standard)" tooltip="Tekst over feltet" tooltipPlacement="top" tooltipLabel="Mer informasjon" />
-      <TextField label="Bottom" tooltip="Tekst under feltet" tooltipPlacement="bottom" tooltipLabel="Mer informasjon" />
-      <TextField label="Left" tooltip="Tekst til venstre" tooltipPlacement="left" tooltipLabel="Mer informasjon" />
-      <TextField label="Right" tooltip="Tekst til høyre" tooltipPlacement="right" tooltipLabel="Mer informasjon" />
+      <TextField label="Top (standard)" tooltip="Tekst over feltet" tooltipPlacement="top" />
+      <TextField label="Bottom" tooltip="Tekst under feltet" tooltipPlacement="bottom" />
+      <TextField label="Left" tooltip="Tekst til venstre" tooltipPlacement="left" />
+      <TextField label="Right" tooltip="Tekst til høyre" tooltipPlacement="right" />
     </div>
   ),
 };
