@@ -214,9 +214,9 @@ En knapp med bare ikon og ingen `aria-label` er usynlig for skjermlesere. Bruker
 
 ### Laster
 
-Når en asynkron operasjon er i gang, sett `loading` og `loadingLabel`. Knappen deaktiveres, en spinner vises, og `loadingLabel` annonseres til skjermleseren.
+Når en asynkron operasjon er i gang, sett `loading`. Knappen deaktiveres, en spinner vises, og «Laster» annonseres til skjermleseren. Vil du si mer om hva som skjer, sender du `loadingLabel`.
 
-I React erstattes children (inkludert ikon) automatisk med spinner og `loadingLabel`. I HTML må du selv erstatte innholdet og sette `disabled` + `data-loading="true"`.
+I React erstattes children (inkludert ikon) automatisk med spinner og lastetekst. I HTML må du selv erstatte innholdet og sette `disabled` + `data-loading="true"`.
 
 Spinneren arver knappens tekstfarge, så den får riktig kontrast i alle varianter — også på fylt primary-bakgrunn.
 
@@ -236,11 +236,44 @@ Spinneren arver knappens tekstfarge, så den får riktig kontrast i alle variant
 
 ```tsx live
 <>
-  <Button loading loadingLabel="Sender...">Primary</Button>
-  <Button variant="secondary" loading loadingLabel="Sender...">Secondary</Button>
-  <Button variant="tertiary" loading loadingLabel="Sender...">Tertiary</Button>
+  <Button loading>Primary</Button>
+  <Button variant="secondary" loading>Secondary</Button>
+  <Button variant="tertiary" loading>Tertiary</Button>
   <Button danger loading loadingLabel="Sletter...">Danger</Button>
 </>
+```
+
+</TabItem>
+</Tabs>
+
+### Språk og tekster
+
+Lastteksten må være på sidens språk. Står knappen i en seksjon på et annet språk, setter du `lang` på seksjonen. Se [Språk](/docs/kom-i-gang/sprak).
+
+<Tabs groupId="variant">
+<TabItem value="html" label="HTML">
+
+I HTML skriver du teksten selv, på språket i `lang`.
+
+```jsx live
+<section lang="en-GB">
+  <button class="ix-button" data-variant="primary" data-loading="true" type="button"
+          disabled aria-label="Loading">
+    <span class="ix-spinner" aria-hidden="true" />
+    Loading
+  </button>
+</section>
+```
+
+</TabItem>
+<TabItem value="react" label="React">
+
+I React har komponenten teksten på bokmål, nynorsk og engelsk, og velger ut fra nærmeste `lang`. `loadingLabel` overstyrer den.
+
+```tsx live
+<section lang="en-GB">
+  <Button loading>Send</Button>
+</section>
 ```
 
 </TabItem>
@@ -389,7 +422,7 @@ overalt gjør det at alle handlinger ser like viktige ut.
 ### Hva du selv må sørge for
 
 - Ikonknapper må ha `aria-label`. Knapper uten synlig tekst er meningsløse for skjermlesere uten en beskrivende label. Labelen skal beskrive handlingen, ikke ikonet: `aria-label="Slett melding"`, ikke `aria-label="Søppelkasse-ikon"`.
-- Gi `loadingLabel` ved loading-tilstand. Uten denne er knappen anonym for skjermlesere mens den laster.
+- Sett riktig `lang`. Lastteksten velges ut fra den. Send `loadingLabel` når du kan si mer om hva som skjer, f.eks. «Sender inn». I HTML må du sette `aria-label` selv, ellers er knappen anonym for skjermlesere mens den laster.
 - Unngå disabled som standard. Disabled-knapper sier ikke brukeren hva som mangler. Der det er mulig, la knappen være aktiv og gi tydelig feilmelding ved innsending.
 - Bruk riktig element: `<button>` (standard) for handlinger og `as="a"` / `<a>` for navigasjon. Ikke legg click-handlers på `<div>` eller `<span>`.
 - Ikke stol på farge alene. Forskjeller mellom knappetyper må ikke kun kommuniseres med farge. Tekst og eventuelt ikon må også skille dem fra hverandre.
@@ -399,7 +432,7 @@ overalt gjør det at alle handlinger ser like viktige ut.
 
 - **`type="button"`** settes som standard så knappen ikke sender inn skjema utilsiktet.
 - **`disabled`** settes ved `loading=true` slik at knappen ikke kan aktiveres mens operasjonen pågår.
-- **`aria-label`** byttes til `loadingLabel` ved loading slik at skjermleser-brukere vet hva som skjer.
+- **`aria-label`** byttes til `loadingLabel`, eller til «Laster» på språket fra `lang`, ved loading slik at skjermleser-brukere vet hva som skjer.
 - **Spinner** rendres automatisk ved `loading=true` og erstatter eventuelle ikoner.
 - **Fokusindikator** via `:focus-visible` — synlig for tastaturbrukere, ikke for mus.
 
@@ -416,7 +449,7 @@ overalt gjør det at alle handlinger ser like viktige ut.
 | `variant` | `'primary' \| 'secondary' \| 'tertiary'` | `'primary'` | Visuell variant |
 | `danger` | `boolean` | `false` | Bruk fare-farger for destruktive handlinger |
 | `loading` | `boolean` | `false` | Vis lasteindikator og deaktiver for skjermlesere |
-| `loadingLabel` | `string` | | Tekst vist og annonsert av skjermleser under lasting. Påkrevd når `loading=true` |
+| `loadingLabel` | `string` | «Laster» på språket fra `lang` | Overstyrer teksten skjermleseren annonserer under lasting |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Størrelse |
 | `width` | `'full' \| 'auto'` | `'auto'` | `'full'` strekker knappen til full bredde av forelderen |
 | `iconOnly` | `boolean` | `false` | Gjør knappen rund — bruk kun når innholdet er et enkelt ikon. Krever `aria-label` |

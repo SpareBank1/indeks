@@ -94,7 +94,6 @@ export const Ekstern: Story = {
         title: 'Les mer hos SpareBank 1',
         subtitle: 'sparebank1.no',
         external: true,
-        externalLabel: '(åpnes i ny fane)',
     },
 };
 

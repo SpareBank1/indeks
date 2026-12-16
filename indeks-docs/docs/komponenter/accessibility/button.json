@@ -23,8 +23,8 @@
       "wcag": ["4.1.2"]
     },
     {
-      "summary": "Gi loadingLabel ved loading-tilstand",
-      "details": "Når loading=true vises loadingLabel som knappens innhold og aria-label. Uten loadingLabel er knappen anonym for skjermlesere under lasting. Bruk norsk tekst som «Sender inn…» eller «Laster…».",
+      "summary": "Sett riktig lang, og gi loadingLabel når du kan si mer",
+      "details": "Når loading=true brukes loadingLabel som aria-label. Uten loadingLabel bruker React-komponenten «Laster» på språket fra lang (nynorsk «Lastar», engelsk «Loading»). I HTML må du sette aria-label selv. Bruk en tekst som «Sender inn…» når du kan si mer om hva som skjer.",
       "wcag": ["4.1.2", "3.3.1"]
     },
     {

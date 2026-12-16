@@ -1,6 +1,13 @@
+import { createTexts } from '@sb1/indeks-locale';
+import { useLocale } from '@sb1/indeks-locale/react';
 import { cn } from '../../../cn';
-import { forwardRef } from 'react';
+import { forwardRef, useCallback, useRef } from 'react';
 import type { ButtonHTMLAttributes, JSX, MouseEvent } from 'react';
+
+// Suffiks etter chip-teksten («Sparing, fjern»), så overstyringen har samme form.
+const TEXTS = createTexts({
+    remove: { nb: 'fjern', nn: 'fjern', en: 'remove' },
+});
 
 export interface RemovableChipProps
     extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
@@ -9,11 +16,10 @@ export interface RemovableChipProps
     /** @default "md" */
     size?: 'sm' | 'md';
     /**
-     * Suffiks som legges til det tilgjengelige navnet, f.eks. "fjern" gir
-     * «Sparing fjern». Påkrevd og må sendes inn på brukerens språk (i18n) —
-     * komponenten har ingen hardkodet fallback.
+     * Overstyrer suffikset som legges til det tilgjengelige navnet, f.eks.
+     * "fjern" gir «Sparing, fjern». @default «fjern» på språket fra `lang`
      */
-    removeLabel: string;
+    removeLabel?: string;
     /** Kalles når chipen fjernes (klikk / Enter / Mellomrom). */
     onRemove?: () => void;
     /** Viser chipen i feiltilstand med mørkerødt fyll. Slår `readOnly` hvis begge er satt. */
@@ -47,6 +53,17 @@ export const RemovableChip = forwardRef<HTMLButtonElement, RemovableChipProps>(
         },
         ref
     ): JSX.Element {
+        const buttonRef = useRef<HTMLButtonElement>(null);
+        const setRef = useCallback(
+            (node: HTMLButtonElement | null) => {
+                buttonRef.current = node;
+                if (typeof ref === 'function') ref(node);
+                else if (ref) ref.current = node;
+            },
+            [ref]
+        );
+        const texts = TEXTS(useLocale(buttonRef));
+
         // Samme rangering som RadioGroup og CheckboxGroup utleder data-state med.
         const dataState = error ? 'error' : readOnly ? 'readonly' : undefined;
 
@@ -61,14 +78,14 @@ export const RemovableChip = forwardRef<HTMLButtonElement, RemovableChipProps>(
 
         return (
             <button
-                ref={ref}
+                ref={setRef}
                 type={type ?? 'button'}
                 className={cn('ix-chip', className)}
                 data-removable=""
                 data-size={size !== 'md' ? size : undefined}
                 data-state={dataState}
                 aria-disabled={readOnly ? 'true' : undefined}
-                aria-label={`${children} ${removeLabel}`}
+                aria-label={`${children}, ${removeLabel ?? texts.remove}`}
                 onClick={handleClick}
                 {...props}
             >

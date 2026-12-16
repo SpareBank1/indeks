@@ -9,7 +9,7 @@
     },
     {
       "summary": "Gi removable chip et tilgjengelig fjern-navn",
-      "details": "Removable chip fjernes ved klikk på hele chipen, og krysset er kun et dekorativt CSS-ikon. Send removeLabel (React) eller sett hele aria-label (HTML), f.eks. «Sparing fjern». Uten det hører skjermleserbrukeren bare «Sparing, knapp» og vet ikke at aktivering fjerner chipen. Konsumenten er ansvarlig for riktig språk (bokmål «fjern», nynorsk «fjern», engelsk «remove») — komponenten har ingen hardkodet fallback.",
+      "details": "Removable chip fjernes ved klikk på hele chipen, og krysset er kun et dekorativt CSS-ikon. React-komponenten setter suffikset selv ut fra lang; removeLabel overstyrer det. I HTML setter du hele aria-label, f.eks. «Sparing, fjern». Uten fjern-navn hører skjermleserbrukeren bare «Sparing, knapp» og vet ikke at aktivering fjerner chipen. Innebygd suffiks: bokmål «fjern», nynorsk «fjern», engelsk «remove».",
       "wcag": ["4.1.2", "2.4.6", "2.5.3"]
     },
     {
@@ -52,8 +52,8 @@
     { "id": "2.4.7", "notes": "Tydelig fokusindikator via :focus-visible med outline-token." },
     { "id": "3.2.1", "notes": "Fokus trigger ingen kontekstendring." },
     { "id": "1.4.3", "notes": "Tekstfarge mot fill-main-subtle-tokens i alle interaksjonstilstander. Disabled-tilstand (opacity: 0.4) er unntatt fra kravet per WCAG. I feiltilstand står invertert forgrunn mot fill-danger-default (ca. 5,5:1), og skrivebeskyttet foreground-main-read-only mot fill-interactive-read-only (ca. 4,6:1) — begge over 4,5:1, men read-only har liten margin." },
-    { "id": "4.1.2", "notes": "Native <button> med implisitt rolle=button og navn fra aria-label «[label] [removeLabel]». Native disabled-attributt eksponeres til hjelpemidler." },
-    { "id": "2.5.3", "notes": "Den synlige label-teksten inngår i det tilgjengelige navnet («[label] [removeLabel]»)." },
+    { "id": "4.1.2", "notes": "Native <button> med implisitt rolle=button og navn fra aria-label «[label], [removeLabel]». Native disabled-attributt eksponeres til hjelpemidler." },
+    { "id": "2.5.3", "notes": "Den synlige label-teksten inngår i det tilgjengelige navnet («[label], [removeLabel]»)." },
     { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px, unntatt sm i kompakt tetthet, der den er 22 px høy. Se konsumentansvaret." }
   ],
   "notRelevant": [
@@ -103,7 +103,7 @@
     { "key": "Space", "action": "Fjerner chipen" }
   ],
   "screenReader": [
-    "Ved fokus: \"[label] [removeLabel], knapp\" (f.eks. «Sparing fjern, knapp»)",
-    "Deaktivert: \"[label] [removeLabel], knapp, deaktivert\""
+    "Ved fokus: \"[label], [removeLabel], knapp\" (f.eks. «Sparing, fjern, knapp»)",
+    "Deaktivert: \"[label], [removeLabel], knapp, deaktivert\""
   ]
 }

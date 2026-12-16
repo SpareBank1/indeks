@@ -13,8 +13,8 @@
       "wcag": ["1.3.1", "2.4.6"]
     },
     {
-      "summary": "Send inn oversatt tekst for ekstern lenke",
-      "details": "Ved ekstern lenke åpnes siden i ny fane. Komponenten viser open_in_new-ikonet, men har ingen hardkodet tekst: konsumenten må sende inn externalLabel på brukerens språk (f.eks. \"(åpnes i ny fane)\", \"(opnar i ny fane)\", \"(opens in a new tab)\"). I HTML legges teksten i et .ix-sr-only-element inni lenken.",
+      "summary": "Sett riktig lang for ekstern lenke",
+      "details": "Ved ekstern lenke åpnes siden i ny fane. Komponenten viser open_in_new-ikonet. React-komponenten legger til teksten selv ut fra lang (\"(åpnes i ny fane)\", \"(opnast i ny fane)\", \"(opens in a new tab)\"), og externalLabel overstyrer den. I HTML legges teksten i et .ix-sr-only-element inni lenken.",
       "wcag": ["3.2.5", "2.4.4"]
     },
     {

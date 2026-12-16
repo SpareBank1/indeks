@@ -57,7 +57,7 @@ export const migrering: MigreringsRad[] = [
             { navn: 'TertiaryButton', url: 'https://sparebank1.github.io/designsystem/?path=/docs/komponenter-buttons-tertiarybutton--docs' },
         ],
         til: { type: 'komponent', komponenter: ['Button'] },
-        hvaEndres: <>Én komponent med <code>variant="primary"</code>, <code>"secondary"</code> eller <code>"tertiary"</code>. <code>isLoading</code> blir <code>loading</code>, og da er <code>loadingLabel</code> påkrevd. <code>isDisabled</code> blir <code>disabled</code>. <code>leftIcon</code> og <code>rightIcon</code> finnes ikke: legg <code>Icon</code> i children.</>,
+        hvaEndres: <>Én komponent med <code>variant="primary"</code>, <code>"secondary"</code> eller <code>"tertiary"</code>. <code>isLoading</code> blir <code>loading</code>. <code>isDisabled</code> blir <code>disabled</code>. <code>leftIcon</code> og <code>rightIcon</code> finnes ikke: legg <code>Icon</code> i children.</>,
     },
     {
         område: 'Knapper',
@@ -547,7 +547,7 @@ export const migrering: MigreringsRad[] = [
             { navn: 'ChipRemovable', url: 'https://sparebank1.github.io/designsystem/?path=/docs/komponenter-chips--docs' },
         ],
         til: { type: 'komponent', komponenter: [{ navn: 'RemovableChip', href: '/docs/komponenter/chip/removable', tittel: 'Removable chip' }] },
-        hvaEndres: <><code>removeLabel</code> er påkrevd.</>,
+        hvaEndres: <>Fjern-teksten er innebygd. Send <code>removeLabel</code> bare for å overstyre den.</>,
     },
     {
         område: 'Ikoner og annet',

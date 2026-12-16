@@ -144,3 +144,39 @@ describe('Card', () => {
         });
     });
 });
+
+describe('Card innebygd tekst for eksterne lenker', () => {
+    const linkName = (container: HTMLElement) => container.querySelector('a')?.textContent;
+
+    it('bruker bokmål uten lang', () => {
+        const { container } = render(<Card href="https://example.com" title="Les mer" external />);
+        expect(linkName(container)).toBe('Les mer (åpnes i ny fane)');
+    });
+
+    it('bruker nynorsk fra lang på en forelder', () => {
+        const { container } = render(
+            <div lang="nn">
+                <Card href="https://example.com" title="Les meir" external />
+            </div>
+        );
+        expect(linkName(container)).toBe('Les meir (opnast i ny fane)');
+    });
+
+    it('bruker engelsk fra lang på en forelder', () => {
+        const { container } = render(
+            <div lang="en">
+                <Card href="https://example.com" title="Read more" external />
+            </div>
+        );
+        expect(linkName(container)).toBe('Read more (opens in a new tab)');
+    });
+
+    it('externalLabel vinner over innebygd tekst', () => {
+        const { container } = render(
+            <div lang="en">
+                <Card href="https://example.com" title="Read more" external externalLabel="(external)" />
+            </div>
+        );
+        expect(linkName(container)).toBe('Read more (external)');
+    });
+});

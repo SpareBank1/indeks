@@ -76,6 +76,35 @@ Spinner viser at noe lastes inn eller at en operasjon pågår. Den er ikke-inter
 </TabItem>
 </Tabs>
 
+### Språk og tekster
+
+Standardteksten må være på sidens språk. Står spinneren i en seksjon på et annet språk, setter du `lang` på seksjonen. Se [Språk](/docs/kom-i-gang/sprak).
+
+<Tabs groupId="variant">
+<TabItem value="html" label="HTML">
+
+I HTML skriver du teksten selv, på språket i `lang`.
+
+```jsx live
+<section lang="en-GB">
+  <div class="ix-spinner" role="status" aria-label="Loading..." data-size="md"></div>
+</section>
+```
+
+</TabItem>
+<TabItem value="react" label="React">
+
+I React har komponenten teksten på bokmål, nynorsk og engelsk, og velger ut fra nærmeste `lang`. `loadingLabel` overstyrer den.
+
+```tsx live
+<section lang="en-GB">
+  <Spinner />
+</section>
+```
+
+</TabItem>
+</Tabs>
+
 ### Størrelser
 
 <Tabs groupId="variant">
@@ -107,14 +136,14 @@ Spinner viser at noe lastes inn eller at en operasjon pågår. Den er ikke-inter
 
 ### Hva du selv må sørge for
 
-- Gi alltid en meningsfull `loadingLabel`. Standard-labelen (`Laster...`) er et nødanker. Gi en kontekstuell tekst som `loadingLabel="Henter kontooversikt..."` der du kan.
+- Sett riktig `lang`. Standardteksten («Laster...», «Lastar...» eller «Loading...») velges ut fra den. Den sier ikke hva som lastes, så gi en kontekstuell tekst som `loadingLabel="Henter kontooversikt..."` der du kan.
 - Sørg for at spinneren er synlig i konteksten. Fargen (`--ix-color-foreground-main-default`, eller tekstfargen inni Button) kan ha dårlig kontrast mot noen bakgrunner. Sjekk kontrasten i den faktiske konteksten.
 - Gi etterfølgende tilbakemelding. Skjermlesere hører status-meldingen, men bør også høre hva som skjedde etter lasting. Sørg for at resultatsiden eller innholdet er annonsert korrekt.
 
 ### Hva komponenten gjør automatisk
 
 - **`role="status"`** setter en ARIA live region (politeness: polite) — skjermlesere annonserer `aria-label`-verdien uten å avbryte pågående tale.
-- **`aria-label`** settes automatisk basert på `loadingLabel` → `label` → `'Laster...'`.
+- **`aria-label`** settes automatisk basert på `loadingLabel` → `label` → «Laster...» på språket fra `lang`.
 - **`prefers-reduced-motion`** stopper animasjonen helt for brukere som har slått av bevegelse i operativsystemet.
 
 <KeyboardAndScreenReader data={a11yData} />
@@ -129,7 +158,7 @@ Spinner viser at noe lastes inn eller at en operasjon pågår. Den er ikke-inter
 |------|------|----------|-------------|
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Størrelse på hjulet |
 | `label` | `string` | | Synlig tekst under hjulet. Brukes som `aria-label` om `loadingLabel` ikke er satt |
-| `loadingLabel` | `string` | `'Laster...'` | Tilgjengelig navn for skjermlesere. Overstyrer `label` |
+| `loadingLabel` | `string` | «Laster...» på språket fra `lang` | Tilgjengelig navn for skjermlesere. Overstyrer `label` og standardteksten |
 | `className` | `string` | | Ekstra CSS-klasser |
 
 I tillegg støttes alle standard HTML `<div>`-attributter (`id`, `style`, `aria-*` osv.).
