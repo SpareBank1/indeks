@@ -1,8 +1,10 @@
 import { cn } from '../../../cn';
-import type { ComponentPropsWithoutRef, ElementType, JSX, ReactNode } from 'react';
+import { forwardRef } from 'react';
+import type { ComponentPropsWithoutRef, ElementType, ForwardedRef, JSX, ReactNode } from 'react';
 export type TextProps<As extends ElementType> = {
     /** Elementtypen som skal brukes - standard er 'p' */
     as?: As;
+    ref?: React.Ref<HTMLElement>;
     /** Innholdet som skal vises i tekst-komponenten */
     children?: ReactNode;
     /** Ekstra CSS-klasser som skal legges til komponenten */
@@ -15,7 +17,11 @@ export type TextProps<As extends ElementType> = {
     long?: boolean;
 } & ComponentPropsWithoutRef<As>;
 
-export function Text<As extends ElementType = 'p'>(props: TextProps<As>): JSX.Element {
+interface TextComponent {
+    <As extends ElementType = 'p'>(props: TextProps<As>): JSX.Element;
+}
+
+export const Text = forwardRef(function Text(props: TextProps<ElementType>, ref: ForwardedRef<HTMLElement>): JSX.Element {
     const {
         as: Component = 'p',
         className,
@@ -30,9 +36,10 @@ export function Text<As extends ElementType = 'p'>(props: TextProps<As>): JSX.El
     return (
         <Component
             {...restProps}
+            ref={ref}
             data-size={size}
             data-long={long || undefined}
             className={cn('ix-text', { 'ix-mb-md': addRecommendedSpacing }, className)}
         />
     );
-}
+}) as TextComponent;

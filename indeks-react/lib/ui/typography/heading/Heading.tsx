@@ -1,5 +1,5 @@
 import { cn } from '../../../cn';
-import React, { type ComponentPropsWithoutRef } from 'react';
+import React, { forwardRef, type ComponentPropsWithoutRef, type ForwardedRef } from 'react';
 
 type HeadingElement = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 type size = '2xl' | 'xl' | 'lg' | 'md' | 'sm' | 'xs';
@@ -46,7 +46,10 @@ export type HeadingProps = React.ComponentProps<HeadingElement> & {
     addRecommendedSpacing?: boolean;
 } & ComponentPropsWithoutRef<HeadingElement>;
 
-export const Heading = ({ as, className, size, addRecommendedSpacing, ...rest }: HeadingProps) => {
+export const Heading = forwardRef(function Heading(
+    { as, className, size, addRecommendedSpacing, ...rest }: HeadingProps,
+    ref: ForwardedRef<HTMLHeadingElement>,
+) {
     const Component = as;
     const headingSize = size ?? getsizeFromElement(as);
 
@@ -55,6 +58,7 @@ export const Heading = ({ as, className, size, addRecommendedSpacing, ...rest }:
             data-size={headingSize}
             className={cn('ix-heading', { [getSpacingFromElement(headingSize)]: addRecommendedSpacing }, className)}
             {...rest}
+            ref={ref}
         />
     );
-};
+});

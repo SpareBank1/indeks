@@ -1,8 +1,25 @@
+import { createRef } from 'react';
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { Text } from './Text';
 
 describe('Text', () => {
+    it('sender ref til elementet', () => {
+        const ref = createRef<HTMLElement>();
+        const { container } = render(<Text ref={ref}>Tekst</Text>);
+        expect(ref.current).toBe(container.firstElementChild);
+    });
+
+    it('sender ref til elementet fra as', () => {
+        const ref = createRef<HTMLElement>();
+        render(<Text as="span" ref={ref}>Tekst</Text>);
+        expect(ref.current?.tagName).toBe('SPAN');
+    });
+
+    it('er en forwardRef-komponent', () => {
+        expect((Text as { $$typeof?: symbol }).$$typeof).toBe(Symbol.for('react.forward_ref'));
+    });
+
     it('has no data-long by default', () => {
         const { container } = render(<Text>Tekst</Text>);
         expect(container.querySelector('p.ix-text')?.hasAttribute('data-long')).toBe(false);
