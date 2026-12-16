@@ -1,5 +1,41 @@
 # @sb1/indeks-web
 
+## 0.29.0
+
+### Minor Changes
+
+- 7605c42: Ny `<ix-calendar>`: en månedsvisning der brukeren velger én dato. Den har piltaster og Page Up/Down, måned- og årsliste, `min`/`max` og `data-disabled-dates`, og sender `change` med valgt dato som ISO i `detail.value`.
+  
+  Knapp- og listenavnene er innebygde på bokmål, nynorsk og engelsk. Språket kommer fra `lang` på kalenderen eller nærmeste forelder, ellers bokmål. `data-prev-label`, `data-next-label`, `data-month-label`, `data-year-label` og `data-today-label` overstyrer dem. Nederst er en «I dag»-knapp som velger dagens dato. Den vises bare når dagens dato kan velges.
+- 5354019: Combobox har innebygde tekster på bokmål, nynorsk og engelsk, valgt fra nærmeste `lang`. `noHitsText` er ikke lenger påkrevd, og `data-no-hits-text`, `data-remove-chip-label`, `data-chips-label`, `data-arrow-hint-text`, `data-results-text` og `toggleLabel` overstyrer standardteksten. Antall treff leses nå alltid opp for skjermleser, også uten `data-results-text`. Dev-advarslene for manglende tekster er fjernet.
+- ba1e927: Combobox: lista stemmer nå med det som står i feltet etter et valg. Med ett valg viser lista alle alternativene igjen, ikke bare treffene fra søket. Med flervalg blir søket stående etter et valg, så brukeren kan velge flere treff etter hverandre. Søket tømmes når lista lukkes.
+- 41ff312: DateField åpner `<ix-calendar>` i en popup når brukeren har mus eller styreflate og vinduet er minst 768 px bredt. På touch, i smale vinduer og ved 400 % zoom brukes nettleserens egen velger som før.
+  
+  - `data-picker` (React: `picker`) velger kalender: `auto` (standard), `calendar` eller `native`. Vil du beholde nettleserens velger overalt, sett `native`.
+  - `data-disabled-dates` (React: `disabledDates`) sperrer enkeltdatoer i kalenderen. Nettleserens velger kjenner dem ikke, så valider dem også.
+  - Kalenderknappen og popupen har innebygde navn på bokmål, nynorsk og engelsk. `openLabel` er ikke lenger påkrevd, og `dialogLabel` (HTML: `data-dialog-label`) er ny.
+- 500ec63: Field: info-knappen (med labelteksten i navnet) og tegntelleren har innebygde tekster på bokmål, nynorsk og engelsk, valgt fra `lang`. `tooltip-label` / `tooltipLabel` er nå valgfri og overstyrer standardteksten.
+- 2c3f445: **Breaking:** PhoneNumberField viser én feilmelding om gangen, under begge feltene. Har både `countryErrorMessage` og `errorMessage` innhold, vises bare feilen for landkoden, og bare landvelgeren markeres som ugyldig. Meldingene sto før under hvert sitt felt, og den for landkoden fikk bare plass til et par ord per linje i den smale kolonnen. Propene er de samme, men meldingen ligger nå i gruppens `[data-field="error"]`, ikke i de indre feltene. Bruker du HTML, flytter du feilmeldingen dit.
+  
+  I HTML angir `data-error-field="country"` eller `"number"` på `<ix-phone-number-field>` hvilket felt gruppefeilen gjelder. Det feltet får `aria-invalid="true"` og meldingen i `aria-describedby`.
+- 80711cc: PhoneNumberField: landnavnene følger `lang`, på bokmål, nynorsk og engelsk. **Breaking:** `data-locale` er fjernet. Sett `lang` på komponenten eller et element rundt. I React er `locale`-propen fjernet (og typen `CountryLocale`), sett `lang` på komponenten.
+- 152ce79: Table har innebygde tekster for sortering og loading på bokmål, nynorsk og engelsk, valgt fra `lang`. `sort-ascending-label`, `sort-descending-label`, `sort-none-label` og `loading-label` (`sortLabels` og `loadingLabel` i React) er valgfrie overstyringer. Dev-advarslene om manglende tekster er fjernet.
+
+### Patch Changes
+
+- 11a7b21: Combobox viser «Ingen treff» i et panel under feltet, der lista ellers står. Før ble den tomme lista liggende som en smal ramme oppå meldingen. Ved 0 treff setter `<ix-combobox>` nå `data-empty` på `.ix-combobox__listbox`, og plasserer `.ix-combobox__no-hits` med `position: fixed` på samme måte som lista.
+  
+  Skjermlesere får nå med seg «Ingen treff». Teksten annonseres fra den samme skjulte statusregionen som antall treff, og den synlige meldingen har `aria-hidden="true"`. Ved 0 treff blir `aria-expanded` `false`, som i APG-eksempelet. Annonseringen venter 1400 ms i stedet for 250 ms, fordi VoiceOver ellers avbryter meldingen med ekkoet av ordet brukeren skrev, og «Ingen treff» gjentas ikke for hvert tegn. Søkefeltet har fått `spellcheck="false"`.
+  
+  Treffer søket bare deaktiverte alternativer, vises de som deaktiverte, uten «Ingen treff». Antall treff som annonseres, teller også deaktiverte alternativer, så det stemmer med det som vises.
+  
+  Åpnes lista igjen med et søk som ikke gir treff, for eksempel etter Escape, vises «Ingen treff» i stedet for en tom ramme. Når lista åpnes, annonseres også antall treff, eller «Ingen treff».
+- 9f28d57: Combobox: lista følger feltet mens den er åpen, også når feltet flytter seg uten scroll eller resize. Før ble lista stående når for eksempel en modal ble høyere etter et valg.
+- cabf70f: Combobox: lista holder seg innenfor skjermen på smale skjermer og ved zoom. Før gikk den utenfor høyre kant, for eksempel ved 200 % zoom på mobil, og det som havnet utenfor, kunne ikke scrolles fram. Lista er fortsatt minst 16rem bred når det er plass.
+  
+  Combobox: chevronen i en combobox lenger ned legger seg ikke lenger over en åpen liste.
+- 300b2fb: Combobox: når verdien settes fra kode, for eksempel med `reset` eller `setValue` i React Hook Form, viser lista alle alternativene igjen. Før ble filteret fra et tidligere søk stående, så lista stemte ikke med feltet.
+
 ## 0.28.0
 
 ### Minor Changes

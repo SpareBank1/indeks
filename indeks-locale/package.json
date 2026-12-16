@@ -1,6 +1,6 @@
 {
     "name": "@sb1/indeks-locale",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "type": "module",
     "description": "Språket på siden fra lang, og tekster på bokmål, nynorsk og engelsk",
     "homepage": "https://design.sparebank1.no",

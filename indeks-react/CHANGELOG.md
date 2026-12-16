@@ -1,5 +1,52 @@
 # @sb1/indeks-react
 
+## 0.29.0
+
+### Minor Changes
+
+- 36a2481: Accordion, alle delene av den, og ReadMore tar imot standard HTML-attributter som `id`, `lang`, `data-*` og `aria-*` og setter dem på elementet de rendrer.
+- 039e92f: **Breaking:** `ariaLabel` er fjernet fra Checkbox, TextField, TextArea, Select, ToggleSwitch, Combobox, DateField og Table. Bruk det vanlige attributtet `aria-label`, som komponenten setter på feltet eller tabellen.
+- 5354019: Combobox har innebygde tekster på bokmål, nynorsk og engelsk, valgt fra nærmeste `lang`. `noHitsText` er ikke lenger påkrevd, og `data-no-hits-text`, `data-remove-chip-label`, `data-chips-label`, `data-arrow-hint-text`, `data-results-text` og `toggleLabel` overstyrer standardteksten. Antall treff leses nå alltid opp for skjermleser, også uten `data-results-text`. Dev-advarslene for manglende tekster er fjernet.
+- 41ff312: DateField åpner `<ix-calendar>` i en popup når brukeren har mus eller styreflate og vinduet er minst 768 px bredt. På touch, i smale vinduer og ved 400 % zoom brukes nettleserens egen velger som før.
+  
+  - `data-picker` (React: `picker`) velger kalender: `auto` (standard), `calendar` eller `native`. Vil du beholde nettleserens velger overalt, sett `native`.
+  - `data-disabled-dates` (React: `disabledDates`) sperrer enkeltdatoer i kalenderen. Nettleserens velger kjenner dem ikke, så valider dem også.
+  - Kalenderknappen og popupen har innebygde navn på bokmål, nynorsk og engelsk. `openLabel` er ikke lenger påkrevd, og `dialogLabel` (HTML: `data-dialog-label`) er ny.
+- 500ec63: Field: info-knappen (med labelteksten i navnet) og tegntelleren har innebygde tekster på bokmål, nynorsk og engelsk, valgt fra `lang`. `tooltip-label` / `tooltipLabel` er nå valgfri og overstyrer standardteksten.
+- 705ff87: Modal, Popover, DropdownMenu (og `DropdownMenu.Sub`) og MessageRegion tar imot standard HTML-attributter som `id`, `lang`, `data-*` og `aria-*` og setter dem på elementet de rendrer.
+- 5bd5fef: Pagination har innebygde tekster på bokmål, nynorsk og engelsk, valgt ut fra nærmeste `lang`. `previousLabel`, `nextLabel` og `pageLabel` er nå valgfrie og overstyrer de innebygde tekstene.
+  
+  **Breaking:** `ariaLabel` er fjernet. Bruk det vanlige attributtet `aria-label`. Pagination sender også HTML-attributter som `id`, `lang` og `data-*` videre til `<nav>`.
+  
+  `createTexts`, `useLocale`, `LocaleProvider`, `resolveLocale`, `normalizeLocale` og `intlLocale` eksporteres nå fra `@sb1/indeks-react`, så appens egne tekster kan følge samme språk uten at du installerer `@sb1/indeks-locale` selv.
+- 2c3f445: **Breaking:** PhoneNumberField viser én feilmelding om gangen, under begge feltene. Har både `countryErrorMessage` og `errorMessage` innhold, vises bare feilen for landkoden, og bare landvelgeren markeres som ugyldig. Meldingene sto før under hvert sitt felt, og den for landkoden fikk bare plass til et par ord per linje i den smale kolonnen. Propene er de samme, men meldingen ligger nå i gruppens `[data-field="error"]`, ikke i de indre feltene. Bruker du HTML, flytter du feilmeldingen dit.
+  
+  I HTML angir `data-error-field="country"` eller `"number"` på `<ix-phone-number-field>` hvilket felt gruppefeilen gjelder. Det feltet får `aria-invalid="true"` og meldingen i `aria-describedby`.
+- 80711cc: PhoneNumberField: landnavnene følger `lang`, på bokmål, nynorsk og engelsk. **Breaking:** `data-locale` er fjernet. Sett `lang` på komponenten eller et element rundt. I React er `locale`-propen fjernet (og typen `CountryLocale`), sett `lang` på komponenten.
+- 470197c: Apper får nå bare med seg komponentene de importerer. Før fulgte rundt 80 % av biblioteket med selv om appen bare brukte `Button`. Pakken bygges nå med én fil per modul og har `"sideEffects": false`. Importene er de samme som før.
+- 6082f8a: Button, Spinner, RemovableChip og Card har innebygde tekster på bokmål, nynorsk og engelsk, valgt fra nærmeste `lang`. `loadingLabel`, `removeLabel` og `externalLabel` er valgfrie overstyringer. Spinner tar nå imot `ref`.
+  
+  **Breaking:** RemovableChip har nå komma i navnet: «Sparing, fjern» i stedet for «Sparing fjern», også når du sender inn `removeLabel`. Tester som finner chipen på navn, må oppdateres.
+- 0d1606c: `Table.Header`, `Table.Body`, `Table.Empty`, `Table.Toolbar`, `Row.Leading`, `Icon` og `ListElement` sender standard HTML-attributter videre til elementet de rendrer.
+  
+  **Breaking:** `ariaLabel` er fjernet fra Icon. Bruk det vanlige attributtet `aria-label`.
+- 152ce79: Table har innebygde tekster for sortering og loading på bokmål, nynorsk og engelsk, valgt fra `lang`. `sort-ascending-label`, `sort-descending-label`, `sort-none-label` og `loading-label` (`sortLabels` og `loadingLabel` i React) er valgfrie overstyringer. Dev-advarslene om manglende tekster er fjernet.
+- 40031db: Tabs og delene av den tar imot standard HTML-attributter som `id`, `lang`, `data-*` og `aria-*` og setter dem på elementet de rendrer.
+  
+  **Breaking:** `ariaLabel` er fjernet fra `Tabs.List` og `Tabs.Tab`. Bruk det vanlige attributtet `aria-label`.
+- b97bb72: TextField kan høyrejustere teksten i feltet, for eksempel et beløp med `suffix="kr"`, eller kroner og øre i hvert sitt felt. I React setter du `align="end"`, og i HTML `data-align="end"` på `.ix-text-field`.
+- 4c0e9c9: Ny komponent: ToggleSwitch slår en innstilling av eller på med en gang. I HTML er det `.ix-toggle-switch` med `<input type="checkbox" role="switch">` og en label. I React er det `<ToggleSwitch>`. Labelen kan stå til venstre eller høyre, eller være skjult med `aria-label`, og hjelpetekst støttes.
+
+### Patch Changes
+
+- c81fdfd: Combobox: når `value` endres i kontrollert modus, oppdateres nå feltet, chipene og verdien skjemaet sender. Før ble bare alternativene i lista markert, så feltet viste det forrige valget og skjemaet sendte den gamle verdien. Et søk som står i feltet, nullstilles også.
+- ad91c82: `ref` virker nå i React 18 på Grid, Grid.Item, HStack, VStack og Surface.
+- 0ef581d: `types` i `package.json` peker nå på `dist/main.d.ts`, der typefila faktisk ligger. Før pekte den på `dist/lib/main.d.ts`, som ikke finnes, og TypeScript fant typene bare fordi den falt tilbake til fila ved siden av `dist/main.js`.
+- 5878ca5: `sync-indeks` sier fra når nyeste versjon er publisert den siste uka: har organisasjonen karantene på nye versjoner, feiler installasjonen til den er over.
+- 66bbaaa: `ref` virker nå i React 18 på Heading, Text og LinkText.
+- Updated dependencies [5bd5fef]
+  - @sb1/indeks-locale@0.1.0
+
 ## 0.28.0
 
 ### Minor Changes

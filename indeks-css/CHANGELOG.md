@@ -1,5 +1,46 @@
 # @sb1/indeks-css
 
+## 0.29.0
+
+### Minor Changes
+
+- 7605c42: Ny `<ix-calendar>`: en månedsvisning der brukeren velger én dato. Den har piltaster og Page Up/Down, måned- og årsliste, `min`/`max` og `data-disabled-dates`, og sender `change` med valgt dato som ISO i `detail.value`.
+  
+  Knapp- og listenavnene er innebygde på bokmål, nynorsk og engelsk. Språket kommer fra `lang` på kalenderen eller nærmeste forelder, ellers bokmål. `data-prev-label`, `data-next-label`, `data-month-label`, `data-year-label` og `data-today-label` overstyrer dem. Nederst er en «I dag»-knapp som velger dagens dato. Den vises bare når dagens dato kan velges.
+- 41ff312: DateField åpner `<ix-calendar>` i en popup når brukeren har mus eller styreflate og vinduet er minst 768 px bredt. På touch, i smale vinduer og ved 400 % zoom brukes nettleserens egen velger som før.
+  
+  - `data-picker` (React: `picker`) velger kalender: `auto` (standard), `calendar` eller `native`. Vil du beholde nettleserens velger overalt, sett `native`.
+  - `data-disabled-dates` (React: `disabledDates`) sperrer enkeltdatoer i kalenderen. Nettleserens velger kjenner dem ikke, så valider dem også.
+  - Kalenderknappen og popupen har innebygde navn på bokmål, nynorsk og engelsk. `openLabel` er ikke lenger påkrevd, og `dialogLabel` (HTML: `data-dialog-label`) er ny.
+- 6009fc9: Labels i komponenter har linjehøyde 1.5 (`--ix-line-height-component`), som i Figma. Det gjelder Accordion, Button, Checkbox, Chip, Message-tittelen, Pagination, ReadMore, Row (tittel, undertittel og trailing-tekstene), Tabs og Tag.
+  
+  Button og Chip blir derfor høyere: 42 px i stedet for 36 på md og 32 i stedet for 26 på sm ved standard tetthet. Tag sm er også 32 px. Tabs, Pagination, Accordion og de andre taggene blir også litt høyere. Sjekk layouter der knappen skal stå på linje med noe med fast høyde.
+  
+  Linjehøydene i CSS-en bruker nå tokens fra `@sb1/indeks-tokens` i stedet for tall.
+  
+  Linjehøyden i `data-long` på `.ix-text` går fra `1.4` til `1.5`.
+- b97bb72: TextField kan høyrejustere teksten i feltet, for eksempel et beløp med `suffix="kr"`, eller kroner og øre i hvert sitt felt. I React setter du `align="end"`, og i HTML `data-align="end"` på `.ix-text-field`.
+- 4c0e9c9: Ny komponent: ToggleSwitch slår en innstilling av eller på med en gang. I HTML er det `.ix-toggle-switch` med `<input type="checkbox" role="switch">` og en label. I React er det `<ToggleSwitch>`. Labelen kan stå til venstre eller høyre, eller være skjult med `aria-label`, og hjelpetekst støttes.
+
+### Patch Changes
+
+- 5b26734: Secondary- og tertiary-knapper med `data-danger="true"` har fått transparent bakgrunn, som de vanlige variantene. Før hadde de en lys rødtone (`danger-0`) som skilte seg ut på farget bakgrunn. Hover og active er uendret.
+- a982446: `<a class="ix-button">` får ikke lenger understrek fra sidens egne lenkestiler, for eksempel `a:hover`.
+- 11a7b21: Combobox viser «Ingen treff» i et panel under feltet, der lista ellers står. Før ble den tomme lista liggende som en smal ramme oppå meldingen. Ved 0 treff setter `<ix-combobox>` nå `data-empty` på `.ix-combobox__listbox`, og plasserer `.ix-combobox__no-hits` med `position: fixed` på samme måte som lista.
+  
+  Skjermlesere får nå med seg «Ingen treff». Teksten annonseres fra den samme skjulte statusregionen som antall treff, og den synlige meldingen har `aria-hidden="true"`. Ved 0 treff blir `aria-expanded` `false`, som i APG-eksempelet. Annonseringen venter 1400 ms i stedet for 250 ms, fordi VoiceOver ellers avbryter meldingen med ekkoet av ordet brukeren skrev, og «Ingen treff» gjentas ikke for hvert tegn. Søkefeltet har fått `spellcheck="false"`.
+  
+  Treffer søket bare deaktiverte alternativer, vises de som deaktiverte, uten «Ingen treff». Antall treff som annonseres, teller også deaktiverte alternativer, så det stemmer med det som vises.
+  
+  Åpnes lista igjen med et søk som ikke gir treff, for eksempel etter Escape, vises «Ingen treff» i stedet for en tom ramme. Når lista åpnes, annonseres også antall treff, eller «Ingen treff».
+- cabf70f: Combobox: lista holder seg innenfor skjermen på smale skjermer og ved zoom. Før gikk den utenfor høyre kant, for eksempel ved 200 % zoom på mobil, og det som havnet utenfor, kunne ikke scrolles fram. Lista er fortsatt minst 16rem bred når det er plass.
+  
+  Combobox: chevronen i en combobox lenger ned legger seg ikke lenger over en åpen liste.
+- 99bd1c3: Fokusringen er skjult i hvile med Windows høykontrast (tvungne farger). Før ble den gjennomsiktige ringen en synlig ramme på knapper, chips, faner og skjemafelt hele tiden, så fokus så nesten likt ut som hvile. Ved fokus er ringen nå i systemets `Highlight` i alle komponenter, ikke bare i noen av dem. Uten tvungne farger er ingenting endret.
+  
+  Har du egne komponenter med `outline: … solid transparent` i hvile, bytt `solid` med `var(--ix-outline-style-default, solid)`, og sett `outline-style: solid` og `outline-color: var(--ix-outline-color-focus, var(--ix-color-border-focus-default))` ved fokus. `.ix-outline-default` gjør dette for deg.
+- c640605: Row: ikonet i `Row.Leading` med `variant="icon"` er nå 24 × 24 px, som i Figma. Før var det 20 × 20. Ikonet på flaten i `icon-background` er fortsatt 20 × 20.
+
 ## 0.28.0
 
 ### Minor Changes
