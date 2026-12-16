@@ -39,9 +39,6 @@ export type CountryOption = {
     description?: string;
 };
 
-/** Språk for den innebygde landlista i web-komponenten. */
-export type CountryLocale = 'nb' | 'nn' | 'en';
-
 type PhoneNumberFieldOwnProps = {
     /** Synlig felles label over begge feltene (f.eks. «Mobilnummer»). */
     label: string;
@@ -100,12 +97,10 @@ type PhoneNumberFieldOwnProps = {
 
     /**
      * Landliste. Utelates → web-komponenten fyller inn sin innebygde standardliste
-     * (Norge → Norden → alfabetisk) i språket fra `locale`. Send inn egen liste
+     * (Norge → Norden → alfabetisk) i språket fra `lang` (på komponenten eller et element rundt). Send inn egen liste
      * for å utvide/begrense (serialiseres til `data-countries` på web-komponenten).
      */
     countries?: CountryOption[];
-    /** Språk for den innebygde standard-landlista. @default 'nb' */
-    locale?: CountryLocale;
 
     /**
      * Formaterer nummeret. @default `"phone"` (norsk 8-sifret `123 45 678`).
@@ -159,7 +154,6 @@ export const PhoneNumberField = forwardRef<IxPhoneNumberFieldElement, PhoneNumbe
         numberField,
         defaultValue,
         countries,
-        locale = 'nb',
         numberFormat = 'phone',
         numberFormatPattern,
         numberFormatLive,
@@ -192,7 +186,6 @@ export const PhoneNumberField = forwardRef<IxPhoneNumberFieldElement, PhoneNumbe
             disabled={disabled || undefined}
             readonly={readOnly || undefined}
             required={required || undefined}
-            data-locale={locale}
             data-default-country-code={defaultCountryCode}
             data-countries={countries ? JSON.stringify(countries) : undefined}
             data-error-field={errorField}

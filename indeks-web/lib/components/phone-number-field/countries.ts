@@ -1,3 +1,5 @@
+import { intlLocale, type Locale } from '@sb1/indeks-locale';
+
 /**
  * Landvalg for <ix-phone-number-field>. `value` er landkoden (uten `+`) og
  * brukes som verdi/`data-country-code`. `label` er kalle-koden (`+47`) — den
@@ -13,23 +15,20 @@ export type CountryOption = {
     description?: string;
 };
 
-/** Språk for den innebygde landlista. */
-export type CountryLocale = 'nb' | 'nn' | 'en';
-
 type CountryEntry = {
     /** ISO 3166-1 alpha-2 — kun brukt internt som stabil nøkkel/sortering-fallback. */
     iso: string;
     /** Kalle-kode uten `+`. Brukes som option-value og vises som label `+<code>`. */
     code: string;
     /** Landnavn per språk. */
-    name: Record<CountryLocale, string>;
+    name: Record<Locale, string>;
 };
 
 // Kuratert landliste. IKKE en full ISO-liste — dekker Norden + de vanligste
 // landene norske tjenester møter. Konsumenten kan sende inn en egen liste (via
 // `data-countries` på host / `countries`-prop i React) for å utvide/begrense.
 // Landnavn er bevisst hardkodet, oversatt data (utvikler-godkjent unntak fra
-// «ingen hardkodet tekst»): de er lokaliserbare via `locale` og fullt
+// «ingen hardkodet tekst»): de er lokaliserbare via `lang` og fullt
 // overstyrbare.
 //
 // Norden (SE/DK/FI/IS) løftes til toppen (etter Norge) uavhengig av alfabetisk
@@ -77,15 +76,15 @@ const COUNTRIES: CountryEntry[] = [
 ];
 
 /**
- * Bygger standard landliste for en gitt `locale`. Rekkefølge: Norge først,
+ * Bygger standard landliste for et språk. Rekkefølge: Norge først,
  * deretter Norden (Sverige, Danmark, Finland, Island), deretter resten
  * alfabetisk etter lokalisert landnavn (locale-bevisst `Intl.Collator`, som
  * håndterer æ/ø/å).
  *
  * @default locale = 'nb'
  */
-export function getDefaultCountries(locale: CountryLocale = 'nb'): CountryOption[] {
-    const collator = new Intl.Collator(locale);
+export function getDefaultCountries(locale: Locale = 'nb'): CountryOption[] {
+    const collator = new Intl.Collator(intlLocale(locale));
     const toOption = (c: CountryEntry): CountryOption => ({
         value: c.code,
         label: `+${c.code}`,
@@ -101,9 +100,4 @@ export function getDefaultCountries(locale: CountryLocale = 'nb'): CountryOption
     );
 
     return [...norway, ...nordics, ...rest].map(toOption);
-}
-
-/** Normaliserer en `data-locale`-attributt til en gyldig `CountryLocale`. */
-export function normalizeLocale(value: string | null): CountryLocale {
-    return value === 'nn' || value === 'en' ? value : 'nb';
 }

@@ -139,8 +139,8 @@ describe('PhoneNumberField', () => {
         expect(firstDesc?.textContent).toBe('Norge');
     });
 
-    it('lokaliserer default-listas landnavn (description) med locale="en"', () => {
-        renderField({ locale: 'en' });
+    it('lokaliserer default-listas landnavn (description) med lang="en"', () => {
+        renderField({ lang: 'en' });
         const firstOption = document.querySelector('.ix-combobox__option .ix-combobox__option-label');
         expect(firstOption?.textContent).toBe('+47');
         const firstDesc = document.querySelector('.ix-combobox__option .ix-combobox__option-description');
@@ -195,11 +195,6 @@ describe('PhoneNumberField', () => {
         renderField({ numberFormat: undefined, numberFormatPattern: '000 000 000' });
         const input = document.querySelector('[data-field="number"] input')!;
         expect(input.getAttribute('data-format-pattern')).toBe('000 000 000');
-    });
-
-    it('videresender locale som data-locale til web-komponenten', () => {
-        renderField({ locale: 'en' });
-        expect(document.querySelector('ix-phone-number-field')?.getAttribute('data-locale')).toBe('en');
     });
 
     it('serialiserer egendefinert countries til data-countries', () => {

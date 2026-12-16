@@ -19,7 +19,7 @@
     },
     {
       "summary": "Send inn combobox-tekstene på riktig språk",
-      "details": "noHitsText (påkrevd), toggleLabel og resultsText videreføres til landvelgeren og må oversettes (bokmål, nynorsk, engelsk). Den innebygde landlista lokaliseres med locale, men UI-chrome har ingen fallback.",
+      "details": "noHitsText (påkrevd), toggleLabel og resultsText videreføres til landvelgeren og må oversettes (bokmål, nynorsk, engelsk). Landnavnene i den innebygde lista følger lang, men UI-chrome har ingen fallback.",
       "wcag": ["3.1.2"]
     },
     {

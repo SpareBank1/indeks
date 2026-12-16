@@ -66,7 +66,7 @@ export const Deaktivert: Story = {
 
 export const EngelskLandliste: Story = {
     args: {
-        locale: 'en',
+        lang: 'en',
         label: 'Mobile number',
         description: 'Format: 123 45 678',
         countryLabel: 'Country code',
@@ -79,7 +79,7 @@ export const EngelskLandliste: Story = {
 /**
  * Rå HTML-anatomi: forfatteren skriver minimal markup — en **tom**
  * `<ix-combobox>` (input + chevron + tom `.ix-combobox__listbox`) og et bart
- * nummer-`<input>`. `<ix-phone-number-field>` fyller landlista fra `data-locale`,
+ * nummer-`<input>`. `<ix-phone-number-field>` fyller landlista på språket fra `lang`,
  * setter forhåndsvalg via `data-default-country-code`, stamper nummer-feltets
  * standardattributter (`type=tel`, `inputmode`, `autocomplete`, `data-format=phone`),
  * og legger på gruppe-ARIA rundt de to feltene.
@@ -88,7 +88,6 @@ export const HTML: Story = {
     render: () => (
         <ix-phone-number-field
             class="ix-phone-number-field"
-            data-locale="nb"
             data-default-country-code="47"
         >
             <span data-field="legend" id="tlf-html-legend">
