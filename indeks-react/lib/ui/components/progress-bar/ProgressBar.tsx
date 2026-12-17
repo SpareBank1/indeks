@@ -1,4 +1,6 @@
-import type { ComponentPropsWithoutRef, JSX } from 'react';
+import type { IxProgressBar } from '@sb1/indeks-web';
+import { forwardRef } from 'react';
+import type { ComponentPropsWithoutRef, Ref } from 'react';
 import { cn } from '../../../cn';
 
 export type ProgressBarState = 'active' | 'success' | 'error';
@@ -48,18 +50,22 @@ export type ProgressBarProps = {
  * Tynn wrapper: `<ix-progress-bar>` (web componenten) eier klamping, ARIA-rolle
  * og statusmelding. React eksponerer kun props-API-et — ingen logikk dupliseres.
  */
-export function ProgressBar({
-    value,
-    state = 'active',
-    label,
-    supportText,
-    showValue,
-    valueText,
-    className,
-    ...rest
-}: ProgressBarProps): JSX.Element {
+export const ProgressBar = forwardRef<HTMLElement, ProgressBarProps>(function ProgressBar(
+    {
+        value,
+        state = 'active',
+        label,
+        supportText,
+        showValue,
+        valueText,
+        className,
+        ...rest
+    },
+    ref,
+) {
     return (
         <ix-progress-bar
+            ref={ref as Ref<IxProgressBar>}
             class={cn('ix-progress-bar', className)}
             value={value}
             data-state={state !== 'active' ? state : undefined}
@@ -73,4 +79,4 @@ export function ProgressBar({
             {...(rest as Record<string, unknown>)}
         />
     );
-}
+});
