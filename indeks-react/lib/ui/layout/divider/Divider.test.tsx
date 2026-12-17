@@ -1,3 +1,4 @@
+import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { Divider } from './Divider';
@@ -27,5 +28,23 @@ describe('Divider', () => {
     it('skal slå sammen className med ix-divider', () => {
         render(<Divider className="egen" />);
         expect(screen.getByRole('separator').className).toBe('ix-divider egen');
+    });
+});
+
+describe('Divider ref', () => {
+    it('sender ref til elementet', () => {
+        const ref = createRef<HTMLElement>();
+        const { container } = render(<Divider ref={ref} />);
+        expect(ref.current).toBe(container.firstElementChild);
+    });
+
+    it('sender ref til elementet fra as', () => {
+        const ref = createRef<HTMLElement>();
+        render(<Divider as="div" ref={ref} />);
+        expect(ref.current?.tagName).toBe('DIV');
+    });
+
+    it('er en forwardRef-komponent', () => {
+        expect((Divider as { $$typeof?: symbol }).$$typeof).toBe(Symbol.for('react.forward_ref'));
     });
 });
