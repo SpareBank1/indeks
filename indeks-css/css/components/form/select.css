@@ -38,6 +38,10 @@
     border-radius: var(--ix-border-radius-sm);
     padding: var(--ix-spacing-sm);
     padding-right: calc(var(--ix-spacing-sm) + 1.5em);
+    /* Samme linjeboks som text-field.css, så feltet blir 48 px ved standard
+       tetthet, like høyt som TextField og Button lg. Den må stå her: `all: unset`
+       gjør at feltet ellers arver linjehøyden fra siden. */
+    line-height: 1.375rem;
     outline: var(--ix-outline-width-default) var(--ix-outline-style-default, solid) transparent;
     outline-offset: var(--ix-outline-offset-default);
     transition: 
@@ -46,7 +50,6 @@
         border-color var(--ix-transition-duration) var(--ix-transition-animation),
         box-shadow var(--ix-transition-duration) var(--ix-transition-animation);
     cursor: pointer;
-    min-height: 44px;
 }
 
 .ix-select:hover {

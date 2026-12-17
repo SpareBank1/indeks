@@ -3,7 +3,7 @@
    Kanten er 1px i layouten og 2px på skjermen. Variantene under setter bare
    --ii-button-border-color; både border-en og inset-skyggen leser den, så de kan
    ikke komme i utakt. Grunnen til delingen er høyden: en 2px border legger fire
-   piksler på hver knapp, og da blir md 38 og ikke 36 som design-spec ber om.
+   piksler på hver knapp, og da blir md 42 og ikke 40 som design-spec ber om.
    Inset-skyggen males innenfor border-boksen og tar ingen plass. Samme oppskrift
    som chip.css:334, text-field.css:73 og select.css:45.
 
@@ -12,12 +12,14 @@
 
 .ix-button {
     --ii-button-border-color: transparent;
+    --ii-button-line-box: 1.375rem;
+    --ii-button-padding-block: var(--ix-spacing-xs);
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--ix-spacing-xs);
-    padding: var(--ix-spacing-xs) var(--ix-spacing-md);
+    padding: var(--ii-button-padding-block) var(--ix-spacing-md);
     border: var(--ix-border-width-default) solid var(--ii-button-border-color);
     border-radius: var(--ix-border-radius-button);
     box-shadow: inset 0 0 0 var(--ix-border-width-default) var(--ii-button-border-color);
@@ -26,11 +28,12 @@
     cursor: pointer;
     font-weight: var(--ix-font-weight-button);
 
-    /* Høyden er padding + kant + linjeboks, og linjeboksen er font-size ×
-       line-height. Linjehøyden må stå her og ikke arves, ellers følger høyden
-       siden knappen står på. Den gir 42 på md og 32 på sm ved standard tetthet,
-       og er lik chip på pikselen i alle tre tetthetene. */
-    line-height: var(--ix-line-height-component);
+    /* Høyden er padding + kant + linjeboks. Linjeboksen er 22 px i alle tre
+       størrelsene, så knappen blir 32, 40 og 48 px ved standard tetthet, som
+       design-spec ber om. Et forholdstall ville gitt ulik linjeboks per
+       fontstørrelse: 1,5 gir 42 på md og 53 på lg. Linjehøyden må stå her og
+       ikke arves, ellers følger høyden siden knappen står på. */
+    line-height: var(--ii-button-line-box);
     transition: 
         background-color var(--ix-transition-duration) var(--ix-transition-animation),
         border-color var(--ix-transition-duration) var(--ix-transition-animation),
@@ -49,15 +52,15 @@
 
 /* Størrelser */
 .ix-button[data-size='sm'] {
+    --ii-button-padding-block: var(--ix-spacing-2xs);
     font-size: var(--ix-font-size-sm);
-    padding: var(--ix-spacing-2xs) var(--ix-spacing-sm);
-    /* 22 px, ikke 1,5 × 14,2 = 21,3, så knappen blir 32 og ikke 31,3 px høy. Samme i chip.css. */
-    line-height: 1.375rem;
+    padding: var(--ii-button-padding-block) var(--ix-spacing-sm);
 }
 
 .ix-button[data-size='lg'] {
+    --ii-button-padding-block: var(--ix-spacing-sm);
     font-size: var(--ix-font-size-lg);
-    padding: var(--ix-spacing-sm) var(--ix-spacing-lg);
+    padding: var(--ii-button-padding-block) var(--ix-spacing-lg);
 }
 
 /* Primary */
@@ -187,17 +190,12 @@
     position: absolute;
 }
 
-/* Ikon-only (rund) */
+/* Ikon-only (rund). Ikonet er 20 px og lavere enn linjeboksen, så uten høyden
+   her blir knappen 2 px lavere enn en knapp med tekst. Med den er begge 32, 40
+   og 48 px ved standard tetthet, og bredden følger av aspect-ratio. */
 .ix-button[data-icon-only] {
     aspect-ratio: 1 / 1;
-    padding: var(--ix-spacing-xs);
+    padding: var(--ii-button-padding-block);
+    height: calc(var(--ii-button-line-box) + 2 * (var(--ii-button-padding-block) + var(--ix-border-width-default)));
     border-radius: 50%;
-}
-
-.ix-button[data-size='sm'][data-icon-only] {
-    padding: var(--ix-spacing-2xs);
-}
-
-.ix-button[data-size='lg'][data-icon-only] {
-    padding: var(--ix-spacing-sm);
 }
