@@ -49,7 +49,6 @@
     --ii-chip-border-color: var(--ix-color-border-main-emphasis);
     --ii-chip-foreground: var(--ix-color-foreground-main-default);
     --ii-chip-radius: var(--ix-border-radius-pill);
-    --ii-chip-line-height: var(--ix-line-height-component);
     --ii-chip-shadow: none;
     --ii-chip-opacity: 1;
     --ii-chip-padding-block: var(--ix-spacing-xs);
@@ -61,11 +60,12 @@
     font-size: var(--ix-font-size-md);
     font-weight: var(--ix-font-weight-button);
 
-    /* Chipens høyde er padding + kant + linjeboks, og linjeboksen er
-       font-size × line-height. Den gir 42px på md og 32px på sm, som Button.
-       Den må stå her og ikke arves: uten den henter en chip line-height fra
-       konsumentens side eller fra labelen i checkbox og radio. */
-    line-height: var(--ii-chip-line-height);
+    /* Chipens høyde er padding + kant + linjeboks. Linjeboksen er 22 px i
+       begge størrelsene, som i button.css, så chipen blir 40 px på md og 32 px
+       på sm, like høy som Button. Den må stå her og ikke arves: uten den henter
+       en chip line-height fra konsumentens side eller fra labelen i checkbox
+       og radio. */
+    line-height: 1.375rem;
     color: var(--ii-chip-foreground);
     background-color: var(--ii-chip-fill);
     border: var(--ix-border-width-default) solid var(--ii-chip-border-color);
@@ -121,8 +121,6 @@
 :is(ix-radio-group, .ix-radio-group)[data-variant='chip'][data-size='sm'] input + label,
 :is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][data-size='sm'] .ix-checkbox input + label {
     --ii-chip-padding-block: var(--ix-spacing-2xs);
-    /* 22 px, ikke 1,5 × 14,2 = 21,3, så chipen blir 32 og ikke 31,3 px høy. Samme i button.css. */
-    --ii-chip-line-height: 1.375rem;
     --ii-chip-indicator-inset: var(--ix-spacing-xs);
     --ii-chip-indicator-size: 16px;
     --ii-chip-indicator-gap: var(--ix-spacing-2xs);

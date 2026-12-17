@@ -24,7 +24,7 @@ På større skjermer er 50 til 75 tegn per linje målet, mellomrom inkludert. P�
 ## Linjehøyde
 Standard linjehøyde i Indeks er 1.2. Brødtekst som er lengre enn noen få linjer trenger større linjehøyde for bedre lesbarhet, og kan overstyres til 1.5 med henholdsvis `Text/Body long/md - regular` i Figma, `long`-propen i `Text`-komponenten, eller attributtet `data-long` på `.ix-text`.
 
-Labels i komponenter, som knapper, faner og titler i rader, har også 1.5.
+Labels i komponenter, som faner og titler i rader, har også 1.5. Knapper, chips, tekstfelt og nedtrekkslister har en fast linjehøyde på 22 px i alle størrelser. Ved standard tetthet blir knapper da 32, 40 og 48 px høye, chips 32 og 40 px, og tekstfelt og nedtrekkslister 48 px, like høye som en stor knapp.
 
 Linjehøydene finnes som tokens, så du kan bruke dem i egne komponenter:
 
