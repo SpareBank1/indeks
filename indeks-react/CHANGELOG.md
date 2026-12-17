@@ -1,5 +1,11 @@
 # @sb1/indeks-react
 
+## 0.29.1
+
+### Patch Changes
+
+- abaf039: `ref` virker nå i React 18 på Icon, Divider og ListElement.
+
 ## 0.29.0
 
 ### Minor Changes

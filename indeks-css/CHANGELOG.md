@@ -1,5 +1,9 @@
 # @sb1/indeks-css
 
+## 0.29.1
+
+No changes in this release.
+
 ## 0.29.0
 
 ### Minor Changes
