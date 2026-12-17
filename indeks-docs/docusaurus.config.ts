@@ -122,11 +122,11 @@ const config: Config = {
     ],
 
     themeConfig: {
-        // Lukking huskes per id. Ny id (f.eks. 'beta') viser banneret på nytt for alle.
+        // Lukking huskes per id. Ny id viser banneret på nytt for alle.
         announcementBar: {
-            id: 'alfa',
+            id: 'beta',
             content:
-                '<strong>Alfa:</strong> Indeks er under utvikling, og API-er kan endre seg. Spørsmål og tilbakemeldinger i <a href="https://slack.com/channels/ext-designsystem">#ext-designsystem</a>.',
+                '<strong>Beta:</strong> Indeks kan tas i bruk, men API-er kan fortsatt endre seg. Spørsmål og tilbakemeldinger i <a href="https://slack.com/channels/ext-designsystem">#ext-designsystem</a>.',
             isCloseable: true,
         },
         tableOfContents: {
