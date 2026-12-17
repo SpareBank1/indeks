@@ -52,6 +52,8 @@ jobs:
 
             - name: Er det noe å deploye?
               id: gate
+              env:
+                  COMMIT: ${{ inputs.commit }}
               run: |
                   nyeste() { git tag --list "@sb1/$1@*" | sed "s|^@sb1/$1@||" | sort -V | tail -1; }
                   ikke_deploy() { echo "$1"; echo "deploy=false" >> "$GITHUB_OUTPUT"; exit 0; }
@@ -80,7 +82,8 @@ jobs:
                   # if/fi, ikke `git rev-parse ... && ikke_deploy ...`: GitHub kjører run med
                   # bash -e, så en frittstående AND-liste med feilende venstreside avbryter
                   # jobben — altså nøyaktig i normaltilfellet der taggen ikke finnes ennå.
-                  if git rev-parse -q --verify "refs/tags/docs/$css" >/dev/null; then
+                  # Med `commit` er poenget å deploye på nytt for samme versjon.
+                  if [ -z "$COMMIT" ] && git rev-parse -q --verify "refs/tags/docs/$css" >/dev/null; then
                       ikke_deploy "⏭️  docs/$css er allerede deployet"
                   fi
 
