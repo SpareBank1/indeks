@@ -125,12 +125,12 @@ object Colors {
 
     object LightDefault {
         val fillMainDefaultHover = Color(0xFF332200)
-val colorBackground = Color(0x80FFFFFF)
+        val colorBackground = Color(0x80FFFFFF)
     }
 
     object DarkDefault {
         val fillMainDefaultHover = Color(0xFF445566)
-val colorBackground = Color(0xFF000000)
+        val colorBackground = Color(0xFF000000)
     }
 }
 

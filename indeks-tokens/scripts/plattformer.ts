@@ -43,7 +43,7 @@ export function android(farger: Moduser, versjon: string): Filer {
     const vals = (s: Record<string, string>) =>
         Object.entries(s)
             .map(([n, v]) => `val ${camel(ledd(n))} = Color(${androidHex(v)})`)
-            .join('\n');
+            .join('\n        ');
     return {
         'Colors.kt': `
 /* Generated from Figma tokens */
