@@ -95,7 +95,7 @@ export function ios(farger: Moduser, versjon: string): Filer {
 
 Fargene er bygget fra Indeks Tokens versjon: ${versjon}
 
-Dokumentasjon på: https://design.sparebank1.no/docs/grunnleggende/tokens/farger-native
+Dokumentasjon på: https://beta.design.sparebank1.no/docs/grunnleggende/tokens/farger-native
 `,
         [`${rot}/default/Contents.json`]: XCODE_INFO,
     };

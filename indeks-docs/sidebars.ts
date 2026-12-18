@@ -62,6 +62,7 @@ const sidebars: SidebarsConfig = {
                         'grunnleggende/tokens/fargeskalaer',
                         'grunnleggende/tokens/farger-web',
                         'grunnleggende/tokens/farger-native',
+                        'grunnleggende/tokens/egne-temaer',
                     ],
                 },
                 'grunnleggende/tokens/spacing',

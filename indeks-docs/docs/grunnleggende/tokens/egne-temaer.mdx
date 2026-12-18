@@ -1,0 +1,113 @@
+# Egne temaer
+
+Et tema gir Indeks en annen merkevare: egne basisfarger, og om du vil, egen font og avrunding. Temaer er for selskaper i SpareBank 1-alliansen med egen merkevare. Bruker du SpareBank 1-temaet, trenger du ikke denne siden.
+
+Du kan bytte tema for hele siden, for én seksjon, eller mens siden kjører. Det samme temaet kan også bygges til [Android og iOS](./farger-native).
+
+## Lag temafila
+
+Temaet er en JSON-fil:
+
+```json
+{
+    "name": "mitt-tema",
+    "colors": {
+        "brand": "#0078D8",
+        "success": "#00885B",
+        "info": "#467CA4",
+        "danger": "#C94E4F",
+        "warning": "#AF6500",
+        "gray": "#6D7888",
+        "neutral": "#AF6516"
+    },
+    "themeable": {
+        "font-family": { "normal": "Inter, sans-serif", "heading": "Inter, sans-serif" },
+        "border": { "radius": { "button": "8px" } }
+    }
+}
+```
+
+| Felt | Påkrevd | Innhold |
+|---|---|---|
+| `name` | Ja | Navnet på CSS-fila som lages, her `themes/mitt-tema.css` |
+| `colors` | Ja | De sju basisfargene over. `brand-himmel` er valgfri. Bruk hex, `rgb()` eller `hsl()` |
+| `themeable` | Nei | Bare på web. `font-family` (`normal`, `heading`, `icons`), `font-weight` (`regular`, `medium`, `button`) og `border.radius` (`checkbox`, `input`, `button`, `xs`, `sm`, `md`, `lg`, `xl`). Det du ikke setter, får standardverdien |
+
+Hver basisfarge blir en skala med 20 trinn. Basisfargen styrer bare fargetone og metning, ikke lyshet. Se [Fargeskalaer](./fargeskalaer).
+
+Mangler en farge, eller har den et format vi ikke støtter, stopper kommandoen og sier hva som er galt.
+
+## Bytt tema for hele siden
+
+Bygg temafila med `npx`. Skriv versjonen av `@sb1/indeks-tokens` inn i kommandoen, så vet dere hvilken versjon temaet er bygget med:
+
+```bash
+npx @sb1/indeks-tokens@<versjon> build-colors platform=web theme=./mitt-tema.json path=./css
+```
+
+Du får én fil, `css/themes/mitt-tema.css`, med alle primitivene og themeable-verdiene. De semantiske fargene (`--ix-color-*`) kommer fra Indeks-CSS-en, så de følger versjonen resten av siden bruker.
+
+Last temafila etter Indeks-CSS-en:
+
+```html
+<link rel="stylesheet" href="https://cdn.sparebank1.no/indeks/css/<versjon>/index.css" />
+<link rel="stylesheet" href="/css/themes/mitt-tema.css" />
+```
+
+:::warning Last temaet sist
+Temafila og Indeks-CSS-en setter de samme variablene med samme selektor, så den som lastes sist, vinner. Lastes temaet først, ser du SpareBank 1-fargene, uten noen feilmelding.
+:::
+
+Bygg temafila på nytt når dere oppgraderer Indeks.
+
+## Bytt tema for én seksjon
+
+Skal en del av siden ha en annen farge, for eksempel innsamlingen til en bedrift, setter du `data-ix-theme` på seksjonen og de nye primitivene på samme element:
+
+```html
+<section data-ix-theme="bedrift-123">…</section>
+```
+
+`build-scale` lager CSS-en for én skala:
+
+```bash
+npx @sb1/indeks-tokens@<versjon> build-scale color=#E4002B selector='[data-ix-theme="bedrift-123"]' path=./css/bedrift-123.css
+```
+
+Selektoren har doble anførselstegn, så hele argumentet står i enkle.
+
+:::info Hvorfor seksjonen trenger `data-ix-theme`
+De semantiske fargene regnes ut der de er deklarert, og arves ferdig utregnet. Setter du nye primitiver på et vanlig element, endrer ikke fargene seg. `data-ix-theme` får Indeks til å regne dem ut på nytt for seksjonen.
+:::
+
+Har seksjonen en annen modus enn området rundt, setter du modusklassen på seksjonen selv:
+
+```html
+<section data-ix-theme="bedrift-123" class="ix-light-mode">…</section>
+```
+
+Uten klassen får en seksjon inne i et lyst område på en mørk side mørk modus.
+
+### Valg til `build-scale`
+
+| Valg | Standard | Innhold |
+|---|---|---|
+| `color=` | Påkrevd | Basisfargen, som hex, `rgb()` eller `hsl()` |
+| `name=` | `brand` | Skalaen: `brand`, `neutral`, `success`, `danger`, `warning`, `info`, `gray` eller `brand-himmel` |
+| `format=` | `css` | `css` gir en CSS-blokk, `style` en verdi til `style`-attributtet, `json` variablene som JSON |
+| `selector=` | `:root` | Selektoren CSS-blokken pakkes i |
+| `path=` | Ingen | Fila resultatet skrives til. Uten `path=` skrives det til terminalen |
+
+Med `format=style` setter du skalaen rett på seksjonen. Inline-stil vinner uansett hvor CSS-en lastes:
+
+```html
+<section data-ix-theme style="--ii-primitive-brand-0: #fff; …">…</section>
+```
+
+## Bytt tema mens siden kjører
+
+Kommer fargen fra brukeren eller en database, lager du skalaen i nettleseren eller i en Node-backend med `@sb1/indeks-tokens/generate`. Se [Generere farger i runtime](./farger-web#generere-farger-i-runtime).
+
+## Bruk temaet på Android og iOS
+
+`build-colors` med `platform=android` eller `platform=ios` tar den samme temafila. Bare `colors` brukes der. Se [Farger for Native](./farger-native).

@@ -72,7 +72,7 @@ ${vars(mørk)}
 }`;
 }
 
-/** Arbeidsnavn, avklares med design før det publiseres. */
+/** Seksjoner med eget tema. Her regnes de semantiske fargene ut på nytt. */
 export const TEMA_KROK = '[data-ix-theme]';
 
 /*
