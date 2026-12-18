@@ -21,7 +21,7 @@ OKLCH er altså **genererings-/designrommet**. De **publiserte tokenene er hex-v
 
 Fargeskalaer er nummerert fra 0 til 950 (f.eks. blue-0 til blue-950). Fordi OKLCH er perseptuelt uniform gir dette designerne et forutsigbart system å jobbe med — man kan utlede hvilke kombinasjoner som fungerer visuelt og kontrastmessig uten å verifisere hvert par manuelt.
 
-Fargegenerering skjer ved build via scripts i `indeks-tokens/scripts/build-colors/`. Primitive fargeverdier defineres manuelt i JSON og er input til genereringen.
+Fargegenerering skjer ved build via scripts i `indeks-tokens/scripts/`. Primitive fargeverdier defineres manuelt i JSON og er input til genereringen.
 
 ### Semantisk mapping og dark mode
 
@@ -66,7 +66,7 @@ Designere som jobber med farger i Figma. Frontend-utviklere som bruker fargetoke
 ### Ulemper
 
 - OKLCH gir ikke eksakt match med eksisterende merkevarefarger — fargene blir litt justert
-- Generering i OKLCH krever egne build-scripts (`indeks-tokens/scripts/build-colors/`) i stedet for et hyllevare-verktøy
+- Generering i OKLCH krever egne build-scripts (`indeks-tokens/scripts/`) i stedet for et hyllevare-verktøy
 
 ### Tiltak mot ulemper
 
