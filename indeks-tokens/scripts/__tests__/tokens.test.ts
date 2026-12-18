@@ -90,3 +90,38 @@ describe('sjekkSammeNøkler', () => {
         expect(() => sjekkSammeNøkler({ a: 'x' }, { a: 'y' })).not.toThrow();
     });
 });
+
+describe('kanttilfeller i modellen', () => {
+    it('tar bare prefikser som er tekst, og ingen tomme', () => {
+        const tre = { _prefix: ['a', 1, 'b'], x: { _prefix: '  ', value: '1' } };
+        expect(flatTokens(tre, 't')[0].prefixes).toEqual(['a', 'b']);
+    });
+
+    it('gir ingen tokens for en rot som ikke er et objekt', () => {
+        expect(flatTokens('tekst', 'x')).toEqual([]);
+    });
+
+    it('fjerner mellomrom rundt verdien før referansen leses', () => {
+        expect(flatSemantisk({ color: { a: { $value: '  {color.brand.200} ' } } })).toEqual({ a: 'brand.200' });
+    });
+
+    it('godtar ikke tekst før eller etter referansen', () => {
+        expect(() => flatSemantisk({ color: { a: { $value: '{color.brand.200}x' } } })).toThrow('«a» har referansen');
+        expect(() => flatSemantisk({ color: { a: { $value: 'x{color.brand.200}' } } })).toThrow('«a» har referansen');
+    });
+
+    it('sier hvilken farge som mangler tekst i $value, også når hele color mangler', () => {
+        expect(() => flatSemantisk({ color: { a: { $value: 5 } } })).toThrow(
+            'Den semantiske fargen «a.$value» mangler en $value som er tekst.'
+        );
+        expect(() => flatSemantisk({})).toThrow('Den semantiske fargen «(rot)» mangler en $value som er tekst.');
+    });
+
+    it('lister alle avvikene i én melding', () => {
+        expect(() => sjekkSammeNøkler({ a: '', b: '', c: '' }, { a: '', d: '', e: '' })).toThrow(
+            'Semantiske farger har ulike nøkler i Light og Dark:\n  Bare i Light: b, c\n  Bare i Dark: d, e'
+        );
+        expect(() => sjekkSammeNøkler({ a: '' }, { a: '', d: '' })).toThrow(/Light og Dark:\n {2}Bare i Dark: d$/);
+        expect(() => sjekkSammeNøkler({ a: '', b: '' }, { a: '' })).toThrow(/Light og Dark:\n {2}Bare i Light: b$/);
+    });
+});

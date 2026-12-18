@@ -24,7 +24,7 @@ export function figma(temaer: ByggetTema[]): Filer {
 
 /** Hex med 3, 4, 6 eller 8 sifre, alltid utvidet til 6 eller 8. Skalaene kan gi kort hex som `#320`. */
 function fullHex(hex: string): string {
-    const h = hex.replace('#', '').toLowerCase();
+    const h = hex.replace('#', '');
     if (![3, 4, 6, 8].includes(h.length)) throw new Error(`Invalid hex color format: ${hex}`);
     return h.length < 6 ? [...h].map((c) => c + c).join('') : h;
 }

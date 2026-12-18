@@ -91,7 +91,7 @@ export function flatSemantisk(fil: { color?: unknown }): Semantisk {
         if (node && typeof node === 'object' && '$value' in node && typeof node.$value === 'string') {
             const v = node.$value.trim();
             const ref = REFERANSE.exec(v);
-            if (v.startsWith('{') && !ref) throw new Error(`Den semantiske fargen «${path}» har referansen «${v}». Den må være {color.…}.`);
+            if (v.includes('{') && !ref) throw new Error(`Den semantiske fargen «${path}» har referansen «${v}». Den må være {color.…}.`);
             ut[path] = ref ? ref[1] : v;
         } else if (node && typeof node === 'object') {
             for (const [k, barn] of Object.entries(node)) gå(barn, path ? `${path}.${k}` : k);

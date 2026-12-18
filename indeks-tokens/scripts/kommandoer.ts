@@ -49,7 +49,6 @@ function lastTema(sti: string, cwd: string): Theme {
 
 function buildColors(arg: Record<string, string>, { cwd, versjon }: Miljø): void {
     if (!arg.platform || !arg.path) stopp(BRUK);
-    if (!(PLATTFORMER as readonly string[]).includes(arg.platform)) stopp(`Ukjent plattform: ${arg.platform}\n${BRUK}`);
     const temaer = arg.theme ? [byggTema(lastTema(arg.theme, cwd))] : themes.map(byggTema);
     skriv(resolve(cwd, arg.path), fargefiler(arg.platform, temaer, versjon, { bareTema: Boolean(arg.theme) }));
 }

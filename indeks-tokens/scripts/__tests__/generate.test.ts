@@ -87,6 +87,7 @@ describe('getOriginChroma', () => {
 
 describe('colorScaleVariablesToCss', () => {
     it('pakker variablene i :root, eller i selektoren som er angitt', () => {
+        expect(colorScaleVariablesToCss({ a: '1', b: '2' })).toBe(':root {\n  a: 1;\n  b: 2;\n}');
         const css = colorScaleVariablesToCss({ '--ii-primitive-brand-500': '#123456' });
         expect(css).toBe(':root {\n  --ii-primitive-brand-500: #123456;\n}');
         expect(colorScaleVariablesToCss({ '--ii-primitive-brand-500': '#123456' }, { selector: '[data-ix-theme="a"]' })).toMatch(

@@ -3,7 +3,7 @@ import { tmpdir } from 'os';
 import { join } from 'path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { buildColorScaleVariables } from '../generate';
-import { main } from '../kommandoer';
+import { BRUK, main } from '../kommandoer';
 
 const feil = vi.spyOn(console, 'error').mockImplementation(() => {});
 afterEach(() => feil.mockClear());
@@ -94,5 +94,54 @@ describe('build-scale', () => {
         const { status, stderr } = kjør(args);
         expect(status).toBe(1);
         expect(stderr).toContain(melding);
+    });
+});
+
+describe('argumenter og standardverdier', () => {
+    it('hopper over argumenter uten navn eller verdi', () => {
+        const { status, stdout } = kjør(['build-scale', 'color=#7A1FA2', 'name=', '=gray', 'format']);
+        expect(status).toBe(0);
+        expect(stdout).toContain('--ii-primitive-brand-0');
+    });
+
+    it('et temanavn uten punktum eller skråstrek gir sb1, ikke en fil', () => {
+        const { cwd, status } = kjør(['build-colors', 'platform=web', 'path=ut', 'theme=sb1']);
+        expect(status).toBe(0);
+        expect(readdirSync(join(cwd, 'ut/themes'))).toEqual(['sb1.css']);
+    });
+
+    it('avviser en temafil som er null', () => {
+        const cwd = mkdtempSync(join(tmpdir(), 'indeks-kommando-'));
+        writeFileSync(join(cwd, 'tema.json'), 'null');
+        expect(main(['build-colors', 'platform=web', 'path=ut', 'theme=tema.json'], { cwd })).toBe(1);
+        expect(feil.mock.calls.join('')).toContain('Invalid theme file: tema.json');
+    });
+
+    it('lager mapper som mangler for path', () => {
+        const { cwd, status } = kjør(['build-scale', 'color=#7A1FA2', 'path=a/b/c.css']);
+        expect(status).toBe(0);
+        expect(readFileSync(join(cwd, 'a/b/c.css'), 'utf-8')).toMatch(/^:root \{/);
+    });
+
+    it('bruker versjon dev og process.stdout når miljøet ikke er gitt', () => {
+        const skriv = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
+        expect(main(['build-scale', 'color=#7A1FA2', 'format=style'])).toBe(0);
+        expect(skriv.mock.calls.join('')).toMatch(/^--ii-primitive-brand-0/);
+        skriv.mockRestore();
+        const cwd = mkdtempSync(join(tmpdir(), 'indeks-kommando-'));
+        expect(main(['build-colors', 'platform=android', 'path=ut'], { cwd })).toBe(0);
+        expect(readFileSync(join(cwd, 'ut/Colors.kt'), 'utf-8')).toContain('Indeks Tokens versjon: dev');
+    });
+
+    it('lister gyldige valg i bruksteksten og feilmeldingene', () => {
+        expect(BRUK).toBe(
+            'Usage: build-colors platform=<figma|web|android|ios> path=<output-path> [theme=<theme-file-path>]\n' +
+                '       build-scale color=<hex|rgb()|hsl()> [name=<brand|neutral|success|danger|warning|info|gray|brand-himmel>] [selector=<css-selector>] [format=<css|style|json>] [path=<output-file>]'
+        );
+        expect(kjør(['build-scale', 'color=#fff', 'name=x']).stderr).toBe(
+            'Ukjent skala: x. Bruk brand, neutral, success, danger, warning, info, gray, brand-himmel.'
+        );
+        feil.mockClear();
+        expect(kjør(['build-scale', 'color=#fff', 'format=x']).stderr).toBe('Ukjent format: x. Bruk css, style, json.');
     });
 });
