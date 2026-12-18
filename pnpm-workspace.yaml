@@ -8,7 +8,6 @@ packages:
     - 'indeks-storybook'
     - 'indeks-docs'
     - 'indeks-eksempel'
-    - 'shared'
 
 # Sikkerhet: Ikke installer pakker publisert for mindre enn 7 dager siden.
 # Beskytter mot supply chain-angrep der ondsinnede versjoner oppdages og fjernes kort tid etter publisering.

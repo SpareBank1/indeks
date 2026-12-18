@@ -19,7 +19,8 @@
 [data-status="neutral"],
 .ix-dark-mode,
 .ix-light-mode,
-.regard-color-scheme-preference {
+.regard-color-scheme-preference,
+[data-ix-theme] {
     --ix-color-status-surface: var(--ix-color-surface-main-default);
     --ix-color-status-surface-hover: var(--ix-color-surface-main-hover);
     --ix-color-status-surface-active: var(--ix-color-surface-main-active);
