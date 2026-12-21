@@ -13,6 +13,7 @@ import Term from '@site/src/components/Term';
     historikk={[
         { status: 'Besluttet', dato: '2026-07-24' },
         { status: 'Besluttet', dato: '2026-07-29' },
+        { status: 'Forslag', dato: '2026-12-21' },
     ]}
 />
 
@@ -23,6 +24,14 @@ Komponentlogikk implementeres som **<Term>Web Components</Term>** i `indeks-web`
 Eksempel: `ix-field` er ikke et input-felt — det er et omgivende lag som knytter label, input og feilmelding sammen med korrekte ARIA-relasjoner. Alt dette kan også gjøres med ren HTML; Web Component-en gjør det bare enklere og feilsikkert.
 
 **Shadow DOM:** Vi unngår Shadow DOM som hovedregel. Shadow DOM isolerer markup fra resten av dokumentet, noe som gjør tilgjengelighetsarbeid vanskeligere — skjermlesere og ARIA-relasjoner må fungere på tvers av shadow boundaries, og konsumenter mister muligheten til å style med CSS-variabler. Unntaket er komponenter som viser visuelt innhold basert på universelt utformet data i markup — for eksempel et chart-element som rendres visuelt i Shadow DOM mens tabelldata forblir tilgjengelig i vanlig DOM.
+
+**Konsumentens shadow root:** Indeks bruker ikke Shadow DOM selv, men skal virke når konsumenten rendrer i en åpen shadow root. Det skjer når en app bygges inn i en annen side og må holde CSS-en sin for seg selv. Det gir tre regler:
+
+- CSS setter variabler på `:root, :host`, aldri på `:root` alene.
+- Web components slår opp i sin egen root med `getRootNode()`, og leser hvor en event startet med `composedPath()`. De bruker ikke `document.activeElement` eller `document.getElementById`.
+- Modulene som lytter på `document` (Modal og Tooltip), virker i rooten når appen kaller `observeRoot(root)`. Registeret deles via `globalThis`, så kallet virker fra CDN, npm og React.
+
+Vi valgte at appen registrerer rooten fordi det dekker både lytterne, observeren og tipsboksen, og fordi appene allerede sender et rotelement til komponentbiblioteket i dag. Å finne rooten automatisk fra eventene dekker ikke observeren. Å gjøre Modal og Tooltip om til web components bryter med alle som bruker `data-modal-open` og `data-tooltip`.
 
 **Arkitektur:** `indeks-web` (Web Components) → `indeks-react` (wrapper).
 React-pakken eksponerer komponentene med idiomatisk React API. Det meste av funksjonaliteten ligger i Web Component-en — React-laget håndterer React-spesifikke ting som event-mapping og prop-konvertering, slik at en ren-HTML-konsument får nøyaktig samme fullverdige komponent.

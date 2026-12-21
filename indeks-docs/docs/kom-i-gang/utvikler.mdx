@@ -4,7 +4,7 @@ description: 'Kom i gang med Indeks i prosjektet ditt: velg teknologi og følg i
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { CssImportBlock, WebScriptBlock } from './InstallSnippets';
+import { CssImportBlock, ShadowRootBlock, ShadowRootReactBlock, WebScriptBlock } from './InstallSnippets';
 import PreferencesPanel from '@site/src/components/PreferencesPanel';
 
 # Utvikler
@@ -248,6 +248,32 @@ Hvis du likevel vil bundle det selv (f.eks. intern app uten CDN-tilgang):
 ```bash
 npm install @sb1/indeks-css @sb1/indeks-web
 ```
+
+## I en shadow root
+
+Bygges appen inn i en annen side og rendres i en shadow root, gjør du dette:
+
+- Last CSS-en med en `<link>` inne i shadow rooten. En `@import` i siden rundt når ikke inn, og en `<style>` uten nonce kan bli blokkert av sidens Content Security Policy. Da må `cdn.sparebank1.no` også stå i `style-src`.
+- Legg fontene og web components-scriptet i `<head>` på siden, som vanlig.
+- Legg `ix-body` på en wrapper inne i rooten, siden `<body>` er utenfor.
+- Kall `observeRoot(root)` én gang. Uten den virker ikke Modal og Tooltip i rooten. Web componentene trenger det ikke.
+
+Shadow rooten må være åpen (`mode: 'open'`). Lukkede shadow roots støttes ikke.
+
+<Tabs groupId="variant">
+<TabItem value="html" label="HTML / web components">
+
+`observeRoot` importeres fra samme URL som scriptet, så det er samme modul.
+
+<ShadowRootBlock />
+
+</TabItem>
+<TabItem value="react" label="React">
+
+<ShadowRootReactBlock />
+
+</TabItem>
+</Tabs>
 
 ## Når en ny versjon ikke kan installeres ennå
 
