@@ -93,7 +93,7 @@ Aktiver typene ved å legge pakken i `tsconfig.json`:
 }
 ```
 
-Pakken bruker `declare global` for å utvide `HTMLElementTagNameMap` og `JSX.IntrinsicElements`. TypeScript plukker bare opp dette hvis pakken er listet i `types` eller importert.
+Pakken bruker `declare global` for å utvide `HTMLElementTagNameMap`, så `querySelector('ix-field')` gir riktig type. TypeScript plukker bare opp dette hvis pakken er listet i `types` eller importert. Typene for `<ix-*>` i JSX følger med `@sb1/indeks-react`.
 
 ### 3b. Autocomplete i editor (valgfritt)
 

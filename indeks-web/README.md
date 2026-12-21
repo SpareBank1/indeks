@@ -24,13 +24,13 @@ CDN er anbefalt fordi URL-en deles på tvers av SB1-applikasjoner. Nettleseren k
 
 #### TypeScript-typer (valgfritt)
 
-CDN-scriptet inneholder ingen typedeklarasjoner. Installer npm-pakken som `devDependency` for å få typer for `<ix-field>` m.fl. både i TypeScript og JSX:
+CDN-scriptet inneholder ingen typedeklarasjoner. Installer npm-pakken som `devDependency` for å få typer for `<ix-field>` m.fl. i TypeScript:
 
 ```bash
 npm install --save-dev @sb1/indeks-web
 ```
 
-Pakken registrerer typene globalt via `HTMLElementTagNameMap` og JSX — ingen import nødvendig i koden.
+Pakken registrerer typene globalt via `HTMLElementTagNameMap`, så du trenger ingen import i koden. Typene for `<ix-*>` i JSX følger med `@sb1/indeks-react`.
 
 Etter at scriptet er lastet inn er alle komponenter tilgjengelige som HTML-elementer:
 

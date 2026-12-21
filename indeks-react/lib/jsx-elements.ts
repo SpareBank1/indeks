@@ -4,6 +4,7 @@
 // bruker pakka.
 
 import type {
+    IxCalendar,
     IxCheckboxGroup,
     IxCombobox,
     IxDateField,
@@ -31,6 +32,18 @@ export interface IndeksIntrinsicElements {
         tooltip?: string;
         'tooltip-label'?: string;
         'tooltip-placement'?: string;
+    };
+    'ix-calendar': DetailedHTMLProps<HTMLAttributes<IxCalendar>, IxCalendar> & {
+        class?: string;
+        value?: string;
+        min?: string;
+        max?: string;
+        'data-disabled-dates'?: string;
+        'data-prev-label'?: string;
+        'data-next-label'?: string;
+        'data-month-label'?: string;
+        'data-year-label'?: string;
+        'data-today-label'?: string;
     };
     'ix-icon': DetailedHTMLProps<HTMLAttributes<IxIcon>, IxIcon> & {
         name?: IconName;
