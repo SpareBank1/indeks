@@ -1,0 +1,10 @@
+{
+    // Samme sjekk med React 18, som står i peerDependencies.
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "paths": {
+            "react": ["../node_modules/@types/react-18"],
+            "react/*": ["../node_modules/@types/react-18/*"]
+        }
+    }
+}
