@@ -52,12 +52,16 @@ export type TableHeaderCellProps = {
 } & Omit<ThHTMLAttributes<HTMLTableCellElement>, 'align' | 'children'>;
 
 /** Kolonneoverskrift. Med `sortKey` blir den en knapp som går gjennom sorteringen. */
-export function TableHeaderCell({ sortKey, align, children, ...rest }: TableHeaderCellProps): JSX.Element {
+export const TableHeaderCell = forwardRef<HTMLTableCellElement, TableHeaderCellProps>(function TableHeaderCell(
+    { sortKey, align, children, ...rest },
+    ref,
+) {
     const { sort } = useTableContext();
     const ariaSort = sortKey && sort?.key === sortKey ? sort.direction : undefined;
 
     return (
         <th
+            ref={ref}
             scope="col"
             data-align={align === 'end' ? 'end' : undefined}
             data-sort-key={sortKey}
@@ -84,4 +88,4 @@ export function TableHeaderCell({ sortKey, align, children, ...rest }: TableHead
             )}
         </th>
     );
-}
+});

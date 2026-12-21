@@ -1,19 +1,16 @@
 import { cn } from '../../../../cn';
-import type { FormHTMLAttributes, JSX, ReactNode } from "react";
+import { forwardRef } from 'react';
+import type { FormHTMLAttributes, ReactNode } from 'react';
 
 export type FormProps = {
-  children?: ReactNode;
-  className?: string;
-} & Omit<FormHTMLAttributes<HTMLFormElement>, "className" | "children">;
+    children?: ReactNode;
+    className?: string;
+} & Omit<FormHTMLAttributes<HTMLFormElement>, 'className' | 'children'>;
 
-export function Form(props: FormProps): JSX.Element {
-  const { children, className, ...restProps } = {
-    ...props,
-  };
-
-  return (
-    <form className={cn("ix-form", className)} {...restProps}>
-      {children}
-    </form>
-  );
-}
+export const Form = forwardRef<HTMLFormElement, FormProps>(function Form({ children, className, ...restProps }, ref) {
+    return (
+        <form ref={ref} className={cn('ix-form', className)} {...restProps}>
+            {children}
+        </form>
+    );
+});
