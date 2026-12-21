@@ -44,6 +44,11 @@ jobs:
             - name: Lint
               run: pnpm turbo run lint --continue
 
+            # Kjører selv om lint feiler, så begge feilene synes i samme runde.
+            - name: Formatering
+              if: ${{ !cancelled() }}
+              run: pnpm format:check
+
     build:
         if: ${{ !github.event.pull_request.head.repo.fork }}
         name: Bygg, test og deploy
