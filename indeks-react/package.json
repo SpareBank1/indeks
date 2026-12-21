@@ -42,7 +42,8 @@
         "access": "public"
     },
     "scripts": {
-        "build": "tsc -b ./tsconfig.json && vite build",
+        "build": "tsc -b ./tsconfig.json && vite build && pnpm check-types",
+        "check-types": "tsc -p type-check",
         "lint": "oxlint -c ../.oxlintrc.json .",
         "update-packages": "npx npm-check-updates -i --format group",
         "test": "vitest",

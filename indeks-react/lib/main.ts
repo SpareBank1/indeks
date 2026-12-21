@@ -6,6 +6,7 @@ export * from './ui/layout/index';
 export * from './ui/typography/index';
 export { cn } from './cn';
 export type { ClassValue, ClassDictionary } from './cn';
+export type { IndeksIntrinsicElements } from './jsx-elements';
 
 // Språk: samme kopi som komponentene bruker, så appen trenger ikke installere indeks-locale selv.
 export { createTexts, intlLocale, normalizeLocale, resolveLocale } from '@sb1/indeks-locale';
