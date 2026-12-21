@@ -64,6 +64,20 @@ describe('resolveLocale', () => {
         expect(resolveLocale(document.createElement('span'))).toBe('en');
     });
 
+    it('finner lang utenfor en shadow root', () => {
+        const host = element('<div lang="nn-NO"><div data-test></div></div>');
+        const root = host.attachShadow({ mode: 'open' });
+        root.innerHTML = '<span></span>';
+        expect(resolveLocale(root.querySelector('span'))).toBe('nn');
+    });
+
+    it('lang inne i en shadow root vinner over lang utenfor', () => {
+        const host = element('<div lang="nn-NO"><div data-test></div></div>');
+        const root = host.attachShadow({ mode: 'open' });
+        root.innerHTML = '<div lang="en-GB"><span></span></div>';
+        expect(resolveLocale(root.querySelector('span'))).toBe('en');
+    });
+
     it('ignorerer data-locale', () => {
         expect(resolveLocale(element('<div lang="en-GB"><span data-test data-locale="nn"></span></div>'))).toBe('en');
     });

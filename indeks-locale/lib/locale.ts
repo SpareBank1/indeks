@@ -28,9 +28,19 @@ export function resolveLocale(element?: Element | null): Locale {
     return normalizeLocale(langOf(element)) ?? 'nb';
 }
 
-/** `lang` fra nærmeste element med `lang`, ellers fra `<html>`, også for elementer utenfor dokumentet. */
+/**
+ * `lang` fra nærmeste element med `lang`, ellers fra `<html>`, også for elementer utenfor dokumentet.
+ * `closest()` stopper ved en shadow root, så letingen fortsetter fra host-elementet.
+ */
 export function langOf(element?: Element | null): string | null {
-    return (element?.closest('[lang]') ?? document.documentElement).getAttribute('lang');
+    let node = element;
+    while (node) {
+        const hit = node.closest('[lang]');
+        if (hit) return hit.getAttribute('lang');
+        const root = node.getRootNode();
+        node = root instanceof ShadowRoot ? root.host : null;
+    }
+    return document.documentElement.getAttribute('lang');
 }
 
 const INTL_LOCALES: Record<Locale, string> = { nb: 'nb-NO', nn: 'nn-NO', en: 'en-GB' };

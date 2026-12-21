@@ -51,6 +51,7 @@
 
 import { createTexts, resolveLocale } from '@sb1/indeks-locale';
 import { localizedText } from '../../utils/locale.js';
+import { elementByIdIn } from '../../utils/root.js';
 
 const TEXTS = createTexts({
     loading: { nb: 'Laster', nn: 'Lastar', en: 'Loading' },
@@ -424,7 +425,7 @@ export class IxTable extends HTMLElement {
     private _rowById(table: HTMLTableElement, id: string | null): HTMLTableRowElement | null {
         if (!id) return null;
         const el = table.isConnected
-            ? table.ownerDocument.getElementById(id)
+            ? elementByIdIn(table, id)
             : table.querySelector(`#${CSS.escape(id)}`);
         return el instanceof HTMLTableRowElement && table.contains(el) ? el : null;
     }

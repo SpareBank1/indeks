@@ -26,6 +26,7 @@
 
 import { createTexts, intlLocale } from '@sb1/indeks-locale';
 import { localizedText } from '../../utils/locale.js';
+import { activeElementOf } from '../../utils/root.js';
 
 const TEXTS = createTexts({
     prev: { nb: 'Forrige måned', nn: 'Førre månad', en: 'Previous month' },
@@ -342,7 +343,7 @@ export class IxCalendar extends HTMLElement {
 
     private _renderDays(locale: string): void {
         const body = this._body!;
-        const hadFocus = body.contains(document.activeElement);
+        const hadFocus = body.contains(activeElementOf(body));
         const { y, m } = this._focused;
         const value = this.value;
         const todayIso = toIso(today());

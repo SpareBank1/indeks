@@ -79,6 +79,7 @@
 
 import { createTexts, resolveLocale } from '@sb1/indeks-locale';
 import { createPatternFormatter, registerFormat, resolveFormat, type FieldFormatter } from './formats.js';
+import { activeElementOf } from '../../utils/root.js';
 
 type NativeControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 type TextControl = HTMLInputElement | HTMLTextAreaElement;
@@ -506,7 +507,7 @@ export class IxField extends HTMLElement {
                 control.value = formatter.format(this.rawValue);
             });
             // Seed: formatert om ufokusert (vanlig), rå om feltet alt har fokus.
-            const focused = this.contains(document.activeElement) && document.activeElement === control;
+            const focused = activeElementOf(control) === control;
             control.value = focused ? initialRaw : formatter.format(initialRaw);
         }
 
@@ -589,7 +590,7 @@ export class IxField extends HTMLElement {
         if (this._formatMirror) this._formatMirror.value = nextRaw;
 
         // Vis rå mens fokusert i blur-modus (brukeren redigerer); ellers formatert.
-        const focused = document.activeElement === control;
+        const focused = activeElementOf(control) === control;
         const nextDisplay = !formatter.live && focused ? nextRaw : formatter.format(nextRaw);
 
         // Equality-guard: ikke rør inputen (og caret) om visningen alt stemmer —

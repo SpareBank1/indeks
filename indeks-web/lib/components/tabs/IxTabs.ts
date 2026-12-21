@@ -24,6 +24,8 @@
  * </ix-tabs>
  */
 
+import { elementByIdIn } from '../../utils/root.js';
+
 let tabsCounter = 0;
 
 const ROLE = 'role';
@@ -105,7 +107,7 @@ export class IxTabs extends HTMLElement {
     private _getPanel(tab: HTMLElement, index: number): HTMLElement | null {
         const controls = tab.getAttribute(ARIA_CONTROLS);
         if (controls) {
-            const el = this.ownerDocument.getElementById(controls);
+            const el = elementByIdIn(this, controls);
             if (el) return el;
         }
 
