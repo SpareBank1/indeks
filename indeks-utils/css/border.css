@@ -1,4 +1,5 @@
-:root {
+:root,
+:host {
     --ix-border-default: var(--ix-border-width-default) solid var(--ix-color-border-main-default);
     --ix-border-emphasis: var(--ix-border-width-default) solid var(--ix-color-border-main-emphasis);
     --ix-border-dashed: var(--ix-border-width-default) dashed var(--ix-color-border-main-default);

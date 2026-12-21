@@ -1,4 +1,4 @@
-:where(:root) {
+:where(:root, :host) {
     --ix-font-size-xs: var(--ii-font-size--2);
     --ix-font-size-sm: var(--ii-font-size--1);
     --ix-font-size-md: var(--ii-font-size-0);
