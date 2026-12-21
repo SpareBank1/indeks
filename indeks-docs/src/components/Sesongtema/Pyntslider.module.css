@@ -1,0 +1,60 @@
+.slider {
+    --_tommel: 1.125rem;
+
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.label {
+    font-weight: 500;
+}
+
+.spor {
+    width: 11rem;
+}
+
+.spor input {
+    display: block;
+    width: 100%;
+    height: var(--_tommel);
+    margin: 0;
+    accent-color: var(--ifm-color-primary);
+    cursor: pointer;
+}
+
+/* Tekstene står midt under tommelens fire posisjoner. */
+.trinn {
+    position: relative;
+    height: 1.1rem;
+    font-size: 0.75rem;
+    color: var(--ifm-color-emphasis-700);
+}
+
+.trinn span {
+    position: absolute;
+    left: calc(var(--_tommel) / 2 + var(--_i) * (100% - var(--_tommel)) / 3);
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+.trinn span:nth-child(1) {
+    --_i: 0;
+}
+
+.trinn span:nth-child(2) {
+    --_i: 1;
+}
+
+.trinn span:nth-child(3) {
+    --_i: 2;
+}
+
+.trinn span:nth-child(4) {
+    --_i: 3;
+}
+
+.trinn span[data-valgt] {
+    font-weight: 600;
+    color: var(--ifm-font-color-base);
+}

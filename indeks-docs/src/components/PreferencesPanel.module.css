@@ -93,3 +93,17 @@
     outline: 2px solid var(--ifm-color-primary);
     outline-offset: 2px;
 }
+
+.sliderRow {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem 0.875rem 0.5rem;
+    border: 1px solid var(--ifm-color-emphasis-200);
+    border-radius: 0.5rem;
+    background: var(--ifm-background-color);
+}
+
+.slider {
+    justify-content: space-between;
+}
