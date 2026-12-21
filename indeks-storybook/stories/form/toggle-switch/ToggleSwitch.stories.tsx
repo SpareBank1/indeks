@@ -86,6 +86,7 @@ export const HTML: Story = {
             {/* Ingen fast id: ix-field genererer en unik id og setter label[for]. En fast
                 id blir duplisert når lys/mørk-decoratoren rendrer storyen to ganger. */}
             <div className="ix-toggle-switch">
+                {/* oxlint-disable-next-line jsx-a11y/role-has-required-aria-props -- checked på en ekte checkbox gir aria-checked */}
                 <input type="checkbox" role="switch" name="varsler" />
                 <label>Motta varsler</label>
                 <span data-field="description">Vi sender varsel på SMS</span>

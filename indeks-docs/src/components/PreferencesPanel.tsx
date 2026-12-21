@@ -84,6 +84,7 @@ function ToggleRow({ title, description, checked, onChange }: ToggleRowProps) {
             <input
                 id={id}
                 type="checkbox"
+                // oxlint-disable-next-line jsx-a11y/role-has-required-aria-props -- checked på en ekte checkbox gir aria-checked
                 role="switch"
                 className={styles.input}
                 checked={checked}
