@@ -73,7 +73,7 @@ const TEXTS = createTexts({
     dialog: { nb: 'Velg dato', nn: 'Vel dato', en: 'Choose date' },
 });
 
-/** Presis peker og bred nok skjerm. Samme grense som --ix-breakpoint-sm. */
+/** Presis peker og bred nok skjerm. Samme grense som --ix-breakpoint-md. */
 const CALENDAR_QUERY = '(pointer: fine) and (min-width: 768px)';
 
 /** Attributter på ix-date-field som sendes videre til kalenderen. */
