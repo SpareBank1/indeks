@@ -1,24 +1,31 @@
+import { onRoot, rootOf, handledInOtherRoot, type Root } from '../roots.js';
+
+// Én tipsboks per root. I en shadow root må den ligge i rooten, ellers når verken
+// CSS-en eller aria-describedby den.
 const TOOLTIP_ID = 'ix-tooltip-singleton';
 const ATTR = 'data-tooltip';
 const ATTR_PLACEMENT = 'data-tooltip-placement';
 const DELAY_HOVER = 300;
 
+const tips = new WeakMap<Root, HTMLElement>();
 let tip: HTMLElement | undefined;
 let source: Element | undefined;
 let hoverTimer = 0;
 
-function getOrCreateTip(): HTMLElement {
-    if (!tip) {
-        tip = document.createElement('div');
-        tip.id = TOOLTIP_ID;
-        tip.className = 'ix-tooltip';
-        tip.setAttribute('role', 'tooltip');
-        tip.hidden = true;
+function getOrCreateTip(root: Root): HTMLElement {
+    let panel = tips.get(root);
+    if (!panel) {
+        panel = document.createElement('div');
+        panel.id = TOOLTIP_ID;
+        panel.className = 'ix-tooltip';
+        panel.setAttribute('role', 'tooltip');
+        panel.hidden = true;
+        tips.set(root, panel);
     }
-    if (!tip.isConnected) {
-        document.body.appendChild(tip);
+    if (!panel.isConnected) {
+        (root instanceof Document ? root.body : root).appendChild(panel);
     }
-    return tip;
+    return panel;
 }
 
 type Placement = 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'right';
@@ -101,12 +108,13 @@ function show(trigger: Element): void {
     if (!content) return;
 
     const placement = (trigger.getAttribute(ATTR_PLACEMENT) ?? 'top') as Placement;
-    const panel = getOrCreateTip();
+    const panel = getOrCreateTip(rootOf(trigger));
 
     if (source && source !== trigger) {
         hide();
     }
 
+    tip = panel;
     source = trigger;
     panel.textContent = content;
     trigger.setAttribute('aria-describedby', TOOLTIP_ID);
@@ -127,6 +135,7 @@ function hide(): void {
 }
 
 function handleMouseover(e: Event): void {
+    if (handledInOtherRoot(e)) return;
     const target = (e.target as Element).closest?.(`[${ATTR}]`);
     if (!target) return;
     if (target === source) return;
@@ -136,6 +145,7 @@ function handleMouseover(e: Event): void {
 }
 
 function handleMouseout(e: Event): void {
+    if (handledInOtherRoot(e)) return;
     const related = (e as MouseEvent).relatedTarget as Node | null;
     if (tip && related && tip.contains(related)) return; // mouse moved onto tooltip panel
     clearTimeout(hoverTimer);
@@ -145,6 +155,7 @@ function handleMouseout(e: Event): void {
 }
 
 function handleFocusin(e: Event): void {
+    if (handledInOtherRoot(e)) return;
     const target = (e.target as Element).closest?.(`[${ATTR}]`);
     if (!target) return;
     clearTimeout(hoverTimer);
@@ -152,6 +163,7 @@ function handleFocusin(e: Event): void {
 }
 
 function handleFocusout(e: Event): void {
+    if (handledInOtherRoot(e)) return;
     const related = (e as FocusEvent).relatedTarget as Node | null;
     if (source && !source.contains(related)) {
         hide();
@@ -159,13 +171,16 @@ function handleFocusout(e: Event): void {
 }
 
 function handleKeydown(e: KeyboardEvent): void {
+    if (handledInOtherRoot(e)) return;
     if (e.key === 'Escape' && source) {
         hide();
     }
 }
 
-document.addEventListener('mouseover', handleMouseover);
-document.addEventListener('mouseout', handleMouseout);
-document.addEventListener('focusin', handleFocusin);
-document.addEventListener('focusout', handleFocusout);
-document.addEventListener('keydown', handleKeydown);
+onRoot((root) => {
+    root.addEventListener('mouseover', handleMouseover);
+    root.addEventListener('mouseout', handleMouseout);
+    root.addEventListener('focusin', handleFocusin);
+    root.addEventListener('focusout', handleFocusout);
+    root.addEventListener('keydown', handleKeydown as EventListener);
+});
