@@ -66,6 +66,7 @@
 import { isoFromDate } from '../field/formats.js';
 import { createTexts } from '@sb1/indeks-locale';
 import { localizedText } from '../../utils/locale.js';
+import { activeElementOf, isEventInside } from '../../utils/root.js';
 
 const TEXTS = createTexts({
     open: { nb: 'Åpne kalender', nn: 'Opne kalender', en: 'Open calendar' },
@@ -138,14 +139,14 @@ export class IxDateField extends HTMLElement {
     private _focusoutTimer: ReturnType<typeof setTimeout> | null = null;
     private _onMediaChange = (): void => this._syncMode();
     private _onDocPointer = (e: Event): void => {
-        if (!this.contains(e.target as Node)) this._closeCalendar(false);
+        if (!isEventInside(this, e)) this._closeCalendar(false);
     };
     private _onReposition = (): void => this._positionPopup();
     private _onFocusout = (): void => {
         if (this._focusoutTimer) clearTimeout(this._focusoutTimer);
         this._focusoutTimer = setTimeout(() => {
             this._focusoutTimer = null;
-            if (this.isConnected && !this.contains(document.activeElement)) this._closeCalendar(false);
+            if (this.isConnected && !this.contains(activeElementOf(this))) this._closeCalendar(false);
         }, 0);
     };
     private _onPopupKeydown = (e: KeyboardEvent): void => {

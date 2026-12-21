@@ -66,6 +66,7 @@
 
 import { createTexts, resolveLocale } from '@sb1/indeks-locale';
 import { localizedText } from '../../utils/locale.js';
+import { activeElementOf, isEventInside } from '../../utils/root.js';
 
 const TEXTS = createTexts({
     noHits: { nb: 'Ingen treff', nn: 'Ingen treff', en: 'No matches' },
@@ -431,7 +432,7 @@ export class IxCombobox extends HTMLElement {
 
         // Klikk utenfor lukker lista.
         this._onDocPointer = (e: Event) => {
-            if (!this.contains(e.target as Node)) this._close();
+            if (!isEventInside(this, e)) this._close();
         };
         document.addEventListener('pointerdown', this._onDocPointer, true);
 
@@ -522,7 +523,7 @@ export class IxCombobox extends HTMLElement {
         this._focusoutTimer = setTimeout(() => {
             this._focusoutTimer = null;
             if (!this.isConnected) return;
-            if (!this.contains(document.activeElement)) this._close();
+            if (!this.contains(activeElementOf(this))) this._close();
         }, 0);
     }
 

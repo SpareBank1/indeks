@@ -36,6 +36,8 @@
  * </ix-dropdown>
  */
 
+import { activeElementOf, isEventInside } from '../../utils/root.js';
+
 let dropdownCounter = 0;
 
 export class IxDropdown extends HTMLElement {
@@ -210,8 +212,7 @@ export class IxDropdown extends HTMLElement {
 
         this._onDocPointer = (e: Event) => {
             if (!this._isOpen) return;
-            const target = e.target as Node;
-            if (!this.contains(target)) {
+            if (!isEventInside(this, e)) {
                 this._close();
             }
         };
@@ -403,7 +404,7 @@ export class IxDropdown extends HTMLElement {
     private _handleItemPointerEnter(index: number): void {
         this._activeIndex = index;
         // Hvis fokus allerede er i menyen (tastatur), synk fokus/roving-tabindex til hoveret item.
-        if (this._menu?.contains(document.activeElement)) this._focusItem(index);
+        if (this._menu?.contains(activeElementOf(this))) this._focusItem(index);
 
         // Åpne submeny ved hover (og lukk andre submenyer på samme nivå)
         const item = this._items[index];

@@ -33,6 +33,8 @@
  * </ix-popover>
  */
 
+import { isEventInside } from '../../utils/root.js';
+
 let popoverCounter = 0;
 
 export class IxPopover extends HTMLElement {
@@ -160,8 +162,7 @@ export class IxPopover extends HTMLElement {
 
         this._onDocPointer = (e: Event) => {
             if (!this._isOpen) return;
-            const target = e.target as Node;
-            if (!this.contains(target)) {
+            if (!isEventInside(this, e)) {
                 this._close();
             }
         };
