@@ -26,7 +26,7 @@ const Header: React.FC<Props> = ({ activeArea, setActiveArea }) => {
                 align="center"
                 className="ix-w-full ix-justify-start ix-pb-md ix-color-foreground-main-subtle"
             >
-                <a href="/">
+                <Link to="/">
                     <svg viewBox="0 0 182 40" xmlns="http://www.w3.org/2000/svg" style={{ height: '30px' }}>
                         <title>SpareBank 1</title>
                         <g fill="none" fillRule="evenodd">
@@ -48,7 +48,7 @@ const Header: React.FC<Props> = ({ activeArea, setActiveArea }) => {
                             />
                         </g>
                     </svg>
-                </a>
+                </Link>
 
                 <HStack gap="sm" className="ix-font-size-lg">
                     <Link
