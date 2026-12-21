@@ -752,7 +752,7 @@ describe('findSyncCommand', () => {
     });
 
     test('hopper over --check-varianten, som ikke retter noe', () => {
-        skrivScripts({ prebuild: 'indeks-react sync-cdn --check', 'sync-indeks': 'indeks-react sync-cdn' });
+        skrivScripts({ build: 'indeks-react sync-cdn --check && vite build', 'sync-indeks': 'indeks-react sync-cdn' });
 
         expect(findSyncCommand(tmp)).toBe('npm run sync-indeks');
     });

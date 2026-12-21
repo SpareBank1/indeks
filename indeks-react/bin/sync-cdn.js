@@ -589,7 +589,7 @@ export function run(
 
     // walk() svelger readdirSync-feil, så en feilskrevet --root ville ellers gi
     // «alt i orden» og exit 0 uten at en enkelt fil var lest. Verst i CI, der
-    // prebuild --check da passerer på ingenting.
+    // sync-cdn --check i build da passerer på ingenting.
     let rootStat;
     try {
         rootStat = statSync(root);
@@ -697,7 +697,7 @@ export function run(
         );
         console.log('');
         console.log("Bruker prosjektet npm-import (import '@sb1/indeks-css') er dette som forventet — da");
-        console.log('trenger du ikke sync-cdn, og «sync-indeks»/«prebuild» kan fjernes fra package.json.');
+        console.log('trenger du ikke sync-cdn, og «sync-indeks» og sjekken i «build» kan fjernes fra package.json.');
         printCdnSetup(version);
         return finish(args, ignoredHits, 0, npmMismatches, version);
     }

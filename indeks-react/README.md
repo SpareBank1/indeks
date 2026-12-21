@@ -57,28 +57,28 @@ import '@sb1/indeks-web'; // registrerer custom elements
 
 `@sb1/indeks-css` og `@sb1/indeks-web` versjonslåses til samme versjon som denne pakken. Når `@sb1/indeks-react` bumpes, må CDN-URL-ene i prosjektet ditt oppdateres tilsvarende — ellers kjører nettleseren en annen versjon av CSS og web components enn React-komponentene forventer.
 
-Pakken har et innebygd script for dette. Legg til i `package.json`:
+Pakken har et innebygd script for dette. Legg sjekken først i `build` i `package.json`:
 
 ```json
 {
     "scripts": {
-        "prebuild": "indeks-react sync-cdn --check",
+        "build": "indeks-react sync-cdn --check && vite build",
         "sync-indeks": "indeks-react sync-cdn"
     }
 }
 ```
 
-- `prebuild` feiler hvis CDN-URL-ene ikke matcher installert versjon. Med vilje — hvis builden auto-fikser, kan det som deployes bruke andre klasser enn det du har testet.
+- `sync-cdn --check` feiler bygget hvis CDN-URL-ene ikke matcher installert versjon. Med vilje — hvis bygget auto-fikser, kan det som deployes bruke andre klasser enn det du har testet.
 - `sync-indeks` kjører du eksplisitt for å oppdatere URL-ene i `index.html`, CSS-filer osv.
 
-Scriptet bruker ikke `postinstall` fordi SB1 anbefaler `npm install --ignore-scripts` — da blir lifecycle-hooks hoppet over.
+Sjekken står i `build`, ikke i `prebuild` eller `postinstall`. SB1 anbefaler `--ignore-scripts`, og da hopper npm over `pre`- og `post`-scripts også ved `npm run build`. pnpm kjører dem ikke i det hele tatt.
 
 ### Hva utskriften betyr
 
 Kommandoen skiller mellom tre utfall, slik at du alltid kan se hva den faktisk fant:
 
 - **`Alle N CDN-URL-er i M fil(er) bruker samme versjon …`** — den fant URL-er og alle peker på installert versjon.
-- **`Fant ingen CDN-URL-er …`** — den fant ingenting å synce. Bruker du npm-import (Metode 2 over) er det som forventet, og du kan fjerne `prebuild`/`sync-indeks`. Ellers skriver den ut et ferdig CDN-oppsett med installert versjon.
+- **`Fant ingen CDN-URL-er …`** — den fant ingenting å synce. Bruker du npm-import (Metode 2 over) er det som forventet, og du kan fjerne sjekken fra `build` og `sync-indeks`. Ellers skriver den ut et ferdig CDN-oppsett med installert versjon.
 - **`Ulik versjon: N av M URL(er) … peker ikke på <versjon>.`** — URL-ene står på en annen versjon. Utskriften viser hvilken versjon hver URL gikk fra og til.
 
 I tillegg skriver den en kort `Pakkestatus` for de tre versjonslåste pakkene: hvilken versjon som er i bruk, om den hentes fra CDN eller npm, om du er på siste versjon på npm, og om CDN-en har artefaktene for versjonen ennå.
