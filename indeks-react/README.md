@@ -71,7 +71,7 @@ Pakken har et innebygd script for dette. Legg sjekken først i `build` i `packag
 - `sync-cdn --check` feiler bygget hvis CDN-URL-ene ikke matcher installert versjon. Med vilje — hvis bygget auto-fikser, kan det som deployes bruke andre klasser enn det du har testet.
 - `sync-indeks` kjører du eksplisitt for å oppdatere URL-ene i `index.html`, CSS-filer osv.
 
-Sjekken står i `build`, ikke i `prebuild` eller `postinstall`. SB1 anbefaler `--ignore-scripts`, og da hopper npm over `pre`- og `post`-scripts også ved `npm run build`. pnpm kjører dem ikke i det hele tatt.
+Sjekken står i `build`, ikke i `prebuild` eller `postinstall`. SB1 anbefaler `--ignore-scripts`, og da hopper npm over `pre`- og `post`-scripts også ved `npm run build`. Yarn Berry kjører dem ikke.
 
 ### Hva utskriften betyr
 

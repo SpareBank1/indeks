@@ -192,7 +192,7 @@ Scriptet `indeks-react sync-cdn` oppdaterer URL-ene til å matche versjonen du h
 - `sync-cdn --check` **feiler** bygget hvis URL-ene ikke matcher installert versjon. Dette er med vilje: hvis bygget auto-fikser dette, kan det som deployes bruke andre klasser enn det du har testet lokalt. La utvikleren se feilen og kjøre sync eksplisitt. Behold resten av byggekommandoen din etter `&&`.
 - `sync-indeks` kjører du selv etter en dependency-bump, eller når sjekken feiler. Den oppdaterer filene, du committer endringene og kjører bygget på nytt.
 
-Ikke bruk `prebuild`. Med `ignore-scripts`, som vi anbefaler, hopper npm over `pre`- og `post`-scripts også ved `npm run build`, og pnpm kjører dem ikke i det hele tatt. Da går bygget grønt uten at sjekken har kjørt.
+Ikke bruk `prebuild`. Med `ignore-scripts`, som vi anbefaler, hopper npm over `pre`- og `post`-scripts også ved `npm run build`, og Yarn Berry kjører dem ikke. Da går bygget grønt uten at sjekken har kjørt.
 
 #### Hva utskriften betyr
 
