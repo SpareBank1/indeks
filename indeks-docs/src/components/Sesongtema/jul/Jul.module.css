@@ -86,9 +86,9 @@
 }
 
 .lys[data-mengde='masse'] {
-    --_glød: 16px;
-    --_kjerne: 6px;
-    --_svakest: 4px;
+    --_glød: 22px;
+    --_kjerne: 9px;
+    --_svakest: 5px;
 }
 
 .pære {

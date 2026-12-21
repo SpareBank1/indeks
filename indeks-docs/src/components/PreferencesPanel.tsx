@@ -58,7 +58,7 @@ export function PreferencesPanel({ showHeading = true }: Props) {
             <div className={styles.sliderRow}>
                 <Pyntslider label="Sesongpynt" describedBy={sesongId} className={styles.slider} />
                 <span id={sesongId} className={styles.description}>
-                    Julelys, snø og annen pynt i høytidene. Skru ned eller av hvis det forstyrrer eller gjør siden treg.
+                    Julelys, snø og annen pynt i høytidene. Litt er diskré, masse er med vilje litt for mye. Skru ned eller av hvis det forstyrrer eller gjør siden treg.
                 </span>
             </div>
         </div>

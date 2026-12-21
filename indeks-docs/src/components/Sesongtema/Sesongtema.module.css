@@ -7,6 +7,6 @@
     padding: 0.5rem 1rem 0.25rem;
     border: 1px solid var(--ifm-color-emphasis-300);
     border-radius: 999px;
-    background: var(--ifm-background-color);
+    background: var(--ifm-background-surface-color);
     box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
 }
