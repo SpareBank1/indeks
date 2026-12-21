@@ -42,7 +42,8 @@
         "access": "public"
     },
     "scripts": {
-        "build": "tsc -b ./tsconfig.json && vite build",
+        "build": "tsc -b ./tsconfig.json && vite build && pnpm check-types",
+        "check-types": "tsc -p type-check && tsc -p type-check/tsconfig.react18.json",
         "lint": "oxlint -c ../.oxlintrc.json .",
         "update-packages": "npx npm-check-updates -i --format group",
         "test": "vitest",
@@ -63,6 +64,7 @@
         "@testing-library/react": "^16.3.3",
         "@types/node": "^26.6.5",
         "@types/react": "^19.3.0",
+        "@types/react-18": "npm:@types/react@^18.3.32",
         "@types/react-dom": "^19.3.0",
         "@vitejs/plugin-react": "^6.1.2",
         "@vitest/browser": "^5.0.5",
