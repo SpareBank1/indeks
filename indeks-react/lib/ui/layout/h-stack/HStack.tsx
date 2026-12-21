@@ -19,15 +19,8 @@ interface HStackComponent {
 }
 
 export const HStack = forwardRef(function HStack(
-    {
-        as,
-        children,
-        className,
-        align = 'center',
-        gap,
-        ...restProps
-    }: HStackProps<ElementType>,
-    ref: ForwardedRef<HTMLElement>,
+    { as, children, className, align = 'center', gap, ...restProps }: HStackProps<ElementType>,
+    ref: ForwardedRef<HTMLElement>
 ): JSX.Element {
     if (as) {
         const Component = as as ElementType;

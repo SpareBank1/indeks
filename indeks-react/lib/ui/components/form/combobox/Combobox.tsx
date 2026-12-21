@@ -154,7 +154,7 @@ export const Combobox = forwardRef<IxCombobox, ComboboxProps>(function Combobox(
         if (!host) return;
         const toggle = host.querySelector<HTMLButtonElement>('.ix-combobox__toggle');
         toggle?.click();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- defaultOpen gjelder bare ved mount
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- defaultOpen gjelder bare ved mount
     }, []);
 
     // Kontrollert modus: setteren til ix-combobox oppdaterer aria-selected, feltet,
@@ -261,9 +261,7 @@ export const Combobox = forwardRef<IxCombobox, ComboboxProps>(function Combobox(
                             // Single (APG): utelat aria-selected på uvalgte (ikke "false") så
                             // skjermleser ikke leser «ikke valgt» for hvert alternativ. Multi:
                             // listbox er aria-multiselectable, options bærer true/false.
-                            aria-selected={
-                                initialSelected.has(option.value) ? 'true' : multiple ? 'false' : undefined
-                            }
+                            aria-selected={initialSelected.has(option.value) ? 'true' : multiple ? 'false' : undefined}
                             aria-disabled={option.disabled ? 'true' : undefined}
                         >
                             <span className="ix-combobox__option-check" aria-hidden="true" />

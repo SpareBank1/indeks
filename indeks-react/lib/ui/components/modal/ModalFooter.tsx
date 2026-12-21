@@ -10,7 +10,7 @@ export type ModalFooterProps = HTMLAttributes<HTMLDivElement>;
  */
 export const ModalFooter = forwardRef<HTMLDivElement, ModalFooterProps>(function ModalFooter(
     { children, className, ...props },
-    ref,
+    ref
 ): JSX.Element {
     return (
         <div ref={ref} className={cn('ix-modal__footer', className)} {...props}>

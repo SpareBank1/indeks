@@ -71,7 +71,11 @@ export const MedBeskrivelse: Story = {
 export const Leading: Story = {
     render: () => (
         <VStack align="stretch" gap="sm">
-            <Row title="Ikon" subtitle="1234.56.78901" leading={<Row.Leading variant="icon" icon="account_balance" />} />
+            <Row
+                title="Ikon"
+                subtitle="1234.56.78901"
+                leading={<Row.Leading variant="icon" icon="account_balance" />}
+            />
             <Row
                 title="Ikon på flate"
                 subtitle="1234.56.78901"
@@ -82,8 +86,16 @@ export const Leading: Story = {
                 subtitle="Delt konto"
                 leading={<Row.Leading variant="icon-background" icon="account_balance" badgeIcon="group" />}
             />
-            <Row title="Illustrasjon" subtitle="Boliglån" leading={<Row.Leading variant="illustration" src={illustrasjon} alt="" />} />
-            <Row title="Kari Nordmann" subtitle="Bilde" leading={<Row.Leading variant="image" src={portrett} alt="" />} />
+            <Row
+                title="Illustrasjon"
+                subtitle="Boliglån"
+                leading={<Row.Leading variant="illustration" src={illustrasjon} alt="" />}
+            />
+            <Row
+                title="Kari Nordmann"
+                subtitle="Bilde"
+                leading={<Row.Leading variant="image" src={portrett} alt="" />}
+            />
         </VStack>
     ),
 };
@@ -95,7 +107,16 @@ export const Trailing: Story = {
             <Row
                 title="Strømregning"
                 subtitle="Forfaller 20. november"
-                trailing={<Row.TrailingLabel label="1 240,00 kr" tag={<Tag size="sm" type="subtle">Til godkjenning</Tag>} />}
+                trailing={
+                    <Row.TrailingLabel
+                        label="1 240,00 kr"
+                        tag={
+                            <Tag size="sm" type="subtle">
+                                Til godkjenning
+                            </Tag>
+                        }
+                    />
+                }
             />
             <Row
                 title="Kontonummer"
@@ -107,7 +128,15 @@ export const Trailing: Story = {
                     </LinkText>
                 }
             />
-            <Row title="Fast trekk" subtitle="Ikke satt opp" trailingControl={<Button size="sm" variant="secondary">Legg til</Button>} />
+            <Row
+                title="Fast trekk"
+                subtitle="Ikke satt opp"
+                trailingControl={
+                    <Button size="sm" variant="secondary">
+                        Legg til
+                    </Button>
+                }
+            />
         </VStack>
     ),
 };

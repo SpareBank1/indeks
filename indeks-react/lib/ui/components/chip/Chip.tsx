@@ -31,7 +31,7 @@ export interface ChipProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 interface OverridableComponent<Component, Element extends HTMLElement> {
     (props: Component & RefAttributes<Element>): ReturnType<FC>;
     <As extends ElementType>(
-        props: { as: As } & Component & Omit<ComponentPropsWithRef<As>, keyof Component | 'as'>,
+        props: { as: As } & Component & Omit<ComponentPropsWithRef<As>, keyof Component | 'as'>
     ): ReturnType<FC>;
 }
 
@@ -40,37 +40,36 @@ interface OverridableComponent<Component, Element extends HTMLElement> {
  * handling. Tynn wrapper over CSS-klassen `.ix-chip`. Har ingen vedvarende
  * valgt tilstand.
  */
-export const Chip: OverridableComponent<ChipProps, HTMLButtonElement> = forwardRef<
-    HTMLButtonElement,
-    ChipProps
->(function Chip(
-    { as, children, size = 'md', error, readOnly, type, className, onClick, ...props },
-    ref
-): JSX.Element {
-    const Component = (as ?? 'button') as ElementType;
-    // Samme rangering som RadioGroup og CheckboxGroup utleder data-state med.
-    const dataState = error ? 'error' : readOnly ? 'readonly' : undefined;
+export const Chip: OverridableComponent<ChipProps, HTMLButtonElement> = forwardRef<HTMLButtonElement, ChipProps>(
+    function Chip(
+        { as, children, size = 'md', error, readOnly, type, className, onClick, ...props },
+        ref
+    ): JSX.Element {
+        const Component = (as ?? 'button') as ElementType;
+        // Samme rangering som RadioGroup og CheckboxGroup utleder data-state med.
+        const dataState = error ? 'error' : readOnly ? 'readonly' : undefined;
 
-    function handleClick(event: MouseEvent<HTMLButtonElement>): void {
-        if (readOnly) {
-            event.preventDefault();
-            return;
+        function handleClick(event: MouseEvent<HTMLButtonElement>): void {
+            if (readOnly) {
+                event.preventDefault();
+                return;
+            }
+            onClick?.(event);
         }
-        onClick?.(event);
-    }
 
-    return (
-        <Component
-            ref={ref}
-            className={cn('ix-chip', className)}
-            data-size={size !== 'md' ? size : undefined}
-            data-state={dataState}
-            aria-disabled={readOnly ? 'true' : undefined}
-            type={Component === 'button' ? (type ?? 'button') : type}
-            onClick={handleClick}
-            {...props}
-        >
-            {children}
-        </Component>
-    );
-});
+        return (
+            <Component
+                ref={ref}
+                className={cn('ix-chip', className)}
+                data-size={size !== 'md' ? size : undefined}
+                data-state={dataState}
+                aria-disabled={readOnly ? 'true' : undefined}
+                type={Component === 'button' ? (type ?? 'button') : type}
+                onClick={handleClick}
+                {...props}
+            >
+                {children}
+            </Component>
+        );
+    }
+);

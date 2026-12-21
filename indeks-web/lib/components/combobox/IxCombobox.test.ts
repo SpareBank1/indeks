@@ -192,7 +192,17 @@ describe('IxCombobox', () => {
 
         function moveField(el: IxCombobox, top: number): void {
             el.querySelector<HTMLElement>('.ix-text-field')!.getBoundingClientRect = () =>
-                ({ top, bottom: top + 40, left: 0, right: 300, width: 300, height: 40, x: 0, y: top, toJSON: () => ({}) }) as DOMRect;
+                ({
+                    top,
+                    bottom: top + 40,
+                    left: 0,
+                    right: 300,
+                    width: 300,
+                    height: 40,
+                    x: 0,
+                    y: top,
+                    toJSON: () => ({}),
+                }) as DOMRect;
         }
 
         afterEach(() => {
@@ -234,7 +244,17 @@ describe('IxCombobox', () => {
                 const field = el.querySelector<HTMLElement>('.ix-text-field')!;
                 const listbox = el.querySelector<HTMLElement>('.ix-combobox__listbox')!;
                 field.getBoundingClientRect = () =>
-                    ({ top: 100, bottom: 140, left, right: left + 150, width: 150, height: 40, x: left, y: 100, toJSON: () => ({}) }) as DOMRect;
+                    ({
+                        top: 100,
+                        bottom: 140,
+                        left,
+                        right: left + 150,
+                        width: 150,
+                        height: 40,
+                        x: left,
+                        y: 100,
+                        toJSON: () => ({}),
+                    }) as DOMRect;
                 Object.defineProperty(listbox, 'offsetWidth', { value: listWidth, configurable: true });
                 press(el, 'ArrowDown');
                 return listbox;
@@ -354,7 +374,17 @@ describe('IxCombobox', () => {
                 const field = el.querySelector<HTMLElement>('.ix-text-field')!;
                 const listbox = el.querySelector<HTMLElement>('.ix-combobox__listbox')!;
                 // Feltet står nær bunnen. Lista er 200 px høy, men 0 px mens data-empty skjuler den.
-                field.getBoundingClientRect = () => ({ top: 700, bottom: 740, left: 0, right: 300, width: 300, height: 40, x: 0, y: 700, toJSON: () => ({}) });
+                field.getBoundingClientRect = () => ({
+                    top: 700,
+                    bottom: 740,
+                    left: 0,
+                    right: 300,
+                    width: 300,
+                    height: 40,
+                    x: 0,
+                    y: 700,
+                    toJSON: () => ({}),
+                });
                 Object.defineProperty(listbox, 'offsetHeight', {
                     configurable: true,
                     get: () => (listbox.hasAttribute('data-empty') ? 0 : 200),
@@ -408,7 +438,11 @@ describe('IxCombobox', () => {
               </ix-combobox>`);
             type(el, 'sve');
             vi.advanceTimersByTime(1500);
-            expect(options(el).filter((o) => !o.hidden).map((o) => o.getAttribute('data-value'))).toEqual(['46']);
+            expect(
+                options(el)
+                    .filter((o) => !o.hidden)
+                    .map((o) => o.getAttribute('data-value'))
+            ).toEqual(['46']);
             expect(listbox(el).hasAttribute('data-empty')).toBe(false);
             expect(el.querySelector('.ix-combobox__no-hits')!.textContent).toBe('');
             expect(input(el).getAttribute('aria-expanded')).toBe('true');
@@ -522,7 +556,9 @@ describe('IxCombobox', () => {
         it('tømmer søket og viser alle når lista lukkes', () => {
             const el = multi();
             type(el, 'sver');
-            options(el).find((o) => !o.hidden)!.click();
+            options(el)
+                .find((o) => !o.hidden)!
+                .click();
             press(el, 'Escape');
             expect(input(el).value).toBe('');
             expect(options(el).every((o) => !o.hidden)).toBe(true);
@@ -534,11 +570,23 @@ describe('IxCombobox', () => {
             // Feltet flyttes ned når den første chipen står over det.
             field.getBoundingClientRect = () => {
                 const top = el.querySelector('data.ix-chip') ? 183 : 139;
-                return { top, bottom: top + 45, left: 0, right: 300, width: 300, height: 45, x: 0, y: top, toJSON: () => ({}) };
+                return {
+                    top,
+                    bottom: top + 45,
+                    left: 0,
+                    right: 300,
+                    width: 300,
+                    height: 45,
+                    x: 0,
+                    y: top,
+                    toJSON: () => ({}),
+                };
             };
             type(el, 'sver');
             expect(listbox(el).style.top).toBe(`${139 + 45 + 4}px`);
-            options(el).find((o) => !o.hidden)!.click();
+            options(el)
+                .find((o) => !o.hidden)!
+                .click();
             expect(listbox(el).style.top).toBe(`${183 + 45 + 4}px`);
             el.querySelector<HTMLElement>('data.ix-chip')!.click();
             expect(listbox(el).style.top).toBe(`${139 + 45 + 4}px`);
@@ -579,7 +627,11 @@ describe('IxCombobox', () => {
             options(el)[2].click();
             const sel = el.querySelector('select')!;
             expect(sel.multiple).toBe(true);
-            expect(Array.from(sel.selectedOptions).map((o) => o.value).sort()).toEqual(['45', '47']);
+            expect(
+                Array.from(sel.selectedOptions)
+                    .map((o) => o.value)
+                    .sort()
+            ).toEqual(['45', '47']);
         });
 
         it('re-klikk på valgt option avvelger den', () => {
@@ -881,7 +933,10 @@ describe('IxCombobox', () => {
             const el = multi();
             el.value = ['47', '45'];
             expect(el.value).toEqual(['47', '45']);
-            expect(Array.from(el.querySelectorAll('data.ix-chip'), (c) => c.getAttribute('value'))).toEqual(['47', '45']);
+            expect(Array.from(el.querySelectorAll('data.ix-chip'), (c) => c.getAttribute('value'))).toEqual([
+                '47',
+                '45',
+            ]);
             el.value = ['45'];
             expect(el.value).toEqual(['45']);
             expect(el.querySelectorAll('data.ix-chip')).toHaveLength(1);

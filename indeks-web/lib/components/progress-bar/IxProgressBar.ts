@@ -120,7 +120,15 @@ export class IxProgressBar extends HTMLElement {
     }
 
     private _update(): void {
-        if (!this._track || !this._fill || !this._header || !this._label || !this._headerEnd || !this._support || !this._supportText) {
+        if (
+            !this._track ||
+            !this._fill ||
+            !this._header ||
+            !this._label ||
+            !this._headerEnd ||
+            !this._support ||
+            !this._supportText
+        ) {
             return;
         }
 
@@ -161,7 +169,7 @@ export class IxProgressBar extends HTMLElement {
             // A1: en progressbar uten tilgjengelig navn er et 4.1.2-brudd.
             if (import.meta.env.DEV && !hasAccessibleName) {
                 console.warn(
-                    '[ix-progress-bar] Mangler tilgjengelig navn i active-tilstand. Sett label eller aria-label.',
+                    '[ix-progress-bar] Mangler tilgjengelig navn i active-tilstand. Sett label eller aria-label.'
                 );
             }
 
@@ -216,7 +224,7 @@ export class IxProgressBar extends HTMLElement {
             // skjermleser (live-regionen får ikke nytt innhold).
             if (import.meta.env.DEV && !supportText) {
                 console.warn(
-                    `[ix-progress-bar] ${state} uten data-support-text annonseres ikke for skjermleser. Sett støttetekst.`,
+                    `[ix-progress-bar] ${state} uten data-support-text annonseres ikke for skjermleser. Sett støttetekst.`
                 );
             }
         }

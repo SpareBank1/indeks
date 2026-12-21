@@ -6,7 +6,7 @@ CSS utility-klasser for Indeks designsystemet. Denne pakken inneholder hjelpekla
 
 Denne pakken er en del av [Indeks designsystemet](https://github.com/SpareBank1/indeks) og brukes under bygging av:
 
--   **@sb1/indeks-css** - CSS-biblioteket (inlines utils inn i bundlet CSS)
+- **@sb1/indeks-css** - CSS-biblioteket (inlines utils inn i bundlet CSS)
 
 ## 💡 Bør du installere denne pakken?
 
@@ -49,16 +49,16 @@ npm install @sb1/indeks-utils
 
 Utilities inkluderer klasser som:
 
--   Spacing utilities (margin, padding)
--   Color utilities (bakgrunnsfarger, tekstfarger)
--   Layout utilities
--   Og mer
+- Spacing utilities (margin, padding)
+- Color utilities (bakgrunnsfarger, tekstfarger)
+- Layout utilities
+- Og mer
 
 ## 🔗 Relaterte pakker
 
--   [@sb1/indeks-css](https://www.npmjs.com/package/@sb1/indeks-css) - Komplett CSS-bibliotek (anbefalt)
--   [@sb1/indeks-tokens](https://www.npmjs.com/package/@sb1/indeks-tokens) - Design tokens
--   [@sb1/indeks-react](https://www.npmjs.com/package/@sb1/indeks-react) - React-komponenter
+- [@sb1/indeks-css](https://www.npmjs.com/package/@sb1/indeks-css) - Komplett CSS-bibliotek (anbefalt)
+- [@sb1/indeks-tokens](https://www.npmjs.com/package/@sb1/indeks-tokens) - Design tokens
+- [@sb1/indeks-react](https://www.npmjs.com/package/@sb1/indeks-react) - React-komponenter
 
 ## 📚 Dokumentasjon
 

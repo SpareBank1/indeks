@@ -5,13 +5,7 @@ import { MessageRegion } from './MessageRegion';
 import { useMessageRegion } from './MessageRegionContext';
 
 /** Liten testkonsument som annonserer via context i en effekt. */
-function Announcer({
-    text,
-    announceOnPageLoad = false,
-}: {
-    text: string;
-    announceOnPageLoad?: boolean;
-}): null {
+function Announcer({ text, announceOnPageLoad = false }: { text: string; announceOnPageLoad?: boolean }): null {
     const region = useMessageRegion();
     useEffect(() => {
         region?.announce(text, announceOnPageLoad);
@@ -38,7 +32,7 @@ describe('MessageRegion', () => {
         const { getByText } = render(
             <MessageRegion>
                 <p>Innhold</p>
-            </MessageRegion>,
+            </MessageRegion>
         );
         expect(getByText('Innhold')).toBeTruthy();
     });
@@ -47,7 +41,7 @@ describe('MessageRegion', () => {
         const { container } = render(
             <MessageRegion>
                 <Announcer text="Lagret" announceOnPageLoad />
-            </MessageRegion>,
+            </MessageRegion>
         );
         const region = getRegion(container);
         expect(region?.children.length).toBe(1);
@@ -60,15 +54,11 @@ describe('MessageRegion', () => {
                 <Announcer text="Feil A" announceOnPageLoad />
                 <Announcer text="Feil B" announceOnPageLoad />
                 <Announcer text="Feil C" announceOnPageLoad />
-            </MessageRegion>,
+            </MessageRegion>
         );
         const region = getRegion(container);
         expect(region?.children.length).toBe(3);
-        expect(Array.from(region?.children ?? []).map((n) => n.textContent)).toEqual([
-            'Feil A',
-            'Feil B',
-            'Feil C',
-        ]);
+        expect(Array.from(region?.children ?? []).map((n) => n.textContent)).toEqual(['Feil A', 'Feil B', 'Feil C']);
     });
 
     it('rydder bort en node etter at den er lest', () => {
@@ -77,7 +67,7 @@ describe('MessageRegion', () => {
             const { container } = render(
                 <MessageRegion>
                     <Announcer text="Lagret" announceOnPageLoad />
-                </MessageRegion>,
+                </MessageRegion>
             );
             const region = getRegion(container);
             expect(region?.children.length).toBe(1);
@@ -94,7 +84,7 @@ describe('MessageRegion', () => {
         const { container } = render(
             <MessageRegion>
                 <Announcer text="Skal være stille" />
-            </MessageRegion>,
+            </MessageRegion>
         );
         expect(getRegion(container)?.textContent).toBe('');
     });
@@ -103,7 +93,7 @@ describe('MessageRegion', () => {
         const { container } = render(
             <MessageRegion>
                 <Announcer text="SSR-resultat" announceOnPageLoad />
-            </MessageRegion>,
+            </MessageRegion>
         );
         expect(getRegion(container)?.textContent).toBe('SSR-resultat');
     });

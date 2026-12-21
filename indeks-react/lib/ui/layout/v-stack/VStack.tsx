@@ -19,15 +19,8 @@ interface VStackComponent {
 }
 
 export const VStack = forwardRef(function VStack(
-    {
-        as,
-        children,
-        className,
-        align = 'start',
-        gap,
-        ...restProps
-    }: VStackProps<ElementType>,
-    ref: ForwardedRef<HTMLElement>,
+    { as, children, className, align = 'start', gap, ...restProps }: VStackProps<ElementType>,
+    ref: ForwardedRef<HTMLElement>
 ): JSX.Element {
     if (as) {
         const Component = as as ElementType;

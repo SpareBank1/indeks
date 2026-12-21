@@ -18,11 +18,11 @@ Fontstørrelser er faste og skalerer **ikke** med skjermbredden — grunnstørre
 
 Density-modusen skalerer alle spacing-verdier samtidig, så du kan endre hvor tett en flate er uten å røre en enkelt avstand. Modusen settes med attributtet `data-density` på et element, og gjelder alt under det.
 
-| Modus | Passer til |
-|---|---|
-| `default` | De fleste flater. Bruk denne med mindre du har en grunn til noe annet |
-| `compact` | Flater som skal vise mye på én skjerm: rådgiverflater og interne systemer |
-| `comfortable` | Åpne nettsider, salgskanaler og kampanjer, der innholdet skal få plass |
+| Modus         | Passer til                                                                |
+| ------------- | ------------------------------------------------------------------------- |
+| `default`     | De fleste flater. Bruk denne med mindre du har en grunn til noe annet     |
+| `compact`     | Flater som skal vise mye på én skjerm: rådgiverflater og interne systemer |
+| `comfortable` | Åpne nettsider, salgskanaler og kampanjer, der innholdet skal få plass    |
 
 ```html
 <!-- Standard -->

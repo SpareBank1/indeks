@@ -245,7 +245,10 @@ describe('IxTable sortering', () => {
 
     it('bruker bokmål uten lang, og overstyringen for én retning vinner', async () => {
         const el = mount(
-            SORTABLE.replace('<ix-table class="ix-table">', '<ix-table class="ix-table" sort-ascending-label="Fra A til Å, {column}">')
+            SORTABLE.replace(
+                '<ix-table class="ix-table">',
+                '<ix-table class="ix-table" sort-ascending-label="Fra A til Å, {column}">'
+            )
         );
         const button = el.querySelector<HTMLButtonElement>('.ix-table__sort')!;
         const status = () => el.querySelector('[data-field="status"]')!.textContent;

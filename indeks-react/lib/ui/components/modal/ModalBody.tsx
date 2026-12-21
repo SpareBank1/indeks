@@ -10,7 +10,7 @@ export type ModalBodyProps = HTMLAttributes<HTMLDivElement>;
  */
 export const ModalBody = forwardRef<HTMLDivElement, ModalBodyProps>(function ModalBody(
     { children, className, ...props },
-    ref,
+    ref
 ): JSX.Element {
     return (
         <div ref={ref} className={cn('ix-modal__body', className)} {...props}>

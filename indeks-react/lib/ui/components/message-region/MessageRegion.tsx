@@ -43,7 +43,7 @@ export type MessageRegionProps = {
  */
 export const MessageRegion = forwardRef<HTMLDivElement, MessageRegionProps>(function MessageRegion(
     { children, className, ...rest },
-    forwardedRef,
+    forwardedRef
 ): JSX.Element {
     const regionRef = useRef<HTMLDivElement | null>(null);
     const readyRef = useRef(false);
@@ -62,35 +62,32 @@ export const MessageRegion = forwardRef<HTMLDivElement, MessageRegionProps>(func
         };
     }, []);
 
-    const announce = useCallback<MessageRegionContextValue['announce']>(
-        (text, announceOnPageLoad) => {
-            if (!text) {
-                return;
-            }
-            // Meldinger som er til stede ved sidelast er stille med mindre de
-            // eksplisitt ber om å bli lest opp (f.eks. SSR-redirect-resultat).
-            if (!readyRef.current && !announceOnPageLoad) {
-                return;
-            }
-            const region = regionRef.current;
-            if (!region) {
-                return;
-            }
-            // Legg meldingen til som en egen node slik at den leses fortløpende
-            // i tillegg til ev. andre meldinger som allerede ligger i køen.
-            const node = document.createElement('div');
-            node.textContent = text;
-            region.appendChild(node);
-            // Fjern denne noden etter et lite øyeblikk. Avbryter ikke opplesning
-            // (teksten er allerede køet) og hindrer DOM-vekst / gjenlesing.
-            const timer = setTimeout(() => {
-                node.remove();
-                timersRef.current.delete(timer);
-            }, 1000);
-            timersRef.current.add(timer);
-        },
-        [],
-    );
+    const announce = useCallback<MessageRegionContextValue['announce']>((text, announceOnPageLoad) => {
+        if (!text) {
+            return;
+        }
+        // Meldinger som er til stede ved sidelast er stille med mindre de
+        // eksplisitt ber om å bli lest opp (f.eks. SSR-redirect-resultat).
+        if (!readyRef.current && !announceOnPageLoad) {
+            return;
+        }
+        const region = regionRef.current;
+        if (!region) {
+            return;
+        }
+        // Legg meldingen til som en egen node slik at den leses fortløpende
+        // i tillegg til ev. andre meldinger som allerede ligger i køen.
+        const node = document.createElement('div');
+        node.textContent = text;
+        region.appendChild(node);
+        // Fjern denne noden etter et lite øyeblikk. Avbryter ikke opplesning
+        // (teksten er allerede køet) og hindrer DOM-vekst / gjenlesing.
+        const timer = setTimeout(() => {
+            node.remove();
+            timersRef.current.delete(timer);
+        }, 1000);
+        timersRef.current.add(timer);
+    }, []);
 
     const setRef = useCallback(
         (node: HTMLDivElement | null) => {
@@ -98,7 +95,7 @@ export const MessageRegion = forwardRef<HTMLDivElement, MessageRegionProps>(func
             if (typeof forwardedRef === 'function') forwardedRef(node);
             else if (forwardedRef) forwardedRef.current = node;
         },
-        [forwardedRef],
+        [forwardedRef]
     );
 
     const value = useMemo<MessageRegionContextValue>(() => ({ announce }), [announce]);

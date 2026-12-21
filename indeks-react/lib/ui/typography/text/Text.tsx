@@ -21,7 +21,10 @@ interface TextComponent {
     <As extends ElementType = 'p'>(props: TextProps<As>): JSX.Element;
 }
 
-export const Text = forwardRef(function Text(props: TextProps<ElementType>, ref: ForwardedRef<HTMLElement>): JSX.Element {
+export const Text = forwardRef(function Text(
+    props: TextProps<ElementType>,
+    ref: ForwardedRef<HTMLElement>
+): JSX.Element {
     const {
         as: Component = 'p',
         className,

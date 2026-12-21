@@ -93,10 +93,7 @@ describe('build-colors CLI (dist/cli.js)', () => {
         };
         writeFileSync(join(dir, 'my-theme.json'), JSON.stringify(theme));
 
-        const { status } = runCli(
-            ['build-colors', 'platform=web', 'path=./out', 'theme=./my-theme.json'],
-            dir
-        );
+        const { status } = runCli(['build-colors', 'platform=web', 'path=./out', 'theme=./my-theme.json'], dir);
 
         expect(status).toBe(0);
         // Output navngis etter theme-navnet fra JSON-fila.

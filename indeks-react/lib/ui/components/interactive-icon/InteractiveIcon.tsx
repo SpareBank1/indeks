@@ -22,19 +22,20 @@ export type InteractiveIconProps = ButtonHTMLAttributes<HTMLButtonElement> & {
     size?: 'sm' | 'md' | 'lg' | 'xl';
 };
 
-export const InteractiveIcon = forwardRef<HTMLButtonElement, InteractiveIconProps>(
-    function InteractiveIcon({ name, status, size = 'md', className, ...props }, ref): JSX.Element {
-        return (
-            <button
-                ref={ref}
-                type="button"
-                className={cn('ix-interactive-icon', className)}
-                data-size={size !== 'md' ? size : undefined}
-                data-status={status}
-                {...props}
-            >
-                <Icon name={name} size={size} aria-hidden />
-            </button>
-        );
-    },
-);
+export const InteractiveIcon = forwardRef<HTMLButtonElement, InteractiveIconProps>(function InteractiveIcon(
+    { name, status, size = 'md', className, ...props },
+    ref
+): JSX.Element {
+    return (
+        <button
+            ref={ref}
+            type="button"
+            className={cn('ix-interactive-icon', className)}
+            data-size={size !== 'md' ? size : undefined}
+            data-status={status}
+            {...props}
+        >
+            <Icon name={name} size={size} aria-hidden />
+        </button>
+    );
+});

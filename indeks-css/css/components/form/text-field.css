@@ -72,7 +72,7 @@
     border-color: var(--ix-color-border-main-emphasis);
 }
 
-.ix-text-field > input[aria-invalid="true"] {
+.ix-text-field > input[aria-invalid='true'] {
     color: var(--ix-color-foreground-danger-default);
     border-color: var(--ix-color-border-danger-default);
     box-shadow: inset 0 0 0 1px var(--ix-color-border-danger-default);
@@ -81,12 +81,12 @@
 /* Med formatter legger ix-field en <input type="hidden"> med den rå verdien ved
    siden av den synlige. `all: unset` over nuller UA-ens display: none, så den
    må skjules igjen. Se IxField.ts (_wireFormatting). */
-.ix-text-field > input[type="hidden"] {
+.ix-text-field > input[type='hidden'] {
     display: none;
 }
 
-.ix-text-field > [data-field="prefix"],
-.ix-text-field > [data-field="suffix"] {
+.ix-text-field > [data-field='prefix'],
+.ix-text-field > [data-field='suffix'] {
     display: flex;
     align-items: center;
     z-index: var(--ix-z-index-default);
@@ -99,13 +99,13 @@
     padding: var(--ix-spacing-sm);
 }
 
-.ix-text-field > [data-field="prefix"] {
+.ix-text-field > [data-field='prefix'] {
     border-top-left-radius: var(--ix-border-radius-sm);
     border-bottom-left-radius: var(--ix-border-radius-sm);
     border-right-width: 0;
 }
 
-.ix-text-field > [data-field="suffix"] {
+.ix-text-field > [data-field='suffix'] {
     border-top-right-radius: var(--ix-border-radius-sm);
     border-bottom-right-radius: var(--ix-border-radius-sm);
     border-left-width: 0;

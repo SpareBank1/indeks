@@ -45,7 +45,9 @@ function CopyableName({ mdNavn }: { mdNavn: string }) {
         >
             <code style={{ fontSize: 'var(--ix-font-size-sm)', wordBreak: 'break-all' }}>{mdNavn}</code>
             {copied ? (
-                <span style={{ fontSize: 'var(--ix-font-size-xs)', color: 'var(--ix-color-foreground-success-default)' }}>
+                <span
+                    style={{ fontSize: 'var(--ix-font-size-xs)', color: 'var(--ix-color-foreground-success-default)' }}
+                >
                     Kopiert!
                 </span>
             ) : (
@@ -138,18 +140,20 @@ export default function IconAnalyseTable() {
                                 color: visTier.has(t) ? tierColor[t] : 'var(--ix-color-foreground-main-subtle)',
                             }}
                         >
-                            <input
-                                type="checkbox"
-                                checked={visTier.has(t)}
-                                onChange={() => toggleTier(t)}
-                            />
+                            <input type="checkbox" checked={visTier.has(t)} onChange={() => toggleTier(t)} />
                             {tierLabel[t]}
                         </label>
                     ))}
                 </div>
             </div>
 
-            <p style={{ margin: 0, fontSize: 'var(--ix-font-size-sm)', color: 'var(--ix-color-foreground-main-subtle)' }}>
+            <p
+                style={{
+                    margin: 0,
+                    fontSize: 'var(--ix-font-size-sm)',
+                    color: 'var(--ix-color-foreground-main-subtle)',
+                }}
+            >
                 Viser {filtrerte.length} av {ikoner.length} ikoner. Klikk på et navn for å kopiere det.
             </p>
 

@@ -25,16 +25,8 @@ const VERTICAL_SLIDER: CSSProperties = {
 const SMALL: CSSProperties = { fontSize: '12px', fontFamily: 'monospace', textAlign: 'center' };
 
 export default function FargeskalaerEksempler() {
-    const {
-        colorOverrides,
-        lightness,
-        setLightness,
-        chroma,
-        setChroma,
-        chromaFactor,
-        setChromaFactor,
-        resetColors,
-    } = useColorOverrides();
+    const { colorOverrides, lightness, setLightness, chroma, setChroma, chromaFactor, setChromaFactor, resetColors } =
+        useColorOverrides();
     const [copied, setCopied] = useState(false);
 
     const lightnessAt = (step: (typeof DEFAULT_STEPS)[number]) => lightness[step] ?? DEFAULT_LIGHTNESS[step];
@@ -55,9 +47,8 @@ export default function FargeskalaerEksempler() {
                 <div>
                     <Heading as="h1">Fargeskalaer</Heading>
                     <Text className="ix-mt-sm">
-                        Her er fargene brukt i indeks. Juster lysstyrken per trinn (felles for alle skalaer) og
-                        chroma per skala for å prøve ut nye skalaer. Endringene gjelder hele appen til du
-                        nullstiller.
+                        Her er fargene brukt i indeks. Juster lysstyrken per trinn (felles for alle skalaer) og chroma
+                        per skala for å prøve ut nye skalaer. Endringene gjelder hele appen til du nullstiller.
                     </Text>
                     <HStack gap="sm" className="ix-mt-sm" style={{ alignItems: 'center' }}>
                         <Button variant="secondary" onClick={copyValues}>

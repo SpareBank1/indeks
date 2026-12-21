@@ -1,4 +1,12 @@
-import { forwardRef, useCallback, useEffect, useId, useRef, type ChangeEventHandler, type FocusEventHandler } from 'react';
+import {
+    forwardRef,
+    useCallback,
+    useEffect,
+    useId,
+    useRef,
+    type ChangeEventHandler,
+    type FocusEventHandler,
+} from 'react';
 import type { IxDateField } from '@sb1/indeks-web';
 import { Field } from '../field/Field';
 import { createFieldEvent } from '../synthetic-events';
@@ -125,7 +133,8 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(function D
     // skille «feltet er tomt» (`''`) fra «WC-en har ikke seedet enda» (fall tilbake til
     // siste seed). Til event-payload brukes `?? ''`.
     const readIso = useCallback(
-        (): string | null => hostRef.current?.querySelector<HTMLInputElement>('input.ix-date-field__native')?.value ?? null,
+        (): string | null =>
+            hostRef.current?.querySelector<HTMLInputElement>('input.ix-date-field__native')?.value ?? null,
         []
     );
 
@@ -191,7 +200,13 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(function D
         const handler = (event: Event) => {
             const cb = onChangeRef.current;
             if (!cb) return;
-            cb(createFieldEvent(event.type, { name: name ?? '', value: readIso() ?? '' }, event) as unknown as React.ChangeEvent<HTMLInputElement>);
+            cb(
+                createFieldEvent(
+                    event.type,
+                    { name: name ?? '', value: readIso() ?? '' },
+                    event
+                ) as unknown as React.ChangeEvent<HTMLInputElement>
+            );
         };
         host.addEventListener('change', handler);
         return () => host.removeEventListener('change', handler);
@@ -210,7 +225,13 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(function D
             if (!cb) return;
             const next = event.relatedTarget as Node | null;
             if (next && host.contains(next)) return;
-            cb(createFieldEvent('blur', { name: name ?? '', value: readIso() ?? '' }, event) as unknown as React.FocusEvent<HTMLInputElement>);
+            cb(
+                createFieldEvent(
+                    'blur',
+                    { name: name ?? '', value: readIso() ?? '' },
+                    event
+                ) as unknown as React.FocusEvent<HTMLInputElement>
+            );
         };
         host.addEventListener('focusout', handler);
         return () => host.removeEventListener('focusout', handler);

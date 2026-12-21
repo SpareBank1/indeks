@@ -29,7 +29,9 @@ export const UtenKobling: Story = {
 export const HTML: Story = {
     render: () => (
         <div>
-            <label class="ix-label" for="html-input">Kontonummer</label>
+            <label class="ix-label" for="html-input">
+                Kontonummer
+            </label>
             <input id="html-input" type="text" />
         </div>
     ),

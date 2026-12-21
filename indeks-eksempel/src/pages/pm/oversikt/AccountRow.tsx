@@ -22,9 +22,7 @@ export const AccountRow: React.FC<AccountRowProps> = ({ amount, accountName, acc
                 <Heading as="h3" size="xs" addRecommendedSpacing>
                     {accountName}
                 </Heading>
-                <Text size="sm">
-                    {accountNumber}
-                </Text>
+                <Text size="sm">{accountNumber}</Text>
             </div>
             <Text className="ix-m-0">{formattedAmount} kr</Text>
         </div>

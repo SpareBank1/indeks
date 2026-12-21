@@ -49,28 +49,16 @@ export default function AdrDeltakere({
 
             <div className={styles.grid}>
                 <div className={styles.gruppe}>
-                    <Felt label="Utarbeidet av">
-                        {utarbeidetAvList.join(', ')}
-                    </Felt>
-                    {involvert && involvert.length > 0 && (
-                        <FeltListe label="Involvert" items={involvert} />
-                    )}
-                    {informert && informert.length > 0 && (
-                        <FeltListe label="Informert" items={informert} />
-                    )}
+                    <Felt label="Utarbeidet av">{utarbeidetAvList.join(', ')}</Felt>
+                    {involvert && involvert.length > 0 && <FeltListe label="Involvert" items={involvert} />}
+                    {informert && informert.length > 0 && <FeltListe label="Informert" items={informert} />}
                 </div>
 
                 {harBeslutning && (
                     <div className={styles.gruppe}>
-                        {beslutningstaker && (
-                            <Felt label="Beslutningstaker">{beslutningstaker}</Felt>
-                        )}
-                        {besluttetAv && (
-                            <Felt label="Besluttet av">{besluttetAv}</Felt>
-                        )}
-                        {besluttetDato && (
-                            <Felt label="Besluttet dato">{besluttetDato}</Felt>
-                        )}
+                        {beslutningstaker && <Felt label="Beslutningstaker">{beslutningstaker}</Felt>}
+                        {besluttetAv && <Felt label="Besluttet av">{besluttetAv}</Felt>}
+                        {besluttetDato && <Felt label="Besluttet dato">{besluttetDato}</Felt>}
                     </div>
                 )}
             </div>

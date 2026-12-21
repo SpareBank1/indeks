@@ -47,11 +47,7 @@ function undertekst(t: KomponentTreff): string | undefined {
 }
 
 function Uthevet({ tekst, query }: { tekst: string; query: string }) {
-    return (
-        <>
-            {uthev(tekst, query).map((d, i) => (d.uthevet ? <mark key={i}>{d.tekst}</mark> : d.tekst))}
-        </>
-    );
+    return <>{uthev(tekst, query).map((d, i) => (d.uthevet ? <mark key={i}>{d.tekst}</mark> : d.tekst))}</>;
 }
 
 const antallKomponenter = (n: number) => `${n} ${n === 1 ? 'komponent' : 'komponenter'}`;
@@ -80,17 +76,14 @@ export default function KomponentSok({ mobile = false }: { mobile?: boolean }) {
 
     const komponenter = useMemo(
         () => sokKomponenter(søk).slice(0, komponentmodus ? MAKS_KOMPONENTER : MAKS_KOMPONENTER_BLANDET),
-        [søk, komponentmodus],
+        [søk, komponentmodus]
     );
-    const tekst = useMemo(
-        () => {
-            if (komponentmodus || !indeks) return [];
-            // Innledningen på en komponentside sier det samme som komponenttreffet.
-            const sider = new Set(komponenter.map((t) => t.href ?? t.komponent.href).filter((h) => h !== undefined));
-            return sokFulltekst(indeks, søk, MAKS_TEKST, sider);
-        },
-        [søk, komponentmodus, indeks, komponenter],
-    );
+    const tekst = useMemo(() => {
+        if (komponentmodus || !indeks) return [];
+        // Innledningen på en komponentside sier det samme som komponenttreffet.
+        const sider = new Set(komponenter.map((t) => t.href ?? t.komponent.href).filter((h) => h !== undefined));
+        return sokFulltekst(indeks, søk, MAKS_TEKST, sider);
+    }, [søk, komponentmodus, indeks, komponenter]);
     const treff: Treff[] = [
         ...komponenter.map((t) => ({ type: 'komponent' as const, treff: t })),
         ...tekst.map((t) => ({ type: 'tekst' as const, treff: t })),
@@ -171,7 +164,10 @@ export default function KomponentSok({ mobile = false }: { mobile?: boolean }) {
         }
         if (!søk) return '';
         if (!treff.length) return 'Ingen treff';
-        const deler = [komponenter.length && antallKomponenter(komponenter.length), tekst.length && `${tekst.length} treff i teksten`];
+        const deler = [
+            komponenter.length && antallKomponenter(komponenter.length),
+            tekst.length && `${tekst.length} treff i teksten`,
+        ];
         return deler.filter(Boolean).join(' og ');
     })();
 
@@ -257,22 +253,22 @@ export default function KomponentSok({ mobile = false }: { mobile?: boolean }) {
             )}
             <div ref={listeRef} className={styles.liste} hidden={!visListe}>
                 <div id={listeId} role="listbox" aria-label="Søkeresultater" hidden={!treff.length}>
-                {komponenter.length > 0 && (
-                    <div role="group" aria-labelledby={`${id}-komponenter`}>
-                        <div id={`${id}-komponenter`} role="presentation" className={styles.gruppe}>
-                            Komponenter
+                    {komponenter.length > 0 && (
+                        <div role="group" aria-labelledby={`${id}-komponenter`}>
+                            <div id={`${id}-komponenter`} role="presentation" className={styles.gruppe}>
+                                Komponenter
+                            </div>
+                            {treff.slice(0, komponenter.length).map((t, i) => option(t, i))}
                         </div>
-                        {treff.slice(0, komponenter.length).map((t, i) => option(t, i))}
-                    </div>
-                )}
-                {tekst.length > 0 && (
-                    <div role="group" aria-labelledby={`${id}-tekst`}>
-                        <div id={`${id}-tekst`} role="presentation" className={styles.gruppe}>
-                            På sidene
+                    )}
+                    {tekst.length > 0 && (
+                        <div role="group" aria-labelledby={`${id}-tekst`}>
+                            <div id={`${id}-tekst`} role="presentation" className={styles.gruppe}>
+                                På sidene
+                            </div>
+                            {treff.slice(komponenter.length).map((t, i) => option(t, komponenter.length + i))}
                         </div>
-                        {treff.slice(komponenter.length).map((t, i) => option(t, komponenter.length + i))}
-                    </div>
-                )}
+                    )}
                 </div>
                 {!treff.length && <div className={styles.ingen}>Ingen treff</div>}
                 {utenTekstsøk && <div className={styles.merknad}>Søk i teksten virker bare i bygget.</div>}

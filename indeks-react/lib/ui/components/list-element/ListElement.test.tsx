@@ -6,7 +6,7 @@ import { ListElement } from './ListElement';
 it('sender HTML-attributter videre og beholder klassen', () => {
     const testid = { 'data-testid': 'le' };
     const { container } = render(
-        createElement(ListElement, { as: 'li', id: 'rad', lang: 'nb', className: 'ekstra', ...testid }),
+        createElement(ListElement, { as: 'li', id: 'rad', lang: 'nb', className: 'ekstra', ...testid })
     );
     const el = container.firstElementChild!;
     expect(el.tagName).toBe('LI');

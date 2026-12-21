@@ -98,8 +98,14 @@ export const LangeLabels: Story = {
     ],
     render: (args) => (
         <RadioGroup {...args}>
-            <RadioButton value="faktura" label="Faktura med betalingsfrist 14 dager etter at varen er sendt fra lageret" />
-            <RadioButton value="avtalegiro" label="AvtaleGiro, trekkes automatisk fra kontoen din på forfallsdato hver måned" />
+            <RadioButton
+                value="faktura"
+                label="Faktura med betalingsfrist 14 dager etter at varen er sendt fra lageret"
+            />
+            <RadioButton
+                value="avtalegiro"
+                label="AvtaleGiro, trekkes automatisk fra kontoen din på forfallsdato hver måned"
+            />
             <RadioButton value="kort" label="Kort" />
         </RadioGroup>
     ),

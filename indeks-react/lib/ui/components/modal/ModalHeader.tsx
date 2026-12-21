@@ -10,7 +10,7 @@ export type ModalHeaderProps = HTMLAttributes<HTMLDivElement>;
  */
 export const ModalHeader = forwardRef<HTMLDivElement, ModalHeaderProps>(function ModalHeader(
     { children, className, ...props },
-    ref,
+    ref
 ): JSX.Element {
     return (
         <div ref={ref} className={cn('ix-modal__header', className)} {...props}>

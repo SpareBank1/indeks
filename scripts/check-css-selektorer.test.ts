@@ -48,7 +48,7 @@ test('sjekkCss gir linjenummer per selektor og hopper over keyframes', () => {
         [
             [3, 'where'],
             [3, 'modifier'],
-        ],
+        ]
     );
 });
 

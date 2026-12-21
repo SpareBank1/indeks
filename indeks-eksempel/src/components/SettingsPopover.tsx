@@ -84,12 +84,7 @@ export const SettingsPopover: React.FC<SettingsPopoverProps> = ({
 
                         <label htmlFor="theme">
                             Theme:
-                            <select
-                                id="theme"
-                                className="ix-border-default"
-                                value={theme}
-                                onChange={onThemeChange}
-                            >
+                            <select id="theme" className="ix-border-default" value={theme} onChange={onThemeChange}>
                                 {themes.map((t) => (
                                     <option key={t.value} value={t.value}>
                                         {t.label}

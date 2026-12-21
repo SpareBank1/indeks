@@ -44,7 +44,7 @@
     white-space: nowrap;
     border-radius: var(--ix-border-radius-xs);
     cursor: pointer;
-    transition: 
+    transition:
         background-color var(--ix-transition-duration) var(--ix-transition-animation),
         color var(--ix-transition-duration) var(--ix-transition-animation);
 }

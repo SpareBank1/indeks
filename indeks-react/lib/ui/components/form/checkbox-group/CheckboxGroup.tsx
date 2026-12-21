@@ -113,9 +113,7 @@ export const CheckboxGroup = forwardRef<HTMLInputElement, CheckboxGroupProps>(fu
 
     const dataState = errorMessage ? 'error' : readOnly ? 'readonly' : disabled ? 'disabled' : undefined;
     const renderedChildren = options
-        ? options.map((option) => (
-              <CheckboxButton key={option.value} value={option.value} label={option.label} />
-          ))
+        ? options.map((option) => <CheckboxButton key={option.value} value={option.value} label={option.label} />)
         : children;
 
     return (

@@ -18,7 +18,7 @@ export type TabsPanelProps = {
  */
 export const TabsPanel = forwardRef<HTMLElement, TabsPanelProps>(function TabsPanel(
     { value, children, className, ...rest },
-    ref,
+    ref
 ): JSX.Element {
     const ctx = useContext(TabsContext);
     const selected = ctx?.initialValue === value;

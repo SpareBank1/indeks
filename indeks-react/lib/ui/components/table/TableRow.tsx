@@ -35,16 +35,8 @@ export type TableRowProps = TableRowSelectProps &
  * klikk på raden aktiverer den.
  */
 export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(function TableRow(
-    {
-        value,
-        selectLabel,
-        expandedContent,
-        expandLabel,
-        defaultExpanded = false,
-        children,
-        ...rest
-    },
-    ref,
+    { value, selectLabel, expandedContent, expandLabel, defaultExpanded = false, children, ...rest },
+    ref
 ) {
     const { variant, selectedKeys, name } = useTableContext();
     const controlId = useId();
@@ -111,7 +103,7 @@ export type TableCellProps = {
 /** En celle. Justeringen arves fra kolonnens `Table.HeaderCell`. */
 export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(function TableCell(
     { description, align, rowHeader = false, children, ...rest },
-    ref,
+    ref
 ) {
     const Tag = rowHeader ? 'th' : 'td';
     return (

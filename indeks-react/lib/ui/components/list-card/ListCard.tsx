@@ -40,7 +40,9 @@ export const ListCard = forwardRef<HTMLDivElement, ListCardProps>(function ListC
             {rows.length > 0 && (
                 <ul className="ix-list-card__list" role="list" aria-labelledby={hasTitle ? titleId : undefined}>
                     {rows.map((child, index) => (
-                        <li className="ix-list-card__item" key={isValidElement(child) ? (child.key ?? index) : index}>{child}</li>
+                        <li className="ix-list-card__item" key={isValidElement(child) ? (child.key ?? index) : index}>
+                            {child}
+                        </li>
                     ))}
                 </ul>
             )}

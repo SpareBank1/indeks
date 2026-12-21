@@ -17,24 +17,25 @@ export type ModalCloseButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>
  * Ikon-knapp som lukker `Modal`. Kaller `onOpenChange(false)` via konteksten.
  * En egen `onClick` kjøres i tillegg.
  */
-export const ModalCloseButton = forwardRef<HTMLButtonElement, ModalCloseButtonProps>(
-    function ModalCloseButton({ label, className, onClick, ...props }, ref): JSX.Element {
-        const { requestClose } = useModalContext('Modal.CloseButton');
+export const ModalCloseButton = forwardRef<HTMLButtonElement, ModalCloseButtonProps>(function ModalCloseButton(
+    { label, className, onClick, ...props },
+    ref
+): JSX.Element {
+    const { requestClose } = useModalContext('Modal.CloseButton');
 
-        return (
-            <button
-                ref={ref}
-                type="button"
-                className={cn('ix-modal__close', className)}
-                aria-label={label}
-                onClick={(e) => {
-                    onClick?.(e);
-                    if (!e.defaultPrevented) requestClose();
-                }}
-                {...props}
-            >
-                <Icon name="close" aria-hidden />
-            </button>
-        );
-    },
-);
+    return (
+        <button
+            ref={ref}
+            type="button"
+            className={cn('ix-modal__close', className)}
+            aria-label={label}
+            onClick={(e) => {
+                onClick?.(e);
+                if (!e.defaultPrevented) requestClose();
+            }}
+            {...props}
+        >
+            <Icon name="close" aria-hidden />
+        </button>
+    );
+});

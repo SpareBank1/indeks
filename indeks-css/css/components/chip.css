@@ -106,7 +106,7 @@
    .ix-chip (0,1,0) slår a (0,0,1). Gruppe-labelene har egen transition i sine
    filer. */
 .ix-chip {
-    transition: 
+    transition:
         background-color var(--ix-transition-duration) var(--ix-transition-animation),
         border-color var(--ix-transition-duration) var(--ix-transition-animation),
         box-shadow var(--ix-transition-duration) var(--ix-transition-animation),
@@ -154,9 +154,9 @@
 
 .ix-chip:hover,
 :is(ix-radio-group, .ix-radio-group)[data-variant='chip']
-    input:not(:disabled):not([aria-disabled='true']) + label:hover,
-:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip']
-    .ix-checkbox input:not(:disabled) + label:hover {
+    input:not(:disabled):not([aria-disabled='true'])
+    + label:hover,
+:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'] .ix-checkbox input:not(:disabled) + label:hover {
     --ii-chip-fill: var(--ix-color-fill-interactive-hover);
     --ii-chip-border-color: var(--ix-color-border-main-emphasis-hover);
 }
@@ -177,10 +177,8 @@
 
 .ix-chip[data-removable],
 :is(ix-radio-group, .ix-radio-group)[data-variant='chip'] input:checked + label,
-:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip']
-    .ix-checkbox input:checked + label,
-:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip']
-    .ix-checkbox input:indeterminate + label {
+:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'] .ix-checkbox input:checked + label,
+:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'] .ix-checkbox input:indeterminate + label {
     --ii-chip-fill: var(--ix-color-fill-main-subtle);
     --ii-chip-border-color: var(--ix-color-component-button-secondary-border-default);
 }
@@ -191,22 +189,29 @@
 
 .ix-chip[data-removable]:hover,
 :is(ix-radio-group, .ix-radio-group)[data-variant='chip']
-    input:checked:not(:disabled):not([aria-disabled='true']) + label:hover,
+    input:checked:not(:disabled):not([aria-disabled='true'])
+    + label:hover,
+:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'] .ix-checkbox input:checked:not(:disabled) + label:hover,
 :is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip']
-    .ix-checkbox input:checked:not(:disabled) + label:hover,
-:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip']
-    .ix-checkbox input:indeterminate:not(:disabled) + label:hover {
+    .ix-checkbox
+    input:indeterminate:not(:disabled)
+    + label:hover {
     --ii-chip-fill: var(--ix-color-fill-main-subtle-hover);
     --ii-chip-border-color: var(--ix-color-component-button-secondary-border-default-hover);
 }
 
 .ix-chip[data-removable]:active,
 :is(ix-radio-group, .ix-radio-group)[data-variant='chip']
-    input:checked:not(:disabled):not([aria-disabled='true']) + label:active,
+    input:checked:not(:disabled):not([aria-disabled='true'])
+    + label:active,
 :is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip']
-    .ix-checkbox input:checked:not(:disabled) + label:active,
+    .ix-checkbox
+    input:checked:not(:disabled)
+    + label:active,
 :is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip']
-    .ix-checkbox input:indeterminate:not(:disabled) + label:active {
+    .ix-checkbox
+    input:indeterminate:not(:disabled)
+    + label:active {
     --ii-chip-fill: var(--ix-color-fill-main-subtle-active);
     --ii-chip-border-color: var(--ix-color-component-button-secondary-border-default-active);
 }
@@ -255,8 +260,7 @@
    selektoren, så vi må matche det for å vinne. Variabelen holder radien lik
    den passive: pill for radio chip, sm for checkbox chip. */
 :is(ix-radio-group, .ix-radio-group)[data-variant='chip'] input:focus-visible + label,
-:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip']
-    .ix-checkbox input:focus-visible + label {
+:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'] .ix-checkbox input:focus-visible + label {
     border-radius: var(--ii-chip-radius);
 }
 
@@ -264,7 +268,8 @@
    Kun button chip. Gruppene har egne disabled-regler (opacity på hele gruppen,
    eller på labelen ved input:disabled) i sine filer. */
 
-.ix-chip[aria-disabled='true'], .ix-chip:disabled {
+.ix-chip[aria-disabled='true'],
+.ix-chip:disabled {
     /* opacity går via variabelen så read-only-regelen under kan skru den av
        igjen: read-only setter aria-disabled='true' (en <button> har ingen native
        read-only), og ville ellers blitt dimmet på toppen av det grå fyllet. */
@@ -348,13 +353,19 @@
 .ix-chip[data-state='error']:not([data-removable]):hover,
 .ix-chip[aria-invalid='true']:not([data-removable]):hover,
 :is(ix-radio-group, .ix-radio-group)[data-variant='chip'][data-state='error']
-    input:not(:checked):not(:disabled):not([aria-disabled='true']) + label:hover,
+    input:not(:checked):not(:disabled):not([aria-disabled='true'])
+    + label:hover,
 :is(ix-radio-group, .ix-radio-group)[data-variant='chip'][aria-invalid='true']
-    input:not(:checked):not(:disabled):not([aria-disabled='true']) + label:hover,
+    input:not(:checked):not(:disabled):not([aria-disabled='true'])
+    + label:hover,
 :is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][data-state='error']
-    .ix-checkbox input:not(:checked):not(:indeterminate):not(:disabled) + label:hover,
+    .ix-checkbox
+    input:not(:checked):not(:indeterminate):not(:disabled)
+    + label:hover,
 :is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][aria-invalid='true']
-    .ix-checkbox input:not(:checked):not(:indeterminate):not(:disabled) + label:hover {
+    .ix-checkbox
+    input:not(:checked):not(:indeterminate):not(:disabled)
+    + label:hover {
     --ii-chip-fill: var(--ix-color-fill-interactive-hover);
     --ii-chip-border-color: var(--ix-color-border-danger-default);
 }
@@ -377,9 +388,13 @@
 :is(ix-radio-group, .ix-radio-group)[data-variant='chip'][data-state='error'] input:checked + label,
 :is(ix-radio-group, .ix-radio-group)[data-variant='chip'][aria-invalid='true'] input:checked + label,
 :is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][data-state='error']
-    .ix-checkbox input:is(:checked, :indeterminate) + label,
+    .ix-checkbox
+    input:is(:checked, :indeterminate)
+    + label,
 :is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][aria-invalid='true']
-    .ix-checkbox input:is(:checked, :indeterminate) + label {
+    .ix-checkbox
+    input:is(:checked, :indeterminate)
+    + label {
     --ii-chip-fill: var(--ix-color-fill-danger-default);
     --ii-chip-border-color: var(--ix-color-fill-danger-default);
     --ii-chip-foreground: var(--ix-color-foreground-inverse-default);
@@ -392,13 +407,19 @@
 .ix-chip[aria-invalid='true'][data-removable]:hover,
 :is(ix-combobox, .ix-combobox)[data-state='error'] .ix-chip[data-removable]:hover,
 :is(ix-radio-group, .ix-radio-group)[data-variant='chip'][data-state='error']
-    input:checked:not(:disabled) + label:hover,
+    input:checked:not(:disabled)
+    + label:hover,
 :is(ix-radio-group, .ix-radio-group)[data-variant='chip'][aria-invalid='true']
-    input:checked:not(:disabled) + label:hover,
+    input:checked:not(:disabled)
+    + label:hover,
 :is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][data-state='error']
-    .ix-checkbox input:is(:checked, :indeterminate):not(:disabled) + label:hover,
+    .ix-checkbox
+    input:is(:checked, :indeterminate):not(:disabled)
+    + label:hover,
 :is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][aria-invalid='true']
-    .ix-checkbox input:is(:checked, :indeterminate):not(:disabled) + label:hover {
+    .ix-checkbox
+    input:is(:checked, :indeterminate):not(:disabled)
+    + label:hover {
     --ii-chip-fill: var(--ix-color-fill-danger-default-hover);
     --ii-chip-border-color: var(--ix-color-fill-danger-default-hover);
 }
@@ -407,13 +428,19 @@
 .ix-chip[aria-invalid='true'][data-removable]:active,
 :is(ix-combobox, .ix-combobox)[data-state='error'] .ix-chip[data-removable]:active,
 :is(ix-radio-group, .ix-radio-group)[data-variant='chip'][data-state='error']
-    input:checked:not(:disabled) + label:active,
+    input:checked:not(:disabled)
+    + label:active,
 :is(ix-radio-group, .ix-radio-group)[data-variant='chip'][aria-invalid='true']
-    input:checked:not(:disabled) + label:active,
+    input:checked:not(:disabled)
+    + label:active,
 :is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][data-state='error']
-    .ix-checkbox input:is(:checked, :indeterminate):not(:disabled) + label:active,
+    .ix-checkbox
+    input:is(:checked, :indeterminate):not(:disabled)
+    + label:active,
 :is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][aria-invalid='true']
-    .ix-checkbox input:is(:checked, :indeterminate):not(:disabled) + label:active {
+    .ix-checkbox
+    input:is(:checked, :indeterminate):not(:disabled)
+    + label:active {
     --ii-chip-fill: var(--ix-color-fill-danger-default-active);
     --ii-chip-border-color: var(--ix-color-fill-danger-default-active);
 }

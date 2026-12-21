@@ -117,7 +117,7 @@ export const Modal = forwardRef<HTMLDialogElement, ModalProps>(function Modal(
         'aria-describedby': ariaDescribedby,
         ...rest
     },
-    forwardedRef,
+    forwardedRef
 ): JSX.Element {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const generatedTitleId = useId();
@@ -140,7 +140,7 @@ export const Modal = forwardRef<HTMLDialogElement, ModalProps>(function Modal(
             if (!isControlled) setUncontrolledOpen(next);
             onOpenChange?.(next);
         },
-        [isControlled, onOpenChange],
+        [isControlled, onOpenChange]
     );
 
     // Speil `open` til de native metodene. showModal() (ikke show()) gir
@@ -186,13 +186,7 @@ export const Modal = forwardRef<HTMLDialogElement, ModalProps>(function Modal(
             registerDescription,
             requestClose,
         }),
-        [
-            generatedTitleId,
-            registerTitle,
-            generatedDescriptionId,
-            registerDescription,
-            requestClose,
-        ],
+        [generatedTitleId, registerTitle, generatedDescriptionId, registerDescription, requestClose]
     );
 
     // Merge intern ref og videresendt ref til samme <dialog>.
@@ -202,7 +196,7 @@ export const Modal = forwardRef<HTMLDialogElement, ModalProps>(function Modal(
             if (typeof forwardedRef === 'function') forwardedRef(node);
             else if (forwardedRef) forwardedRef.current = node;
         },
-        [forwardedRef],
+        [forwardedRef]
     );
 
     return (

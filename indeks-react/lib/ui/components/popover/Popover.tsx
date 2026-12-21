@@ -1,13 +1,6 @@
 import { cn } from '../../../cn';
 import { forwardRef, isValidElement, useEffect, useRef } from 'react';
-import type {
-    ForwardRefExoticComponent,
-    HTMLAttributes,
-    JSX,
-    ReactElement,
-    ReactNode,
-    RefAttributes,
-} from 'react';
+import type { ForwardRefExoticComponent, HTMLAttributes, JSX, ReactElement, ReactNode, RefAttributes } from 'react';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Popover (root)
@@ -27,16 +20,8 @@ export type PopoverProps = {
 } & HTMLAttributes<HTMLElement>;
 
 export const Popover = forwardRef<HTMLElement, PopoverProps>(function Popover(
-    {
-        open: controlledOpen,
-        defaultOpen,
-        onOpenChange,
-        placement = 'top',
-        children,
-        className,
-        ...rest
-    },
-    ref,
+    { open: controlledOpen, defaultOpen, onOpenChange, placement = 'top', children, className, ...rest },
+    ref
 ): JSX.Element {
     const hostRef = useRef<HTMLElement | null>(null);
     const isControlled = controlledOpen !== undefined;
@@ -56,7 +41,7 @@ export const Popover = forwardRef<HTMLElement, PopoverProps>(function Popover(
         const host = hostRef.current;
         if (!host || isControlled || !defaultOpen) return;
         host.setAttribute('open', '');
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- defaultOpen gjelder bare ved mount
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- defaultOpen gjelder bare ved mount
     }, []);
 
     useEffect(() => {
@@ -140,15 +125,16 @@ export type PopoverContentProps = HTMLAttributes<HTMLDivElement> & {
     children?: ReactNode;
 };
 
-const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
-    function PopoverContent({ children, className, ...rest }, ref): JSX.Element {
-        return (
-            <div ref={ref} className={cn('ix-popover__content', className)} {...rest}>
-                {children}
-            </div>
-        );
-    },
-);
+const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(function PopoverContent(
+    { children, className, ...rest },
+    ref
+): JSX.Element {
+    return (
+        <div ref={ref} className={cn('ix-popover__content', className)} {...rest}>
+            {children}
+        </div>
+    );
+});
 
 PopoverContent.displayName = 'Popover.Content';
 
@@ -160,15 +146,16 @@ export type PopoverHeadingProps = HTMLAttributes<HTMLDivElement> & {
     children?: ReactNode;
 };
 
-const PopoverHeading = forwardRef<HTMLDivElement, PopoverHeadingProps>(
-    function PopoverHeading({ children, className, ...rest }, ref): JSX.Element {
-        return (
-            <div ref={ref} className={cn('ix-popover__heading', className)} {...rest}>
-                {children}
-            </div>
-        );
-    },
-);
+const PopoverHeading = forwardRef<HTMLDivElement, PopoverHeadingProps>(function PopoverHeading(
+    { children, className, ...rest },
+    ref
+): JSX.Element {
+    return (
+        <div ref={ref} className={cn('ix-popover__heading', className)} {...rest}>
+            {children}
+        </div>
+    );
+});
 
 PopoverHeading.displayName = 'Popover.Heading';
 
@@ -180,15 +167,16 @@ export type PopoverBodyProps = HTMLAttributes<HTMLDivElement> & {
     children?: ReactNode;
 };
 
-const PopoverBody = forwardRef<HTMLDivElement, PopoverBodyProps>(
-    function PopoverBody({ children, className, ...rest }, ref): JSX.Element {
-        return (
-            <div ref={ref} className={cn('ix-popover__body', className)} {...rest}>
-                {children}
-            </div>
-        );
-    },
-);
+const PopoverBody = forwardRef<HTMLDivElement, PopoverBodyProps>(function PopoverBody(
+    { children, className, ...rest },
+    ref
+): JSX.Element {
+    return (
+        <div ref={ref} className={cn('ix-popover__body', className)} {...rest}>
+            {children}
+        </div>
+    );
+});
 
 PopoverBody.displayName = 'Popover.Body';
 
@@ -200,15 +188,16 @@ export type PopoverActionsProps = HTMLAttributes<HTMLDivElement> & {
     children?: ReactNode;
 };
 
-const PopoverActions = forwardRef<HTMLDivElement, PopoverActionsProps>(
-    function PopoverActions({ children, className, ...rest }, ref): JSX.Element {
-        return (
-            <div ref={ref} className={cn('ix-popover__actions', className)} {...rest}>
-                {children}
-            </div>
-        );
-    },
-);
+const PopoverActions = forwardRef<HTMLDivElement, PopoverActionsProps>(function PopoverActions(
+    { children, className, ...rest },
+    ref
+): JSX.Element {
+    return (
+        <div ref={ref} className={cn('ix-popover__actions', className)} {...rest}>
+            {children}
+        </div>
+    );
+});
 
 PopoverActions.displayName = 'Popover.Actions';
 

@@ -10,5 +10,5 @@ const BASE_PATH = '';
  * @returns The full path with base path included
  */
 export const getPathWithBasePath = (path: string): string => {
-  return `${BASE_PATH}${path}`;
+    return `${BASE_PATH}${path}`;
 };

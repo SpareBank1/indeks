@@ -34,11 +34,11 @@ deploy-docs.yml                                     cron :40
 Alle tre stegene kjører hver time `7-14 * * 1-5` UTC — altså 08–15 Oslo om vinteren, 09–16 om
 sommeren:
 
-| Klokke (UTC) | Steg               | Repo         |
-| ------------ | ------------------ | ------------ |
-| `:05`        | publiser til npm   | `indeks`     |
-| `:20`        | bygg og synk CDN   | internt      |
-| `:40`        | bygg og deploy docs | `indeks`     |
+| Klokke (UTC) | Steg                | Repo     |
+| ------------ | ------------------- | -------- |
+| `:05`        | publiser til npm    | `indeks` |
+| `:20`        | bygg og synk CDN    | internt  |
+| `:40`        | bygg og deploy docs | `indeks` |
 
 **Hvert steg oppdager tilstand, det antar den ikke.** Publiseringen er en no-op når versjonene
 allerede ligger på npm, og docs-deployen nekter å kjøre før CDN-en faktisk svarer på de nye URL-ene.
@@ -46,7 +46,7 @@ Avstandene i tabellen er derfor ikke bærende: en forsinket eller droppet kjøri
 prøver igjen neste time. Merger du etter siste vindu, går kjeden neste virkedag — bruk
 `workflow_dispatch` hvis det haster.
 
-Kjeden er selvhelende for *forsinkelser*, men ikke for *feil*. Feiler publiseringen eller synken,
+Kjeden er selvhelende for _forsinkelser_, men ikke for _feil_. Feiler publiseringen eller synken,
 stopper dokumentasjonsnettstedet stille på forrige versjon. Det er inntil videre det eneste signalet;
 det finnes ingen varsling.
 
@@ -54,10 +54,10 @@ det finnes ingen varsling.
 
 ### Release
 
-| Workflow                        | Fil                       | Trigger                                     | Beskrivelse                                                                                        |
-| ------------------------------- | ------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| **Release - Opprett versjons-PR** | `release-versjons-pr.yml` | Push til `main`                             | Kjører `changeset version` og oppretter/oppdaterer PR-en «chore: version packages». Publiserer ikke. |
-| **Release - Publiser til npm**    | `release-publiser.yml`    | `cron: '5 7-14 * * 1-5'` + manuell kjøring  | Publiserer fra nyeste versjons-commit og oppretter én tag og GitHub-release per pakke.              |
+| Workflow                          | Fil                       | Trigger                                    | Beskrivelse                                                                                          |
+| --------------------------------- | ------------------------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| **Release - Opprett versjons-PR** | `release-versjons-pr.yml` | Push til `main`                            | Kjører `changeset version` og oppretter/oppdaterer PR-en «chore: version packages». Publiserer ikke. |
+| **Release - Publiser til npm**    | `release-publiser.yml`    | `cron: '5 7-14 * * 1-5'` + manuell kjøring | Publiserer fra nyeste versjons-commit og oppretter én tag og GitHub-release per pakke.               |
 
 Publiseringen gjør tre ting fordi `changeset publish` bare gjør de to første:
 
@@ -80,12 +80,12 @@ gitt commit eller tag i stedet for nyeste versjons-commit). `ref` må være en v
 
 ### PR
 
-| Workflow                             | Fil                        | Trigger                                                       | Beskrivelse                                                                       |
-| ------------------------------------ | -------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| **PR - Bygg, test og forhåndsvisning** | `pr-build-and-preview.yml` | PR til `main`                                                 | Lint, unit-tester, bygg, lisenssjekk, `npm audit`, Storybook og Azure-forhåndsvisning. |
-| **PR - Playwright-tester**             | `pr-playwright.yml`        | PR til `main`                                                 | Screenshot- og tilgjengelighetstester i Docker mot Storybook.                      |
-| **PR - Eksempel e2e**                  | `pr-eksempel-e2e.yml`      | PR til `main`, ved endring i eksempelappen eller pakkene den bruker | Funksjonell e2e mot eksempelappen i Docker.                                       |
-| **PR - Rydd opp forhåndsvisning**      | `pr-cleanup.yml`           | PR lukket mot `main`                                          | Sletter Azure-forhåndsvisningen for PR-en.                                        |
+| Workflow                               | Fil                        | Trigger                                                             | Beskrivelse                                                                            |
+| -------------------------------------- | -------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| **PR - Bygg, test og forhåndsvisning** | `pr-build-and-preview.yml` | PR til `main`                                                       | Lint, unit-tester, bygg, lisenssjekk, `npm audit`, Storybook og Azure-forhåndsvisning. |
+| **PR - Playwright-tester**             | `pr-playwright.yml`        | PR til `main`                                                       | Screenshot- og tilgjengelighetstester i Docker mot Storybook.                          |
+| **PR - Eksempel e2e**                  | `pr-eksempel-e2e.yml`      | PR til `main`, ved endring i eksempelappen eller pakkene den bruker | Funksjonell e2e mot eksempelappen i Docker.                                            |
+| **PR - Rydd opp forhåndsvisning**      | `pr-cleanup.yml`           | PR lukket mot `main`                                                | Sletter Azure-forhåndsvisningen for PR-en.                                             |
 
 Forhåndsvisningsjobben hopper over PR-er fra forks og fra Dependabot, siden Azure-tokenet ikke er tilgjengelig der. Den hopper også over PR-er som bare endrer `.github/` og `.changeset/`, siden ingenting av det vises på nettstedet. Bygg og tester kjører likevel, så den påkrevde sjekken rapporterer.
 
@@ -93,8 +93,8 @@ Sett etiketten `no-preview` på en PR som ikke trenger forhåndsvisning ennå, f
 
 ### Deploy
 
-| Workflow                   | Fil               | Trigger                                      | Beskrivelse                                                                 |
-| -------------------------- | ----------------- | -------------------------------------------- | --------------------------------------------------------------------------- |
+| Workflow                   | Fil               | Trigger                                     | Beskrivelse                                                                         |
+| -------------------------- | ----------------- | ------------------------------------------- | ----------------------------------------------------------------------------------- |
 | **Deploy - Dokumentasjon** | `deploy-docs.yml` | `cron: '40 7-14 * * 1-5'` + manuell kjøring | Bygger docs, Storybook og eksempelapp fra release-taggen til Azure Static Web Apps. |
 
 Workflowen har to jobber. `sjekk` er billig (checkout + `curl`) og avgjør om det er noe å deploye:
@@ -104,7 +104,7 @@ bare når `sjekk` sier ja.
 
 To konsekvenser av å bygge fra release-taggen:
 
-- **Versjonsnumrene på nettstedet kan ikke løpe foran npm og CDN.** I release-taggens tre *er*
+- **Versjonsnumrene på nettstedet kan ikke løpe foran npm og CDN.** I release-taggens tre _er_
   `package.json` den publiserte sannheten. Det var den feilen som gjorde at nettstedet en periode
   annonserte en CDN-URL som ga 403.
 - **Rene tekst- og språkfikser vises ikke før neste release.** Nødutgangen er manuell kjøring med
@@ -113,19 +113,19 @@ To konsekvenser av å bygge fra release-taggen:
 
 ### Sikkerhet
 
-| Workflow                             | Fil                          | Trigger                                                                       | Beskrivelse                                                    |
-| ------------------------------------ | ---------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| **Sikkerhet - CodeQL-skanning**        | `security-codeql.yml`        | Push og PR mot `main`, `cron: '25 6 * * 2'`, manuell kjøring                  | Statisk sikkerhetsanalyse. Funn over terskel blokkerer merge.   |
-| **Sikkerhet - Zizmor workflow-skanning** | `security-zizmor.yml`      | Push og PR som endrer `.github/workflows/**` eller `.github/zizmor.yml`, manuell kjøring | Skanner workflowene for usikre mønstre. Unntak i `.github/zizmor.yml`. |
-| **Sikkerhet - Deprecate npm-pakke**    | `security-npm-deprecate.yml` | Kun manuell kjøring                                                           | `npm deprecate` eller `npm unpublish` av en gitt pakkeversjon.  |
+| Workflow                                 | Fil                          | Trigger                                                                                  | Beskrivelse                                                            |
+| ---------------------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| **Sikkerhet - CodeQL-skanning**          | `security-codeql.yml`        | Push og PR mot `main`, `cron: '25 6 * * 2'`, manuell kjøring                             | Statisk sikkerhetsanalyse. Funn over terskel blokkerer merge.          |
+| **Sikkerhet - Zizmor workflow-skanning** | `security-zizmor.yml`        | Push og PR som endrer `.github/workflows/**` eller `.github/zizmor.yml`, manuell kjøring | Skanner workflowene for usikre mønstre. Unntak i `.github/zizmor.yml`. |
+| **Sikkerhet - Deprecate npm-pakke**      | `security-npm-deprecate.yml` | Kun manuell kjøring                                                                      | `npm deprecate` eller `npm unpublish` av en gitt pakkeversjon.         |
 
 ## Secrets
 
-| Secret                                                  | Brukes av                                                            | Beskrivelse                                                   |
-| ------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------- |
-| `AZURE_STATIC_WEB_APPS_API_TOKEN_LIVELY_WATER_0D2FD1F03` | `pr-build-and-preview.yml`, `pr-cleanup.yml`, `deploy-docs.yml`       | Azure Static Web Apps — forhåndsvisning og produksjon.        |
-| `NPM_TOKEN`                                             | `security-npm-deprecate.yml`                                         | Klassisk npm-token. `deprecate` og `unpublish` dekkes ikke av Trusted Publishing. |
-| `GITHUB_TOKEN`                                          | flere                                                                | Settes automatisk av GitHub. Ingen konfigurasjon.             |
+| Secret                                                   | Brukes av                                                       | Beskrivelse                                                                       |
+| -------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `AZURE_STATIC_WEB_APPS_API_TOKEN_LIVELY_WATER_0D2FD1F03` | `pr-build-and-preview.yml`, `pr-cleanup.yml`, `deploy-docs.yml` | Azure Static Web Apps — forhåndsvisning og produksjon.                            |
+| `NPM_TOKEN`                                              | `security-npm-deprecate.yml`                                    | Klassisk npm-token. `deprecate` og `unpublish` dekkes ikke av Trusted Publishing. |
+| `GITHUB_TOKEN`                                           | flere                                                           | Settes automatisk av GitHub. Ingen konfigurasjon.                                 |
 
 **npm-publisering bruker ingen secret.** Den går via Trusted Publishing (OIDC), og npm-konfigurasjonen
 er bundet til filstien `.github/workflows/release-publiser.yml`. Endrer du navnet på den fila, må
@@ -141,7 +141,7 @@ Rulesettet `main` (id 13322104) krever:
   `playwright-tests` (fra `pr-playwright.yml`)
 - ingen CodeQL-funn av alvorlighet `error` / `high`
 
-Repo-admin har alltid bypass. `PR - Eksempel e2e` er *ikke* en påkrevd sjekk, siden den bare kjører
+Repo-admin har alltid bypass. `PR - Eksempel e2e` er _ikke_ en påkrevd sjekk, siden den bare kjører
 ved endringer i utvalgte mapper og en påkrevd sjekk som ikke starter blokkerer merge for alltid.
 
 Tag-rulesettet `Release tags` (id 13323012) gjelder `@sb1/**` og `docs/**` og forbyr å flytte eller

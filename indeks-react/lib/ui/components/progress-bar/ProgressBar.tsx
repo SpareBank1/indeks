@@ -51,17 +51,8 @@ export type ProgressBarProps = {
  * og statusmelding. React eksponerer kun props-API-et — ingen logikk dupliseres.
  */
 export const ProgressBar = forwardRef<HTMLElement, ProgressBarProps>(function ProgressBar(
-    {
-        value,
-        state = 'active',
-        label,
-        supportText,
-        showValue,
-        valueText,
-        className,
-        ...rest
-    },
-    ref,
+    { value, state = 'active', label, supportText, showValue, valueText, className, ...rest },
+    ref
 ) {
     return (
         <ix-progress-bar

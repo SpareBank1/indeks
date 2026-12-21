@@ -25,7 +25,7 @@ og delte typer i `indeks-react/lib/types/`.
 
 **Dokumentasjon** skrives på norsk: ADR-er, README, docs, kommentarer, commits, PR-beskrivelser, issues, code reviews.
 
-Engelske fagbegrep brukes i norsk tekst (props, tokens, hooks, components). Eksempel: *"Button-komponenten har en `variant`-prop som styrer utseendet."*
+Engelske fagbegrep brukes i norsk tekst (props, tokens, hooks, components). Eksempel: _"Button-komponenten har en `variant`-prop som styrer utseendet."_
 
 ## AI-bruk og ansvar
 

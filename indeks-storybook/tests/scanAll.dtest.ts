@@ -4,56 +4,50 @@ import { test, expect } from '@playwright/test';
 // Allowlist: bare story-titler som er oppført her blir testet.
 // Legg til nye titler etter hvert som komponenter er klare for skjermbilde- og UU-testing.
 const ALLOWED_STORY_TITLES: string[] = [
-  'Form/TextField',
-  'Form/TextArea',
-  'Form/Label',
-  'Form/Select',
-  'Form/ValidationMessage',
-  'Form/RadioGroup',
-  'Form/Checkbox',
-  'Form/CheckboxGroup',
-  'Form/Combobox',
-  'Form/Calendar',
-  'Form/DateField',
-  'Form/PhoneNumberField',
-  'Form/ToggleSwitch',
-  'Icons/Icon',
-  'Components/Accordion',
-  'Components/Button',
-  'Components/Card',
-  'Components/Chip',
-  'Components/DropdownMenu',
-  'Components/InteractiveIcon',
-  'Components/Message',
-  'Components/Modal',
-  'Components/Pagination',
-  'Components/Popover',
-  'Components/ReadMore',
-  'Components/ListCard',
-  'Components/Row',
-  'Components/ProgressBar',
-  'Components/Spinner',
-  'Components/Table',
-  'Components/Tabs',
-  'Components/Tag',
-  'Layout/Divider',
-  'Layout/Grid',
-  'Layout/HStack',
-  'Layout/VStack',
-  'Layout/Surface',
-  'Typography/Overskrift',
-  'Typography/Text'
+    'Form/TextField',
+    'Form/TextArea',
+    'Form/Label',
+    'Form/Select',
+    'Form/ValidationMessage',
+    'Form/RadioGroup',
+    'Form/Checkbox',
+    'Form/CheckboxGroup',
+    'Form/Combobox',
+    'Form/Calendar',
+    'Form/DateField',
+    'Form/PhoneNumberField',
+    'Form/ToggleSwitch',
+    'Icons/Icon',
+    'Components/Accordion',
+    'Components/Button',
+    'Components/Card',
+    'Components/Chip',
+    'Components/DropdownMenu',
+    'Components/InteractiveIcon',
+    'Components/Message',
+    'Components/Modal',
+    'Components/Pagination',
+    'Components/Popover',
+    'Components/ReadMore',
+    'Components/ListCard',
+    'Components/Row',
+    'Components/ProgressBar',
+    'Components/Spinner',
+    'Components/Table',
+    'Components/Tabs',
+    'Components/Tag',
+    'Layout/Divider',
+    'Layout/Grid',
+    'Layout/HStack',
+    'Layout/VStack',
+    'Layout/Surface',
+    'Typography/Overskrift',
+    'Typography/Text',
 ];
 
 // Profilrotasjon — mobil prioritert. Hver story testes mot 1 profil (stabil via hash).
 // Legg til profilnavn som tag på en story for å overstyre, f.eks. tags: ['mobile-webkit'].
-const PROFILE_ROTATION = [
-    'mobile-chromium',
-    'mobile-webkit',
-    'desktop-chromium',
-    'desktop-webkit',
-    'desktop-firefox',
-];
+const PROFILE_ROTATION = ['mobile-chromium', 'mobile-webkit', 'desktop-chromium', 'desktop-webkit', 'desktop-firefox'];
 
 function stableProfileIndex(storyId: string): number {
     let hash = 0;
@@ -133,7 +127,11 @@ test.describe('Test all components', () => {
                     const isMobile = testInfo.project.name.startsWith('mobile-');
                     const device = isMobile ? 'mobile' : 'desktop';
                     const tags = story.tags ?? [];
-                    const scheme = tags.includes('scheme-light') ? 'light' : tags.includes('scheme-dark') ? 'dark' : 'both';
+                    const scheme = tags.includes('scheme-light')
+                        ? 'light'
+                        : tags.includes('scheme-dark')
+                          ? 'dark'
+                          : 'both';
                     const lang = getAssignedLang(story, index);
                     console.log(`Testing story: ${story.name} (${device}, ${scheme}, ${lang})`);
                     // Fast klokke, så stories som regner fra «i dag» (Calendar) gir samme skjermbilde hver dag.

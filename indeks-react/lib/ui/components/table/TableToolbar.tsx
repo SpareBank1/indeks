@@ -20,7 +20,7 @@ export type TableToolbarProps = {
 /** Søk, filtre og handlinger over tabellen. Bryter til flere rader når det blir trangt. */
 export const TableToolbar = forwardRef<HTMLDivElement, TableToolbarProps>(function TableToolbar(
     { filters, actions, selectionActions, selectedLabel, className, ...rest },
-    ref,
+    ref
 ): JSX.Element {
     const { selectedKeys } = useTableContext();
     const count = selectedKeys.size;

@@ -125,11 +125,11 @@ export class IxPopover extends HTMLElement {
     private _wire(): void {
         this._content = this.querySelector<HTMLElement>(':scope > .ix-popover__content');
 
-        this._trigger = Array.from(this.children).find(
-            (child): child is HTMLElement =>
-                child instanceof HTMLElement &&
-                !child.classList.contains('ix-popover__content')
-        ) ?? null;
+        this._trigger =
+            Array.from(this.children).find(
+                (child): child is HTMLElement =>
+                    child instanceof HTMLElement && !child.classList.contains('ix-popover__content')
+            ) ?? null;
 
         if (!this._trigger || !this._content) {
             if (import.meta.env.DEV) {

@@ -24,7 +24,7 @@ export type Brudd = { fil: string; linje: number; regel: Regel; selektor: string
 const MELDING: Record<Regel, string> = {
     where: 'ingen :where() utenfor reset.css',
     modifier: 'ingen BEM-modifier, bruk data-*, aria-* eller en pseudoklasse',
-    type: "overflødig [type], skriv input inni komponenten",
+    type: 'overflødig [type], skriv input inni komponenten',
 };
 
 /** Splitter en selektorliste på komma på toppnivå, utenfor parenteser, klammer og strenger. */

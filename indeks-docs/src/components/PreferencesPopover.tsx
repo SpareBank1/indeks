@@ -21,7 +21,9 @@ export function PreferencesPopover({ open, onClose, children, anchorRef }: Props
     useEffect(() => {
         if (!open) return;
         openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-        popoverRef.current?.querySelector<HTMLElement>('input, button, [href], [tabindex]:not([tabindex="-1"])')?.focus();
+        popoverRef.current
+            ?.querySelector<HTMLElement>('input, button, [href], [tabindex]:not([tabindex="-1"])')
+            ?.focus();
     }, [open]);
 
     // Esc i popoveren og «Lukk» gir fokus tilbake dit popoveren ble åpnet fra. Klikk utenfor gjør
@@ -61,12 +63,7 @@ export function PreferencesPopover({ open, onClose, children, anchorRef }: Props
     if (!open) return null;
 
     return (
-        <div
-            ref={popoverRef}
-            className={styles.popover}
-            role="dialog"
-            aria-label="Innstillinger for dokumentasjonen"
-        >
+        <div ref={popoverRef} className={styles.popover} role="dialog" aria-label="Innstillinger for dokumentasjonen">
             <div className={styles.body}>{children}</div>
             <div className={styles.footer}>
                 <Button variant="tertiary" size="sm" onClick={resetPreferences}>

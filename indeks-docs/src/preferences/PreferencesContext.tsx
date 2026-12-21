@@ -1,11 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import {
-    defaultPreferences,
-    readPreferences,
-    writePreferences,
-    STORAGE_KEY,
-    type Preferences,
-} from './storage';
+import { defaultPreferences, readPreferences, writePreferences, STORAGE_KEY, type Preferences } from './storage';
 
 type PreferencesContextValue = {
     preferences: Preferences;
@@ -45,9 +39,12 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
         });
     }, []);
 
-    const setPreference = useCallback(<K extends keyof Preferences>(key: K, value: Preferences[K]) => {
-        setPreferences({ [key]: value } as Partial<Preferences>);
-    }, [setPreferences]);
+    const setPreference = useCallback(
+        <K extends keyof Preferences>(key: K, value: Preferences[K]) => {
+            setPreferences({ [key]: value } as Partial<Preferences>);
+        },
+        [setPreferences]
+    );
 
     const resetPreferences = useCallback(() => {
         writePreferences(defaultPreferences);

@@ -59,7 +59,7 @@
     resize: none;
 }
 
-.ix-text-area > textarea[aria-invalid="true"] {
+.ix-text-area > textarea[aria-invalid='true'] {
     color: var(--ix-color-foreground-danger-default);
     border-color: var(--ix-color-border-danger-default);
     box-shadow: inset 0 0 0 1px var(--ix-color-border-danger-default);

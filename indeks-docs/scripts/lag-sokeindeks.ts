@@ -11,10 +11,12 @@ const filer = fs
     .sort();
 
 const seksjoner: Seksjon[] = filer.flatMap((f) =>
-    delOpp(fs.readFileSync(path.join(build, f), 'utf8'), '/' + f.replace(/\.md$/, '')),
+    delOpp(fs.readFileSync(path.join(build, f), 'utf8'), '/' + f.replace(/\.md$/, ''))
 );
 if (!seksjoner.length) throw new Error('Fant ingen markdown i build/docs. Er llms-txt-pluginen slått av?');
 
 const json = JSON.stringify(seksjoner);
 fs.writeFileSync(path.join(build, 'sokeindeks.json'), json);
-console.log(`sokeindeks.json: ${seksjoner.length} seksjoner fra ${filer.length} sider, ${Math.round(json.length / 1024)} KB`);
+console.log(
+    `sokeindeks.json: ${seksjoner.length} seksjoner fra ${filer.length} sider, ${Math.round(json.length / 1024)} KB`
+);

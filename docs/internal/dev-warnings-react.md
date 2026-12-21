@@ -7,15 +7,15 @@ a11y-/bruksadvarsler (manglende label, `type="number"`, manglende `tooltip-label
 manglende legend osv.). Spørsmålet var om de blir strippet fra publiserte pakker.
 
 **Empirisk funn:** Ja — de strippes allerede i dag. `indeks-web/dist/npm/index.js`
-har 0 `console.warn` og 0 `import.meta.env`, selv om npm-bygget *ikke* minifiseres
+har 0 `console.warn` og 0 `import.meta.env`, selv om npm-bygget _ikke_ minifiseres
 (`indeks-web/vite.config.ts:29`, `minify: isCdn` → `false`). Vite evaluerer
 `import.meta.env.DEV` til `false` ved Indeks' egen build og tree-shaker bort `if (false)`.
 
 **Men det avslører det egentlige problemet:** fordi `import.meta.env.DEV` bakes ved
-*Indeks'* build, blir advarslene borte for **alle** konsumenter — også de som selv
+_Indeks'_ build, blir advarslene borte for **alle** konsumenter — også de som selv
 kjører i dev. Advarslene lever i praksis kun når man kjører kildekoden internt
-(Storybook / eksempel-app). Ønsket er at advarslene skal nå konsumenter i *deres*
-dev-modus og forsvinne i *deres* prod-build.
+(Storybook / eksempel-app). Ønsket er at advarslene skal nå konsumenter i _deres_
+dev-modus og forsvinne i _deres_ prod-build.
 
 **Hvorfor ikke bare bytte til `process.env.NODE_ENV` i web components:** Web
 components er dokumentert lastet som rå ESM rett fra CDN (`indeks-docs/.../utvikler.mdx`),
@@ -41,6 +41,7 @@ TypeScript-bruddet (commit `278544a`) er ikke lenger relevant.
 ## Steg
 
 ### 1. Dev-warn-helper i indeks-react
+
 Opprett `indeks-react/lib/ui/utils/devWarn.ts` (eller tilsvarende eksisterende
 utils-mappe — sjekk `indeks-react/lib/ui/` for konvensjon):
 
@@ -59,6 +60,7 @@ runtime uten `process` (edge/worker). Konsumentens bundler erstatter
 `if (true/false)` og strippes i prod.
 
 ### 2. Legg advarsler i React-komponentene som eier de relevante propene
+
 React-laget mottar verdiene som props, så sjekkene blir enklere og mer presise enn
 DOM-inspeksjonen web component gjør i dag:
 
@@ -76,8 +78,10 @@ Bruk samme ordlyd som dagens web-advarsler der det er overlapp (i18n-vennlig:
 meldingene er utvikler-rettede konsoll-tekster, ikke bruker-tekst).
 
 ### 3. Rydd i web components
+
 `import.meta.env.DEV`-advarslene i `IxField.ts` (linjene 158, 185, 345) og
 `IxRadioGroup.ts` (linjene 121, 225) er døde i publisert kode. Anbefaling:
+
 - **Behold** dem som er ene og alene mulige i DOM-laget (f.eks. "fant ingen
   `<input type="radio">`", "fant ingen `<input>/<select>/<textarea>`") — de hjelper
   intern utvikling og vanilla/CDN-brukere som kjører kildenært, og er gratis i prod.
@@ -85,6 +89,7 @@ meldingene er utvikler-rettede konsoll-tekster, ikke bruker-tekst).
   to lag hevder å eie samme advarsel. Endelig fjern/behold avklares i implementasjon.
 
 ### 4. Tester
+
 - `indeks-react` bruker vitest (`indeks-react/package.json`). Legg til/gjenopprett
   tester som verifiserer at `devWarn` kalles ved manglende label (jf. testene som ble
   fjernet i `278544a`: `TextField.test.tsx`, `TextArea.test.tsx`).
@@ -108,11 +113,11 @@ production mode). Verifiser:
 
 1. Bygg React-pakken: `pnpm --filter @sb1/indeks-react build`
 2. Grep output: `grep -c "process.env.NODE_ENV" indeks-react/dist/main.js`
-   - **>0** → riktig: literalen står igjen, konsumentens bundler styrer dev/prod. ✅
-   - **0 / erstattet med `"production"`** → Vite bakte det. Fallback:
-     - Legg til i `indeks-react/vite.config.ts` en `define` som hindrer erstatning, f.eks.
-       `define: { 'process.env.NODE_ENV': 'process.env.NODE_ENV' }`, eller bruk
-       `globalThis.process?.env?.NODE_ENV` i helperen. Re-grep til literalen overlever.
+    - **>0** → riktig: literalen står igjen, konsumentens bundler styrer dev/prod. ✅
+    - **0 / erstattet med `"production"`** → Vite bakte det. Fallback:
+        - Legg til i `indeks-react/vite.config.ts` en `define` som hindrer erstatning, f.eks.
+          `define: { 'process.env.NODE_ENV': 'process.env.NODE_ENV' }`, eller bruk
+          `globalThis.process?.env?.NODE_ENV` i helperen. Re-grep til literalen overlever.
 3. Røyktest dev: i `indeks-eksempel` (Vite dev), rendre en `<TextField>` uten label →
    se advarsel i konsollen. Bygg eksempel for prod → bekreft at advarselen er borte.
 4. SSR-røyktest (om praktisk): bekreft ingen `process is not defined` ved import i en

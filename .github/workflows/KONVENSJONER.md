@@ -8,18 +8,19 @@ Dokumenterer mønstrene som brukes på tvers av alle workflows i dette repoet.
 
 Filnavn følger mønsteret `<kategori>-<beskrivelse>.yml`:
 
-| Prefiks      | Brukes til                                      | Eksempler                                          |
-|--------------|-------------------------------------------------|----------------------------------------------------|
-| `pr-`        | Kjøres på pull requests                         | `pr-build-and-preview.yml`, `pr-playwright.yml`    |
-| `release-`   | Del av release-prosessen                        | `release-versjons-pr.yml`, `release-publiser.yml`  |
-| `deploy-`    | Utrullinger til hosting/infrastruktur           | `deploy-docs.yml`                                  |
-| `security-`  | Sikkerhetsskanning og -vedlikehold              | `security-codeql.yml`, `security-zizmor.yml`, `security-npm-deprecate.yml` |
+| Prefiks     | Brukes til                            | Eksempler                                                                  |
+| ----------- | ------------------------------------- | -------------------------------------------------------------------------- |
+| `pr-`       | Kjøres på pull requests               | `pr-build-and-preview.yml`, `pr-playwright.yml`                            |
+| `release-`  | Del av release-prosessen              | `release-versjons-pr.yml`, `release-publiser.yml`                          |
+| `deploy-`   | Utrullinger til hosting/infrastruktur | `deploy-docs.yml`                                                          |
+| `security-` | Sikkerhetsskanning og -vedlikehold    | `security-codeql.yml`, `security-zizmor.yml`, `security-npm-deprecate.yml` |
 
 ## Workflow-navn (name-feltet)
 
 Format: `<Kategori> - <Beskrivelse>` (norsk, tittelform)
 
 Alle workflowene i repoet:
+
 - `PR - Bygg, test og forhåndsvisning`
 - `PR - Playwright-tester`
 - `PR - Eksempel e2e`
@@ -40,6 +41,7 @@ Workflow-navnet vises i Actions-menyen. Statussjekkene rulesettet krever kommer 
 ## Standard triggers
 
 ### PR-workflows
+
 ```yaml
 on:
     pull_request:
@@ -56,6 +58,7 @@ ikke secrets inn som Dependabot-secrets for å komme rundt det: Dependabot-PR-er
 avhengighetskode som ingen har reviewet, og alle jobber som refererer secreten, får den da.
 
 ### Push til main
+
 ```yaml
 on:
     push:
@@ -64,6 +67,7 @@ on:
 ```
 
 ### Kombinert push + PR (vanligst for sikkerhet/deploy)
+
 ```yaml
 on:
     push:
@@ -79,12 +83,14 @@ on:
 Cron brukes til to ulike formål, med ulike konvensjoner.
 
 **Periodisk vedlikehold** — sjelden, utenfor arbeidstid:
+
 ```yaml
 schedule:
     - cron: '25 6 * * 2' # tirsdager 06:25 UTC
 ```
 
 **Release-kjeden** — hver time i kjernetid, med fast rekkefølge innenfor timen:
+
 ```yaml
 schedule:
     # Hver time 07–14 UTC på hverdager = 08–15 Oslo (vinter) / 09–16 (sommer).
@@ -113,12 +119,14 @@ gjelder for alt som legges inn i den kjeden:
 Prinsipp: minimal tilgang — gi kun det som trengs, helst på job-nivå.
 
 ### Kun lesing (standard)
+
 ```yaml
 permissions:
     contents: read
 ```
 
 ### Lesetilgang + skriv til PR-kommentarer
+
 ```yaml
 permissions:
     contents: read
@@ -126,6 +134,7 @@ permissions:
 ```
 
 ### Sikkerhetsskanning
+
 ```yaml
 permissions:
     contents: read
@@ -133,6 +142,7 @@ permissions:
 ```
 
 ### Versjons-PR (changesets/action)
+
 ```yaml
 permissions:
     contents: write # commit av versjonsbump
@@ -140,6 +150,7 @@ permissions:
 ```
 
 ### npm-publisering med provenance
+
 ```yaml
 permissions:
     contents: write # gh release create
@@ -150,6 +161,7 @@ Publiseringsjobben har `contents: write` fordi `changeset publish` bare tagger l
 GitHub-releaser må lages av jobben selv, med `gh release create`. Den skal **ikke** ha `pull-requests: write`.
 
 ### Tom permissions (topnivå, overstyres per job)
+
 ```yaml
 permissions: {}
 ```
@@ -165,16 +177,16 @@ Tabellen er en kopi og kan bli utdatert — **fasiten er workflowene selv**:
 grep -rhoE 'uses: .+@[0-9a-f]{40} # .*' .github/workflows/*.yml | sort -u
 ```
 
-| Action                                  | SHA                                          | Versjon | Brukes til                        |
-|-----------------------------------------|----------------------------------------------|---------|-----------------------------------|
-| `actions/checkout`                      | `3d3c42e5aac5ba805825da76410c181273ba90b1`   | v7.0.1  | Checkout av kode                  |
-| `actions/setup-node`                    | `949feb2413d6458794dcd2491c4babbbce0c15c1`   | v7.1.0  | Node.js-oppsett                   |
-| `pnpm/action-setup`                     | `ea17c68df8912ef543352723c149a84f56e3d413`   | v6.1.0  | pnpm-installasjon                 |
-| `actions/upload-artifact`               | `cf430e030ddbb5b0abf93d22962f4752f3646cd9`   | v7.0.2  | Last opp testartefakter           |
-| `changesets/action`                     | `ae32849d5ba541f9ae29e40e22a623bc13562f51`   | v2.1.2  | Opprette/oppdatere versjons-PR-en |
-| `Azure/static-web-apps-deploy`          | `1a947af9992250f3bc2e68ad0754c0b0c11566c9`   | v1      | Deploy til Azure Static Web Apps  |
-| `github/codeql-action/init`             | `9b3254085494b55a0f7c4c2b3d2d52cc712ce370`   | v4.39.1               | Initialisere CodeQL   |
-| `github/codeql-action/analyze`          | `9b3254085494b55a0f7c4c2b3d2d52cc712ce370`   | v4.39.1               | Kjøre CodeQL-analyse  |
+| Action                         | SHA                                        | Versjon | Brukes til                        |
+| ------------------------------ | ------------------------------------------ | ------- | --------------------------------- |
+| `actions/checkout`             | `3d3c42e5aac5ba805825da76410c181273ba90b1` | v7.0.1  | Checkout av kode                  |
+| `actions/setup-node`           | `949feb2413d6458794dcd2491c4babbbce0c15c1` | v7.1.0  | Node.js-oppsett                   |
+| `pnpm/action-setup`            | `ea17c68df8912ef543352723c149a84f56e3d413` | v6.1.0  | pnpm-installasjon                 |
+| `actions/upload-artifact`      | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` | v7.0.2  | Last opp testartefakter           |
+| `changesets/action`            | `ae32849d5ba541f9ae29e40e22a623bc13562f51` | v2.1.2  | Opprette/oppdatere versjons-PR-en |
+| `Azure/static-web-apps-deploy` | `1a947af9992250f3bc2e68ad0754c0b0c11566c9` | v1      | Deploy til Azure Static Web Apps  |
+| `github/codeql-action/init`    | `9b3254085494b55a0f7c4c2b3d2d52cc712ce370` | v4.39.1 | Initialisere CodeQL               |
+| `github/codeql-action/analyze` | `9b3254085494b55a0f7c4c2b3d2d52cc712ce370` | v4.39.1 | Kjøre CodeQL-analyse              |
 
 `changesets/action` brukes **bare** til versjonering, med `version-script` og uten `publish-script`.
 Actionen velger alltid versjonering når det finnes changesets, så den kan ikke gjenbrukes til
@@ -197,6 +209,7 @@ Stegnavn er på norsk der de beskriver domenelogikk, engelsk der de bruker etabl
 7. Opplasting av artefakter / deployment
 
 ### Eksempel
+
 ```yaml
 - name: Checkout code
 - name: Install pnpm
@@ -213,12 +226,12 @@ Stegnavn er på norsk der de beskriver domenelogikk, engelsk der de bruker etabl
 
 Alle jobs har eksplisitt `timeout-minutes`. Standardverdier etter kompleksitet:
 
-| Tid   | Brukes til                                                        |
-|-------|-------------------------------------------------------------------|
-| 5     | Enkle sjekker uten bygg (npm deprecate, opprydding av preview)     |
-| 10    | Skanning og gate-jobber (zizmor, `sjekk` i docs-deployen)          |
-| 20    | Eksempel-e2e                                                       |
-| 30    | Bygg, test, deploy, playwright, CodeQL, versjonering, publisering   |
+| Tid | Brukes til                                                        |
+| --- | ----------------------------------------------------------------- |
+| 5   | Enkle sjekker uten bygg (npm deprecate, opprydding av preview)    |
+| 10  | Skanning og gate-jobber (zizmor, `sjekk` i docs-deployen)         |
+| 20  | Eksempel-e2e                                                      |
+| 30  | Bygg, test, deploy, playwright, CodeQL, versjonering, publisering |
 
 ---
 
@@ -227,6 +240,7 @@ Alle jobs har eksplisitt `timeout-minutes`. Standardverdier etter kompleksitet:
 Brukes for å unngå parallelle kjøringer som kan krasje eller gi race conditions.
 
 ### PR-workflows (avbryt eldre kjøring)
+
 ```yaml
 concurrency:
     group: pr-${{ github.head_ref || github.ref }}
@@ -234,6 +248,7 @@ concurrency:
 ```
 
 ### Release og deploy (IKKE avbryt — må fullføres)
+
 ```yaml
 concurrency:
     group: release
@@ -250,6 +265,7 @@ kjøringene er timesvis fra hverandre og gaten hopper over det som allerede er u
 ingenting å la den pågående fullføre.
 
 ### Sikkerhet (avbryt eldre skanning)
+
 ```yaml
 concurrency:
     group: codeql-${{ github.ref }}
@@ -277,11 +293,12 @@ Standard trifecta som brukes i alle bygg-workflows:
 ```
 
 For npm-publisering legges `registry-url` til på `setup-node`:
+
 ```yaml
-  with:
-      node-version: '24'
-      cache: 'pnpm'
-      registry-url: 'https://registry.npmjs.org'
+with:
+    node-version: '24'
+    cache: 'pnpm'
+    registry-url: 'https://registry.npmjs.org'
 ```
 
 `--ignore-scripts` brukes konsekvent for å hindre at postinstall-scripts kjøres i CI.
@@ -291,6 +308,7 @@ For npm-publisering legges `registry-url` til på `setup-node`:
 ## checkout-mønster
 
 Standard (de fleste workflows):
+
 ```yaml
 - name: Checkout code
   uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -299,6 +317,7 @@ Standard (de fleste workflows):
 ```
 
 Unntak — når git-operasjoner (push av branch/tags) er nødvendig, brukes `persist-credentials: true` (default) med zizmor-kommentar:
+
 ```yaml
 - name: Checkout code
   # zizmor: ignore[artipacked] - persist-credentials trengs for git push av tags

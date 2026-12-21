@@ -36,7 +36,10 @@ afterEach(() => {
 
 /* MutationObserver-callbacks kjører som mikrotask. Tøm køen etter en åpning slik at
  * observeren (scroll-lås/fokus) har kjørt før vi asserter. */
-const flush = () => act(async () => { await Promise.resolve(); });
+const flush = () =>
+    act(async () => {
+        await Promise.resolve();
+    });
 
 /* Etterlign nettleserens <dialog> nærmere enn stubbene over: close() fyrer `close`
  * i en SENERE oppgave (ikke synkront), og Escape fyrer `cancel` synkront og lukker
@@ -60,7 +63,10 @@ function pressEscape(dialog: HTMLDialogElement, cancelable = true) {
     if (notPrevented && dialog.open) dialog.close();
 }
 
-const nextTask = () => act(async () => { await new Promise((r) => setTimeout(r, 0)); });
+const nextTask = () =>
+    act(async () => {
+        await new Promise((r) => setTimeout(r, 0));
+    });
 
 function Controlled({ onChange }: { onChange?: (open: boolean) => void }) {
     const [open, setOpen] = useState(true);
@@ -108,7 +114,7 @@ describe('Modal + @sb1/indeks-web (integrasjon)', () => {
         const { container } = render(
             <Modal open onOpenChange={onOpenChange}>
                 <Modal.Body>x</Modal.Body>
-            </Modal>,
+            </Modal>
         );
         await flush();
         const dialog = container.querySelector('dialog')!;
@@ -126,7 +132,7 @@ describe('Modal + @sb1/indeks-web (integrasjon)', () => {
         const { container } = render(
             <Modal open onOpenChange={onOpenChange} closeOnBackdropClick={false}>
                 <Modal.Body>x</Modal.Body>
-            </Modal>,
+            </Modal>
         );
         await flush();
         fireEvent.click(container.querySelector('dialog')!);
@@ -196,7 +202,7 @@ describe('Modal + @sb1/indeks-web (integrasjon)', () => {
                     <Modal.CloseButton label="Lukk" />
                 </Modal.Header>
                 <Modal.Body>x</Modal.Body>
-            </Modal>,
+            </Modal>
         );
         await flush();
         const dialog = container.querySelector('dialog')!;
@@ -210,7 +216,7 @@ describe('Modal + @sb1/indeks-web (integrasjon)', () => {
                 <Modal.Body>
                     <input {...{ autofocus: '' }} aria-label="Navn" />
                 </Modal.Body>
-            </Modal>,
+            </Modal>
         );
         await flush();
         expect(document.activeElement).not.toBe(document.querySelector('dialog'));
@@ -378,7 +384,7 @@ describe('Modal + @sb1/indeks-web (integrasjon)', () => {
             const { container } = render(
                 <Modal defaultOpen onOpenChange={onChange}>
                     <Modal.Body>x</Modal.Body>
-                </Modal>,
+                </Modal>
             );
             await flush();
             const dialog = container.querySelector('dialog')!;

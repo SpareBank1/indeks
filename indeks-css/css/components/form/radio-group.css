@@ -48,7 +48,8 @@
 }
 
 @media (max-width: 480px) {
-    :is(ix-radio-group, .ix-radio-group)[data-orientation='horizontal']:not([data-variant='chip']) [data-field='items'] {
+    :is(ix-radio-group, .ix-radio-group)[data-orientation='horizontal']:not([data-variant='chip'])
+        [data-field='items'] {
         flex-direction: column;
         gap: var(--ix-spacing-sm);
     }
@@ -111,29 +112,43 @@
 /* Error hover og active har egne danger-trinn, som Checkbox. Reglene må
    gjenta kanten og flaten, ellers vinner hover og active uten feil. Active
    står etter hover, så den vinner mens musa holdes nede. */
-:is(ix-radio-group, .ix-radio-group):is([data-state='error'], [aria-invalid='true']) input:not(:disabled):not([aria-disabled='true']) + label:hover {
+:is(ix-radio-group, .ix-radio-group):is([data-state='error'], [aria-invalid='true'])
+    input:not(:disabled):not([aria-disabled='true'])
+    + label:hover {
     --ii-radio-outer-color: var(--ix-color-border-danger-hover);
     --ii-radio-bg: var(--ix-color-fill-danger-subtle-hover);
 }
 
-:is(ix-radio-group, .ix-radio-group):is([data-state='error'], [aria-invalid='true']) input:not(:disabled):not([aria-disabled='true']) + label:active {
+:is(ix-radio-group, .ix-radio-group):is([data-state='error'], [aria-invalid='true'])
+    input:not(:disabled):not([aria-disabled='true'])
+    + label:active {
     --ii-radio-outer-color: var(--ix-color-border-danger-active);
     --ii-radio-bg: var(--ix-color-fill-danger-subtle-active);
 }
 
-:is(ix-radio-group, .ix-radio-group):is([data-state='error'], [aria-invalid='true']) input:checked:not(:disabled):not([aria-disabled='true']) + label:hover {
+:is(ix-radio-group, .ix-radio-group):is([data-state='error'], [aria-invalid='true'])
+    input:checked:not(:disabled):not([aria-disabled='true'])
+    + label:hover {
     --ii-radio-inner-color: var(--ix-color-fill-danger-default-hover);
 }
 
-:is(ix-radio-group, .ix-radio-group):is([data-state='error'], [aria-invalid='true']) input:checked:not(:disabled):not([aria-disabled='true']) + label:active {
+:is(ix-radio-group, .ix-radio-group):is([data-state='error'], [aria-invalid='true'])
+    input:checked:not(:disabled):not([aria-disabled='true'])
+    + label:active {
     --ii-radio-inner-color: var(--ix-color-fill-danger-default-active);
 }
 
 /* Valgt error-chip har mørkerød pille, så ring og prikk blir inverse. Hover og
    active må med, ellers vinner error hover og active. */
-:is(ix-radio-group, .ix-radio-group)[data-variant='chip']:is([data-state='error'], [aria-invalid='true']) input:checked + label,
-:is(ix-radio-group, .ix-radio-group)[data-variant='chip']:is([data-state='error'], [aria-invalid='true']) input:checked:not(:disabled):not([aria-disabled='true']) + label:hover,
-:is(ix-radio-group, .ix-radio-group)[data-variant='chip']:is([data-state='error'], [aria-invalid='true']) input:checked:not(:disabled):not([aria-disabled='true']) + label:active {
+:is(ix-radio-group, .ix-radio-group)[data-variant='chip']:is([data-state='error'], [aria-invalid='true'])
+    input:checked
+    + label,
+:is(ix-radio-group, .ix-radio-group)[data-variant='chip']:is([data-state='error'], [aria-invalid='true'])
+    input:checked:not(:disabled):not([aria-disabled='true'])
+    + label:hover,
+:is(ix-radio-group, .ix-radio-group)[data-variant='chip']:is([data-state='error'], [aria-invalid='true'])
+    input:checked:not(:disabled):not([aria-disabled='true'])
+    + label:active {
     --ii-radio-outer-color: var(--ix-color-foreground-inverse-default);
     --ii-radio-inner-color: var(--ix-color-foreground-inverse-default);
     --ii-radio-bg: transparent;

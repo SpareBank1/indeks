@@ -6,11 +6,11 @@ This project uses [Changesets](https://github.com/changesets/changesets) to mana
 
 The changesets configuration is defined in `.changeset/config.json`:
 
--   **Independent versioning**: indeks-tokens, indeks-utils and indeks-locale each have their own version number
--   **Fixed packages**: @sb1/indeks-css, @sb1/indeks-web and @sb1/indeks-react are fixed - they are always released with the same version number
--   **Internal dependency updates**: when tokens or utils change, dependent packages get a patch bump (`updateInternalDependencies: "patch"`)
--   **Ignored packages**: @sb1/indeks-docs, @sb1/indeks-eksempel, and @sb1/indeks-storybook are not published (documentation, example and Storybook apps)
--   **Access**: Public - packages will be published as public to npm
+- **Independent versioning**: indeks-tokens, indeks-utils and indeks-locale each have their own version number
+- **Fixed packages**: @sb1/indeks-css, @sb1/indeks-web and @sb1/indeks-react are fixed - they are always released with the same version number
+- **Internal dependency updates**: when tokens or utils change, dependent packages get a patch bump (`updateInternalDependencies: "patch"`)
+- **Ignored packages**: @sb1/indeks-docs, @sb1/indeks-eksempel, and @sb1/indeks-storybook are not published (documentation, example and Storybook apps)
+- **Access**: Public - packages will be published as public to npm
 
 ## Workflow
 
@@ -34,33 +34,33 @@ The changeset will be saved as a markdown file in `.changeset/`.
 
 **Patch (0.0.X)** - Bug fixes, minor CSS tweaks
 
--   Fix button padding issue
--   Correct color variable reference
--   Update documentation
+- Fix button padding issue
+- Correct color variable reference
+- Update documentation
 
 **Minor (0.X.0)** - New features, non-breaking changes
 
--   Add new component
--   Add new utility classes
--   Add new tokens
--   Update token values (if non-breaking)
+- Add new component
+- Add new utility classes
+- Add new tokens
+- Update token values (if non-breaking)
 
 **Major (X.0.0)** - Breaking changes
 
--   Remove or rename CSS classes
--   Change component APIs
--   Remove tokens
--   Change token structure
+- Remove or rename CSS classes
+- Change component APIs
+- Remove tokens
+- Change token structure
 
 ### 3. Package Change Frequency
 
 Based on project requirements:
 
--   **indeks-tokens**: ~Monthly changes
--   **indeks-utils**: Infrequent changes
--   **indeks-css**: Frequent changes (multiple times per day)
--   **indeks-web**: Frequent changes (fixed with indeks-css - always same version)
--   **indeks-react**: Frequent changes (multiple times per day, fixed with indeks-css/web - always same version)
+- **indeks-tokens**: ~Monthly changes
+- **indeks-utils**: Infrequent changes
+- **indeks-css**: Frequent changes (multiple times per day)
+- **indeks-web**: Frequent changes (fixed with indeks-css - always same version)
+- **indeks-react**: Frequent changes (multiple times per day, fixed with indeks-css/web - always same version)
 
 ### 4. Dependency Cascade
 
@@ -94,16 +94,16 @@ npm run release
 
 The `changeset version` command will:
 
--   Consume all changesets
--   Update package.json versions
--   Update CHANGELOG.md files
--   Delete consumed changeset files
+- Consume all changesets
+- Update package.json versions
+- Update CHANGELOG.md files
+- Delete consumed changeset files
 
 The `release` command will:
 
--   Build all packages
--   Publish changed packages to npm
--   Create git tags
+- Build all packages
+- Publish changed packages to npm
+- Create git tags
 
 ## CI/CD Integration
 
@@ -157,10 +157,10 @@ npm run changeset
 
 ## Tips
 
--   **Commit changesets with your PR**: Add the changeset files to your git commit
--   **One changeset per logical change**: Don't combine unrelated changes
--   **Clear summaries**: Write changelog entries that users will understand
--   **Test before publishing**: Always run `npm run build` before `npm run release`
+- **Commit changesets with your PR**: Add the changeset files to your git commit
+- **One changeset per logical change**: Don't combine unrelated changes
+- **Clear summaries**: Write changelog entries that users will understand
+- **Test before publishing**: Always run `npm run build` before `npm run release`
 
 ---
 

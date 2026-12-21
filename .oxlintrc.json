@@ -1,13 +1,7 @@
 {
     "$schema": "./node_modules/oxlint/configuration_schema.json",
-    "plugins": [
-        "typescript",
-        "react",
-        "jsx-a11y"
-    ],
-    "jsPlugins": [
-        "eslint-plugin-compat"
-    ],
+    "plugins": ["typescript", "react", "jsx-a11y"],
+    "jsPlugins": ["eslint-plugin-compat"],
     "categories": {
         "correctness": "off"
     },
@@ -115,12 +109,7 @@
     },
     "overrides": [
         {
-            "files": [
-                "**/*.ts",
-                "**/*.tsx",
-                "**/*.mts",
-                "**/*.cts"
-            ],
+            "files": ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
             "rules": {
                 "constructor-super": "off",
                 "getter-return": "off",
@@ -145,18 +134,14 @@
             }
         },
         {
-            "files": [
-                "**/*.{ts,tsx}"
-            ],
+            "files": ["**/*.{ts,tsx}"],
             "rules": {
                 "react/rules-of-hooks": "error",
                 "react/exhaustive-deps": "warn"
             }
         },
         {
-            "files": [
-                "**/*.{tsx,jsx}"
-            ],
+            "files": ["**/*.{tsx,jsx}"],
             "rules": {
                 "jsx-a11y/alt-text": "error",
                 "jsx-a11y/anchor-has-content": "error",
@@ -185,56 +170,21 @@
                 "jsx-a11y/no-noninteractive-element-to-interactive-role": [
                     "error",
                     {
-                        "ul": [
-                            "listbox",
-                            "menu",
-                            "menubar",
-                            "radiogroup",
-                            "tablist",
-                            "tree",
-                            "treegrid"
-                        ],
-                        "ol": [
-                            "listbox",
-                            "menu",
-                            "menubar",
-                            "radiogroup",
-                            "tablist",
-                            "tree",
-                            "treegrid"
-                        ],
-                        "li": [
-                            "menuitem",
-                            "option",
-                            "row",
-                            "tab",
-                            "treeitem"
-                        ],
-                        "table": [
-                            "grid"
-                        ],
-                        "td": [
-                            "gridcell"
-                        ],
-                        "fieldset": [
-                            "radiogroup",
-                            "presentation"
-                        ],
-                        "hr": [
-                            "separator"
-                        ]
+                        "ul": ["listbox", "menu", "menubar", "radiogroup", "tablist", "tree", "treegrid"],
+                        "ol": ["listbox", "menu", "menubar", "radiogroup", "tablist", "tree", "treegrid"],
+                        "li": ["menuitem", "option", "row", "tab", "treeitem"],
+                        "table": ["grid"],
+                        "td": ["gridcell"],
+                        "fieldset": ["radiogroup", "presentation"],
+                        "hr": ["separator"]
                     }
                 ],
                 "jsx-a11y/no-noninteractive-tabindex": "error",
                 "jsx-a11y/no-redundant-roles": [
                     "error",
                     {
-                        "ul": [
-                            "list"
-                        ],
-                        "hr": [
-                            "separator"
-                        ]
+                        "ul": ["list"],
+                        "hr": ["separator"]
                     }
                 ],
                 "jsx-a11y/no-static-element-interactions": "error",
@@ -245,27 +195,18 @@
             }
         },
         {
-            "files": [
-                "indeks-storybook/**/*.stories.tsx"
-            ],
+            "files": ["indeks-storybook/**/*.stories.tsx"],
             "rules": {
                 "jsx-a11y/anchor-is-valid": [
                     "error",
                     {
-                        "aspects": [
-                            "noHref",
-                            "preferButton"
-                        ]
+                        "aspects": ["noHref", "preferButton"]
                     }
                 ]
             }
         },
         {
-            "files": [
-                "indeks-react/**/*.{ts,tsx}",
-                "indeks-storybook/**/*.{ts,tsx}",
-                "indeks-eksempel/**/*.{ts,tsx}"
-            ],
+            "files": ["indeks-react/**/*.{ts,tsx}", "indeks-storybook/**/*.{ts,tsx}", "indeks-eksempel/**/*.{ts,tsx}"],
             "rules": {
                 "react/only-export-components": [
                     "warn",
@@ -276,9 +217,7 @@
             }
         },
         {
-            "files": [
-                "indeks-react/**/*.{ts,tsx}"
-            ],
+            "files": ["indeks-react/**/*.{ts,tsx}"],
             "rules": {
                 "no-unused-vars": [
                     "error",
@@ -290,9 +229,7 @@
             }
         },
         {
-            "files": [
-                "indeks-react/bin/**/*.js"
-            ],
+            "files": ["indeks-react/bin/**/*.js"],
             "env": {
                 "node": true
             }
@@ -316,24 +253,15 @@
                 "import/no-anonymous-default-export": "off",
                 "react/rules-of-hooks": "off"
             },
-            "jsPlugins": [
-                "eslint-plugin-storybook"
-            ],
-            "plugins": [
-                "react",
-                "import"
-            ]
+            "jsPlugins": ["eslint-plugin-storybook"],
+            "plugins": ["react", "import"]
         },
         {
-            "files": [
-                "indeks-storybook/.storybook/main.{js,cjs,mjs,ts}"
-            ],
+            "files": ["indeks-storybook/.storybook/main.{js,cjs,mjs,ts}"],
             "rules": {
                 "storybook/no-uninstalled-addons": "error"
             },
-            "jsPlugins": [
-                "eslint-plugin-storybook"
-            ]
+            "jsPlugins": ["eslint-plugin-storybook"]
         }
     ]
 }

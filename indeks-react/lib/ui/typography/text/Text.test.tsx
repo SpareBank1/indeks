@@ -12,7 +12,11 @@ describe('Text', () => {
 
     it('sender ref til elementet fra as', () => {
         const ref = createRef<HTMLElement>();
-        render(<Text as="span" ref={ref}>Tekst</Text>);
+        render(
+            <Text as="span" ref={ref}>
+                Tekst
+            </Text>
+        );
         expect(ref.current?.tagName).toBe('SPAN');
     });
 
@@ -31,7 +35,11 @@ describe('Text', () => {
     });
 
     it('keeps ix-mb-md for addRecommendedSpacing', () => {
-        const { container } = render(<Text long addRecommendedSpacing className="custom">Tekst</Text>);
+        const { container } = render(
+            <Text long addRecommendedSpacing className="custom">
+                Tekst
+            </Text>
+        );
         expect(container.querySelector('p')?.className).toBe('ix-text ix-mb-md custom');
     });
 });

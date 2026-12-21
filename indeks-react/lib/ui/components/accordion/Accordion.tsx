@@ -35,7 +35,7 @@ export type AccordionProps = {
  */
 export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
     { children, className, ...rest },
-    ref,
+    ref
 ): JSX.Element {
     return (
         <div {...rest} ref={ref} className={cn('ix-accordion', className)}>

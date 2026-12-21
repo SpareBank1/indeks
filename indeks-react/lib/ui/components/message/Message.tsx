@@ -82,7 +82,7 @@ export const Message = forwardRef<HTMLDivElement, MessageProps>(function Message
         className,
         ...rest
     },
-    ref,
+    ref
 ): JSX.Element | null {
     const [closed, setClosed] = useState(false);
     const bodyRef = useRef<HTMLDivElement>(null);
@@ -98,7 +98,7 @@ export const Message = forwardRef<HTMLDivElement, MessageProps>(function Message
         if (!region) {
             if (import.meta.env.DEV) {
                 console.warn(
-                    '<Message> bør ligge i en <MessageRegion> for at meldingen skal annonseres for skjermlesere.',
+                    '<Message> bør ligge i en <MessageRegion> for at meldingen skal annonseres for skjermlesere.'
                 );
             }
             return;

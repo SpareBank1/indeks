@@ -14,7 +14,7 @@ function renderBasic(props: Partial<React.ComponentProps<typeof Tabs>> = {}) {
             <Tabs.Panel value="oversikt">Oversikt-innhold</Tabs.Panel>
             <Tabs.Panel value="detaljer">Detaljer-innhold</Tabs.Panel>
             <Tabs.Panel value="historikk">Historikk-innhold</Tabs.Panel>
-        </Tabs>,
+        </Tabs>
     );
 }
 
@@ -96,7 +96,7 @@ describe('Tabs — kontrollert', () => {
                 <Tabs.Panel value="oversikt">Oversikt-innhold</Tabs.Panel>
                 <Tabs.Panel value="detaljer">Detaljer-innhold</Tabs.Panel>
                 <Tabs.Panel value="historikk">Historikk-innhold</Tabs.Panel>
-            </Tabs>,
+            </Tabs>
         );
 
         expect(screen.getByRole('tab', { name: 'Detaljer' }).getAttribute('aria-selected')).toBe('true');
@@ -118,7 +118,7 @@ describe('Tabs — HTML-attributter', () => {
                 <Tabs.Panel value="a" data-testid="panel" id="panel-a" style={{ color: 'red' }}>
                     Innhold
                 </Tabs.Panel>
-            </Tabs>,
+            </Tabs>
         );
         expect(screen.getByTestId('tabs').id).toBe('konto');
         expect(screen.getByTestId('tabs').getAttribute('lang')).toBe('nb');
@@ -146,7 +146,7 @@ describe('Tabs — HTML-attributter', () => {
                 <Tabs.Panel value="a" ref={refs.panel}>
                     Innhold
                 </Tabs.Panel>
-            </Tabs>,
+            </Tabs>
         );
         expect(refs.tabs.current).toBe(container.querySelector('ix-tabs'));
         expect(refs.liste.current).toBe(container.querySelector('ix-tab-list'));
@@ -165,7 +165,7 @@ describe('Tabs — HTML-attributter', () => {
                 <Tabs.Panel value="a" className="egen">
                     Innhold
                 </Tabs.Panel>
-            </Tabs>,
+            </Tabs>
         );
         expect(container.querySelector('ix-tabs')?.getAttribute('class')).toBe('ix-tabs egen');
         expect(container.querySelector('ix-tab')?.getAttribute('class')).toBe('egen');
@@ -179,7 +179,7 @@ describe('Tabs — HTML-attributter', () => {
                         A
                     </Tabs.Tab>
                 </Tabs.List>
-            </Tabs>,
+            </Tabs>
         );
         expect(screen.getByRole('tablist').getAttribute('aria-label')).toBe('Liste');
         expect(screen.getByRole('tab').getAttribute('aria-label')).toBe('Ikonfane');

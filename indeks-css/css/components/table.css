@@ -157,7 +157,11 @@ ix-table,
     inset-inline-end: 0;
     inline-size: var(--ix-spacing-xs);
     margin-inline-start: calc(-1 * var(--ix-spacing-xs));
-    background-image: linear-gradient(var(--ii-table-shadow-from-end), var(--ix-color-border-main-default-active), transparent);
+    background-image: linear-gradient(
+        var(--ii-table-shadow-from-end),
+        var(--ix-color-border-main-default-active),
+        transparent
+    );
     opacity: 0;
     transition: opacity var(--ix-transition-duration) var(--ix-transition-animation);
 }
@@ -317,7 +321,10 @@ ix-table,
     visibility: hidden;
 }
 
-:is(ix-table, .ix-table) th:not([aria-sort='ascending'], [aria-sort='descending']) .ix-table__sort-icon > [data-sort-icon='none'],
+:is(ix-table, .ix-table)
+    th:not([aria-sort='ascending'], [aria-sort='descending'])
+    .ix-table__sort-icon
+    > [data-sort-icon='none'],
 :is(ix-table, .ix-table) th[aria-sort='ascending'] .ix-table__sort-icon > [data-sort-icon='ascending'],
 :is(ix-table, .ix-table) th[aria-sort='descending'] .ix-table__sort-icon > [data-sort-icon='descending'] {
     visibility: visible;
@@ -603,12 +610,26 @@ ix-table,
 
 :is(ix-table, .ix-table)[data-sticky='last'] tr > :last-child:not([colspan])::after {
     inset-inline-end: 100%;
-    background-image: linear-gradient(var(--ii-table-shadow-from-end), var(--ix-color-border-main-default-active), transparent);
+    background-image: linear-gradient(
+        var(--ii-table-shadow-from-end),
+        var(--ix-color-border-main-default-active),
+        transparent
+    );
 }
 
-:is(ix-table, .ix-table)[data-sticky='first'] .ix-table__scroll[data-overflow-start] tr > :first-child:not(.ix-table__control, [colspan])::after,
-:is(ix-table, .ix-table)[data-sticky='first'] .ix-table__scroll[data-overflow-start] tr > .ix-table__control + :not([colspan])::after,
-:is(ix-table, .ix-table)[data-sticky='last'] .ix-table__scroll[data-overflow-end] tr > :last-child:not([colspan])::after {
+:is(ix-table, .ix-table)[data-sticky='first']
+    .ix-table__scroll[data-overflow-start]
+    tr
+    > :first-child:not(.ix-table__control, [colspan])::after,
+:is(ix-table, .ix-table)[data-sticky='first']
+    .ix-table__scroll[data-overflow-start]
+    tr
+    > .ix-table__control
+    + :not([colspan])::after,
+:is(ix-table, .ix-table)[data-sticky='last']
+    .ix-table__scroll[data-overflow-end]
+    tr
+    > :last-child:not([colspan])::after {
     opacity: 1;
 }
 

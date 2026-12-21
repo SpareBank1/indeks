@@ -12,7 +12,11 @@ describe('HStack', () => {
 
     it('sender ref til elementet fra as', () => {
         const ref = createRef<HTMLElement>();
-        render(<HStack as="section" ref={ref}>test</HStack>);
+        render(
+            <HStack as="section" ref={ref}>
+                test
+            </HStack>
+        );
         expect(ref.current?.tagName).toBe('SECTION');
     });
 
@@ -66,22 +70,38 @@ describe('HStack', () => {
         });
 
         it('applies align class for start', () => {
-            const { container } = render(<HStack as="nav" align="start">test</HStack>);
+            const { container } = render(
+                <HStack as="nav" align="start">
+                    test
+                </HStack>
+            );
             expect(container.firstElementChild!.classList).toContain('ix-stack-horizontal-start');
         });
 
         it('applies align class for stretch', () => {
-            const { container } = render(<HStack as="nav" align="stretch">test</HStack>);
+            const { container } = render(
+                <HStack as="nav" align="stretch">
+                    test
+                </HStack>
+            );
             expect(container.firstElementChild!.classList).toContain('ix-stack-horizontal-stretch');
         });
 
         it('applies gap class when gap is provided', () => {
-            const { container } = render(<HStack as="nav" gap="lg">test</HStack>);
+            const { container } = render(
+                <HStack as="nav" gap="lg">
+                    test
+                </HStack>
+            );
             expect(container.firstElementChild!.classList).toContain('ix-gap-lg');
         });
 
         it('forwards extra className', () => {
-            const { container } = render(<HStack as="nav" className="custom">test</HStack>);
+            const { container } = render(
+                <HStack as="nav" className="custom">
+                    test
+                </HStack>
+            );
             expect(container.firstElementChild!.classList).toContain('custom');
         });
     });

@@ -43,7 +43,10 @@ const HVILE = /(^|\s)solid(\s+transparent)(\s|$)/;
 
 /** Uten mellomrom rundt komma og parenteser, så formateringen ikke avgjør. */
 export const normaliser = (verdi: string) =>
-    verdi.replace(/\s+/g, ' ').replace(/\s*([(),])\s*/g, '$1').trim();
+    verdi
+        .replace(/\s+/g, ' ')
+        .replace(/\s*([(),])\s*/g, '$1')
+        .trim();
 
 function harSolidStil(decl: Declaration): boolean {
     let funnet = false;

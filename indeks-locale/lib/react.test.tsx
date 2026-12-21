@@ -6,7 +6,11 @@ import { LocaleProvider, useLocale } from './react';
 
 function Probe() {
     const ref = useRef<HTMLSpanElement>(null);
-    return <span ref={ref} data-testid="probe">{useLocale(ref)}</span>;
+    return (
+        <span ref={ref} data-testid="probe">
+            {useLocale(ref)}
+        </span>
+    );
 }
 
 function HtmlProbe() {
@@ -29,7 +33,7 @@ describe('useLocale', () => {
         render(
             <div lang="en-GB">
                 <Probe />
-            </div>,
+            </div>
         );
         expect(screen.getByTestId('probe').textContent).toBe('en');
     });
@@ -38,7 +42,7 @@ describe('useLocale', () => {
         render(
             <div lang="nb-NO" data-testid="section">
                 <Probe />
-            </div>,
+            </div>
         );
         await act(async () => {
             screen.getByTestId('section').setAttribute('lang', 'en-GB');
@@ -51,7 +55,7 @@ describe('useLocale', () => {
             <div lang="nb-NO" data-testid="section">
                 <Probe />
                 <Probe />
-            </div>,
+            </div>
         );
         await act(async () => {
             screen.getByTestId('section').setAttribute('lang', 'nn-NO');
@@ -64,7 +68,13 @@ describe('useLocale', () => {
     });
 
     it('bruker LocaleProvider på serveren', () => {
-        expect(renderToString(<LocaleProvider lang="nn-NO"><HtmlProbe /></LocaleProvider>)).toContain('>nn<');
+        expect(
+            renderToString(
+                <LocaleProvider lang="nn-NO">
+                    <HtmlProbe />
+                </LocaleProvider>
+            )
+        ).toContain('>nn<');
     });
 
     it('lang i dokumentet vinner over LocaleProvider i nettleseren', () => {
@@ -73,13 +83,17 @@ describe('useLocale', () => {
                 <div lang="en-GB">
                     <Probe />
                 </div>
-            </LocaleProvider>,
+            </LocaleProvider>
         );
         expect(screen.getByTestId('probe').textContent).toBe('en');
     });
 
     it('bruker LocaleProvider når dokumentet ikke har lang', () => {
-        render(<LocaleProvider lang="en-GB"><Probe /></LocaleProvider>);
+        render(
+            <LocaleProvider lang="en-GB">
+                <Probe />
+            </LocaleProvider>
+        );
         expect(screen.getByTestId('probe').textContent).toBe('en');
     });
 });

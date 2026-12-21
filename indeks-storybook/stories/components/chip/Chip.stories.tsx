@@ -1,13 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import {
-    CheckboxButton,
-    CheckboxGroup,
-    Chip,
-    RadioButton,
-    RadioGroup,
-    RemovableChip,
-} from '@sb1/indeks-react';
+import { CheckboxButton, CheckboxGroup, Chip, RadioButton, RadioGroup, RemovableChip } from '@sb1/indeks-react';
 
 const meta = {
     title: 'Components/Chip',
@@ -68,11 +61,7 @@ export const HTML: Story = {
 
 export const Removable: Story = {
     name: 'Removable chip',
-    render: () => (
-        <RemovableChip onRemove={() => {}}>
-            Sparing
-        </RemovableChip>
-    ),
+    render: () => <RemovableChip onRemove={() => {}}>Sparing</RemovableChip>,
 };
 
 export const RemovableLiten: Story = {
@@ -88,15 +77,9 @@ export const RemovableGruppe: Story = {
     name: 'Removable chip – gruppe',
     render: () => (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--ix-spacing-sm)' }}>
-            <RemovableChip onRemove={() => {}}>
-                Sparing
-            </RemovableChip>
-            <RemovableChip onRemove={() => {}}>
-                Lån
-            </RemovableChip>
-            <RemovableChip onRemove={() => {}}>
-                Forsikring
-            </RemovableChip>
+            <RemovableChip onRemove={() => {}}>Sparing</RemovableChip>
+            <RemovableChip onRemove={() => {}}>Lån</RemovableChip>
+            <RemovableChip onRemove={() => {}}>Forsikring</RemovableChip>
         </div>
     ),
 };
@@ -173,12 +156,7 @@ export const RadioChipDeaktivert: Story = {
 export const RadioChipFeilmelding: Story = {
     name: 'Radio chip – feilmelding',
     render: () => (
-        <RadioGroup
-            variant="chip"
-            legend="Velg periode"
-            name="periode-error"
-            errorMessage="Du må velge en periode"
-        >
+        <RadioGroup variant="chip" legend="Velg periode" name="periode-error" errorMessage="Du må velge en periode">
             <RadioButton value="1m" label="1 måned" />
             <RadioButton value="3m" label="3 måneder" />
             <RadioButton value="12m" label="12 måneder" />
@@ -357,11 +335,11 @@ export const LangTekst: Story = {
     // horisontal scroll (WCAG 1.4.10).
     tags: ['mobile-chromium'],
     render: () => (
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'var(--ix-spacing-sm)' }}>
+        <div
+            style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'var(--ix-spacing-sm)' }}
+        >
             <Chip>Boliglån med fast rente i ti år eller mer</Chip>
-            <RemovableChip onRemove={() => {}}>
-                Boliglån med fast rente i ti år eller mer
-            </RemovableChip>
+            <RemovableChip onRemove={() => {}}>Boliglån med fast rente i ti år eller mer</RemovableChip>
             <RadioGroup variant="chip" legend="Velg lån" name="lan-lang" defaultValue="fast">
                 <RadioButton value="fast" label="Boliglån med fast rente i ti år eller mer" />
                 <RadioButton value="flytende" label="Flytende rente" />

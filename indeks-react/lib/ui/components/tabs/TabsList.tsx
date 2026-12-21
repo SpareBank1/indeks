@@ -13,7 +13,7 @@ export type TabsListProps = {
  */
 export const TabsList = forwardRef<HTMLElement, TabsListProps>(function TabsList(
     { children, className, 'aria-label': ariaLabel, ...rest },
-    ref,
+    ref
 ): JSX.Element {
     return (
         <ix-tab-list {...rest} ref={ref as Ref<IxTabList>} class={className} aria-label={ariaLabel}>

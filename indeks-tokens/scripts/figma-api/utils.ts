@@ -17,7 +17,7 @@ export function yellow(msg: string) {
 }
 
 export function areSetsEqual<T>(a: Set<T>, b: Set<T>) {
-    return a.size === b.size && Array.from(a).every(item => b.has(item));
+    return a.size === b.size && Array.from(a).every((item) => b.has(item));
 }
 
 /**

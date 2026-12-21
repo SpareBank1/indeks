@@ -6,8 +6,8 @@ CSS-bibliotek for Indeks designsystemet. Denne pakken inneholder all styling du 
 
 Denne pakken er en del av [Indeks designsystemet](https://github.com/SpareBank1/indeks). Tokens og utility-klasser er inlinet i den bygde CSS-filen, så du får alt i én fil:
 
--   **@sb1/indeks-tokens** - Design tokens (farger, spacing, typografi)
--   **@sb1/indeks-utils** - CSS utility-klasser
+- **@sb1/indeks-tokens** - Design tokens (farger, spacing, typografi)
+- **@sb1/indeks-utils** - CSS utility-klasser
 
 Du trenger ikke å installere tokens eller utils separat — alt ligger i `@sb1/indeks-css`.
 
@@ -63,35 +63,35 @@ import '@sb1/indeks-css';
 
 Grunnverdiene som hele designsystemet bygger på, definert som CSS custom properties:
 
--   **Farger** - Fargepaletter (generert i OKLCH, sendes ut som hex)
--   **Spacing** - Faste px-steg per breakpoint (mobile-first) med density-varianter
--   **Typografi** - Skriftstørrelser, linjehøyder og vekter
--   **Border, outline, shadows** - Kantlinjer og dybdeeffekter
--   **Breakpoints** - Skjermstørrelser for responsive layouts
--   **Transitions** - Animasjonsvarighet og easing
--   **Z-index** - Lagdeling av elementer
+- **Farger** - Fargepaletter (generert i OKLCH, sendes ut som hex)
+- **Spacing** - Faste px-steg per breakpoint (mobile-first) med density-varianter
+- **Typografi** - Skriftstørrelser, linjehøyder og vekter
+- **Border, outline, shadows** - Kantlinjer og dybdeeffekter
+- **Breakpoints** - Skjermstørrelser for responsive layouts
+- **Transitions** - Animasjonsvarighet og easing
+- **Z-index** - Lagdeling av elementer
 
 ### @sb1/indeks-utils — CSS utility-klasser
 
 Ferdiglagde CSS-klasser for vanlige behov:
 
--   **Layout** - Grid, flex, gap og sizing
--   **Spacing** - Margin og padding
--   **Typografi** - Tekststiler og skriftstørrelser
--   **Farger** - Bakgrunns- og tilstandsfarger
--   **Border og transitions** - Kantlinjer og animasjoner
--   **Accessibility** - Hjelpeklasser for tilgjengelighet
+- **Layout** - Grid, flex, gap og sizing
+- **Spacing** - Margin og padding
+- **Typografi** - Tekststiler og skriftstørrelser
+- **Farger** - Bakgrunns- og tilstandsfarger
+- **Border og transitions** - Kantlinjer og animasjoner
+- **Accessibility** - Hjelpeklasser for tilgjengelighet
 
 ### @sb1/indeks-css — Komponent-CSS
 
 CSS som er spesifikk for Indeks sine komponenter:
 
--   **Reset** - CSS reset for konsistent utgangspunkt, lastet før komponentene
--   **Komponenter** - Button, Card, Table, Tag, Spinner, Divider, List, Form-elementer
--   **Typografi** - Heading, Text, Link
--   **Surface** - Surface (bakgrunns- og flateflater)
--   **Layout** - Grid- og layout-klasser
--   **Icons** - Icon-system integrert med sb1-icons
+- **Reset** - CSS reset for konsistent utgangspunkt, lastet før komponentene
+- **Komponenter** - Button, Card, Table, Tag, Spinner, Divider, List, Form-elementer
+- **Typografi** - Heading, Text, Link
+- **Surface** - Surface (bakgrunns- og flateflater)
+- **Layout** - Grid- og layout-klasser
+- **Icons** - Icon-system integrert med sb1-icons
 
 ## 🎯 Bruk med React
 
@@ -136,9 +136,9 @@ function App() {
 
 ## 🔗 Relaterte pakker
 
--   [@sb1/indeks-react](https://www.npmjs.com/package/@sb1/indeks-react) - React-komponenter
--   [@sb1/indeks-tokens](https://www.npmjs.com/package/@sb1/indeks-tokens) - Design tokens (inkludert automatisk)
--   [@sb1/indeks-utils](https://www.npmjs.com/package/@sb1/indeks-utils) - Utility-klasser (inkludert automatisk)
+- [@sb1/indeks-react](https://www.npmjs.com/package/@sb1/indeks-react) - React-komponenter
+- [@sb1/indeks-tokens](https://www.npmjs.com/package/@sb1/indeks-tokens) - Design tokens (inkludert automatisk)
+- [@sb1/indeks-utils](https://www.npmjs.com/package/@sb1/indeks-utils) - Utility-klasser (inkludert automatisk)
 
 ## 📚 Dokumentasjon
 

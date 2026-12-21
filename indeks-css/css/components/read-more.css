@@ -73,12 +73,8 @@
     margin-block-start: var(--ix-spacing-2xs);
     padding-block: var(--ix-spacing-2xs);
     /* Halve kantbredden trekkes fra, så streken selv sentreres på ikonet. */
-    margin-inline-start: calc(
-        var(--ix-spacing-xs) + var(--ix-font-size-xl) / 2 - var(--ix-border-width-default) / 2
-    );
-    padding-inline-start: calc(
-        var(--ix-font-size-xl) / 2 + var(--ix-spacing-2xs) - var(--ix-border-width-default) / 2
-    );
+    margin-inline-start: calc(var(--ix-spacing-xs) + var(--ix-font-size-xl) / 2 - var(--ix-border-width-default) / 2);
+    padding-inline-start: calc(var(--ix-font-size-xl) / 2 + var(--ix-spacing-2xs) - var(--ix-border-width-default) / 2);
     padding-inline-end: var(--ix-spacing-md);
 }
 

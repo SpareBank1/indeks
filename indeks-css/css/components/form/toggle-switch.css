@@ -82,7 +82,10 @@
 .ix-toggle-switch label::after {
     content: '';
     position: absolute;
-    right: calc(var(--ii-toggle-switch-track-width) - var(--ii-toggle-switch-track-height) / 2 - var(--ii-toggle-switch-thumb-size) / 2);
+    right: calc(
+        var(--ii-toggle-switch-track-width) - var(--ii-toggle-switch-track-height) / 2 -
+            var(--ii-toggle-switch-thumb-size) / 2
+    );
     top: var(--ii-toggle-switch-y);
     transform: translateY(-50%);
     width: var(--ii-toggle-switch-thumb-size);

@@ -14,11 +14,7 @@ export const ForegroundBlock: React.FC<ForegroundBlockProps> = ({ variant, contr
         <tr className="ix-color-background-default ix-mb-xs">
             <td className="ix-p-0">
                 <HStack
-                    className={clsx(
-                        'ix-p-xs',
-                        className,
-                        { ['ix-color-fill-main-default']: contrast }
-                    )}
+                    className={clsx('ix-p-xs', className, { ['ix-color-fill-main-default']: contrast })}
                     style={{
                         width: `150px`,
                         height: `100px`,

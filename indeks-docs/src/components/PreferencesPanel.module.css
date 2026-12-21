@@ -18,7 +18,9 @@
     border-radius: 0.5rem;
     background: var(--ifm-background-color);
     cursor: pointer;
-    transition: border-color 120ms ease, background 120ms ease;
+    transition:
+        border-color 120ms ease,
+        background 120ms ease;
 }
 
 .row:hover {

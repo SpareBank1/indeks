@@ -30,7 +30,7 @@ describe('Icon', () => {
     it('sender HTML-attributter videre og beholder klassen', () => {
         const testid = { 'data-testid': 'i' };
         const { container } = render(
-            createElement(Icon, { name: 'home', id: 'hjem', title: 'Hjem', className: 'ekstra', ...testid }),
+            createElement(Icon, { name: 'home', id: 'hjem', title: 'Hjem', className: 'ekstra', ...testid })
         );
         const el = container.querySelector('ix-icon')!;
         expect(el.id).toBe('hjem');

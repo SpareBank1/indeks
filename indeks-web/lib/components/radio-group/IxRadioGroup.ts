@@ -84,7 +84,9 @@ export class IxRadioGroup extends HTMLElement {
             if (!legend.id) legend.id = `ix-radio-group-legend-${this._instanceId}`;
             this.setAttribute('aria-labelledby', legend.id);
         } else if (import.meta.env.DEV) {
-            console.warn('[ix-radio-group] Mangler [data-field="legend"]. Legg til en synlig eller visuelt skjult legend-tekst — uten den får ikke gruppen et tilgjengelig navn.');
+            console.warn(
+                '[ix-radio-group] Mangler [data-field="legend"]. Legg til en synlig eller visuelt skjult legend-tekst — uten den får ikke gruppen et tilgjengelig navn.'
+            );
         }
 
         const description = this.querySelector<HTMLElement>('[data-field="description"]');
@@ -136,9 +138,10 @@ export class IxRadioGroup extends HTMLElement {
 
         // Observerer også name, fordi React kan fjerne det ved re-render.
         this._childObserver = new MutationObserver((mutations) => {
-            const hasInputChange = mutations.some((m) =>
-                Array.from(m.addedNodes).some((n) => this._containsRadioInput(n)) ||
-                Array.from(m.removedNodes).some((n) => this._containsRadioInput(n))
+            const hasInputChange = mutations.some(
+                (m) =>
+                    Array.from(m.addedNodes).some((n) => this._containsRadioInput(n)) ||
+                    Array.from(m.removedNodes).some((n) => this._containsRadioInput(n))
             );
             const hasNameRemoval = mutations.some(
                 (m) =>

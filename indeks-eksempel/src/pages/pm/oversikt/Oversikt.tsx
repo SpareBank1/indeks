@@ -7,10 +7,7 @@ export default function PMOversikt() {
     return (
         <div className="ix-color-background-default">
             <div className="ix-max-w-full">
-                <HStack
-                    gap="sm"
-                    className="ix-p-xl ix-justify-between ix-w-full ix-max-w-lg ix-m-auto"
-                >
+                <HStack gap="sm" className="ix-p-xl ix-justify-between ix-w-full ix-max-w-lg ix-m-auto">
                     <Heading as="h1">Min oversikt</Heading>
                     <HStack gap="sm">
                         <Button variant="secondary">
@@ -57,10 +54,7 @@ export default function PMOversikt() {
 
                 <div className="ix-grid ix-col-gap-lg ix-px-xl ix-py-2xl ix-justify-center ix-grid-auto-fit-lg ix-max-w-lg ix-m-auto">
                     <div>
-                        <HStack
-                            gap="md"
-                            className="ix-justify-between ix-mb-md ix-pt-2xs ix-relative"
-                        >
+                        <HStack gap="md" className="ix-justify-between ix-mb-md ix-pt-2xs ix-relative">
                             <Heading as="h2" size="md">
                                 Daglig Bruk
                             </Heading>
@@ -72,10 +66,7 @@ export default function PMOversikt() {
                             </div>
                         </HStack>
                         <Surface border="default" radius="md" className="ix-mb-sm">
-                            <HStack
-                                className="ix-p-sm ix-justify-end ix-w-full"
-                                gap="2xs"
-                            >
+                            <HStack className="ix-p-sm ix-justify-end ix-w-full" gap="2xs">
                                 <Text size="sm" className="ix-m-0">
                                     Total amount
                                 </Text>
@@ -91,10 +82,7 @@ export default function PMOversikt() {
                         </Surface>
                     </div>
                     <div>
-                        <HStack
-                            gap="md"
-                            className="ix-justify-between ix-mb-md ix-pt-2xs"
-                        >
+                        <HStack gap="md" className="ix-justify-between ix-mb-md ix-pt-2xs">
                             <Heading as="h2" size="md">
                                 Økonomi
                             </Heading>
@@ -106,10 +94,7 @@ export default function PMOversikt() {
                 <div className=" ix-color-background-tinted ">
                     <div className="ix-max-w-lg ix-m-auto ix-grid ix-col-gap-lg ix-px-xl ix-py-2xl ix-justify-center ix-grid-auto-fit-lg">
                         <div>
-                            <HStack
-                                gap="md"
-                                className="ix-justify-between ix-mb-md ix-pt-2xs ix-relative"
-                            >
+                            <HStack gap="md" className="ix-justify-between ix-mb-md ix-pt-2xs ix-relative">
                                 <Heading as="h2" size="md">
                                     Sparing
                                 </Heading>
@@ -122,10 +107,7 @@ export default function PMOversikt() {
                             </HStack>
                             <ClickableRow accountName="Min sparing" iconName="savings" />
                             <Surface border="default" radius="md" className="ix-mb-sm">
-                                <HStack
-                                    className="ix-p-sm ix-justify-end ix-w-full"
-                                    gap="2xs"
-                                >
+                                <HStack className="ix-p-sm ix-justify-end ix-w-full" gap="2xs">
                                     <Text size="sm" className="ix-m-0 ix-text-secondary">
                                         Total amount
                                     </Text>
@@ -149,10 +131,7 @@ export default function PMOversikt() {
                             />
                         </div>
                         <div>
-                            <HStack
-                                gap="md"
-                                className="ix-justify-between ix-mb-md ix-pt-2xs"
-                            >
+                            <HStack gap="md" className="ix-justify-between ix-mb-md ix-pt-2xs">
                                 <Heading as="h2" size="md">
                                     Mine barn
                                 </Heading>
@@ -164,10 +143,7 @@ export default function PMOversikt() {
                             </Surface>
                         </div>
                         <div>
-                            <HStack
-                                gap="md"
-                                className="ix-justify-between ix-mb-md ix-pt-2xs"
-                            >
+                            <HStack gap="md" className="ix-justify-between ix-mb-md ix-pt-2xs">
                                 <Heading as="h2" size="md">
                                     Bolig
                                 </Heading>
@@ -184,10 +160,7 @@ export default function PMOversikt() {
 
                 <div className="ix-grid ix-col-gap-lg ix-px-xl ix-pt-3xl ix-justify-center ix-grid-auto-fit-lg ix-max-w-lg ix-m-auto">
                     <div>
-                        <HStack
-                            gap="md"
-                            className="ix-justify-between ix-mb-md ix-pt-2xs ix-relative"
-                        >
+                        <HStack gap="md" className="ix-justify-between ix-mb-md ix-pt-2xs ix-relative">
                             <Heading as="h2" size="md">
                                 Sparing
                             </Heading>
@@ -206,10 +179,7 @@ export default function PMOversikt() {
                         </Surface>
                     </div>
                     <div>
-                        <HStack
-                            gap="md"
-                            className="ix-justify-between ix-mb-md ix-pt-2xs"
-                        >
+                        <HStack gap="md" className="ix-justify-between ix-mb-md ix-pt-2xs">
                             <Heading as="h2" size="md">
                                 Lån
                             </Heading>
@@ -229,10 +199,7 @@ export default function PMOversikt() {
                         />
                     </div>
                     <div>
-                        <HStack
-                            gap="md"
-                            className="ix-justify-between ix-mb-md ix-pt-2xs"
-                        >
+                        <HStack gap="md" className="ix-justify-between ix-mb-md ix-pt-2xs">
                             <Heading as="h2" size="md">
                                 Forsikring
                             </Heading>

@@ -44,14 +44,12 @@ export const Standard: Story = {
 export const BareTekst: Story = {
     name: 'Bare tekst',
     render: (args) => (
-        <Popover {...args} >
+        <Popover {...args}>
             <Popover.Trigger>
                 <Button>Vis info</Button>
             </Popover.Trigger>
             <Popover.Content>
-                <Popover.Body>
-                    Dette er en enkel informasjonstekst uten overskrift eller handlinger.
-                </Popover.Body>
+                <Popover.Body>Dette er en enkel informasjonstekst uten overskrift eller handlinger.</Popover.Body>
             </Popover.Content>
         </Popover>
     ),
@@ -60,15 +58,13 @@ export const BareTekst: Story = {
 export const UtenHandlinger: Story = {
     name: 'Uten handlinger',
     render: (args) => (
-        <Popover {...args} >
+        <Popover {...args}>
             <Popover.Trigger>
                 <Button>Mer informasjon</Button>
             </Popover.Trigger>
             <Popover.Content>
                 <Popover.Heading>Viktig informasjon</Popover.Heading>
-                <Popover.Body>
-                    Denne popoveren inneholder bare informasjon og har ingen handlingsknapper.
-                </Popover.Body>
+                <Popover.Body>Denne popoveren inneholder bare informasjon og har ingen handlingsknapper.</Popover.Body>
             </Popover.Content>
         </Popover>
     ),
@@ -80,7 +76,7 @@ export const PlasseringTop: Story = {
         placement: 'top',
     },
     render: (args) => (
-        <Popover {...args} >
+        <Popover {...args}>
             <Popover.Trigger>
                 <Button>Top</Button>
             </Popover.Trigger>
@@ -97,7 +93,7 @@ export const PlasseringBottom: Story = {
         placement: 'bottom',
     },
     render: (args) => (
-        <Popover {...args} >
+        <Popover {...args}>
             <Popover.Trigger>
                 <Button>Bottom</Button>
             </Popover.Trigger>
@@ -114,7 +110,7 @@ export const PlasseringLeft: Story = {
         placement: 'left',
     },
     render: (args) => (
-        <Popover {...args} >
+        <Popover {...args}>
             <Popover.Trigger>
                 <Button>Left</Button>
             </Popover.Trigger>
@@ -131,7 +127,7 @@ export const PlasseringRight: Story = {
         placement: 'right',
     },
     render: (args) => (
-        <Popover {...args} >
+        <Popover {...args}>
             <Popover.Trigger>
                 <Button>Right</Button>
             </Popover.Trigger>
@@ -148,9 +144,7 @@ export const HTML: Story = {
             <button className="ix-button">Åpne popover</button>
             <div className="ix-popover__content">
                 <div className="ix-popover__heading">Overskrift</div>
-                <div className="ix-popover__body">
-                    Forklarende tekst som gir brukeren kontekst.
-                </div>
+                <div className="ix-popover__body">Forklarende tekst som gir brukeren kontekst.</div>
                 <div className="ix-popover__actions">
                     <button className="ix-button" data-variant="secondary" data-size="sm">
                         Avbryt

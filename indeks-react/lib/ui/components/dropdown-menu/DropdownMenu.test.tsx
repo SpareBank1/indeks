@@ -13,7 +13,7 @@ describe('DropdownMenu', () => {
                 <DropdownMenu.Content>
                     <DropdownMenu.Item>Item 1</DropdownMenu.Item>
                 </DropdownMenu.Content>
-            </DropdownMenu>,
+            </DropdownMenu>
         );
 
         expect(container.querySelector('ix-dropdown')).toBeTruthy();
@@ -28,7 +28,7 @@ describe('DropdownMenu', () => {
                 <DropdownMenu.Content>
                     <DropdownMenu.Item>Item</DropdownMenu.Item>
                 </DropdownMenu.Content>
-            </DropdownMenu>,
+            </DropdownMenu>
         );
 
         const host = container.querySelector('ix-dropdown');
@@ -44,7 +44,7 @@ describe('DropdownMenu', () => {
                 <DropdownMenu.Content>
                     <DropdownMenu.Item>Item</DropdownMenu.Item>
                 </DropdownMenu.Content>
-            </DropdownMenu>,
+            </DropdownMenu>
         );
 
         const host = container.querySelector('ix-dropdown');
@@ -61,7 +61,7 @@ describe('DropdownMenu', () => {
                     <DropdownMenu.Content>
                         <DropdownMenu.Item>Item</DropdownMenu.Item>
                     </DropdownMenu.Content>
-                </DropdownMenu>,
+                </DropdownMenu>
             );
 
             const menu = container.querySelector('.ix-dropdown__menu');
@@ -78,7 +78,7 @@ describe('DropdownMenu', () => {
                     <DropdownMenu.Content>
                         <DropdownMenu.Item>Item</DropdownMenu.Item>
                     </DropdownMenu.Content>
-                </DropdownMenu>,
+                </DropdownMenu>
             );
 
             expect(container.querySelector('.ix-dropdown__menu')).toBeTruthy();
@@ -95,7 +95,7 @@ describe('DropdownMenu', () => {
                     <DropdownMenu.Content>
                         <DropdownMenu.Item>Test Item</DropdownMenu.Item>
                     </DropdownMenu.Content>
-                </DropdownMenu>,
+                </DropdownMenu>
             );
 
             const item = container.querySelector('.ix-dropdown__item');
@@ -114,7 +114,7 @@ describe('DropdownMenu', () => {
                     <DropdownMenu.Content>
                         <DropdownMenu.Item onSelect={onSelect}>Click me</DropdownMenu.Item>
                     </DropdownMenu.Content>
-                </DropdownMenu>,
+                </DropdownMenu>
             );
 
             const item = container.querySelector('.ix-dropdown__item')!;
@@ -131,7 +131,7 @@ describe('DropdownMenu', () => {
                     <DropdownMenu.Content>
                         <DropdownMenu.Item danger>Delete</DropdownMenu.Item>
                     </DropdownMenu.Content>
-                </DropdownMenu>,
+                </DropdownMenu>
             );
 
             const item = container.querySelector('.ix-dropdown__item');
@@ -147,7 +147,7 @@ describe('DropdownMenu', () => {
                     <DropdownMenu.Content>
                         <DropdownMenu.Item disabled>Disabled</DropdownMenu.Item>
                     </DropdownMenu.Content>
-                </DropdownMenu>,
+                </DropdownMenu>
             );
 
             const item = container.querySelector('.ix-dropdown__item') as HTMLButtonElement;
@@ -168,7 +168,7 @@ describe('DropdownMenu', () => {
                             Disabled
                         </DropdownMenu.Item>
                     </DropdownMenu.Content>
-                </DropdownMenu>,
+                </DropdownMenu>
             );
 
             const item = container.querySelector('.ix-dropdown__item')!;
@@ -183,11 +183,9 @@ describe('DropdownMenu', () => {
                         <button>Trigger</button>
                     </DropdownMenu.Trigger>
                     <DropdownMenu.Content>
-                        <DropdownMenu.Item icon={<span data-testid="icon">🔧</span>}>
-                            With icon
-                        </DropdownMenu.Item>
+                        <DropdownMenu.Item icon={<span data-testid="icon">🔧</span>}>With icon</DropdownMenu.Item>
                     </DropdownMenu.Content>
-                </DropdownMenu>,
+                </DropdownMenu>
             );
 
             expect(screen.getByTestId('icon')).toBeTruthy();
@@ -206,7 +204,7 @@ describe('DropdownMenu', () => {
                         <DropdownMenu.Divider />
                         <DropdownMenu.Item>Item 2</DropdownMenu.Item>
                     </DropdownMenu.Content>
-                </DropdownMenu>,
+                </DropdownMenu>
             );
 
             const divider = container.querySelector('.ix-dropdown__divider');
@@ -230,7 +228,7 @@ describe('DropdownMenu', () => {
                             </DropdownMenu.SubContent>
                         </DropdownMenu.Sub>
                     </DropdownMenu.Content>
-                </DropdownMenu>,
+                </DropdownMenu>
             );
 
             const submenu = container.querySelector('ix-dropdown[data-submenu]');
@@ -253,7 +251,7 @@ describe('DropdownMenu', () => {
                             </DropdownMenu.SubContent>
                         </DropdownMenu.Sub>
                     </DropdownMenu.Content>
-                </DropdownMenu>,
+                </DropdownMenu>
             );
 
             expect(container.querySelector('.ix-dropdown__chevron')).toBeTruthy();
@@ -273,7 +271,7 @@ describe('DropdownMenu', () => {
                             </DropdownMenu.SubContent>
                         </DropdownMenu.Sub>
                     </DropdownMenu.Content>
-                </DropdownMenu>,
+                </DropdownMenu>
             );
 
             expect(container.querySelector('.ix-dropdown__submenu-trigger')).toBeTruthy();
@@ -292,7 +290,7 @@ describe('DropdownMenu', () => {
                     <DropdownMenu.Content>
                         <DropdownMenu.Item>Item</DropdownMenu.Item>
                     </DropdownMenu.Content>
-                </DropdownMenu>,
+                </DropdownMenu>
             );
 
             const host = container.querySelector('ix-dropdown')!;
@@ -312,7 +310,7 @@ describe('DropdownMenu', () => {
                     <DropdownMenu.Content>
                         <DropdownMenu.Item>Item</DropdownMenu.Item>
                     </DropdownMenu.Content>
-                </DropdownMenu>,
+                </DropdownMenu>
             );
 
             const host = container.querySelector('ix-dropdown')!;
@@ -332,7 +330,7 @@ describe('DropdownMenu', () => {
                         <DropdownMenu.SubTrigger>Mer</DropdownMenu.SubTrigger>
                     </DropdownMenu.Sub>
                 </DropdownMenu.Content>
-            </DropdownMenu>,
+            </DropdownMenu>
         );
         const [root, sub] = Array.from(container.querySelectorAll('ix-dropdown'));
         expect(root.id).toBe('d');

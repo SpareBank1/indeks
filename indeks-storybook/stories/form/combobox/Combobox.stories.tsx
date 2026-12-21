@@ -168,10 +168,7 @@ export const HTML: Story = {
             <label htmlFor="land-html">Land</label>
             <ix-combobox class="ix-combobox" name="land">
                 <div className="ix-text-field">
-                    <input
-                        id="land-html"
-                        placeholder="Søk etter land …"
-                    />
+                    <input id="land-html" placeholder="Søk etter land …" />
                     <button type="button" className="ix-combobox__toggle" />
                 </div>
                 <div className="ix-combobox__listbox" hidden>

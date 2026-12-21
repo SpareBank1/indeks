@@ -42,7 +42,7 @@ describe('delOpp', () => {
     it('fjerner lenke-URL-er og markdown, men beholder kode og tabeller', () => {
         expect(seksjoner[0].tekst).toBe('Button lar brukeren utføre en handling.');
         expect(seksjoner[1].tekst).toBe(
-            'Handlinger som lagre ikke en overskrift <button class="ix-button">Send</button> Prop Type loading boolean',
+            'Handlinger som lagre ikke en overskrift <button class="ix-button">Send</button> Prop Type loading boolean'
         );
     });
 });

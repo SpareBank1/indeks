@@ -173,9 +173,7 @@ export const HTML: Story = {
                         </button>
                     </div>
                     <div className="ix-modal__body">
-                        <p>
-                            Fungerer uten React — kun native &lt;dialog&gt; + CSS + atferds-modulet.
-                        </p>
+                        <p>Fungerer uten React — kun native &lt;dialog&gt; + CSS + atferds-modulet.</p>
                     </div>
                     <div className="ix-modal__footer">
                         <div className="ix-modal__button-group">

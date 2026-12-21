@@ -88,9 +88,7 @@ interface ConsumerRow {
 }
 
 function flattenConsumer(items: ConsumerResponsibility[]): ConsumerRow[] {
-    return items.flatMap((item) =>
-        item.wcag.map((id) => ({ id, summary: item.summary, details: item.details })),
-    );
+    return items.flatMap((item) => item.wcag.map((id) => ({ id, summary: item.summary, details: item.details })));
 }
 
 interface IssueRow {
@@ -100,9 +98,7 @@ interface IssueRow {
 }
 
 function flattenIssues(items: Issue[]): IssueRow[] {
-    return items.flatMap((item) =>
-        item.wcag.map((id) => ({ id, summary: item.summary, details: item.details })),
-    );
+    return items.flatMap((item) => item.wcag.map((id) => ({ id, summary: item.summary, details: item.details })));
 }
 
 // ── Komponent ─────────────────────────────────────────────────────────────
@@ -125,8 +121,8 @@ export default function AccessibilityTable({ data }: AccessibilityTableProps) {
                 <summary style={summaryStyles}>
                     WCAG-kriterier
                     <span style={{ ...summaryMetaStyles, display: 'block', marginTop: 'var(--ix-spacing-xs)' }}>
-                        {consumerCount} ditt ansvar · {handledCount} håndtert ·{' '}
-                        {notRelevantCount} ikke relevant · {issuesCount} ikke på plass
+                        {consumerCount} ditt ansvar · {handledCount} håndtert · {notRelevantCount} ikke relevant ·{' '}
+                        {issuesCount} ikke på plass
                     </span>
                 </summary>
 
@@ -168,8 +164,7 @@ export default function AccessibilityTable({ data }: AccessibilityTableProps) {
                 {handledCount > 0 && (
                     <details style={innerDetailsStyles}>
                         <summary style={summaryStyles}>
-                            Håndtert av komponenten{' '}
-                            <span style={summaryMetaStyles}>({handledCount})</span>
+                            Håndtert av komponenten <span style={summaryMetaStyles}>({handledCount})</span>
                         </summary>
                         <table style={tableStyles}>
                             <thead>

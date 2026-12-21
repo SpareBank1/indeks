@@ -37,7 +37,9 @@ export const Open: Story = {
                     <DropdownMenu.Item onSelect={() => alert('Rediger')}>Rediger</DropdownMenu.Item>
                     <DropdownMenu.Item onSelect={() => alert('Dupliser')}>Dupliser</DropdownMenu.Item>
                     <DropdownMenu.Divider />
-                    <DropdownMenu.Item danger onSelect={() => alert('Slett')}>Slett</DropdownMenu.Item>
+                    <DropdownMenu.Item danger onSelect={() => alert('Slett')}>
+                        Slett
+                    </DropdownMenu.Item>
                 </DropdownMenu.Content>
             </DropdownMenu>
         </div>

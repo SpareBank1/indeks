@@ -22,6 +22,6 @@ import type { UserConfig } from 'vite';
  */
 export const sharedConfig: UserConfig = {
     build: {
-        target: ['chrome100', 'edge100', 'firefox100', 'safari15.4', 'ios15.4']
-    }
+        target: ['chrome100', 'edge100', 'firefox100', 'safari15.4', 'ios15.4'],
+    },
 };

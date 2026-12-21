@@ -5,7 +5,8 @@ if (!customElements.get('ix-calendar')) {
     customElements.define('ix-calendar', IxCalendar);
 }
 
-const LABELS = 'data-prev-label="Forrige måned" data-next-label="Neste måned" data-month-label="Måned" data-year-label="År"';
+const LABELS =
+    'data-prev-label="Forrige måned" data-next-label="Neste måned" data-month-label="Måned" data-year-label="År"';
 
 function mount(attributes = '', lang = 'nb-NO'): IxCalendar {
     const wrapper = document.createElement('div');

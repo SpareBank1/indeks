@@ -7,26 +7,26 @@
     line-height: var(--ix-line-height-long);
 }
 
-.ix-text[data-size="xs"] {
+.ix-text[data-size='xs'] {
     font-size: var(--ix-font-size-xs);
 }
 
-.ix-text[data-size="sm"] {
+.ix-text[data-size='sm'] {
     font-size: var(--ix-font-size-sm);
 }
 
-.ix-text[data-size="md"] {
+.ix-text[data-size='md'] {
     font-size: var(--ix-font-size-md);
 }
 
-.ix-text[data-size="lg"] {
+.ix-text[data-size='lg'] {
     font-size: var(--ix-font-size-lg);
 }
 
-.ix-text[data-size="xl"] {
+.ix-text[data-size='xl'] {
     font-size: var(--ix-font-size-xl);
 }
 
-.ix-text[data-size="2xl"] {
+.ix-text[data-size='2xl'] {
     font-size: var(--ix-font-size-2xl);
 }

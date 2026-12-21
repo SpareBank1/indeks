@@ -46,7 +46,14 @@ export function blokker(css: string): Blokk[] {
 }
 
 function finnBlokk(alle: Blokk[], test: (selektor: string) => boolean, navn: string): Map<string, string> {
-    const b = alle.find((x) => test(x.selektor.split(',').map((s) => s.trim()).join(',')));
+    const b = alle.find((x) =>
+        test(
+            x.selektor
+                .split(',')
+                .map((s) => s.trim())
+                .join(',')
+        )
+    );
     if (!b) throw new Error(`Fant ikke blokken for ${navn}`);
     return b.vars;
 }
@@ -112,11 +119,18 @@ function main(ffeRepo: string) {
 
     const imapping = new Set(rader.map((r) => r.ffe));
     for (const navn of ffeLys.keys()) {
-        if (navn.startsWith('--ffe-color-') && !imapping.has(navn)) feil.push(`${navn} finnes i FFE, men mangler i mappingen`);
+        if (navn.startsWith('--ffe-color-') && !imapping.has(navn))
+            feil.push(`${navn} finnes i FFE, men mangler i mappingen`);
     }
 
-    const ffeBg = { lys: los('--ffe-color-background-default', ffeLys), mork: los('--ffe-color-background-default', ffeMork) };
-    const ixBg = { lys: los('--ix-color-background-default', ixLys), mork: los('--ix-color-background-default', ixMork) };
+    const ffeBg = {
+        lys: los('--ffe-color-background-default', ffeLys),
+        mork: los('--ffe-color-background-default', ffeMork),
+    };
+    const ixBg = {
+        lys: los('--ix-color-background-default', ixLys),
+        mork: los('--ix-color-background-default', ixMork),
+    };
 
     const ut: Rad[] = rader.map(({ ffe: f, ix: i }) => {
         if (!ffeLys.has(f)) {

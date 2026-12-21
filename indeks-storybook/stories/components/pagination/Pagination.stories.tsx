@@ -112,12 +112,7 @@ export const HTML: Story = {
                     </button>
                 </li>
                 <li>
-                    <button
-                        type="button"
-                        className="ix-pagination__button"
-                        aria-current="page"
-                        aria-label="Side 1"
-                    >
+                    <button type="button" className="ix-pagination__button" aria-current="page" aria-label="Side 1">
                         1
                     </button>
                 </li>
@@ -142,12 +137,7 @@ export const HTML: Story = {
                     </button>
                 </li>
                 <li>
-                    <button
-                        type="button"
-                        className="ix-pagination__button"
-                        data-type="next"
-                        aria-label="Neste side"
-                    >
+                    <button type="button" className="ix-pagination__button" data-type="next" aria-label="Neste side">
                         <Icon name="chevron_right" aria-hidden="true" />
                     </button>
                 </li>

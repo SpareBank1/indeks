@@ -14,7 +14,7 @@ export type ModalTitleProps = HTMLAttributes<HTMLHeadingElement>;
  */
 export const ModalTitle = forwardRef<HTMLHeadingElement, ModalTitleProps>(function ModalTitle(
     { children, className, id, ...props },
-    ref,
+    ref
 ): JSX.Element {
     const { titleId, registerTitle } = useModalContext('Modal.Title');
     // Egen `id` vinner over den genererte; meld den faktiske id-en til `Modal` så

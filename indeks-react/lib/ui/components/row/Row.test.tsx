@@ -41,9 +41,7 @@ describe('Row', () => {
     });
 
     it('beholder wrapper og klasse når et område er tallet 0', () => {
-        const { container } = render(
-            <Row title="Gebyrer" subtitle={0} description={0} trailing={0} />
-        );
+        const { container } = render(<Row title="Gebyrer" subtitle={0} description={0} trailing={0} />);
         expect(container.querySelector('.ix-row__subtitle')!.textContent).toBe('0');
         expect(container.querySelector('.ix-row__description')!.textContent).toBe('0');
         expect(container.querySelector('.ix-row__trailing')!.textContent).toBe('0');
@@ -100,7 +98,12 @@ describe('Row', () => {
 
     it('legger skjult tekst til lenkenavnet og åpner i ny fane ved ekstern navigasjon', () => {
         const { container } = render(
-            <Row title="Skatteetaten" href="https://skatteetaten.no" navigation="external" externalLabel="(åpnes i ny fane)" />
+            <Row
+                title="Skatteetaten"
+                href="https://skatteetaten.no"
+                navigation="external"
+                externalLabel="(åpnes i ny fane)"
+            />
         );
         const link = screen.getByRole('link', { name: 'Skatteetaten (åpnes i ny fane)' });
         expect(link.getAttribute('target')).toBe('_blank');
@@ -121,8 +124,16 @@ describe('Row', () => {
         render(<Row title="Kort" linkAs={RouterLink} />);
         // @ts-expect-error: skrivefeil i linkProps
         render(<Row title="Kort" linkAs={RouterLink} linkProps={{ too: '/kort' }} />);
-        // @ts-expect-error: ekstern navigasjon kan ikke kombineres med linkAs
-        render(<Row title="Kort" linkAs={RouterLink} linkProps={{ to: '/kort' }} navigation="external" externalLabel="(ny fane)" />);
+        render(
+            // @ts-expect-error: ekstern navigasjon kan ikke kombineres med linkAs
+            <Row
+                title="Kort"
+                linkAs={RouterLink}
+                linkProps={{ to: '/kort' }}
+                navigation="external"
+                externalLabel="(ny fane)"
+            />
+        );
     });
 
     it('gjør tittelen til knapp med onClick', () => {
@@ -265,7 +276,9 @@ describe('Row.TrailingLabel', () => {
     });
 
     it('rendrer label og tag, uten subtitle', () => {
-        const { container } = render(<Row.TrailingLabel label="1 240,00 kr" tag={<span className="ix-tag">Til godkjenning</span>} />);
+        const { container } = render(
+            <Row.TrailingLabel label="1 240,00 kr" tag={<span className="ix-tag">Til godkjenning</span>} />
+        );
         expect(container.querySelector('.ix-row__trailing-label')!.textContent).toBe('1 240,00 kr');
         expect(container.querySelector('.ix-tag')!.textContent).toBe('Til godkjenning');
         expect(container.querySelector('.ix-row__trailing-subtitle')).toBeNull();

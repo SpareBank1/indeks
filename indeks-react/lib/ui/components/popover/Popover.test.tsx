@@ -11,7 +11,7 @@ describe('Popover', () => {
                     <button>Trigger</button>
                 </Popover.Trigger>
                 <Popover.Content>Innhold</Popover.Content>
-            </Popover>,
+            </Popover>
         );
 
         expect(container.querySelector('ix-popover')).toBeTruthy();
@@ -24,7 +24,7 @@ describe('Popover', () => {
                     <button>Trigger</button>
                 </Popover.Trigger>
                 <Popover.Content>Innhold</Popover.Content>
-            </Popover>,
+            </Popover>
         );
 
         const host = container.querySelector('ix-popover');
@@ -39,7 +39,7 @@ describe('Popover', () => {
                     <button>Trigger</button>
                 </Popover.Trigger>
                 <Popover.Content>Innhold</Popover.Content>
-            </Popover>,
+            </Popover>
         );
 
         const host = container.querySelector('ix-popover');
@@ -53,7 +53,7 @@ describe('Popover', () => {
                     <button>Trigger</button>
                 </Popover.Trigger>
                 <Popover.Content>Innhold</Popover.Content>
-            </Popover>,
+            </Popover>
         );
 
         const host = container.querySelector('ix-popover');
@@ -67,7 +67,7 @@ describe('Popover', () => {
                     <button>Trigger</button>
                 </Popover.Trigger>
                 <Popover.Content>Innhold</Popover.Content>
-            </Popover>,
+            </Popover>
         );
 
         const host = container.querySelector('ix-popover');
@@ -81,7 +81,7 @@ describe('Popover', () => {
                     <button>Trigger</button>
                 </Popover.Trigger>
                 <Popover.Content>Innhold</Popover.Content>
-            </Popover>,
+            </Popover>
         );
 
         const host = container.querySelector('ix-popover');
@@ -95,7 +95,7 @@ describe('Popover', () => {
                     <button>Trigger</button>
                 </Popover.Trigger>
                 <Popover.Content>Innhold</Popover.Content>
-            </Popover>,
+            </Popover>
         );
 
         await vi.waitFor(() => {
@@ -111,7 +111,7 @@ describe('Popover', () => {
                     <button>Trigger</button>
                 </Popover.Trigger>
                 <Popover.Content>Innhold</Popover.Content>
-            </Popover>,
+            </Popover>
         );
 
         rerender(
@@ -120,7 +120,7 @@ describe('Popover', () => {
                     <button>Trigger</button>
                 </Popover.Trigger>
                 <Popover.Content>Innhold</Popover.Content>
-            </Popover>,
+            </Popover>
         );
 
         await vi.waitFor(() => {
@@ -138,7 +138,7 @@ describe('Popover.Trigger', () => {
                     <button>Klikk meg</button>
                 </Popover.Trigger>
                 <Popover.Content>Innhold</Popover.Content>
-            </Popover>,
+            </Popover>
         );
 
         expect(screen.getByRole('button', { name: 'Klikk meg' })).toBeTruthy();
@@ -153,7 +153,7 @@ describe('Popover.Content', () => {
                     <button>Trigger</button>
                 </Popover.Trigger>
                 <Popover.Content>Test-innhold</Popover.Content>
-            </Popover>,
+            </Popover>
         );
 
         const content = container.querySelector('.ix-popover__content');
@@ -168,7 +168,7 @@ describe('Popover.Content', () => {
                     <button>Trigger</button>
                 </Popover.Trigger>
                 <Popover.Content className="custom-content">Innhold</Popover.Content>
-            </Popover>,
+            </Popover>
         );
 
         const content = container.querySelector('.ix-popover__content');
@@ -186,7 +186,7 @@ describe('Popover.Heading', () => {
                 <Popover.Content>
                     <Popover.Heading>Overskrift</Popover.Heading>
                 </Popover.Content>
-            </Popover>,
+            </Popover>
         );
 
         const heading = container.querySelector('.ix-popover__heading');
@@ -205,7 +205,7 @@ describe('Popover.Body', () => {
                 <Popover.Content>
                     <Popover.Body>Brødtekst</Popover.Body>
                 </Popover.Content>
-            </Popover>,
+            </Popover>
         );
 
         const body = container.querySelector('.ix-popover__body');
@@ -226,7 +226,7 @@ describe('Popover.Actions', () => {
                         <button>Handling</button>
                     </Popover.Actions>
                 </Popover.Content>
-            </Popover>,
+            </Popover>
         );
 
         const actions = container.querySelector('.ix-popover__actions');
@@ -238,7 +238,7 @@ describe('Popover.Actions', () => {
         const { container } = render(
             <Popover ref={ref} id="p" lang="nb" data-testid="pop" className="egen">
                 <Popover.Content>Innhold</Popover.Content>
-            </Popover>,
+            </Popover>
         );
         const host = container.querySelector('ix-popover')!;
         expect(host.id).toBe('p');

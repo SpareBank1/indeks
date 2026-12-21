@@ -70,9 +70,7 @@ describe('RadioButton', () => {
         });
 
         it('spreader ukjente HTML-attributter til input', () => {
-            const { container } = render(
-                <RadioButton value="a" label="A" data-testid="mitt-input" />
-            );
+            const { container } = render(<RadioButton value="a" label="A" data-testid="mitt-input" />);
             expect(container.querySelector('input')?.getAttribute('data-testid')).toBe('mitt-input');
         });
     });

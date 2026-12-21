@@ -424,9 +424,7 @@ export class IxTable extends HTMLElement {
     // ekspanderingsknapp ble kvadratisk i store tabeller.
     private _rowById(table: HTMLTableElement, id: string | null): HTMLTableRowElement | null {
         if (!id) return null;
-        const el = table.isConnected
-            ? elementByIdIn(table, id)
-            : table.querySelector(`#${CSS.escape(id)}`);
+        const el = table.isConnected ? elementByIdIn(table, id) : table.querySelector(`#${CSS.escape(id)}`);
         return el instanceof HTMLTableRowElement && table.contains(el) ? el : null;
     }
 
@@ -826,7 +824,8 @@ export class IxTable extends HTMLElement {
         const label = localizedText(this, 'loading-label', TEXTS, 'loading');
         const busy = table.getAttribute('aria-busy') === 'true';
         // Uten overstyring lages elementet først når tabellen laster, så ikke hver tabell får et statuselement.
-        const hasCandidates = this.hasAttribute('loading-label') || busy || this.querySelector('[data-field="selected-label"]');
+        const hasCandidates =
+            this.hasAttribute('loading-label') || busy || this.querySelector('[data-field="selected-label"]');
         const status = hasCandidates ? this._statusElement() : null;
         // Nytt for komponenten, enten det ble laget nå eller rendret av React i samme runde.
         const created = !!status && !this._seenStatus.has(status);

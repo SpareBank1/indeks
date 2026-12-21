@@ -15,7 +15,7 @@ export type AccordionHeaderProps = {
  */
 export const AccordionHeader = forwardRef<HTMLElement, AccordionHeaderProps>(function AccordionHeader(
     { children, className, ...rest },
-    ref,
+    ref
 ): JSX.Element {
     return (
         <summary {...rest} ref={ref} className={className}>

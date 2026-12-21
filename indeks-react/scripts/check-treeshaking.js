@@ -42,7 +42,10 @@ async function gzipStorrelse(navn, kode) {
         },
     });
     const output = (Array.isArray(resultat) ? resultat[0] : resultat).output;
-    const kodeUt = output.filter((f) => f.type === 'chunk').map((f) => f.code).join('');
+    const kodeUt = output
+        .filter((f) => f.type === 'chunk')
+        .map((f) => f.code)
+        .join('');
     return gzipSync(kodeUt).length;
 }
 
@@ -58,14 +61,14 @@ try {
         const ok = andel <= MAX_ANDEL;
         feil ||= !ok;
         console.log(
-            `${ok ? '✓' : '✗'} { ${navn} }: ${storrelser[navn]} B gzip, ${Math.round(andel * 100)} % av hele biblioteket (${storrelser.alt} B)`,
+            `${ok ? '✓' : '✗'} { ${navn} }: ${storrelser[navn]} B gzip, ${Math.round(andel * 100)} % av hele biblioteket (${storrelser.alt} B)`
         );
     }
 
     if (feil) {
         console.error(
             `\nTreeshaking virker ikke: én komponent drar med seg mer enn ${MAX_ANDEL * 100} % av biblioteket.` +
-                `\nSjekk at "sideEffects": false står i package.json, og at vite.config.ts bygger med preserveModules.`,
+                `\nSjekk at "sideEffects": false står i package.json, og at vite.config.ts bygger med preserveModules.`
         );
         process.exitCode = 1;
     }

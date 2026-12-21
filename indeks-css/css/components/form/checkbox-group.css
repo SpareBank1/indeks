@@ -21,7 +21,13 @@
     color: var(--ix-color-foreground-main-default);
 }
 
-:is(ix-checkbox-group[data-state='error'], .ix-checkbox-group[data-state='error'], ix-checkbox-group[aria-invalid='true']) [data-field='legend'] ix-icon {
+:is(
+        ix-checkbox-group[data-state='error'],
+        .ix-checkbox-group[data-state='error'],
+        ix-checkbox-group[aria-invalid='true']
+    )
+    [data-field='legend']
+    ix-icon {
     color: var(--ix-color-foreground-danger-default);
 }
 
@@ -90,7 +96,10 @@
 :is(ix-checkbox-group[data-variant='chip'], .ix-checkbox-group[data-variant='chip']) .ix-checkbox label::before {
     outline-style: none;
 }
-:is(ix-checkbox-group[data-variant='chip'], .ix-checkbox-group[data-variant='chip']) .ix-checkbox input:focus-visible + label {
+:is(ix-checkbox-group[data-variant='chip'], .ix-checkbox-group[data-variant='chip'])
+    .ix-checkbox
+    input:focus-visible
+    + label {
     outline-style: solid;
     outline-color: var(--ix-outline-color-focus, var(--ix-color-border-focus-default));
 }
@@ -109,8 +118,14 @@
 /* Hover ved error: behold den røde boksen. Uten dette vinner error-hover-regelen
  * i checkbox.css, som har flere betingelser enn regelen over. Speiler
  * radio-group.css. */
-:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][data-state='error'] .ix-checkbox input:not(:disabled) + label:hover,
-:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][aria-invalid='true'] .ix-checkbox input:not(:disabled) + label:hover {
+:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][data-state='error']
+    .ix-checkbox
+    input:not(:disabled)
+    + label:hover,
+:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][aria-invalid='true']
+    .ix-checkbox
+    input:not(:disabled)
+    + label:hover {
     --ii-checkbox-box-bg: var(--ix-color-fill-danger-subtle);
     --ii-checkbox-box-border: var(--ix-color-border-danger-default);
 }
@@ -118,26 +133,50 @@
 /* Error, valgt — pillen er mørkerød, så boksen flippes til hvit. Må ligge etter
  * hover-regelen over (samme spesifisitet) for å holde stand under pekeren. */
 :is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][data-state='error'] .ix-checkbox input:checked + label,
-:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][data-state='error'] .ix-checkbox input:indeterminate + label,
+:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][data-state='error']
+    .ix-checkbox
+    input:indeterminate
+    + label,
 :is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][aria-invalid='true'] .ix-checkbox input:checked + label,
-:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][aria-invalid='true'] .ix-checkbox input:indeterminate + label {
+:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][aria-invalid='true']
+    .ix-checkbox
+    input:indeterminate
+    + label {
     --ii-checkbox-box-bg: var(--ix-color-foreground-inverse-default);
     --ii-checkbox-box-border: var(--ix-color-foreground-inverse-default);
 }
 
 /* … og glyfen males mørkerød, ellers blir hvit hake på hvit boks usynlig.
  * Glyf-fargen er hardkodet i checkbox.css (ingen variabel), derav egen regel. */
-:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][data-state='error'] .ix-checkbox input:checked + label::after,
-:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][data-state='error'] .ix-checkbox input:indeterminate + label::after,
-:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][aria-invalid='true'] .ix-checkbox input:checked + label::after,
-:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][aria-invalid='true'] .ix-checkbox input:indeterminate + label::after {
+:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][data-state='error']
+    .ix-checkbox
+    input:checked
+    + label::after,
+:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][data-state='error']
+    .ix-checkbox
+    input:indeterminate
+    + label::after,
+:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][aria-invalid='true']
+    .ix-checkbox
+    input:checked
+    + label::after,
+:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][aria-invalid='true']
+    .ix-checkbox
+    input:indeterminate
+    + label::after {
     background-color: var(--ix-color-fill-danger-default);
 }
 
 /* Read-only, valgt — checkbox.css fyller boksen med aksent på :checked. Demp den
  * til read-only-forgrunn så hele chipen leser som inaktiv. */
-:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][data-state='readonly'] .ix-checkbox input:checked + label,
-:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][data-state='readonly'] .ix-checkbox input:indeterminate + label {
+:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][data-state='readonly']
+    .ix-checkbox
+    input:checked
+    + label,
+:is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][data-state='readonly']
+    .ix-checkbox
+    input:indeterminate
+    + label {
     --ii-checkbox-box-bg: var(--ix-color-foreground-main-read-only);
     --ii-checkbox-box-border: var(--ix-color-foreground-main-read-only);
 }
@@ -148,7 +187,8 @@
    Uvalgt-vakten holder regelen unna den valgte boksen over, som skal være grå. */
 :is(ix-checkbox-group, .ix-checkbox-group)[data-variant='chip'][data-state='readonly']
     .ix-checkbox
-    input:not(:checked):not(:indeterminate) + label {
+    input:not(:checked):not(:indeterminate)
+    + label {
     --ii-checkbox-box-bg: transparent;
 }
 

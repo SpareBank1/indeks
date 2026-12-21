@@ -355,9 +355,13 @@ describe('IxField', () => {
         });
 
         it('bruker innebygd nynorsk og engelsk for minimumsteller', () => {
-            const nn = createField(`<div lang="nn"><ix-field><label>K</label><textarea minlength="10"></textarea></ix-field></div>`);
+            const nn = createField(
+                `<div lang="nn"><ix-field><label>K</label><textarea minlength="10"></textarea></ix-field></div>`
+            );
             expect(nn.querySelector('[data-field="char-count"]')?.textContent).toBe('0 teikn (minimum 10)');
-            const en = createField(`<div lang="en"><ix-field><label>K</label><textarea minlength="10"></textarea></ix-field></div>`);
+            const en = createField(
+                `<div lang="en"><ix-field><label>K</label><textarea minlength="10"></textarea></ix-field></div>`
+            );
             expect(en.querySelector('[data-field="char-count"]')?.textContent).toBe('0 characters (minimum 10)');
         });
 
@@ -514,9 +518,7 @@ describe('IxField', () => {
                     <label>Uten input</label>
                 </ix-field>
             `);
-            expect(infoSpy).toHaveBeenCalledWith(
-                expect.stringContaining('Fant ingen')
-            );
+            expect(infoSpy).toHaveBeenCalledWith(expect.stringContaining('Fant ingen'));
             infoSpy.mockRestore();
         });
 
@@ -529,9 +531,7 @@ describe('IxField', () => {
                     <span data-field="error"></span>
                 </ix-field>
             `);
-            expect(warnSpy).toHaveBeenCalledWith(
-                expect.stringContaining('type="number"')
-            );
+            expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('type="number"'));
             warnSpy.mockRestore();
         });
     });
@@ -1034,14 +1034,24 @@ describe('IxField', () => {
                     <span data-field="error"></span>
                 </ix-field>
             `);
-            expect(field.querySelector('.ix-field__tooltip-btn')!.getAttribute('aria-label')).toBe('Mer informasjon om Navn');
+            expect(field.querySelector('.ix-field__tooltip-btn')!.getAttribute('aria-label')).toBe(
+                'Mer informasjon om Navn'
+            );
         });
 
         it('følger lang for innebygd tekst', () => {
-            const nn = createField(`<div lang="nn"><ix-field tooltip="Hjelp"><label>Namn</label><input /></ix-field></div>`);
-            expect(nn.querySelector('.ix-field__tooltip-btn')!.getAttribute('aria-label')).toBe('Meir informasjon om Namn');
-            const en = createField(`<div lang="en"><ix-field tooltip="Help"><label>Name</label><input /></ix-field></div>`);
-            expect(en.querySelector('.ix-field__tooltip-btn')!.getAttribute('aria-label')).toBe('More information about Name');
+            const nn = createField(
+                `<div lang="nn"><ix-field tooltip="Hjelp"><label>Namn</label><input /></ix-field></div>`
+            );
+            expect(nn.querySelector('.ix-field__tooltip-btn')!.getAttribute('aria-label')).toBe(
+                'Meir informasjon om Namn'
+            );
+            const en = createField(
+                `<div lang="en"><ix-field tooltip="Help"><label>Name</label><input /></ix-field></div>`
+            );
+            expect(en.querySelector('.ix-field__tooltip-btn')!.getAttribute('aria-label')).toBe(
+                'More information about Name'
+            );
         });
 
         it('lager ingen knapp når feltet ikke har label', () => {
@@ -1051,10 +1061,16 @@ describe('IxField', () => {
 
         it('bruker bare «Mer informasjon» når labelen er tom', () => {
             const withLabel = createField(`<ix-field tooltip="Hjelp"><label>  </label><input /></ix-field>`);
-            expect(withLabel.querySelector('.ix-field__tooltip-btn')!.getAttribute('aria-label')).toBe('Mer informasjon');
-            const en = createField(`<div lang="en"><ix-field tooltip="Help"><label> </label><input /></ix-field></div>`);
+            expect(withLabel.querySelector('.ix-field__tooltip-btn')!.getAttribute('aria-label')).toBe(
+                'Mer informasjon'
+            );
+            const en = createField(
+                `<div lang="en"><ix-field tooltip="Help"><label> </label><input /></ix-field></div>`
+            );
             expect(en.querySelector('.ix-field__tooltip-btn')!.getAttribute('aria-label')).toBe('More information');
-            const nn = createField(`<div lang="nn"><ix-field tooltip="Hjelp"><label> </label><input /></ix-field></div>`);
+            const nn = createField(
+                `<div lang="nn"><ix-field tooltip="Hjelp"><label> </label><input /></ix-field></div>`
+            );
             expect(nn.querySelector('.ix-field__tooltip-btn')!.getAttribute('aria-label')).toBe('Meir informasjon');
         });
 
@@ -1062,7 +1078,9 @@ describe('IxField', () => {
             const field = createField(`<ix-field tooltip="Hjelp"><label>Navn</label><input /></ix-field>`);
             field.querySelector('label')!.textContent = 'Etternavn';
             await new Promise((r) => setTimeout(r, 0));
-            expect(field.querySelector('.ix-field__tooltip-btn')!.getAttribute('aria-label')).toBe('Mer informasjon om Etternavn');
+            expect(field.querySelector('.ix-field__tooltip-btn')!.getAttribute('aria-label')).toBe(
+                'Mer informasjon om Etternavn'
+            );
         });
 
         it('slutter å følge labelen når tooltip fjernes', async () => {
@@ -1077,11 +1095,15 @@ describe('IxField', () => {
             const field = createField(`<div lang="en"><ix-field><label>Name</label><input /></ix-field></div>`);
             expect(field.querySelector('.ix-field__tooltip-btn')).toBeNull();
             field.setAttribute('tooltip', 'Help');
-            expect(field.querySelector('.ix-field__tooltip-btn')!.getAttribute('aria-label')).toBe('More information about Name');
+            expect(field.querySelector('.ix-field__tooltip-btn')!.getAttribute('aria-label')).toBe(
+                'More information about Name'
+            );
         });
 
         it('tooltip-label overstyrer og kan fjernes igjen', () => {
-            const field = createField(`<div lang="en"><ix-field tooltip="Help" tooltip-label="About name"><label>Name</label><input /></ix-field></div>`);
+            const field = createField(
+                `<div lang="en"><ix-field tooltip="Help" tooltip-label="About name"><label>Name</label><input /></ix-field></div>`
+            );
             const btn = field.querySelector('.ix-field__tooltip-btn')!;
             expect(btn.getAttribute('aria-label')).toBe('About name');
             field.removeAttribute('tooltip-label');

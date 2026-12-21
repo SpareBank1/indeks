@@ -142,7 +142,7 @@ describe('modal atferds-modul', () => {
             createOpener('m1').click();
             const seen: Array<{ cancelable: boolean; openAtCancel: boolean }> = [];
             dialog.addEventListener('cancel', (e) =>
-                seen.push({ cancelable: e.cancelable, openAtCancel: dialog.open }),
+                seen.push({ cancelable: e.cancelable, openAtCancel: dialog.open })
             );
 
             backdropClick(dialog);

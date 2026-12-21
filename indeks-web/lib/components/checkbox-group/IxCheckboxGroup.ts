@@ -123,7 +123,9 @@ export class IxCheckboxGroup extends HTMLElement {
             if (!legend.id) legend.id = `ix-checkbox-group-legend-${this._instanceId}`;
             this.setAttribute('aria-labelledby', legend.id);
         } else if (import.meta.env.DEV) {
-            console.warn('[ix-checkbox-group] Mangler [data-field="legend"]. Legg til en synlig eller visuelt skjult legend-tekst — uten den får ikke gruppen et tilgjengelig navn.');
+            console.warn(
+                '[ix-checkbox-group] Mangler [data-field="legend"]. Legg til en synlig eller visuelt skjult legend-tekst — uten den får ikke gruppen et tilgjengelig navn.'
+            );
         }
 
         // ── 3. aria-describedby (description + error) ─────────────────────────
@@ -184,9 +186,10 @@ export class IxCheckboxGroup extends HTMLElement {
         // ved re-render (f.eks. name={undefined}), så vi må resette name når
         // det skjer.
         this._childObserver = new MutationObserver((mutations) => {
-            const hasInputChange = mutations.some((m) =>
-                Array.from(m.addedNodes).some((n) => this._containsCheckboxInput(n)) ||
-                Array.from(m.removedNodes).some((n) => this._containsCheckboxInput(n))
+            const hasInputChange = mutations.some(
+                (m) =>
+                    Array.from(m.addedNodes).some((n) => this._containsCheckboxInput(n)) ||
+                    Array.from(m.removedNodes).some((n) => this._containsCheckboxInput(n))
             );
             const hasNameRemoval = mutations.some(
                 (m) =>

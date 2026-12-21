@@ -49,7 +49,7 @@ describe('Tag', () => {
         render(
             <Tag id="min-tag" aria-label="Beskrivelse">
                 Label
-            </Tag>,
+            </Tag>
         );
         const tag = screen.getByText('Label');
         expect(tag.getAttribute('id')).toBe('min-tag');
@@ -60,7 +60,7 @@ describe('Tag', () => {
         render(
             <Tag as="a" href="/side">
                 Lenke-tag
-            </Tag>,
+            </Tag>
         );
         const tag = screen.getByText('Lenke-tag');
         expect(tag.tagName).toBe('A');
@@ -79,7 +79,7 @@ describe('Tag', () => {
             <Tag>
                 <span data-testid="ikon" />
                 Pålogget
-            </Tag>,
+            </Tag>
         );
         expect(screen.getByTestId('ikon')).toBeTruthy();
         expect(screen.getByText('Pålogget')).toBeTruthy();

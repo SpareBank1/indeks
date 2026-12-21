@@ -17,7 +17,7 @@ export type TableHeaderProps = {
 /** Headerraden. Med valg eller ekspandering får den en kontrollkolonne først. */
 export const TableHeader = forwardRef<HTMLTableSectionElement, TableHeaderProps>(function TableHeader(
     { children, ...rest },
-    ref,
+    ref
 ): JSX.Element {
     const { variant, selectAllLabel } = useTableContext();
     const selectAllId = useId();
@@ -54,7 +54,7 @@ export type TableHeaderCellProps = {
 /** Kolonneoverskrift. Med `sortKey` blir den en knapp som går gjennom sorteringen. */
 export const TableHeaderCell = forwardRef<HTMLTableCellElement, TableHeaderCellProps>(function TableHeaderCell(
     { sortKey, align, children, ...rest },
-    ref,
+    ref
 ) {
     const { sort } = useTableContext();
     const ariaSort = sortKey && sort?.key === sortKey ? sort.direction : undefined;

@@ -6,7 +6,11 @@ import { Heading } from './Heading';
 describe('Heading', () => {
     it('sender ref til elementet', () => {
         const ref = createRef<HTMLHeadingElement>();
-        const { container } = render(<Heading as="h2" ref={ref}>Tittel</Heading>);
+        const { container } = render(
+            <Heading as="h2" ref={ref}>
+                Tittel
+            </Heading>
+        );
         expect(ref.current).toBe(container.firstElementChild);
         expect(ref.current?.tagName).toBe('H2');
     });

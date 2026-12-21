@@ -49,19 +49,8 @@ export type GridProps<As extends ElementType = 'div'> = {
 } & Omit<ComponentPropsWithoutRef<As>, 'as'>;
 
 const GridRoot = forwardRef(function Grid(
-    {
-        as,
-        children,
-        className,
-        cols,
-        rows,
-        gap,
-        align,
-        justify,
-        inline,
-        ...restProps
-    }: GridProps<ElementType>,
-    ref: ForwardedRef<HTMLElement>,
+    { as, children, className, cols, rows, gap, align, justify, inline, ...restProps }: GridProps<ElementType>,
+    ref: ForwardedRef<HTMLElement>
 ): JSX.Element {
     if (as) {
         const Component = as as ElementType;
@@ -74,7 +63,16 @@ const GridRoot = forwardRef(function Grid(
         return (
             <Component
                 ref={ref}
-                className={cn('ix-grid', colsClass, rowsClass, gapClass, alignClass, justifyClass, inlineClass, className)}
+                className={cn(
+                    'ix-grid',
+                    colsClass,
+                    rowsClass,
+                    gapClass,
+                    alignClass,
+                    justifyClass,
+                    inlineClass,
+                    className
+                )}
                 {...restProps}
             >
                 {children}
@@ -113,7 +111,7 @@ interface GridItemComponent {
 
 export const GridItem = forwardRef(function GridItem(
     { as, children, className, colspan, rowspan, ...restProps }: GridItemProps<ElementType>,
-    ref: ForwardedRef<HTMLElement>,
+    ref: ForwardedRef<HTMLElement>
 ): JSX.Element {
     const Component = (as ?? 'div') as ElementType;
     const colspanClass = colspan ? `ix-col-span-${colspan}` : undefined;

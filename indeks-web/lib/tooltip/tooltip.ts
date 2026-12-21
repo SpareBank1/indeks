@@ -36,9 +36,7 @@ function place(trigger: Element, panel: HTMLElement, placement: Placement): void
     const arrowSize = 6;
     const gap = arrowSize + 4;
 
-    const axis = placement.startsWith('top') ? 'top'
-        : placement.startsWith('bottom') ? 'bottom'
-        : placement;
+    const axis = placement.startsWith('top') ? 'top' : placement.startsWith('bottom') ? 'bottom' : placement;
 
     // Auto-flip on primary axis
     let resolvedAxis = axis;
@@ -47,9 +45,7 @@ function place(trigger: Element, panel: HTMLElement, placement: Placement): void
     else if (axis === 'left' && r.left - pw - gap < 0) resolvedAxis = 'right';
     else if (axis === 'right' && r.right + pw + gap > vw) resolvedAxis = 'left';
 
-    const align = placement.endsWith('-start') ? 'start'
-        : placement.endsWith('-end') ? 'end'
-        : 'center';
+    const align = placement.endsWith('-start') ? 'start' : placement.endsWith('-end') ? 'end' : 'center';
 
     const resolved: string = align === 'center' ? resolvedAxis : `${resolvedAxis}-${align}`;
     panel.setAttribute('data-placement', resolved);
@@ -62,9 +58,7 @@ function place(trigger: Element, panel: HTMLElement, placement: Placement): void
 
     if (resolvedAxis === 'top' || resolvedAxis === 'bottom') {
         top = resolvedAxis === 'top' ? r.top - ph - gap : r.bottom + gap;
-        left = align === 'start' ? r.left
-            : align === 'end' ? r.right - pw
-            : triggerCenterX - pw / 2;
+        left = align === 'start' ? r.left : align === 'end' ? r.right - pw : triggerCenterX - pw / 2;
     } else {
         left = resolvedAxis === 'left' ? r.left - pw - gap : r.right + gap;
         top = triggerCenterY - ph / 2;
@@ -79,11 +73,12 @@ function place(trigger: Element, panel: HTMLElement, placement: Placement): void
         const padding = parseFloat(getComputedStyle(panel).paddingInlineStart) || 12;
         const half = arrowSize / 2;
         const rawX = triggerCenterX - clampedLeft;
-        const arrowX = align === 'start'
-            ? Math.max(rawX, padding + half)
-            : align === 'end'
-            ? Math.min(rawX, pw - padding - half)
-            : rawX;
+        const arrowX =
+            align === 'start'
+                ? Math.max(rawX, padding + half)
+                : align === 'end'
+                  ? Math.min(rawX, pw - padding - half)
+                  : rawX;
         panel.style.setProperty('--_arrow-x', `${arrowX}px`);
         panel.style.removeProperty('--_arrow-y');
     } else {

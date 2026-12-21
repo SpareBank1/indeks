@@ -56,7 +56,30 @@ export type TextFieldProps = TextFieldOwnProps &
     Omit<React.InputHTMLAttributes<HTMLInputElement>, keyof TextFieldOwnProps | 'size'>;
 
 export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextField(
-    { label, className, id, name, prefix, suffix, description, errorMessage, tooltip, tooltipLabel, tooltipPlacement, disabled, readOnly, format, formatPattern, formatLive, align, value, defaultValue, onChange, onBlur, ...inputAttrs },
+    {
+        label,
+        className,
+        id,
+        name,
+        prefix,
+        suffix,
+        description,
+        errorMessage,
+        tooltip,
+        tooltipLabel,
+        tooltipPlacement,
+        disabled,
+        readOnly,
+        format,
+        formatPattern,
+        formatLive,
+        align,
+        value,
+        defaultValue,
+        onChange,
+        onBlur,
+        ...inputAttrs
+    },
     ref
 ) {
     const generatedId = useId();
@@ -155,7 +178,11 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
             // ix-field har byttet den synlige inputens navn til `${name}_formatted`, så
             // vi bruker name-PROPPEN. `type` beholdes fra det native input-eventet.
             cb(
-                createFieldEvent(event.type, { value: raw, name: name ?? input.name, id: input.id }, event) as unknown as React.ChangeEvent<HTMLInputElement>
+                createFieldEvent(
+                    event.type,
+                    { value: raw, name: name ?? input.name, id: input.id },
+                    event
+                ) as unknown as React.ChangeEvent<HTMLInputElement>
             );
         };
         // Blur emitteres syntetisk (ikke spredt på inputen) fordi den synlige inputen
@@ -167,7 +194,11 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
             if (!cb) return;
             const raw = fieldRef.current?.rawValue ?? input.value;
             cb(
-                createFieldEvent('blur', { value: raw, name: name ?? input.name, id: input.id }, event) as unknown as React.FocusEvent<HTMLInputElement>
+                createFieldEvent(
+                    'blur',
+                    { value: raw, name: name ?? input.name, id: input.id },
+                    event
+                ) as unknown as React.FocusEvent<HTMLInputElement>
             );
         };
         input.addEventListener('input', emitChange);

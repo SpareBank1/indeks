@@ -15,9 +15,7 @@ export function Diskuter({ title, children }: DiskuterProps) {
         <Admonition type="warning" title="TODO – diskuter">
             <details>
                 <summary>{title}</summary>
-                <div style={{ marginTop: 'var(--ix-spacing-sm, 0.5rem)' }}>
-                    {children}
-                </div>
+                <div style={{ marginTop: 'var(--ix-spacing-sm, 0.5rem)' }}>{children}</div>
             </details>
         </Admonition>
     );

@@ -15,7 +15,7 @@
     min-width: var(--ii-interactive-icon-size);
     min-height: var(--ii-interactive-icon-size);
     color: inherit;
-    transition: 
+    transition:
         background-color var(--ix-transition-duration) var(--ix-transition-animation),
         outline-color var(--ix-transition-duration) var(--ix-transition-animation);
     outline: var(--ix-outline-width-default) var(--ix-outline-style-default, solid) transparent;

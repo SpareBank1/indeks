@@ -17,7 +17,10 @@ export default function Snø() {
         // ?snøfart=10 gjør alt ti ganger raskere, for å se på det uten å vente.
         // Lokalt er det fort som standard; ?snøfart=1 gir vanlig fart.
         const lokalt = window.location.hostname === 'localhost';
-        const fart = Math.max(1, Number(new URLSearchParams(window.location.search).get('snøfart')) || (lokalt ? 8 : 1));
+        const fart = Math.max(
+            1,
+            Number(new URLSearchParams(window.location.search).get('snøfart')) || (lokalt ? 8 : 1)
+        );
         const STILLE_ETTER = 20_000 / fart; // ms uten aktivitet før det begynner å lave ned
         const OPPTRAPPING = 60_000 / fart; // ms fra stille til full snøstorm
         const canvas = canvasRef.current!;

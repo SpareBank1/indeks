@@ -12,9 +12,9 @@ export type TabsTabProps = {
     children?: ReactNode;
     className?: string;
 } & Omit<HTMLAttributes<HTMLElement>, 'aria-selected' | 'aria-disabled'> & {
-    /** Deaktivert fane. */
-    'aria-disabled'?: 'true' | 'false';
-};
+        /** Deaktivert fane. */
+        'aria-disabled'?: 'true' | 'false';
+    };
 
 /**
  * En enkelt fane i `Tabs.List`. Rendres som `<ix-tab>`; web componenten setter
@@ -24,7 +24,7 @@ export type TabsTabProps = {
  */
 export const TabsTab = forwardRef<HTMLElement, TabsTabProps>(function TabsTab(
     { value, children, className, 'aria-label': ariaLabel, ...rest },
-    ref,
+    ref
 ): JSX.Element {
     const ctx = useContext(TabsContext);
     const selected = ctx?.initialValue === value;

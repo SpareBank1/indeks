@@ -223,7 +223,9 @@ export class IxField extends HTMLElement {
         this._syncControlState(control);
         this._stateObserver = new MutationObserver((mutations) => {
             this._syncControlState(control);
-            const affectsCharCount = mutations.some((m) => m.attributeName === 'maxlength' || m.attributeName === 'minlength');
+            const affectsCharCount = mutations.some(
+                (m) => m.attributeName === 'maxlength' || m.attributeName === 'minlength'
+            );
             if (affectsCharCount && (control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement)) {
                 this._teardownCharCount();
                 const charCountEl = this._setupCharCount(control);
@@ -238,10 +240,26 @@ export class IxField extends HTMLElement {
             }
             // React setter data-format/-pattern på <input> etter connectedCallback,
             // så vi må re-kable formateringen når de dukker opp eller endres.
-            const affectsFormat = mutations.some((m) => m.attributeName === 'data-format' || m.attributeName === 'data-format-pattern' || m.attributeName === 'data-format-live');
+            const affectsFormat = mutations.some(
+                (m) =>
+                    m.attributeName === 'data-format' ||
+                    m.attributeName === 'data-format-pattern' ||
+                    m.attributeName === 'data-format-live'
+            );
             if (affectsFormat) this._wireFormatting();
         });
-        this._stateObserver.observe(control, { attributes: true, attributeFilter: ['disabled', 'readonly', 'maxlength', 'minlength', 'data-format', 'data-format-pattern', 'data-format-live'] });
+        this._stateObserver.observe(control, {
+            attributes: true,
+            attributeFilter: [
+                'disabled',
+                'readonly',
+                'maxlength',
+                'minlength',
+                'data-format',
+                'data-format-pattern',
+                'data-format-live',
+            ],
+        });
 
         if (import.meta.env.DEV && control instanceof HTMLInputElement && control.type === 'number') {
             console.warn('[ix-field] Unngå type="number" — bruk inputMode="numeric" i stedet.');
@@ -274,8 +292,15 @@ export class IxField extends HTMLElement {
         }
 
         // Et felt uten tilgjengelig navn er ikke operabelt for skjermleserbrukere.
-        if (import.meta.env.DEV && !label && !control.getAttribute('aria-label') && !control.getAttribute('aria-labelledby')) {
-            console.warn('[ix-field] Kontrollen mangler tilgjengelig navn. Legg til <label>, aria-label eller aria-labelledby. Synlig label er anbefalt.');
+        if (
+            import.meta.env.DEV &&
+            !label &&
+            !control.getAttribute('aria-label') &&
+            !control.getAttribute('aria-labelledby')
+        ) {
+            console.warn(
+                '[ix-field] Kontrollen mangler tilgjengelig navn. Legg til <label>, aria-label eller aria-labelledby. Synlig label er anbefalt.'
+            );
         }
 
         // Samle IDer til alle elementer som beskriver input-feltet.
@@ -425,7 +450,9 @@ export class IxField extends HTMLElement {
             const named = resolveFormat(name);
             if (named) return named;
             if (import.meta.env.DEV) {
-                console.warn(`[ix-field] Ukjent data-format="${name}". Registrer den med IxField.registerFormatter("${name}", …) eller bruk data-format-pattern.`);
+                console.warn(
+                    `[ix-field] Ukjent data-format="${name}". Registrer den med IxField.registerFormatter("${name}", …) eller bruk data-format-pattern.`
+                );
             }
         }
 
@@ -479,7 +506,9 @@ export class IxField extends HTMLElement {
             control.after(mirror);
             this._formatMirror = mirror;
         } else if (import.meta.env.DEV) {
-            console.info('[ix-field] Formatert felt uten name — <form>-submit får ikke rå verdi (bruk .rawValue). Gi input et name for å aktivere skjult rå-mirror.');
+            console.info(
+                '[ix-field] Formatert felt uten name — <form>-submit får ikke rå verdi (bruk .rawValue). Gi input et name for å aktivere skjult rå-mirror.'
+            );
         }
 
         // ── Lyttere per modus ─────────────────────────────────────────────────
@@ -649,7 +678,8 @@ export class IxField extends HTMLElement {
         const labelEl = this.querySelector('label');
         const labelText = labelEl?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
         this._observeLabel(labelEl);
-        const tooltipLabel = this.getAttribute('tooltip-label') || TEXTS(resolveLocale(this)).moreInformation(labelText);
+        const tooltipLabel =
+            this.getAttribute('tooltip-label') || TEXTS(resolveLocale(this)).moreInformation(labelText);
 
         // Oppdater eksisterende knapp om den allerede finnes
         const existingBtn = this.querySelector<HTMLButtonElement>('.ix-field__tooltip-btn');

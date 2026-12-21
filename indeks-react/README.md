@@ -93,13 +93,13 @@ Rekkefølgen er poenget: kommandoen skriver alltid URL-ene til den versjonen som
 
 ### Flagg
 
-| Flagg | Effekt |
-| --- | --- |
-| `--check` | Exit 1 hvis en URL peker på en annen versjon; endrer ingen filer. For CI. |
-| `--dry-run` | Vis hva som ville blitt endret. |
-| `--require-urls` | Exit 1 hvis ingen CDN-URL-er ble funnet. Uten flagget er null funn OK, fordi et npm-basert prosjekt legitimt ikke har noen. Bruk `--check --require-urls` i prosjekter som _vet_ at de bruker CDN — da fanger du at noen fjerner `<link>`-tagen. |
-| `--offline` | Hopp over nettverksoppslagene (siste versjon på npm, og om CDN har artefaktene). De er «best effort» og påvirker aldri exit-koden. |
-| `--root`, `--include`, `--exclude` | Begrens hva som skannes. Se `indeks-react sync-cdn --help`. |
+| Flagg                              | Effekt                                                                                                                                                                                                                                           |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `--check`                          | Exit 1 hvis en URL peker på en annen versjon; endrer ingen filer. For CI.                                                                                                                                                                        |
+| `--dry-run`                        | Vis hva som ville blitt endret.                                                                                                                                                                                                                  |
+| `--require-urls`                   | Exit 1 hvis ingen CDN-URL-er ble funnet. Uten flagget er null funn OK, fordi et npm-basert prosjekt legitimt ikke har noen. Bruk `--check --require-urls` i prosjekter som _vet_ at de bruker CDN — da fanger du at noen fjerner `<link>`-tagen. |
+| `--offline`                        | Hopp over nettverksoppslagene (siste versjon på npm, og om CDN har artefaktene). De er «best effort» og påvirker aldri exit-koden.                                                                                                               |
+| `--root`, `--include`, `--exclude` | Begrens hva som skannes. Se `indeks-react sync-cdn --help`.                                                                                                                                                                                      |
 
 URL-er på den gamle formen `…/indeks/css/<versjon>.css` blir migrert til `…/indeks/css/<versjon>/index.css` — den flate formen finnes ikke på CDN-en. Det betyr at `--check` kan feile i et prosjekt som tidligere passerte; URL-en lastet i så fall ikke.
 
@@ -150,7 +150,6 @@ const MyButton: React.FC<ButtonProps> = (props) => {
 Full dokumentasjon finnes på:
 
 **[Midlertidig lenke Indeks](https://automatic-meme-yv23n9e.pages.github.io/)**
-
 
 ## 🎯 Peer Dependencies
 

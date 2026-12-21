@@ -36,8 +36,8 @@ export default function FlytendePanelerIModal() {
                     Flytende paneler i modal
                 </Heading>
                 <Text long>
-                    Åpne modalen og åpne panelene inni den. Hvert panel skal ligge inntil sin egen
-                    trigger, ikke forskjøvet ned og til høyre.
+                    Åpne modalen og åpne panelene inni den. Hvert panel skal ligge inntil sin egen trigger, ikke
+                    forskjøvet ned og til høyre.
                 </Text>
 
                 <div>
