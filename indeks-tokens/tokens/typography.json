@@ -67,7 +67,7 @@
             "_property": "line-height",
             "short": { "value": "1.2", "description": "Standard linjehøyde, for overskrifter og korte tekster." },
             "long": { "value": "1.5", "description": "Brødtekst over noen få linjer, som data-long på .ix-text." },
-            "component": { "value": "1.5", "description": "Labels i komponenter, som knapper, faner og titler i rader." }
+            "component": { "value": "1.5", "description": "Labels i komponenter, som faner og titler i rader." }
         }
     }
 }
