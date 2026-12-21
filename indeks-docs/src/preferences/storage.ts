@@ -4,6 +4,9 @@ export const STORAGE_KEY = 'indeks-docs-preferences';
 
 export type Variant = 'react' | 'html';
 
+export type Sesongmengde = 'litt' | 'passe' | 'masse';
+const SESONGMENGDER: Sesongmengde[] = ['litt', 'passe', 'masse'];
+
 export type Preferences = {
     variant: Variant;
     showCodeByDefault: boolean;
@@ -12,6 +15,7 @@ export type Preferences = {
     ffeMigrering: boolean;
     onboarded: boolean;
     sesongtema: boolean;
+    sesongmengde: Sesongmengde;
 };
 
 export const defaultPreferences: Preferences = {
@@ -21,6 +25,7 @@ export const defaultPreferences: Preferences = {
     ffeMigrering: true,
     onboarded: false,
     sesongtema: true,
+    sesongmengde: 'passe',
 };
 
 // Ukjente/ugyldige felter faller tilbake til defaults — tåler skjema-utvidelser senere.
@@ -34,6 +39,9 @@ function normalize(raw: unknown): Preferences {
         ffeMigrering: typeof obj.ffeMigrering === 'boolean' ? obj.ffeMigrering : defaultPreferences.ffeMigrering,
         onboarded: typeof obj.onboarded === 'boolean' ? obj.onboarded : defaultPreferences.onboarded,
         sesongtema: typeof obj.sesongtema === 'boolean' ? obj.sesongtema : defaultPreferences.sesongtema,
+        sesongmengde: SESONGMENGDER.includes(obj.sesongmengde as Sesongmengde)
+            ? (obj.sesongmengde as Sesongmengde)
+            : defaultPreferences.sesongmengde,
     };
 }
 

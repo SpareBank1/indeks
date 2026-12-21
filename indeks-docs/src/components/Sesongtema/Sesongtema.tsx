@@ -3,6 +3,7 @@ import { ToggleSwitch } from '@sb1/indeks-react';
 import { usePreferences } from '@site/src/preferences/PreferencesContext';
 import { temaer } from './temaer';
 import { velgTema } from './velgTema';
+import Mengdevelger from './Mengdevelger';
 import type { Tema } from './typer';
 import styles from './Sesongtema.module.css';
 
@@ -29,13 +30,14 @@ export default function Sesongtema() {
     if (!hydrated || !tema) return null;
     return (
         <>
-            {på && <tema.Komponent />}
+            {på && <tema.Komponent mengde={preferences.sesongmengde} />}
             <div className={styles.bryter}>
                 <ToggleSwitch
                     label={tema.navn}
                     checked={preferences.sesongtema}
                     onChange={(e) => setPreference('sesongtema', e.target.checked)}
                 />
+                {på && <Mengdevelger legend={`Hvor mye ${tema.navn.toLowerCase()}`} hideLegend />}
             </div>
         </>
     );

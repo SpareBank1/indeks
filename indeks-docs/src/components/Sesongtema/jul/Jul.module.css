@@ -72,19 +72,38 @@
     }
 }
 
+/* Passe er gløden lysene hadde før mengden kunne velges. */
+.lys {
+    --_glød: 8px;
+    --_kjerne: 3px;
+    --_svakest: 1px;
+}
+
+.lys[data-mengde='litt'] {
+    --_glød: 4px;
+    --_kjerne: 1px;
+    --_svakest: 0;
+}
+
+.lys[data-mengde='masse'] {
+    --_glød: 16px;
+    --_kjerne: 6px;
+    --_svakest: 4px;
+}
+
 .pære {
-    filter: drop-shadow(0 0 8px currentColor);
+    filter: drop-shadow(0 0 var(--_glød) currentColor);
     animation: glød 2.4s ease-in-out infinite;
 }
 
 @keyframes glød {
     0%,
     100% {
-        filter: drop-shadow(0 0 8px currentColor) drop-shadow(0 0 3px currentColor);
+        filter: drop-shadow(0 0 var(--_glød) currentColor) drop-shadow(0 0 var(--_kjerne) currentColor);
     }
 
     50% {
-        filter: drop-shadow(0 0 1px currentColor);
+        filter: drop-shadow(0 0 var(--_svakest) currentColor);
     }
 }
 

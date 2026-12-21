@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import { Heading } from '@sb1/indeks-react';
 import { usePreferences } from '@site/src/preferences/PreferencesContext';
+import Mengdevelger from './Sesongtema/Mengdevelger';
 import styles from './PreferencesPanel.module.css';
 
 type Props = {
@@ -59,6 +60,7 @@ export function PreferencesPanel({ showHeading = true }: Props) {
                 checked={preferences.sesongtema}
                 onChange={(checked) => setPreference('sesongtema', checked)}
             />
+            {preferences.sesongtema && <Mengdevelger legend="Hvor mye pynt" />}
         </div>
     );
 }
