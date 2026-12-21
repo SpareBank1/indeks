@@ -136,6 +136,8 @@ test.describe('Test all components', () => {
                     const scheme = tags.includes('scheme-light') ? 'light' : tags.includes('scheme-dark') ? 'dark' : 'both';
                     const lang = getAssignedLang(story, index);
                     console.log(`Testing story: ${story.name} (${device}, ${scheme}, ${lang})`);
+                    // Fast klokke, så stories som regner fra «i dag» (Calendar) gir samme skjermbilde hver dag.
+                    await page.clock.setFixedTime(new Date('2025-03-10T12:00:00'));
                     await page.goto(
                         `http://localhost:9009/iframe.html?globals=scheme%3A${scheme}%3Bdevice%3A${device}%3Blang%3A${lang}&args=&id=${story.id}&viewMode=story`,
                         {
