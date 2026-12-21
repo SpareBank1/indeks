@@ -13,6 +13,7 @@ const ALLOWED_STORY_TITLES: string[] = [
   'Form/Checkbox',
   'Form/CheckboxGroup',
   'Form/Combobox',
+  'Form/Calendar',
   'Form/DateField',
   'Form/PhoneNumberField',
   'Form/ToggleSwitch',
@@ -40,7 +41,8 @@ const ALLOWED_STORY_TITLES: string[] = [
   'Layout/HStack',
   'Layout/VStack',
   'Layout/Surface',
-  'Typography/Overskrift'
+  'Typography/Overskrift',
+  'Typography/Text'
 ];
 
 // Profilrotasjon — mobil prioritert. Hver story testes mot 1 profil (stabil via hash).
