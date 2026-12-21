@@ -43,6 +43,7 @@ export const ToggleSwitch = forwardRef<HTMLInputElement, ToggleSwitchProps>(func
                 ref={ref}
                 {...inputAttrs}
                 type="checkbox"
+                // oxlint-disable-next-line jsx-a11y/role-has-required-aria-props -- checked på en ekte checkbox gir aria-checked
                 role="switch"
                 id={inputId}
                 disabled={disabled}

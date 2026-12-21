@@ -106,14 +106,22 @@ describe('Card', () => {
 
     describe('linkAs', () => {
         // Etterligner React Router: `to` i stedet for `href`.
-        function RouterLink({ to, ...rest }: { to: string } & AnchorHTMLAttributes<HTMLAnchorElement>) {
-            return <a {...rest} href={to} data-router="" />;
+        function RouterLink({ to, children, ...rest }: { to: string } & AnchorHTMLAttributes<HTMLAnchorElement>) {
+            return (
+                <a {...rest} href={to} data-router="">
+                    {children}
+                </a>
+            );
         }
 
         // Etterligner Next: tar `href`.
         function NextLink(props: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; prefetch?: boolean }) {
-            const { prefetch, ...rest } = props;
-            return <a {...rest} data-prefetch={prefetch ? '' : undefined} />;
+            const { prefetch, children, ...rest } = props;
+            return (
+                <a {...rest} data-prefetch={prefetch ? '' : undefined}>
+                    {children}
+                </a>
+            );
         }
 
         it('rendrer router-lenken med to fra linkProps', () => {

@@ -176,6 +176,7 @@ export default function KomponentSok({ mobile = false }: { mobile?: boolean }) {
     })();
 
     const option = (t: Treff, i: number) => (
+        // oxlint-disable-next-line jsx-a11y/interactive-supports-focus -- fokus blir i søkefeltet, aria-activedescendant peker hit
         <div
             key={t.type === 'komponent' ? t.treff.komponent.navn + (t.treff.href ?? '') : t.treff.url + t.treff.anker}
             id={`${id}-${i}`}
