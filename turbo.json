@@ -15,7 +15,14 @@
             "persistent": true
         },
         "lint": {
-            "dependsOn": ["^build"]
+            "dependsOn": ["^build"],
+            "inputs": [
+                "$TURBO_DEFAULT$",
+                "$TURBO_ROOT$/.oxlintrc.json",
+                "$TURBO_ROOT$/stylelint.shared.js",
+                "$TURBO_ROOT$/.browserslistrc",
+                "$TURBO_ROOT$/scripts/check-*"
+            ]
         },
         "test": {
             "dependsOn": ["^build"]
