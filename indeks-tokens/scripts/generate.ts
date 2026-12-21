@@ -12,11 +12,11 @@
 
 import { DEFAULT_STEPS } from '../themes/types';
 import type { OriginColor, OriginScaleNames } from '../themes/types';
-import { byggSkala, primitivVariabel, type ColorScaleOptions } from './farger';
+import { buildScale, primitiveVariable, type ColorScaleOptions } from './colors';
 
 export type { OriginColor, OriginScaleNames } from '../themes/types';
-export type { ColorScaleOptions } from './farger';
-export { DEFAULT_CHROMA, DEFAULT_LIGHTNESS, getOriginChroma } from './farger';
+export type { ColorScaleOptions } from './colors';
+export { DEFAULT_CHROMA, DEFAULT_LIGHTNESS, getOriginChroma } from './colors';
 export { DEFAULT_STEPS } from '../themes/types';
 
 /** CSS-variabelnavn (`--ii-primitive-<navn>-<steg>`) → hex. */
@@ -38,9 +38,9 @@ export function buildColorScaleVariables(
     color: OriginColor,
     options?: ColorScaleOptions
 ): ColorScaleVariables {
-    const skala = byggSkala(name, color, options);
+    const scale = buildScale(name, color, options);
     const vars: ColorScaleVariables = {};
-    for (const steg of DEFAULT_STEPS) vars[primitivVariabel(`${name}.${steg}`)] = skala[steg];
+    for (const step of DEFAULT_STEPS) vars[primitiveVariable(`${name}.${step}`)] = scale[step];
     return vars;
 }
 
@@ -100,6 +100,6 @@ export function colorScaleVariablesToCss(
     variables: ColorScaleVariables,
     { selector = ':root' }: ColorScaleVariablesToCssOptions = {}
 ): string {
-    const linjer = Object.entries(variables).map(([p, v]) => `  ${p}: ${v};`);
-    return `${selector} {\n${linjer.join('\n')}\n}`;
+    const lines = Object.entries(variables).map(([p, v]) => `  ${p}: ${v};`);
+    return `${selector} {\n${lines.join('\n')}\n}`;
 }

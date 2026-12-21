@@ -1,5 +1,5 @@
 {
-    "$comment": "Typene til @sb1/indeks-tokens/generate. JS-en bundles av esbuild i bygg.ts.",
+    "$comment": "Typene til @sb1/indeks-tokens/generate. JS-en bundles av esbuild i build.ts.",
     "extends": "../../tsconfig.base.json",
     "compilerOptions": {
         "noEmit": false,

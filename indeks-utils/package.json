@@ -34,7 +34,7 @@
         "access": "public"
     },
     "scripts": {
-        "build": "tsx scripts/bygg.ts",
+        "build": "tsx scripts/build.ts",
         "test": "vitest run",
         "update-packages": "ncu -i --format group",
         "lint": "stylelint \"css/**/*.css\" && node ../scripts/check-css-variables.js . && node ../scripts/check-css-fokusring.ts css && node ../scripts/check-css-linjehoyde.ts css && node ../scripts/check-css-host.ts css"

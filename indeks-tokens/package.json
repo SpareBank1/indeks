@@ -44,7 +44,7 @@
         "lib": "lib"
     },
     "scripts": {
-        "build": "tsx scripts/bygg.ts",
+        "build": "tsx scripts/build.ts",
         "test": "vitest run",
         "sync": "sh scripts/figma-api/sync.sh",
         "update-packages": "ncu -i --format group"

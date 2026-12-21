@@ -2,78 +2,78 @@
 
 import { themeableDefaults } from '../themes/themeables';
 import type { ThemeableProperties } from '../themes/types';
-import { primitivVariabel, type ByggetTema } from './farger';
+import { primitiveVariable, type GeneratedTheme } from './colors';
 import {
-    cssNavn,
-    erDirekte,
-    flatTokens,
-    semantiskNavn,
-    semantiskVariabel,
-    themeableVariabel,
-    topptekst,
-    type Semantisk,
+    cssName,
+    isDirect,
+    flattenTokens,
+    semanticName,
+    semanticVariable,
+    themeableVariable,
+    header,
+    type SemanticColors,
     type Token,
-    type TokenTrær,
+    type TokenTrees,
 } from './tokens';
 
 /** Én CSS-blokk per token-type, i samme rekkefølge som filene ble lest. */
-export function tokenCss(versjon: string, trær: TokenTrær): string[] {
-    return Object.entries(trær).map(([type, tre]) => {
-        const linjer = flatTokens(tre, type).map((t) => `    ${cssNavn(t)}: ${t.value};`);
-        return `${topptekst(versjon)}:root,:host {\n${linjer.join('\n')}\n}`;
+export function tokenCss(version: string, trees: TokenTrees): string[] {
+    return Object.entries(trees).map(([type, tree]) => {
+        const lines = flattenTokens(tree, type).map((t) => `    ${cssName(t)}: ${t.value};`);
+        return `${header(version)}:root,:host {\n${lines.join('\n')}\n}`;
     });
 }
 
-export function temaCss(tema: ByggetTema): string {
-    const linjer: string[] = [];
-    for (const [navn, skala] of Object.entries(tema.skalaer))
-        for (const [steg, hex] of Object.entries(skala)) linjer.push(`${primitivVariabel(`${navn}.${steg}`)}: ${hex}`);
+export function themeCss(theme: GeneratedTheme): string {
+    const lines: string[] = [];
+    for (const [name, scale] of Object.entries(theme.scales))
+        for (const [step, hex] of Object.entries(scale)) lines.push(`${primitiveVariable(`${name}.${step}`)}: ${hex}`);
 
-    const t = slåSammen(themeableDefaults, tema.themeable);
-    for (const [k, v] of Object.entries(t.fontFamily)) if (v) linjer.push(`${themeableVariabel('font-family', k)}: ${v}`);
-    for (const [k, v] of Object.entries(t.fontWeight)) if (v !== undefined) linjer.push(`${themeableVariabel('font-weight', k)}: ${v}`);
-    for (const [k, v] of Object.entries(t.radius)) if (v !== undefined) linjer.push(`${themeableVariabel('border-radius', k)}: ${v}`);
-    return `:root, :host {\n${linjer.map((l) => `  ${l};\n`).join('')}}\n`;
+    const t = merge(themeableDefaults, theme.themeable);
+    for (const [k, v] of Object.entries(t.fontFamily)) if (v) lines.push(`${themeableVariable('font-family', k)}: ${v}`);
+    for (const [k, v] of Object.entries(t.fontWeight)) if (v !== undefined) lines.push(`${themeableVariable('font-weight', k)}: ${v}`);
+    for (const [k, v] of Object.entries(t.radius)) if (v !== undefined) lines.push(`${themeableVariable('border-radius', k)}: ${v}`);
+    return `:root, :host {\n${lines.map((l) => `  ${l};\n`).join('')}}\n`;
 }
 
 /** Temaet overstyrer standardverdiene nøkkel for nøkkel. */
-function slåSammen(standard: ThemeableProperties, tema: ThemeableProperties) {
+function merge(defaults: ThemeableProperties, theme: ThemeableProperties) {
     return {
-        fontFamily: { ...standard['font-family'], ...tema['font-family'] },
-        fontWeight: { ...standard['font-weight'], ...tema['font-weight'] },
-        radius: { ...standard.border?.radius, ...tema.border?.radius },
+        fontFamily: { ...defaults['font-family'], ...theme['font-family'] },
+        fontWeight: { ...defaults['font-weight'], ...theme['font-weight'] },
+        radius: { ...defaults.border?.radius, ...theme.border?.radius },
     };
 }
 
-const primitivVar = (v: string) => (erDirekte(v) ? v : `var(${primitivVariabel(v)})`);
+const primitiveVar = (v: string) => (isDirect(v) ? v : `var(${primitiveVariable(v)})`);
 
-export function semantiskCss(lys: Semantisk, mørk: Semantisk): string {
-    const vars = (s: Semantisk) =>
+export function semanticCss(lightColors: SemanticColors, darkColors: SemanticColors): string {
+    const vars = (s: SemanticColors) =>
         Object.entries(s)
-            .map(([navn, v]) => `  ${semantiskVariabel(navn)}: ${primitivVar(v)};`)
+            .map(([name, v]) => `  ${semanticVariable(name)}: ${primitiveVar(v)};`)
             .join('\n');
     // Kroken regner ut fargene på nytt der den står, så primitiver satt på en seksjon slår gjennom.
     // `:not(.ix-light-mode)` lar en seksjon med egen lys modus slippe den mørke regelen fra siden.
-    const mørkKrok = (modus: string) => `${modus} ${TEMA_KROK}:not(.ix-light-mode)`;
+    const darkHook = (mode: string) => `${mode} ${THEME_HOOK}:not(.ix-light-mode)`;
     return `
-:root, :host, .ix-light-mode, ${TEMA_KROK} {
+:root, :host, .ix-light-mode, ${THEME_HOOK} {
   color-scheme: light;
-${vars(lys)}
+${vars(lightColors)}
 }
 @media (prefers-color-scheme: dark) {
-    .regard-color-scheme-preference, ${mørkKrok('.regard-color-scheme-preference')} {
+    .regard-color-scheme-preference, ${darkHook('.regard-color-scheme-preference')} {
         color-scheme: dark;
-${vars(mørk)}
+${vars(darkColors)}
     }
 }
-.ix-dark-mode, ${mørkKrok('.ix-dark-mode')} {
+.ix-dark-mode, ${darkHook('.ix-dark-mode')} {
   color-scheme: dark;
-${vars(mørk)}
+${vars(darkColors)}
 }`;
 }
 
 /** Seksjoner med eget tema. Her regnes de semantiske fargene ut på nytt. */
-export const TEMA_KROK = '[data-ix-theme]';
+export const THEME_HOOK = '[data-ix-theme]';
 
 /*
  * Tailwind-temaet aliaser bare Tailwind-navnerommene til våre variabler. `@theme inline` er påkrevd:
@@ -81,58 +81,58 @@ export const TEMA_KROK = '[data-ix-theme]';
  * slår ikke gjennom.
  */
 
-/** Bygger på lys modus. Lys og mørk har samme nøkler (`sjekkSammeNøkler`). */
-export function tailwindFarger(lys: Semantisk): string {
-    const linjer = Object.keys(lys)
-        .sort((a, b) => semantiskNavn(a).localeCompare(semantiskNavn(b)))
-        .map((n) => `    --${semantiskNavn(n)}: var(${semantiskVariabel(n)});`);
+/** Bygger på lys modus. Lys og mørk har samme nøkler (`checkSameKeys`). */
+export function tailwindColors(lightColors: SemanticColors): string {
+    const lines = Object.keys(lightColors)
+        .sort((a, b) => semanticName(a).localeCompare(semanticName(b)))
+        .map((n) => `    --${semanticName(n)}: var(${semanticVariable(n)});`);
     // Tailwinds dark: følger samme klasse som Indeks, ikke prefers-color-scheme.
     return `@custom-variant dark (&:where(.ix-dark-mode, .ix-dark-mode *));
 
 @theme inline {
-${linjer.join('\n')}
+${lines.join('\n')}
 }
 `;
 }
 
 /** Breakpoints brukes i media queries, der Tailwind ikke slår opp var(), så de får verdien direkte. */
-const REGLER = [
-    { match: ['border', 'radius'], navnerom: 'radius' },
-    { match: ['breakpoint'], navnerom: 'breakpoint', direkte: true },
-    { match: ['font', 'weight'], navnerom: 'font-weight' },
-    { match: ['line', 'height'], navnerom: 'leading' },
-    { match: ['transition', 'animation'], navnerom: 'ease', nøkkelUtenRest: 'default' },
+const RULES = [
+    { match: ['border', 'radius'], namespace: 'radius' },
+    { match: ['breakpoint'], namespace: 'breakpoint', direct: true },
+    { match: ['font', 'weight'], namespace: 'font-weight' },
+    { match: ['line', 'height'], namespace: 'leading' },
+    { match: ['transition', 'animation'], namespace: 'ease', keyWithoutRest: 'default' },
 ];
 
-function tailwindNavn(t: Token): [string, string] | undefined {
-    for (const r of REGLER) {
+function tailwindName(t: Token): [string, string] | undefined {
+    for (const r of RULES) {
         if (!r.match.every((s, i) => t.path[i] === s)) continue;
         const rest = t.path.slice(r.match.length);
-        const nøkkel = rest.length ? rest.join('-') : r.nøkkelUtenRest;
-        if (nøkkel) return [`--${r.navnerom}-${nøkkel}`, r.direkte ? t.value : `var(${cssNavn(t)})`];
+        const key = rest.length ? rest.join('-') : r.keyWithoutRest;
+        if (key) return [`--${r.namespace}-${key}`, r.direct ? t.value : `var(${cssName(t)})`];
     }
 }
 
-export function tailwindTokens(versjon: string, trær: TokenTrær): string {
-    const ut = new Map<string, string>();
-    for (const [type, tre] of Object.entries(trær))
-        for (const t of flatTokens(tre, type)) {
-            const par = t.internal ? undefined : tailwindNavn(t);
-            if (par) ut.set(...par);
+export function tailwindTokens(version: string, trees: TokenTrees): string {
+    const out = new Map<string, string>();
+    for (const [type, tree] of Object.entries(trees))
+        for (const t of flattenTokens(tree, type)) {
+            const pair = t.internal ? undefined : tailwindName(t);
+            if (pair) out.set(...pair);
         }
 
     // Nøklene fra themeables finnes ikke i tokens/*.json. Font-family normal blir sans,
     // fordi .font-normal alt er font-weight i Tailwind.
     for (const k of Object.keys(themeableDefaults['font-family'] ?? {}))
-        ut.set(`--font-${k === 'normal' ? 'sans' : k}`, `var(${themeableVariabel('font-family', k)})`);
+        out.set(`--font-${k === 'normal' ? 'sans' : k}`, `var(${themeableVariable('font-family', k)})`);
     for (const k of Object.keys(themeableDefaults['font-weight'] ?? {}))
-        ut.set(`--font-weight-${k}`, `var(${themeableVariabel('font-weight', k)})`);
+        out.set(`--font-weight-${k}`, `var(${themeableVariable('font-weight', k)})`);
     for (const k of Object.keys(themeableDefaults.border?.radius ?? {}))
-        ut.set(`--radius-${k}`, `var(${themeableVariabel('border-radius', k)})`);
+        out.set(`--radius-${k}`, `var(${themeableVariable('border-radius', k)})`);
 
-    const linjer = [...ut]
+    const lines = [...out]
         .sort(([a], [b]) => a.localeCompare(b))
         .map(([n, v]) => `    ${n}: ${v};`)
         .join('\n');
-    return `${topptekst(versjon)}@theme inline {\n${linjer}\n}\n`;
+    return `${header(version)}@theme inline {\n${lines}\n}\n`;
 }

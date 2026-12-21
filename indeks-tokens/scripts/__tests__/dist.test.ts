@@ -8,14 +8,14 @@ import { tmpdir } from 'os';
 import { join, resolve } from 'path';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-const pakke = resolve(import.meta.dirname, '../..');
-const cli = join(pakke, 'dist/cli.js');
-const versjon = JSON.parse(readFileSync(join(pakke, 'package.json'), 'utf-8')).version;
+const packageDir = resolve(import.meta.dirname, '../..');
+const cli = join(packageDir, 'dist/cli.js');
+const version = JSON.parse(readFileSync(join(packageDir, 'package.json'), 'utf-8')).version;
 
-function kjør(args: string[]) {
-    const mappe = mkdtempSync(join(tmpdir(), 'indeks-cli-'));
-    const r = spawnSync('node', [cli, ...args], { cwd: mappe, encoding: 'utf-8' });
-    return { mappe, status: r.status, utskrift: r.stdout + r.stderr };
+function run(args: string[]) {
+    const dir = mkdtempSync(join(tmpdir(), 'indeks-cli-'));
+    const r = spawnSync('node', [cli, ...args], { cwd: dir, encoding: 'utf-8' });
+    return { dir, status: r.status, output: r.stdout + r.stderr };
 }
 
 beforeAll(() => {
@@ -28,33 +28,33 @@ describe('dist/cli.js', () => {
     });
 
     it('har pakkeversjonen bakt inn og gir bare gyldige Kotlin-navn', () => {
-        const { mappe, status } = kjør(['build-colors', 'platform=android', 'path=./ut']);
+        const { dir, status } = run(['build-colors', 'platform=android', 'path=./ut']);
         expect(status).toBe(0);
-        const kt = readFileSync(join(mappe, 'ut/Colors.kt'), 'utf-8');
-        expect(kt).toContain(`Indeks Tokens versjon: ${versjon}`);
-        expect([...kt.matchAll(/val (\S+) =/g)].every(([, navn]) => /^[a-z][A-Za-z0-9]*$/.test(navn))).toBe(true);
+        const kt = readFileSync(join(dir, 'ut/Colors.kt'), 'utf-8');
+        expect(kt).toContain(`Indeks Tokens versjon: ${version}`);
+        expect([...kt.matchAll(/val (\S+) =/g)].every(([, name]) => /^[a-z][A-Za-z0-9]*$/.test(name))).toBe(true);
     });
 
     it('gir exit-koden videre til prosessen', () => {
-        expect(kjør(['bogus']).status).toBe(1);
-        expect(kjør(['build-scale', 'color=#7A1FA2']).status).toBe(0);
+        expect(run(['bogus']).status).toBe(1);
+        expect(run(['build-scale', 'color=#7A1FA2']).status).toBe(0);
     });
 });
 
 describe('dist/generate.js', () => {
     it('eksporterer API-et og gir en skala som variabler', async () => {
-        const mod = await import(join(pakke, 'dist/generate.js'));
+        const mod = await import(join(packageDir, 'dist/generate.js'));
         const vars = mod.buildColorScaleVariables('brand', '#0078D8');
         expect(vars['--ii-primitive-brand-0']).toMatch(/^#[0-9a-fA-F]{6}$/);
         expect(vars['--ii-primitive-brand-950']).toMatch(/^#[0-9a-fA-F]{6}$/);
-        for (const navn of ['applyColorScaleVariables', 'removeColorScaleVariables', 'colorScaleVariablesToCss', 'colorScaleVariablesToStyle', 'getOriginChroma'])
-            expect(typeof mod[navn]).toBe('function');
+        for (const name of ['applyColorScaleVariables', 'removeColorScaleVariables', 'colorScaleVariablesToCss', 'colorScaleVariablesToStyle', 'getOriginChroma'])
+            expect(typeof mod[name]).toBe('function');
     });
 });
 
 describe('dist/index.css', () => {
     it('har sb1-primitivene, det semantiske laget og temakroken', () => {
-        const css = readFileSync(join(pakke, 'dist/index.css'), 'utf-8');
+        const css = readFileSync(join(packageDir, 'dist/index.css'), 'utf-8');
         expect(css).toContain('--ii-primitive-brand-600:');
         expect(css).toContain('--ix-color-background-default:');
         expect(css).toContain('[data-ix-theme]');

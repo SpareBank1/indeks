@@ -1,25 +1,25 @@
 // Figma, Android og iOS. Rene funksjoner: modell inn, { filsti: innhold } ut.
 
-import type { ByggetTema } from './farger';
+import type { GeneratedTheme } from './colors';
 
-export type Filer = Record<string, string>;
-type Moduser = { light: Record<string, string>; dark: Record<string, string> };
+export type Files = Record<string, string>;
+type Modes = { light: Record<string, string>; dark: Record<string, string> };
 
 /** Bare temaene som finnes som modus i Figma-fila. */
-const FIGMA_TEMAER = ['sb1', 'kredittbanken'];
+const FIGMA_THEMES = ['sb1', 'kredittbanken'];
 
-export function figma(temaer: ByggetTema[]): Filer {
-    const filer: Filer = {};
-    for (const tema of temaer.filter((t) => FIGMA_TEMAER.includes(t.name))) {
+export function figma(builtThemes: GeneratedTheme[]): Files {
+    const files: Files = {};
+    for (const theme of builtThemes.filter((t) => FIGMA_THEMES.includes(t.name))) {
         const color: Record<string, Record<string, { $type: 'color'; $value: string }>> = {};
-        for (const [navn, skala] of Object.entries(tema.skalaer)) {
-            color[navn] = {};
-            for (const [steg, hex] of Object.entries(skala)) color[navn][steg] = { $type: 'color', $value: hex };
+        for (const [name, scale] of Object.entries(theme.scales)) {
+            color[name] = {};
+            for (const [step, hex] of Object.entries(scale)) color[name][step] = { $type: 'color', $value: hex };
         }
-        if (!tema.figmaName) throw new Error(`Temaet «${tema.name}» mangler figmaName, som er navnet på Figma-fila.`);
-        filer[`01 Theme.${tema.figmaName}.json`] = JSON.stringify({ color }, null, 2);
+        if (!theme.figmaName) throw new Error(`Temaet «${theme.name}» mangler figmaName, som er navnet på Figma-fila.`);
+        files[`01 Theme.${theme.figmaName}.json`] = JSON.stringify({ color }, null, 2);
     }
-    return filer;
+    return files;
 }
 
 /** Hex med 3, 4, 6 eller 8 sifre, alltid utvidet til 6 eller 8. Skalaene kan gi kort hex som `#320`. */
@@ -30,33 +30,33 @@ function fullHex(hex: string): string {
 }
 
 /** `#RRGGBB` → `0xFFRRGGBB`, `#RRGGBBAA` → `0xAARRGGBB`. */
-function androidHex(verdi: string): string {
-    const v = fullHex(verdi).toUpperCase();
+function androidHex(value: string): string {
+    const v = fullHex(value).toUpperCase();
     return v.length === 6 ? `0xFF${v}` : `0x${v.slice(-2)}${v.slice(0, -2)}`;
 }
 
 /** Navn som i FFE: små bokstaver, og både `.` og `-` skiller ledd. `fill.main.default-hover` → `fillMainDefaultHover`. */
-const camel = (deler: string[]) => deler.map((d, i) => (i === 0 ? d : d.charAt(0).toUpperCase() + d.slice(1))).join('');
-const ledd = (navn: string) => navn.toLowerCase().split(/[.-]/);
+const camel = (parts: string[]) => parts.map((d, i) => (i === 0 ? d : d.charAt(0).toUpperCase() + d.slice(1))).join('');
+const segments = (name: string) => name.toLowerCase().split(/[.-]/);
 
-export function android(farger: Moduser, versjon: string): Filer {
+export function android(modes: Modes, version: string): Files {
     const vals = (s: Record<string, string>) =>
         Object.entries(s)
-            .map(([n, v]) => `val ${camel(ledd(n))} = Color(${androidHex(v)})`)
+            .map(([n, v]) => `val ${camel(segments(n))} = Color(${androidHex(v)})`)
             .join('\n        ');
     return {
         'Colors.kt': `
 /* Generated from Figma tokens */
-/* Fargene er bygget fra Indeks Tokens versjon: ${versjon} */
+/* Fargene er bygget fra Indeks Tokens versjon: ${version} */
 
 object Colors {
 
     object LightDefault {
-        ${vals(farger.light)}
+        ${vals(modes.light)}
     }
 
     object DarkDefault {
-        ${vals(farger.dark)}
+        ${vals(modes.dark)}
     }
 }
 
@@ -85,27 +85,27 @@ function srgb(hex: string): string {
 }
 
 /** `component.button.fill-hover` → `componentButtonFillHover.colorset`. Leddet `color` utelates, som i FFE. */
-const colorset = (navn: string) => `${camel(ledd(navn).filter((d) => d !== 'color'))}.colorset`;
+const colorset = (name: string) => `${camel(segments(name).filter((d) => d !== 'color'))}.colorset`;
 
-export function ios(farger: Moduser, versjon: string): Filer {
-    const rot = 'SemanticColors.xcassets';
-    const filer: Filer = {
-        [`${rot}/Contents.json`]: XCODE_INFO,
-        [`${rot}/README.md`]: `# Semantic Colors
+export function ios(modes: Modes, version: string): Files {
+    const root = 'SemanticColors.xcassets';
+    const files: Files = {
+        [`${root}/Contents.json`]: XCODE_INFO,
+        [`${root}/README.md`]: `# Semantic Colors
 
-Fargene er bygget fra Indeks Tokens versjon: ${versjon}
+Fargene er bygget fra Indeks Tokens versjon: ${version}
 
 Dokumentasjon på: https://beta.design.sparebank1.no/docs/grunnleggende/tokens/farger-native
 `,
-        [`${rot}/default/Contents.json`]: XCODE_INFO,
+        [`${root}/default/Contents.json`]: XCODE_INFO,
     };
-    for (const navn of Object.keys(farger.light)) {
-        filer[`${rot}/default/${colorset(navn)}/Contents.json`] = `{
+    for (const name of Object.keys(modes.light)) {
+        files[`${root}/default/${colorset(name)}/Contents.json`] = `{
   "colors" : [
    {
       "color" : {
         "color-space" : "srgb",
-        "components" : ${srgb(farger.light[navn])}
+        "components" : ${srgb(modes.light[name])}
       },
       "idiom" : "universal"
     },
@@ -118,7 +118,7 @@ Dokumentasjon på: https://beta.design.sparebank1.no/docs/grunnleggende/tokens/f
       ],
       "color" : {
         "color-space" : "srgb",
-        "components" : ${srgb(farger.dark[navn])}
+        "components" : ${srgb(modes.dark[name])}
       },
       "idiom" : "universal"
     }
@@ -130,5 +130,5 @@ Dokumentasjon på: https://beta.design.sparebank1.no/docs/grunnleggende/tokens/f
 }
 `;
     }
-    return filer;
+    return files;
 }
