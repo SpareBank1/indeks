@@ -1,15 +1,21 @@
 // Figma, Android og iOS. Rene funksjoner: modell inn, { filsti: innhold } ut.
 
-import type { GeneratedTheme } from './colors';
+import type { GeneratedTheme, ResolvedColors } from './colors';
 
-export type Files = Record<string, string>;
-type Modes = { light: Record<string, string>; dark: Record<string, string> };
+/**
+ * Filene en plattform lager: sti → innhold.
+ *
+ * @example
+ * { 'themes/sb1.css': ':root, :host { … }', 'colors.css': '…' }
+ */
+export type OutputFiles = Record<string, string>;
+type ResolvedModes = { light: ResolvedColors; dark: ResolvedColors };
 
 /** Bare temaene som finnes som modus i Figma-fila. */
 const FIGMA_THEMES = ['sb1', 'kredittbanken'];
 
-export function figma(builtThemes: GeneratedTheme[]): Files {
-    const files: Files = {};
+export function figma(builtThemes: GeneratedTheme[]): OutputFiles {
+    const files: OutputFiles = {};
     for (const theme of builtThemes.filter((t) => FIGMA_THEMES.includes(t.name))) {
         const color: Record<string, Record<string, { $type: 'color'; $value: string }>> = {};
         for (const [name, scale] of Object.entries(theme.scales)) {
@@ -24,9 +30,9 @@ export function figma(builtThemes: GeneratedTheme[]): Files {
 
 /** Hex med 3, 4, 6 eller 8 sifre, alltid utvidet til 6 eller 8. Skalaene kan gi kort hex som `#320`. */
 function fullHex(hex: string): string {
-    const h = hex.replace('#', '');
-    if (![3, 4, 6, 8].includes(h.length)) throw new Error(`Invalid hex color format: ${hex}`);
-    return h.length < 6 ? [...h].map((c) => c + c).join('') : h;
+    const digits = hex.replace('#', '');
+    if (![3, 4, 6, 8].includes(digits.length)) throw new Error(`Invalid hex color format: ${hex}`);
+    return digits.length < 6 ? [...digits].map((c) => c + c).join('') : digits;
 }
 
 /** `#RRGGBB` → `0xFFRRGGBB`, `#RRGGBBAA` → `0xAARRGGBB`. */
@@ -36,13 +42,13 @@ function androidHex(value: string): string {
 }
 
 /** Navn som i FFE: små bokstaver, og både `.` og `-` skiller ledd. `fill.main.default-hover` → `fillMainDefaultHover`. */
-const camel = (parts: string[]) => parts.map((d, i) => (i === 0 ? d : d.charAt(0).toUpperCase() + d.slice(1))).join('');
+const camelCase = (parts: string[]) => parts.map((d, i) => (i === 0 ? d : d.charAt(0).toUpperCase() + d.slice(1))).join('');
 const segments = (name: string) => name.toLowerCase().split(/[.-]/);
 
-export function android(modes: Modes, version: string): Files {
-    const vals = (s: Record<string, string>) =>
-        Object.entries(s)
-            .map(([n, v]) => `val ${camel(segments(n))} = Color(${androidHex(v)})`)
+export function android(colors: ResolvedModes, version: string): OutputFiles {
+    const kotlinVals = (colorsByName: Record<string, string>) =>
+        Object.entries(colorsByName)
+            .map(([name, hex]) => `val ${camelCase(segments(name))} = Color(${androidHex(hex)})`)
             .join('\n        ');
     return {
         'Colors.kt': `
@@ -52,11 +58,11 @@ export function android(modes: Modes, version: string): Files {
 object Colors {
 
     object LightDefault {
-        ${vals(modes.light)}
+        ${kotlinVals(colors.light)}
     }
 
     object DarkDefault {
-        ${vals(modes.dark)}
+        ${kotlinVals(colors.dark)}
     }
 }
 
@@ -73,23 +79,23 @@ const XCODE_INFO = `{
 }`;
 
 /** Hex med 3, 4, 6 eller 8 sifre → sRGB-komponenter 0–1 med tre desimaler. */
-function srgb(hex: string): string {
+function srgbComponents(hex: string): string {
     const [r, g, b, a = 255] = (fullHex(hex).match(/../g) ?? []).map((x) => parseInt(x, 16));
-    const k = (x: number) => (x / 255).toFixed(3);
+    const channel = (x: number) => (x / 255).toFixed(3);
     return `{
-        "alpha": "${k(a)}",
-        "blue": "${k(b)}",
-        "green": "${k(g)}",
-        "red": "${k(r)}"
+        "alpha": "${channel(a)}",
+        "blue": "${channel(b)}",
+        "green": "${channel(g)}",
+        "red": "${channel(r)}"
     }`;
 }
 
 /** `component.button.fill-hover` → `componentButtonFillHover.colorset`. Leddet `color` utelates, som i FFE. */
-const colorset = (name: string) => `${camel(segments(name).filter((d) => d !== 'color'))}.colorset`;
+const colorset = (name: string) => `${camelCase(segments(name).filter((d) => d !== 'color'))}.colorset`;
 
-export function ios(modes: Modes, version: string): Files {
+export function ios(colors: ResolvedModes, version: string): OutputFiles {
     const root = 'SemanticColors.xcassets';
-    const files: Files = {
+    const files: OutputFiles = {
         [`${root}/Contents.json`]: XCODE_INFO,
         [`${root}/README.md`]: `# Semantic Colors
 
@@ -99,13 +105,13 @@ Dokumentasjon på: https://beta.design.sparebank1.no/docs/grunnleggende/tokens/f
 `,
         [`${root}/default/Contents.json`]: XCODE_INFO,
     };
-    for (const name of Object.keys(modes.light)) {
+    for (const name of Object.keys(colors.light)) {
         files[`${root}/default/${colorset(name)}/Contents.json`] = `{
   "colors" : [
    {
       "color" : {
         "color-space" : "srgb",
-        "components" : ${srgb(modes.light[name])}
+        "components" : ${srgbComponents(colors.light[name])}
       },
       "idiom" : "universal"
     },
@@ -118,7 +124,7 @@ Dokumentasjon på: https://beta.design.sparebank1.no/docs/grunnleggende/tokens/f
       ],
       "color" : {
         "color-space" : "srgb",
-        "components" : ${srgb(modes.dark[name])}
+        "components" : ${srgbComponents(colors.dark[name])}
       },
       "idiom" : "universal"
     }

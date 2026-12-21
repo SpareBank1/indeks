@@ -3,13 +3,14 @@
 import { ColorSpace, get, HSL, OKLab, OKLCH, parse, serialize, set, sRGB, sRGB_Linear, to, XYZ_D65 } from 'colorjs.io/fn';
 import { DEFAULT_STEPS } from '../themes/types';
 import type { OriginColor, OriginScaleNames, Theme, ThemeableProperties } from '../themes/types';
-import { isDirect, type SemanticColors } from './tokens';
+import { isColorValue, type SemanticRefs } from './tokens';
 
 // Bare rommene vi trenger: input og output i sRGB (hex, rgb, hsl), skalaen i OKLCH, og veien mellom dem.
 // Resten av colorjs blir da ikke med i generate.js og cli.js.
 for (const space of [XYZ_D65, sRGB_Linear, sRGB, HSL, OKLab, OKLCH]) ColorSpace.register(space);
 
 type Step = (typeof DEFAULT_STEPS)[number];
+/** Én skala: trinn → hex, som `{ 0: '#fffaf9', 50: '#…', …, 950: '#…' }`. */
 export type Scale = Record<Step, OriginColor>;
 
 export const DEFAULT_CHROMA = {
@@ -71,11 +72,11 @@ export type ColorScaleOptions = {
 /** Navnet på en primitiv: `brand.200` → `--ii-primitive-brand-200`. Eneste stedet prefikset står. */
 export const primitiveVariable = (name: string) => `--ii-primitive-${name.replace(/\./g, '-')}`;
 
-function parseColor(colorValue: string) {
+function parseColor(input: string) {
     try {
-        return parse(colorValue);
+        return parse(input);
     } catch {
-        throw new Error(`Fargen «${colorValue}» har et format vi ikke støtter. Bruk hex, rgb() eller hsl().`);
+        throw new Error(`Fargen «${input}» har et format vi ikke støtter. Bruk hex, rgb() eller hsl().`);
     }
 }
 
@@ -93,12 +94,12 @@ export function buildScale(name: string, origin: OriginColor, options: ColorScal
     const base = parseColor(origin);
     const scale = {} as Scale;
     for (const step of DEFAULT_STEPS) {
-        const colorValue = set(to(base, 'oklch'), {
+        const stepColor = set(to(base, 'oklch'), {
             l: options.lightness?.[step] ?? DEFAULT_LIGHTNESS[step],
             c: (c: number) =>
                 Math.sin(DEFAULT_CHROMA[step] * Math.PI) * (options.chroma ?? c) * (options.chromaFactor?.[step] ?? 1),
         });
-        scale[step] = serialize(to(colorValue, 'srgb'), { format: 'hex' }) as OriginColor;
+        scale[step] = serialize(to(stepColor, 'srgb'), { format: 'hex' }) as OriginColor;
     }
     if (name === 'gray') scale[0] = '#FFFFFF';
     return scale;
@@ -122,6 +123,12 @@ function checkOptions({ lightness = {}, chroma, chromaFactor = {} }: ColorScaleO
     if (chroma !== undefined) checkNumber('chroma', chroma);
 }
 
+/**
+ * Et tema med ferdige skalaer: basisfargene er bygget ut til 20 trinn hver.
+ *
+ * @example
+ * { name: 'sb1', figmaName: 'SpareBank 1', scales: { brand: { 0: '#fffaf9', …, 950: '#0b1d33' }, … }, themeable: {} }
+ */
 export type GeneratedTheme = {
     name: string;
     figmaName?: string;
@@ -131,25 +138,33 @@ export type GeneratedTheme = {
 
 export function buildTheme(theme: Theme): GeneratedTheme {
     const scales: GeneratedTheme['scales'] = {};
-    for (const [name, colorValue] of Object.entries(theme.colors) as [OriginScaleNames, OriginColor][]) {
-        if (colorValue) scales[name] = buildScale(name, colorValue);
+    for (const [name, baseColor] of Object.entries(theme.colors) as [OriginScaleNames, OriginColor][]) {
+        if (baseColor) scales[name] = buildScale(name, baseColor);
     }
     if (!scales.gray) throw new Error(`Temaet «${theme.name}» mangler skalaen gray.`);
     return { name: theme.name, figmaName: theme.figmaName, scales, themeable: theme.themeable ?? {} };
 }
 
-/** Slår opp referansene i temaets skalaer. Direkte fargeverdier står som de er. */
-export function resolveSemantic(loadSemantic: SemanticColors, theme: GeneratedTheme): Record<string, string> {
-    const primitives: Record<string, string> = {};
-    for (const [scale, step] of Object.entries(theme.scales))
-        for (const [checkSteps, hex] of Object.entries(step)) primitives[`${scale}.${checkSteps}`] = hex;
+/**
+ * De semantiske fargene med hex i stedet for referanser, for ett tema.
+ *
+ * @example
+ * { 'background.default': '#fffbf9', 'fill.main.default': '#0058a6' }
+ */
+export type ResolvedColors = Record<string, string>;
 
-    const out: Record<string, string> = {};
-    for (const [name, ref] of Object.entries(loadSemantic)) {
-        const direct = isDirect(ref);
-        if (!direct && !primitives[ref])
+/** Slår opp referansene i temaets skalaer. Direkte fargeverdier står som de er. */
+export function resolveRefs(refs: SemanticRefs, theme: GeneratedTheme): ResolvedColors {
+    const hexByPrimitive: Record<string, string> = {};
+    for (const [scaleName, scale] of Object.entries(theme.scales))
+        for (const [step, hex] of Object.entries(scale)) hexByPrimitive[`${scaleName}.${step}`] = hex;
+
+    const hexByName: ResolvedColors = {};
+    for (const [name, ref] of Object.entries(refs)) {
+        const direct = isColorValue(ref);
+        if (!direct && !hexByPrimitive[ref])
             throw new Error(`Den semantiske fargen «${name}» peker på «${ref}», som ikke finnes i temaet «${theme.name}».`);
-        out[name] = direct ? ref : primitives[ref];
+        hexByName[name] = direct ? ref : hexByPrimitive[ref];
     }
-    return out;
+    return hexByName;
 }

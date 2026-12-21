@@ -26,12 +26,12 @@ type Env = { cwd: string; version: string; stdout: (text: string) => void };
 
 /** Delt på første `=`, så verdier som `[data-ix-theme="a"]` beholder sine egne. */
 function parseArgs(args: string[]): Record<string, string> {
-    const arg: Record<string, string> = {};
-    for (const a of args) {
-        const i = a.indexOf('=');
-        if (i > 0 && i < a.length - 1) arg[a.slice(0, i)] = a.slice(i + 1);
+    const options: Record<string, string> = {};
+    for (const arg of args) {
+        const i = arg.indexOf('=');
+        if (i > 0 && i < arg.length - 1) options[arg.slice(0, i)] = arg.slice(i + 1);
     }
-    return arg;
+    return options;
 }
 
 /** Konsumentens tema er JSON, så CLI-en ikke trenger en TypeScript-runtime. Et navn som ikke er en sti, gir sb1. */
@@ -47,45 +47,45 @@ function loadTheme(path: string, cwd: string): Theme {
     return theme!;
 }
 
-function runBuildColors(arg: Record<string, string>, { cwd, version }: Env): void {
-    if (!arg.platform || !arg.path) fail(USAGE);
-    const builtThemes = arg.theme ? [buildTheme(loadTheme(arg.theme, cwd))] : themes.map(buildTheme);
-    writeFiles(resolve(cwd, arg.path), colorFiles(arg.platform, builtThemes, version, { themeOnly: Boolean(arg.theme) }));
+function runBuildColors(options: Record<string, string>, { cwd, version }: Env): void {
+    if (!options.platform || !options.path) fail(USAGE);
+    const builtThemes = options.theme ? [buildTheme(loadTheme(options.theme, cwd))] : themes.map(buildTheme);
+    writeFiles(resolve(cwd, options.path), colorFiles(options.platform, builtThemes, version, { themeOnly: Boolean(options.theme) }));
 }
 
 /** Én skala, til en visning eller seksjon som skal ha en annen farge enn temaet. */
-function runBuildScale(arg: Record<string, string>, { cwd, stdout }: Env): void {
-    if (!arg.color) fail(USAGE);
-    const name = (arg.name ?? 'brand') as OriginScaleNames;
+function runBuildScale(options: Record<string, string>, { cwd, stdout }: Env): void {
+    if (!options.color) fail(USAGE);
+    const name = (options.name ?? 'brand') as OriginScaleNames;
     if (!SCALES.includes(name)) fail(`Ukjent skala: ${name}. Bruk ${SCALES.join(', ')}.`);
-    const format = arg.format ?? 'css';
+    const format = options.format ?? 'css';
     if (!(FORMATS as readonly string[]).includes(format)) fail(`Ukjent format: ${format}. Bruk ${FORMATS.join(', ')}.`);
 
-    const vars = buildColorScaleVariables(name, arg.color as OriginColor);
-    const out =
+    const scaleVariables = buildColorScaleVariables(name, options.color as OriginColor);
+    const output =
         format === 'json'
-            ? JSON.stringify(vars, null, 2)
+            ? JSON.stringify(scaleVariables, null, 2)
             : format === 'style'
-              ? colorScaleVariablesToStyle(vars)
-              : colorScaleVariablesToCss(vars, { selector: arg.selector ?? ':root' });
-    if (!arg.path) return stdout(`${out}\n`);
-    const file = resolve(cwd, arg.path);
+              ? colorScaleVariablesToStyle(scaleVariables)
+              : colorScaleVariablesToCss(scaleVariables, { selector: options.selector ?? ':root' });
+    if (!options.path) return stdout(`${output}\n`);
+    const file = resolve(cwd, options.path);
     mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, `${out}\n`);
+    writeFileSync(file, `${output}\n`);
 }
 
-const COMMANDS: Record<string, (arg: Record<string, string>, env: Env) => void> = {
+const COMMANDS: Record<string, (options: Record<string, string>, env: Env) => void> = {
     'build-colors': runBuildColors,
     'build-scale': runBuildScale,
 };
 
 /** Alt lages før noe skrives, så en feil ikke etterlater halve resultater. Feil skrives til stderr. */
-export function main(args: string[], env: Partial<Env> = {}): number {
-    const m: Env = { cwd: process.cwd(), version: 'dev', stdout: (t) => process.stdout.write(t), ...env };
+export function main(args: string[], overrides: Partial<Env> = {}): number {
+    const env: Env = { cwd: process.cwd(), version: 'dev', stdout: (t) => process.stdout.write(t), ...overrides };
     const [verb, ...rest] = args;
     try {
         if (!verb || !COMMANDS[verb]) fail(`Ukjent kommando: ${verb ?? '(ingen)'}\n${USAGE}`);
-        COMMANDS[verb](parseArgs(rest), m);
+        COMMANDS[verb](parseArgs(rest), env);
         return 0;
     } catch (error) {
         console.error(error instanceof Error ? error.message : String(error));

@@ -7,21 +7,21 @@ import { fileURLToPath } from 'url';
 import postcssConfig from '../../postcss.config.js';
 import light from '../../indeks-tokens/tokens/colors/from-figma/02 Semantic colors.Light.json';
 import { readTokens } from '../../indeks-tokens/scripts/read';
-import { flattenSemantic, header } from '../../indeks-tokens/scripts/tokens';
+import { flattenSemantic, generatedHeader } from '../../indeks-tokens/scripts/tokens';
 import { colorClasses, TAILWIND_SCALES, tailwindTheme, tokenClasses } from './classes';
 
 const packageDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const fromPackage = (...parts: string[]) => join(packageDir, ...parts);
-const tokens = fromPackage('../indeks-tokens');
-const version: string = JSON.parse(readFileSync(join(tokens, 'package.json'), 'utf-8')).version;
+const tokensPackageDir = fromPackage('../indeks-tokens');
+const version: string = JSON.parse(readFileSync(join(tokensPackageDir, 'package.json'), 'utf-8')).version;
 
 // index.css i pakkeroten importerer denne og css/index.css, så postcss-import kan slå dem sammen.
-const generated = [header(version), ...colorClasses(flattenSemantic(light)), ...tokenClasses(readTokens(join(tokens, 'tokens')))];
+const utilityCss = [generatedHeader(version), ...colorClasses(flattenSemantic(light)), ...tokenClasses(readTokens(join(tokensPackageDir, 'tokens')))];
 rmSync(fromPackage('.build'), { recursive: true, force: true });
 mkdirSync(fromPackage('.build/css'), { recursive: true });
-writeFileSync(fromPackage('.build/css/index.css'), generated.join('\n'));
+writeFileSync(fromPackage('.build/css/index.css'), utilityCss.join('\n'));
 
-const scales = TAILWIND_SCALES.map((s) => ({ ...s, css: readFileSync(fromPackage(s.file), 'utf-8') }));
+const scales = TAILWIND_SCALES.map((scale) => ({ ...scale, css: readFileSync(fromPackage(scale.file), 'utf-8') }));
 
 const { plugins } = postcssConfig({ env: process.env.NODE_ENV });
 const css = async (content: string, out: string) =>

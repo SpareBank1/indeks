@@ -62,9 +62,9 @@ describe('buildColorScaleVariables', () => {
 
     it('overstyrer lysstyrken og chromaFactor bare på trinnet som er angitt', () => {
         const base = buildColorScaleVariables('brand', '#0078D8');
-        const lightColors = buildColorScaleVariables('brand', '#0078D8', { lightness: { 600: 0.6 } });
-        expect(oklch(lightColors['--ii-primitive-brand-600']).l).toBeCloseTo(0.6, 2);
-        expect(lightColors['--ii-primitive-brand-500']).toBe(base['--ii-primitive-brand-500']);
+        const brighterScale = buildColorScaleVariables('brand', '#0078D8', { lightness: { 600: 0.6 } });
+        expect(oklch(brighterScale['--ii-primitive-brand-600']).l).toBeCloseTo(0.6, 2);
+        expect(brighterScale['--ii-primitive-brand-500']).toBe(base['--ii-primitive-brand-500']);
 
         const factor = buildColorScaleVariables('brand', '#0078D8', { chromaFactor: { 300: 0 } });
         expect(oklch(factor['--ii-primitive-brand-300']).c).toBeCloseTo(0, 2);

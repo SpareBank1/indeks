@@ -4,18 +4,18 @@ import { mkdirSync, writeFileSync } from 'fs';
 import { dirname, join } from 'path';
 import dark from '../tokens/colors/from-figma/02 Semantic colors.Dark.json';
 import light from '../tokens/colors/from-figma/02 Semantic colors.Light.json';
-import { resolveSemantic, type GeneratedTheme } from './colors';
-import { flattenSemantic, checkSameKeys } from './tokens';
-import { android, figma, ios, type Files } from './platforms';
+import { resolveRefs, type GeneratedTheme } from './colors';
+import { flattenSemantic, checkLightDarkKeys } from './tokens';
+import { android, figma, ios, type OutputFiles } from './platforms';
 import { semanticCss, tailwindColors, themeCss } from './web';
 
 // Leses først når de trengs, så Figma-temaene ikke avhenger av de semantiske fargene.
 // Sjekken gjelder alle plattformer: en farge som bare finnes i én modus, gir ellers stille feil.
-function loadSemantic({ light, dark }: SemanticFiles) {
-    const lightColors = flattenSemantic(light);
-    const darkColors = flattenSemantic(dark);
-    checkSameKeys(lightColors, darkColors);
-    return { lightColors, darkColors };
+function semanticRefsFromFiles({ light, dark }: SemanticFiles) {
+    const lightRefs = flattenSemantic(light);
+    const darkRefs = flattenSemantic(dark);
+    checkLightDarkKeys(lightRefs, darkRefs);
+    return { lightRefs, darkRefs };
 }
 
 type SemanticFiles = { light: { color?: unknown }; dark: { color?: unknown } };
@@ -32,11 +32,11 @@ export function colorFiles(
     builtThemes: GeneratedTheme[],
     version: string,
     { themeOnly = false, semanticFiles = { light, dark } as SemanticFiles } = {},
-): Files {
+): OutputFiles {
     const native = () => {
         const [theme] = builtThemes;
-        const { lightColors, darkColors } = loadSemantic(semanticFiles);
-        return { light: resolveSemantic(lightColors, theme), dark: resolveSemantic(darkColors, theme) };
+        const { lightRefs, darkRefs } = semanticRefsFromFiles(semanticFiles);
+        return { light: resolveRefs(lightRefs, theme), dark: resolveRefs(darkRefs, theme) };
     };
     switch (platform) {
         case 'figma':
@@ -44,8 +44,8 @@ export function colorFiles(
         case 'web': {
             const themeFiles = Object.fromEntries(builtThemes.map((t) => [`themes/${t.name}.css`, themeCss(t)]));
             if (themeOnly) return themeFiles;
-            const { lightColors, darkColors } = loadSemantic(semanticFiles);
-            return { ...themeFiles, 'colors.css': semanticCss(lightColors, darkColors), 'tailwind-colors.css': tailwindColors(lightColors) };
+            const { lightRefs, darkRefs } = semanticRefsFromFiles(semanticFiles);
+            return { ...themeFiles, 'colors.css': semanticCss(lightRefs, darkRefs), 'tailwind-colors.css': tailwindColors(lightRefs) };
         }
         case 'android':
             return android(native(), version);
@@ -56,7 +56,7 @@ export function colorFiles(
     }
 }
 
-export function writeFiles(dir: string, files: Files): void {
+export function writeFiles(dir: string, files: OutputFiles): void {
     for (const [file, content] of Object.entries(files)) {
         const path = join(dir, file);
         mkdirSync(dirname(path), { recursive: true });

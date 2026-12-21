@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { sb1 } from '../../themes/sb1';
-import { buildScale, buildTheme, resolveSemantic } from '../colors';
+import { buildScale, buildTheme, resolveRefs } from '../colors';
 import { colorFiles } from '../colorFiles';
 import { android, figma, ios } from '../platforms';
 import { semanticCss } from '../web';
@@ -35,16 +35,16 @@ describe('ios', () => {
     });
 });
 
-describe('resolveSemantic', () => {
+describe('resolveRefs', () => {
     const theme = buildTheme(sb1);
 
     it('slår opp referanser og lar direkte verdier stå', () => {
-        const out = resolveSemantic({ a: 'gray.0', b: '#123456', c: 'rgb(1 2 3)' }, theme);
+        const out = resolveRefs({ a: 'gray.0', b: '#123456', c: 'rgb(1 2 3)' }, theme);
         expect(out).toEqual({ a: '#FFFFFF', b: '#123456', c: 'rgb(1 2 3)' });
     });
 
     it('feiler når en referanse ikke finnes i temaet', () => {
-        expect(() => resolveSemantic({ 'background.x': 'lilla.300' }, theme)).toThrow('«background.x» peker på «lilla.300»');
+        expect(() => resolveRefs({ 'background.x': 'lilla.300' }, theme)).toThrow('«background.x» peker på «lilla.300»');
     });
 });
 

@@ -39,9 +39,9 @@ export function buildColorScaleVariables(
     options?: ColorScaleOptions
 ): ColorScaleVariables {
     const scale = buildScale(name, color, options);
-    const vars: ColorScaleVariables = {};
-    for (const step of DEFAULT_STEPS) vars[primitiveVariable(`${name}.${step}`)] = scale[step];
-    return vars;
+    const variables: ColorScaleVariables = {};
+    for (const step of DEFAULT_STEPS) variables[primitiveVariable(`${name}.${step}`)] = scale[step];
+    return variables;
 }
 
 /** Bare det som trengs av et element, så typen virker uten DOM. */

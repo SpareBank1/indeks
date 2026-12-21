@@ -2,11 +2,11 @@
 
 import { readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
-import type { TokenTrees } from './tokens';
+import type { TokensByType } from './tokens';
 
 /** Alle filene slått sammen på toppnøkkel. Rekkefølgen styrer rekkefølgen i CSS-en. */
-export function readTokens(dir: string): TokenTrees {
-    const trees: TokenTrees = {};
+export function readTokens(dir: string): TokensByType {
+    const trees: TokensByType = {};
     for (const file of readdirSync(dir)) {
         if (file.endsWith('.json')) Object.assign(trees, JSON.parse(readFileSync(join(dir, file), 'utf-8')));
     }

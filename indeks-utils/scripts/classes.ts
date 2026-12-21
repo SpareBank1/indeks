@@ -6,18 +6,18 @@ import {
     flattenTokens,
     semanticName,
     semanticVariable,
-    header,
-    type SemanticColors,
-    type TokenTrees,
+    generatedHeader,
+    type SemanticRefs,
+    type TokensByType,
 } from '../../indeks-tokens/scripts/tokens';
 
-const classPath = (name: string, property: string, variable: string) => `.ix-${name} {\n\t${property}: var(${variable});\n}`;
+const utilityRule = (name: string, property: string, variable: string) => `.ix-${name} {\n\t${property}: var(${variable});\n}`;
 
-export function tokenClasses(trees: TokenTrees): string[] {
-    return Object.entries(trees).flatMap(([type, tree]) =>
-        flattenTokens(tree, type)
+export function tokenClasses(tokensByType: TokensByType): string[] {
+    return Object.entries(tokensByType).flatMap(([type, tokenGroup]) =>
+        flattenTokens(tokenGroup, type)
             .filter((t) => !t.internal && t.property)
-            .map((t) => classPath(t.classPath.join('-'), t.property!, cssName(t)))
+            .map((t) => utilityRule(t.classPath.join('-'), t.property!, cssName(t)))
     );
 }
 
@@ -25,12 +25,12 @@ export function tokenClasses(trees: TokenTrees): string[] {
 // «-active» med bindestrek, så «interactive» ikke filtreres bort.
 const WITHOUT_CLASS = ['hover', '-active', 'component', 'border'];
 
-export function colorClasses(lightColors: SemanticColors): string[] {
-    return Object.keys(lightColors)
+export function colorClasses(lightRefs: SemanticRefs): string[] {
+    return Object.keys(lightRefs)
         .filter((path) => !WITHOUT_CLASS.some((word) => semanticName(path).includes(word)))
         .map((path) => {
             const property = path.includes('foreground') ? 'color' : 'background-color';
-            return classPath(semanticName(path), property, semanticVariable(path));
+            return utilityRule(semanticName(path), property, semanticVariable(path));
         });
 }
 
@@ -47,21 +47,21 @@ export const TAILWIND_SCALES: Omit<TailwindScale, 'css'>[] = [
     { file: 'css/typography.css', varPrefix: '--ix-font-size-', namespace: 'text', reset: ['--line-height'] },
 ];
 
-function keys({ css, file, varPrefix }: TailwindScale): string[] {
-    const out = new Set<string>();
-    postcss.parse(css).walkDecls((d) => {
-        if (d.prop.startsWith(varPrefix) && d.prop.length > varPrefix.length) out.add(d.prop.slice(varPrefix.length));
+function variableNames({ css, file, varPrefix }: TailwindScale): string[] {
+    const names = new Set<string>();
+    postcss.parse(css).walkDecls((declaration) => {
+        if (declaration.prop.startsWith(varPrefix) && declaration.prop.length > varPrefix.length) names.add(declaration.prop.slice(varPrefix.length));
     });
-    if (!out.size) throw new Error(`Fant ingen ${varPrefix}*-variabler i ${file}. Er filen flyttet eller endret?`);
-    return [...out];
+    if (!names.size) throw new Error(`Fant ingen ${varPrefix}*-variabler i ${file}. Er filen flyttet eller endret?`);
+    return [...names];
 }
 
 export function tailwindTheme(version: string, scales: TailwindScale[]): string {
-    const lines = scales.flatMap((s) =>
-        keys(s).flatMap((k) => [
-            `    --${s.namespace}-${k}: var(${s.varPrefix}${k});`,
-            ...(s.reset ?? []).map((suffix) => `    --${s.namespace}-${k}${suffix}: initial;`),
+    const lines = scales.flatMap((scale) =>
+        variableNames(scale).flatMap((name) => [
+            `    --${scale.namespace}-${name}: var(${scale.varPrefix}${name});`,
+            ...(scale.reset ?? []).map((suffix) => `    --${scale.namespace}-${name}${suffix}: initial;`),
         ])
     );
-    return `${header(version)}@theme inline {\n${lines.join('\n')}\n}\n`;
+    return `${generatedHeader(version)}@theme inline {\n${lines.join('\n')}\n}\n`;
 }

@@ -10,21 +10,21 @@ import postcssConfig from '../../postcss.config.js';
 import { themes } from '../themes';
 import { buildTheme } from './colors';
 import { colorFiles, writeFiles } from './colorFiles';
-import type { Files } from './platforms';
+import type { OutputFiles } from './platforms';
 import { readTokens } from './read';
-import { tailwindTokens, tokenCss } from './web';
+import { tailwindTokens, tokenCssBlocks } from './web';
 
 const packageDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const fromPackage = (...parts: string[]) => join(packageDir, ...parts);
 const version: string = JSON.parse(readFileSync(fromPackage('package.json'), 'utf-8')).version;
 
 // Alt lages før noe skrives, så et bygg som feiler ikke etterlater halve resultater.
-const trees = readTokens(fromPackage('tokens'));
+const tokensByType = readTokens(fromPackage('tokens'));
 const builtThemes = themes.map(buildTheme);
-const web = colorFiles('web', builtThemes, version);
+const webFiles = colorFiles('web', builtThemes, version);
 const figmaFiles = colorFiles('figma', builtThemes, version);
 
-function read(files: Files, name: string): string {
+function requireFile(files: OutputFiles, name: string): string {
     const content = files[name];
     if (content === undefined) throw new Error(`Bygget mangler ${name}. Finnes temaet i themes/?`);
     return content;
@@ -37,7 +37,7 @@ rmSync(typesDir, { recursive: true, force: true });
 const tsc = spawn(fromPackage('node_modules/.bin/tsc'), ['-p', fromPackage('scripts/tsconfig.json'), '--outDir', typesDir], {
     stdio: 'inherit',
 });
-const types = new Promise<void>((ok, error) => {
+const typesBuilt = new Promise<void>((ok, error) => {
     tsc.on('error', error);
     tsc.on('exit', (code, signal) => (code === 0 ? ok() : error(new Error(`tsc feilet (${signal ?? code})`))));
 });
@@ -50,13 +50,13 @@ const css = async (content: string[], out: string) =>
 
 const bundle = async (opts: BuildOptions) => (await build({ ...opts, bundle: true, format: 'esm', write: false, logLevel: 'warning' })).outputFiles[0].text;
 
-let dist: Files;
+let distFiles: OutputFiles;
 try {
     const [index, tailwind, cli, generate] = await Promise.all([
         // index.css har alltid sb1 som standardtema.
-        css([...tokenCss(version, trees), read(web, 'themes/sb1.css'), read(web, 'colors.css')], 'dist/index.css'),
+        css([...tokenCssBlocks(version, tokensByType), requireFile(webFiles, 'themes/sb1.css'), requireFile(webFiles, 'colors.css')], 'dist/index.css'),
         // Tailwind-temaet holdes utenfor index.css, så @theme ikke lekker til alle konsumenter.
-        css([tailwindTokens(version, trees), read(web, 'tailwind-colors.css')], 'dist/tailwind.css'),
+        css([tailwindTokens(version, tokensByType), requireFile(webFiles, 'tailwind-colors.css')], 'dist/tailwind.css'),
         bundle({
             entryPoints: [fromPackage('scripts/cli.ts')],
             platform: 'node',
@@ -64,9 +64,9 @@ try {
             define: { __PKG_VERSION__: JSON.stringify(version) },
         }),
         bundle({ entryPoints: [fromPackage('scripts/generate.ts')], platform: 'neutral' }),
-        types,
+        typesBuilt,
     ]);
-    dist = { 'index.css': index, 'tailwind.css': tailwind, 'cli.js': cli, 'generate.js': generate };
+    distFiles = { 'index.css': index, 'tailwind.css': tailwind, 'cli.js': cli, 'generate.js': generate };
 } catch (error) {
     // Ellers skriver tsc typene etter at bygget har feilet.
     tsc.kill();
@@ -75,8 +75,8 @@ try {
 
 rmSync(fromPackage('dist'), { recursive: true, force: true });
 rmSync(fromPackage('.build/css'), { recursive: true, force: true });
-writeFiles(fromPackage('dist'), dist);
+writeFiles(fromPackage('dist'), distFiles);
 renameSync(typesDir, fromPackage('dist/types'));
 // Temafilene leses av indeks-eksempel, og Figma-JSON-en er versjonskontrollert.
-writeFiles(fromPackage('.build/css'), Object.fromEntries(Object.entries(web).filter(([file]) => file.startsWith('themes/'))));
+writeFiles(fromPackage('.build/css'), Object.fromEntries(Object.entries(webFiles).filter(([file]) => file.startsWith('themes/'))));
 writeFiles(fromPackage('tokens/colors/from-code'), figmaFiles);

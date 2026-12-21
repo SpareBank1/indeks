@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
     cssName,
-    isDirect,
+    isColorValue,
     flattenSemantic,
     flattenTokens,
     semanticName,
     semanticVariable,
-    checkSameKeys,
+    checkLightDarkKeys,
     themeableVariable,
 } from '../tokens';
 
@@ -59,7 +59,7 @@ describe('navn på semantiske og themeable variabler', () => {
     });
 });
 
-describe('isDirect', () => {
+describe('isColorValue', () => {
     it.each([
         ['#fff', true],
         ['rgb(1 2 3)', true],
@@ -67,7 +67,7 @@ describe('isDirect', () => {
         ['brand.300', false],
         ['gray.0', false],
     ])('%s → %s', (value, answer) => {
-        expect(isDirect(value)).toBe(answer);
+        expect(isColorValue(value)).toBe(answer);
     });
 });
 
@@ -83,11 +83,11 @@ describe('flattenSemantic', () => {
     });
 });
 
-describe('checkSameKeys', () => {
+describe('checkLightDarkKeys', () => {
     it('feiler med navnene som bare finnes i én modus', () => {
-        expect(() => checkSameKeys({ a: 'x', b: 'y' }, { a: 'x' })).toThrow(/Bare i Light: b/);
-        expect(() => checkSameKeys({ a: 'x' }, { a: 'x', c: 'z' })).toThrow(/Bare i Dark: c/);
-        expect(() => checkSameKeys({ a: 'x' }, { a: 'y' })).not.toThrow();
+        expect(() => checkLightDarkKeys({ a: 'x', b: 'y' }, { a: 'x' })).toThrow(/Bare i Light: b/);
+        expect(() => checkLightDarkKeys({ a: 'x' }, { a: 'x', c: 'z' })).toThrow(/Bare i Dark: c/);
+        expect(() => checkLightDarkKeys({ a: 'x' }, { a: 'y' })).not.toThrow();
     });
 });
 
@@ -118,10 +118,10 @@ describe('kanttilfeller i modellen', () => {
     });
 
     it('lister alle avvikene i én melding', () => {
-        expect(() => checkSameKeys({ a: '', b: '', c: '' }, { a: '', d: '', e: '' })).toThrow(
+        expect(() => checkLightDarkKeys({ a: '', b: '', c: '' }, { a: '', d: '', e: '' })).toThrow(
             'Semantiske farger har ulike nøkler i Light og Dark:\n  Bare i Light: b, c\n  Bare i Dark: d, e'
         );
-        expect(() => checkSameKeys({ a: '' }, { a: '', d: '' })).toThrow(/Light og Dark:\n {2}Bare i Dark: d$/);
-        expect(() => checkSameKeys({ a: '', b: '' }, { a: '' })).toThrow(/Light og Dark:\n {2}Bare i Light: b$/);
+        expect(() => checkLightDarkKeys({ a: '' }, { a: '', d: '' })).toThrow(/Light og Dark:\n {2}Bare i Dark: d$/);
+        expect(() => checkLightDarkKeys({ a: '', b: '' }, { a: '' })).toThrow(/Light og Dark:\n {2}Bare i Light: b$/);
     });
 });
