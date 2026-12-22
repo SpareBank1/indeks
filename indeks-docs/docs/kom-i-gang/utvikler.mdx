@@ -255,10 +255,15 @@ Bygges appen inn i en annen side og rendres i en shadow root, gjør du dette:
 
 - Last CSS-en med en `<link>` inne i shadow rooten. En `@import` i siden rundt når ikke inn, og en `<style>` uten nonce kan bli blokkert av sidens Content Security Policy. Da må `cdn.sparebank1.no` også stå i `style-src`.
 - Legg fontene og web components-scriptet i `<head>` på siden, som vanlig.
-- Legg `ix-body` på en wrapper inne i rooten, siden `<body>` er utenfor.
+- Legg `ix-body` på en wrapper inne i rooten, siden `<body>` er utenfor. Bruker du `data-density`, setter du den på samme wrapper. Den arves ikke fra host-elementet eller fra elementer utenfor rooten.
 - Kall `observeRoot(root)` én gang. Uten den virker ikke Modal og Tooltip i rooten. Web componentene trenger det ikke.
 
 Shadow rooten må være åpen (`mode: 'open'`). Lukkede shadow roots støttes ikke.
+
+Dette må du vite:
+
+- En root kan ikke avregistreres. Monteres og avmonteres appen mange ganger, for eksempel som mikrofrontend, holdes de gamle rootene i minnet. Gjenbruk samme root når du kan.
+- Tipsboksen til Tooltip har `position: fixed`. Har host-elementet eller en forelder `transform`, `filter` eller `contain`, havner tipsboksen feil.
 
 <Tabs groupId="variant">
 <TabItem value="html" label="HTML / web components">
