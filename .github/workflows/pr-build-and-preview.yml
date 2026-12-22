@@ -36,6 +36,7 @@ jobs:
                   check-latest: true
 
             - name: Install dependencies
+              id: install
               run: pnpm install --frozen-lockfile --ignore-scripts
 
             # Egen jobb så lint-feil synes som «Lint» og ikke stopper bygget og testene.
@@ -46,7 +47,7 @@ jobs:
 
             # Kjører selv om lint feiler, så begge feilene synes i samme runde.
             - name: Formatering
-              if: ${{ !cancelled() }}
+              if: ${{ !cancelled() && steps.install.outcome == 'success' }}
               run: pnpm format:check
 
     build:
