@@ -6,19 +6,31 @@ const FARGER = ['#e3262f', '#f6c324', '#2f9e44'];
 const BUE = 180; // bredde på hver bue i px
 // Passe er slik lysene var før mengden kunne velges.
 const PÆRER_PER_BUE: Record<Sesongmengde, number> = { litt: 2, passe: 4, masse: 7 };
-// På masse henger det også slynger ned langs sidene, så langt av høyden.
-// Ikke på mobil, der ville de dekket teksten.
+// På masse henger det også slynger ned langs sidene, så langt av høyden,
+// men bare der margen utenfor layouten er bred nok til at de ikke dekker tekst.
 const SIDE_ANDEL = 0.55;
-const SIDE_MIN_BREDDE = 997;
+const SIDE_PLASS = 64; // ledningen buer 18 px inn, og pæra med sokkel er 38 px
+const LAYOUT = '.theme-doc-sidebar-container, .theme-doc-toc-desktop, main .container';
 const SIG = 18; // hvor dypt ledningen henger
 const LØS = 5; // pæra som har løsnet og må skrus inn
 const PÆRE = 'M 0 30 C -9 22, -8 10, -4 7 L 4 7 C 8 10, 9 22, 0 30 Z';
 const grader = (y: number, x: number) => (Math.atan2(y, x) * 180) / Math.PI;
 
+// Ledig bredde mellom vinduskanten og layouten. Uten kjent layout, som på forsiden, er det ingen.
+function ledigMarg() {
+    const bokser = [...document.querySelectorAll(LAYOUT)].map((el) => el.getBoundingClientRect()).filter((b) => b.width > 0);
+    if (!bokser.length) return { venstre: 0, høyre: 0 };
+    return {
+        venstre: Math.round(Math.min(...bokser.map((b) => b.left))),
+        høyre: Math.round(window.innerWidth - Math.max(...bokser.map((b) => b.right))),
+    };
+}
+
 export default function Julelys({ mengde }: { mengde: Sesongmengde }) {
     const [bredde, setBredde] = useState(0);
     const [høyde, setHøyde] = useState(0);
     const [topp, setTopp] = useState(0);
+    const [fri, setFri] = useState({ venstre: 0, høyre: 0 });
     const [skrudd, setSkrudd] = useState<'løs' | 'skrur' | 'inne'>('løs');
 
     // Kanten flytter seg når man scroller, når announcement-baren lukkes og
@@ -30,6 +42,10 @@ export default function Julelys({ mengde }: { mengde: Sesongmengde }) {
             setBredde(window.innerWidth);
             setHøyde(window.innerHeight);
             setTopp(Math.max(0, document.querySelector('.navbar')?.getBoundingClientRect().bottom ?? 0));
+            setFri((før) => {
+                const nå = ledigMarg();
+                return nå.venstre === før.venstre && nå.høyre === før.høyre ? før : nå;
+            });
             ramme = requestAnimationFrame(mål);
         };
         mål();
@@ -60,8 +76,9 @@ export default function Julelys({ mengde }: { mengde: Sesongmengde }) {
     // Sideslyngene bukter seg innover. Pæra peker vinkelrett på ledningen,
     // så venstre side tegnes oppover og høyre nedover for at begge skal peke inn.
     const sider: string[] = [];
-    const sidebuer = mengde === 'masse' && bredde >= SIDE_MIN_BREDDE ? Math.floor(((høyde - topp) * SIDE_ANDEL) / BUE) : 0;
+    const sidebuer = mengde === 'masse' ? Math.floor(((høyde - topp) * SIDE_ANDEL) / BUE) : 0;
     for (const side of [1, -1]) {
+        if ((side === 1 ? fri.venstre : fri.høyre) < SIDE_PLASS) continue;
         const kant = side === 1 ? 2 : bredde - 2;
         const ledd = [`M ${kant} 2`];
         for (let b = 0; b < sidebuer; b++) {
