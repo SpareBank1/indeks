@@ -5,7 +5,7 @@ export interface WcagCriterion {
 }
 
 /**
- * Alle 56 WCAG 2.2 kriterier på nivå A og AA.
+ * Alle 55 WCAG 2.2 kriterier på nivå A og AA.
  *
  * `defaultReason` er standardbegrunnelsen for hvorfor kriteriet ikke er relevant
  * for de fleste enkeltkomponenter. Komponent-JSON kan utelate `reason` i
@@ -62,8 +62,7 @@ export const wcagCriteria: Record<string, WcagCriterion> = {
     '2.5.2': { title: 'Avbryt peker', level: 'A' },
     '2.5.3': { title: 'Label i navn', level: 'A' },
     '2.5.4': { title: 'Bevegelsesaktivering', level: 'A', defaultReason: 'Ingen bevegelsesbasert interaksjon.' },
-    '2.5.6': { title: 'Samtidige inndatamekanismer', level: 'A' },
-    '2.5.7': { title: 'Drabevegelser', level: 'A', defaultReason: 'Ingen drag-and-drop.' },
+    '2.5.7': { title: 'Drabevegelser', level: 'AA', defaultReason: 'Ingen drag-and-drop.' },
     '2.5.8': { title: 'Målstørrelse (minimum)', level: 'AA' },
 
     // ── 3. Forståelig ────────────────────────────────────────────────────

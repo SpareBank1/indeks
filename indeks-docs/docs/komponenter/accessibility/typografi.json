@@ -129,7 +129,6 @@
     { "id": "2.5.2", "reason": "Aktivering skjer med nettleserens egen lenkehåndtering." },
     { "id": "2.5.3", "reason": "Lenketeksten er både synlig label og tilgjengelig navn." },
     { "id": "2.5.4", "reason": "Ingen bevegelsesaktivering." },
-    { "id": "2.5.6", "reason": "Ingen begrensning på inndatametode." },
     { "id": "2.5.7", "reason": "Ingen dra-funksjonalitet." },
     { "id": "3.1.1", "reason": "Språk for siden settes på `<html>`, ikke av komponentene." },
     { "id": "3.2.1", "reason": "Fokus på en lenke utløser ingen endring." },

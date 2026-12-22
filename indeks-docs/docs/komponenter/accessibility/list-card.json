@@ -90,7 +90,6 @@
     { "id": "2.5.2", "reason": "ListCard har ingen egne kontroller. Kontrollene ligger i radene og dekkes av Row." },
     { "id": "2.5.3", "reason": "ListCard har ingen egne kontroller. Kontrollene ligger i radene og dekkes av Row." },
     { "id": "2.5.4", "reason": "Ingen bevegelsesbasert aktivering." },
-    { "id": "2.5.6", "reason": "Ingen begrensning på input-modalitet." },
     { "id": "2.5.7", "reason": "Ingen dra-funksjonalitet." },
     { "id": "2.5.8", "reason": "ListCard har ingen egne kontroller. Hele raden er klikkflaten, og det dekkes av Row." },
     { "id": "3.1.1", "reason": "Ikke en side-komponent." },

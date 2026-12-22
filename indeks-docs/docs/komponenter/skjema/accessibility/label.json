@@ -57,7 +57,6 @@
     { "id": "2.5.1" },
     { "id": "2.5.2" },
     { "id": "2.5.4" },
-    { "id": "2.5.6" },
     { "id": "2.5.7" },
     { "id": "2.5.8", "reason": "Labelen er ca. 19 px høy, men fokuserer samme felt som inputen, og inputen er minst 24×24 px (unntaket for tilsvarende kontroll)." },
     { "id": "3.1.1" },
