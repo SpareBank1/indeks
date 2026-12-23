@@ -1,5 +1,11 @@
 # @sb1/indeks-utils
 
+## 0.11.4
+
+### Patch Changes
+
+- 4b407c1: Indeks virker nå i en shadow root. Variablene for font-størrelse, border, spacing, overganger og fokusring i høykontrast settes på `:host` i tillegg til `:root`, slik tokens allerede gjør. Last CSS-en inne i shadow rooten og legg `ix-body` på en wrapper. Sett også `data-density` på wrapperen, siden den ikke arves fra host-elementet eller elementer utenfor rooten.
+
 ## 0.11.3
 
 ### Patch Changes

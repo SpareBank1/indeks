@@ -1,5 +1,20 @@
 # @sb1/indeks-react
 
+## 0.30.0
+
+### Patch Changes
+
+- 49cbde9: Typene for `ix-*`-elementene følger nå med pakka. Før lå de i en fil som ikke kom med i bygget, så `tsc` feilet med React 19 uten `skipLibCheck` (`Type '"ix-icon"' does not satisfy the constraint 'ElementType'`). Typen `IndeksIntrinsicElements` er eksportert, og `ix-calendar` er med. Typesjekken virker med både React 18 og 19.
+- fe38206: `ref` virker nå i React 18 på Form, ProgressBar, Table.Row, Table.Cell og Table.HeaderCell.
+- abaf039: `ref` virker nå i React 18 på Icon, Divider og ListElement.
+- 61b1502: README-en anbefaler nå å legge `sync-cdn --check` i `build`, ikke i `prebuild`. Med `ignore-scripts` hopper npm over `prebuild`, og Yarn Berry kjører den ikke, så sjekken stoppet aldri bygget. Har du `prebuild` i dag, flytt sjekken inn i `build`:
+  
+  ```json
+  "build": "indeks-react sync-cdn --check && vite build"
+  ```
+- Updated dependencies [92e90f8]
+  - @sb1/indeks-locale@0.1.1
+
 ## 0.29.0
 
 ### Minor Changes
