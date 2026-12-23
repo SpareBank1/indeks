@@ -1,5 +1,20 @@
 # @sb1/indeks-web
 
+## 0.30.0
+
+### Minor Changes
+
+- 49cbde9: Pakka utvider ikke lenger den globale `JSX.IntrinsicElements`. Typene for `<ix-*>` i JSX følger med `@sb1/indeks-react`, og med React 18 krasjet de to deklarasjonene. `HTMLElementTagNameMap` er uendret. Bruker du React 18 og `ix-*` i JSX uten indeks-react, må du deklarere elementene selv.
+
+### Patch Changes
+
+- 92e90f8: Web componentene virker nå i en shadow root:
+  
+  - Combobox, DateField, Dropdown og Popover lukker seg ikke lenger når du klikker inne i dem.
+  - Fokussjekkene i Combobox, DateField, Dropdown, Calendar og TextField med formatering ser fokus inne i rooten.
+  - Tabs og Table finner elementene `aria-controls` og rad-ID-ene peker på.
+  - Språket hentes fra `lang` utenfor shadow rooten når det ikke er satt inne i den.
+
 ## 0.29.0
 
 ### Minor Changes
