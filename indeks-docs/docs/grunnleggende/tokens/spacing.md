@@ -139,7 +139,7 @@ Kan du ta utgangspunkt i disse tabellene:
 
 ### Padding
 
-Verdiene er de samme for `pt`, `pb`, `pl` og `pr`. Se [responsiv spacing](/docs/utility-klasser/oversikt#responsiv-spacing) for padding på forskjellige skjermstørrelser.
+Verdiene er de samme for `pt`, `pb`, `pl` og `pr`. Fra `xl` og oppover blir verdiene større på store skjermer av seg selv, så du trenger ingen egen klasse per skjermstørrelse.
 
 | Tailwind-token | Indeks Util-klasse | FFE/Tailwind verdi | Indeks verdi mobil | Indeks desktop |
 | -------------- | ------------------ | ------------------ | ------------------ | -------------- |
@@ -158,7 +158,7 @@ Verdiene er de samme for `pt`, `pb`, `pl` og `pr`. Se [responsiv spacing](/docs/
 
 ### Margin
 
-Verdiene er de samme for `mt`, `mb`, `ml` og `mr`. Se [responsiv spacing](/docs/utility-klasser/oversikt#responsiv-spacing) for margin på forskjellige skjermstørrelser.
+Verdiene er de samme for `mt`, `mb`, `ml` og `mr`. Fra `xl` og oppover blir verdiene større på store skjermer av seg selv, så du trenger ingen egen klasse per skjermstørrelse.
 
 | Tailwind-token | Indeks Util-klasse | FFE/Tailwind verdi | Indeks verdi mobil | Indeks desktop |
 | -------------- | ------------------ | ------------------ | ------------------ | -------------- |
