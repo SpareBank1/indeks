@@ -118,7 +118,7 @@ export default function AccessibilityTable({ data }: AccessibilityTableProps) {
     return (
         <div className="ix-flex ix-flex-col ix-gap-md">
             <p style={{ color: 'var(--ix-color-foreground-main-subtle)', margin: 0 }}>
-                Sist gjennomgått: {data.lastReviewed} — alle 56 WCAG 2.2-kriterier vurdert
+                Sist gjennomgått: {data.lastReviewed} — alle 55 WCAG 2.2-kriterier vurdert
             </p>
 
             <details style={outerSectionStyles}>

@@ -60,7 +60,6 @@
     { "id": "2.5.2", "reason": "Ingen pekerhandlinger." },
     { "id": "2.5.3", "reason": "Ingen synlig label." },
     { "id": "2.5.4", "reason": "Ingen bevegelsesbasert aktivering." },
-    { "id": "2.5.6", "reason": "Ingen begrensning på input-modalitet." },
     { "id": "2.5.7", "reason": "Ingen dra-funksjonalitet." },
     { "id": "2.5.8", "reason": "Ikke et interaktivt mål." },
     { "id": "3.1.1", "reason": "Ikke en side-komponent." },

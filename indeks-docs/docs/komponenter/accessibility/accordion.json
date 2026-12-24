@@ -60,7 +60,6 @@
     { "id": "2.5.1", "reason": "Ingen gestbaserte interaksjoner — enkelt klikk/tap på header." },
     { "id": "2.5.2", "reason": "Native <summary> — nettleseren håndterer pekerinteraksjon." },
     { "id": "2.5.4" },
-    { "id": "2.5.6" },
     { "id": "2.5.7" },
     { "id": "3.1.1" },
     { "id": "3.1.2" },

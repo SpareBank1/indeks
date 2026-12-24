@@ -56,7 +56,6 @@
     { "id": "2.5.1" },
     { "id": "2.5.2", "reason": "Native textarea — nettleseren håndterer pekerinteraksjon." },
     { "id": "2.5.4" },
-    { "id": "2.5.6", "reason": "Ingen begrensning av input-type — native HTML textarea." },
     { "id": "2.5.7" },
     { "id": "3.1.1" },
     { "id": "3.1.2" },

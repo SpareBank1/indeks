@@ -105,7 +105,6 @@
     { "id": "2.5.1", "reason": "Ingen pekergester." },
     { "id": "2.5.2", "reason": "Kontrollene aktiveres ved slipp, som native knapper og checkboxer." },
     { "id": "2.5.4", "reason": "Ingen bevegelsesbasert aktivering." },
-    { "id": "2.5.6", "reason": "Ingen begrensning på input-modalitet." },
     { "id": "2.5.7", "reason": "Ingen dra-funksjonalitet. Vannrett rulling kan også gjøres med tastatur og rullefelt." },
     { "id": "3.1.1", "reason": "Ikke en side-komponent." },
     { "id": "3.1.2", "reason": "Ingen språkendringer i komponenten." },
