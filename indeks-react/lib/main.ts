@@ -5,6 +5,7 @@ export * from './ui/icons/index';
 export * from './ui/layout/index';
 export * from './ui/typography/index';
 export { cn } from './cn';
+export { observeRoot } from './roots';
 export type { ClassValue, ClassDictionary } from './cn';
 export type { IndeksIntrinsicElements } from './jsx-elements';
 

@@ -63,6 +63,8 @@ export type { IconName, CommonIconName } from './lib/components/icon/IxIcon.js';
 export { createPatternFormatter, createAmountFormatter, amountFormatterForLocale, registerFormat, resolveFormat, BUILTIN_FORMAT_NAMES } from './lib/components/field/formats.js';
 export type { FieldFormatter, BuiltInFormatName } from './lib/components/field/formats.js';
 
+export { observeRoot } from './lib/roots.js';
+
 export { cn } from './lib/utils/cn.js';
 export type { ClassValue, ClassDictionary } from './lib/utils/cn.js';
 

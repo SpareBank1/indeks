@@ -23,3 +23,42 @@ export const WebScriptBlock = () => {
         </CodeBlock>
     );
 };
+
+export const ShadowRootBlock = () => {
+    const css = usePackageVersion('css');
+    const web = usePackageVersion('web');
+    return (
+        <CodeBlock language="js">
+            {`import { observeRoot } from 'https://cdn.sparebank1.no/indeks/web/${web}/index.js';
+
+const root = document.getElementById('app').attachShadow({ mode: 'open' });
+observeRoot(root);
+root.innerHTML = \`
+    <link rel="stylesheet" href="https://cdn.sparebank1.no/indeks/css/${css}/index.css" />
+    <div class="ix-body">…</div>
+\`;`}
+        </CodeBlock>
+    );
+};
+
+export const ShadowRootReactBlock = () => {
+    const css = usePackageVersion('css');
+    return (
+        <CodeBlock language="tsx">
+            {`import { observeRoot } from '@sb1/indeks-react';
+import { createRoot } from 'react-dom/client';
+
+const root = document.getElementById('app')!.attachShadow({ mode: 'open' });
+observeRoot(root);
+
+const link = document.createElement('link');
+link.rel = 'stylesheet';
+link.href = 'https://cdn.sparebank1.no/indeks/css/${css}/index.css';
+const app = document.createElement('div');
+app.className = 'ix-body';
+root.append(link, app);
+
+createRoot(app).render(<App />);`}
+        </CodeBlock>
+    );
+};

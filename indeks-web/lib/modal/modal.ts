@@ -27,7 +27,12 @@
  * Backdrop-klikk lukker dialogen som standard. Sett `data-no-close-on-backdrop`
  * på <dialog> for å slå det av (trygt for skjema og destruktive handlinger der
  * utilsiktet lukking gir datatap).
+ *
+ * I en shadow root ser ikke lytterne på `document` innholdet. Appen kaller da
+ * observeRoot(root) fra roots.ts, så lytterne og observeren settes på rooten også.
  */
+
+import { onRoot, rootOf, handledInOtherRoot } from '../roots.js';
 
 const ATTR_OPEN = 'data-modal-open';
 const ATTR_CLOSE = 'data-modal-close';
@@ -83,6 +88,7 @@ function requestDialogClose(dialog: HTMLDialogElement): void {
 }
 
 function handleClick(e: Event): void {
+    if (handledInOtherRoot(e)) return;
     const target = e.target as Element;
     if (!target?.closest) return;
 
@@ -90,7 +96,7 @@ function handleClick(e: Event): void {
     const opener = target.closest(`[${ATTR_OPEN}]`);
     if (opener) {
         const id = opener.getAttribute(ATTR_OPEN);
-        const dialog = id ? document.getElementById(id) : null;
+        const dialog = id ? rootOf(opener).getElementById(id) : null;
         if (dialog instanceof HTMLDialogElement && !dialog.open) {
             // showModal() setter `open`; observeren (og handleOpened her) tar scroll-
             // lås + åpningsfokus. Vi kaller handleOpened synkront i tillegg så HTML-
@@ -151,11 +157,13 @@ const observer = new MutationObserver((records) => {
     }
 });
 
-document.addEventListener('click', handleClick);
-document.addEventListener('close', handleClose, true);
-observer.observe(document.documentElement, {
-    subtree: true,
-    childList: true,
-    attributes: true,
-    attributeFilter: ['open'],
+onRoot((root) => {
+    root.addEventListener('click', handleClick);
+    root.addEventListener('close', handleClose, true);
+    observer.observe(root instanceof Document ? root.documentElement : root, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ['open'],
+    });
 });
