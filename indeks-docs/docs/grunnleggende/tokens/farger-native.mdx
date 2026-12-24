@@ -4,10 +4,10 @@ Fargene i Indeks kan bygges ut til native-kode. Pakken `@sb1/indeks-tokens` har 
 
 ## Hvordan bygge fargene
 
-Du kan kjøre kommandoen med `npx` uten å installere pakken. Signaturen er den samme uansett plattform, og du styrer resultatet med `platform=`, `path=` og valgfritt `theme=`.
+Kjør kommandoen med `npx`, så trenger du ikke installere pakken. Skriv versjonen inn i kommandoen, som `@sb1/indeks-tokens@0.14.0`. Da får alle på teamet de samme fargene, og fargene endrer seg bare når dere bytter versjon.
 
 :::info Commit build-scriptet
-Legg scriptet dere bygger fargene med i versjonskontroll. Da kan dere se hvilken tokens-versjon appen står på, og når fargene sist ble endret.
+Legg scriptet dere bygger fargene med i versjonskontroll. Da ser dere hvilken tokens-versjon appen står på, og når fargene sist ble endret.
 :::
 
 ## Android
@@ -15,7 +15,7 @@ Legg scriptet dere bygger fargene med i versjonskontroll. Da kan dere se hvilken
 For å bygge farger til Android (Kotlin):
 
 ```bash
-npx @sb1/indeks-tokens build-colors platform=android path=./android/colors
+npx @sb1/indeks-tokens@<versjon> build-colors platform=android path=./android/colors
 ```
 
 Dette genererer en `Colors.kt`-fil med semantiske farger for både light og dark mode.
@@ -43,7 +43,7 @@ object Colors {
 For å bygge farger til iOS (Xcode Color Assets):
 
 ```bash
-npx @sb1/indeks-tokens build-colors platform=ios path=./ios/colors
+npx @sb1/indeks-tokens@<versjon> build-colors platform=ios path=./ios/colors
 ```
 
 Dette genererer en `.xcassets`-mappe med semantiske farger for både light og dark mode.
@@ -56,12 +56,14 @@ SemanticColors.xcassets/
 ├── README.md
 └── default/
     ├── Contents.json
-    ├── background.default.colorset/
+    ├── backgroundDefault.colorset/
     │   └── Contents.json
-    ├── background.neutral.colorset/
+    ├── fillMainDefaultHover.colorset/
     │   └── Contents.json
     └── ... flere farger
 ```
+
+Navnene er som i FFE: små bokstaver, og både `.` og `-` deler ordene. `fill.main.default-hover` blir `fillMainDefaultHover`. Leddet `color` tas ikke med i colorset-navnet.
 
 ## Parametere
 
@@ -69,62 +71,15 @@ SemanticColors.xcassets/
 |---|---|---|
 | `platform=android` eller `platform=ios` | Ja | Hvilken plattform du bygger for |
 | `path=<sti>` | Ja | Hvor filene skal lagres, for eksempel `./android/colors` |
-| `theme=<sti>` | Nei | Sti til egen JSON-theme-fil. Standard er `sb1` |
+| `theme=<sti>` | Nei | Sti til en temafil. Uten `theme=` får du SpareBank 1-temaet |
 
-## Egne themes
+## Eget tema
 
-Du kan lage ditt eget theme ved å opprette en JSON-fil med et theme-objekt. Generatoren vil da bruke dette themet i stedet for det innebygde sb1-themet.
-
-### Eksempel på egen theme-fil
-
-Lag en fil `my-theme.json`:
-
-```json
-{
-    "name": "my-custom-theme",
-    "identityColor": "#005aa4",
-    "colors": {
-        "brand": "#0078D8",
-        "success": "#00885B",
-        "info": "#467CA4",
-        "danger": "#C94E4F",
-        "warning": "#AF6500",
-        "gray": "#6D7888",
-        "neutral": "#AF6516"
-    },
-    "themeable": {
-        "font-family": {
-            "normal": "System",
-            "heading": "System"
-        },
-        "font-weight": {
-            "normal": 400,
-            "bold": 600,
-            "heading": 700
-        },
-        "border": {
-            "radius": {
-                "button": 25,
-                "checkbox": 4,
-                "input": 8
-            }
-        }
-    }
-}
-```
-
-De sju basisfargene under `colors` er påkrevd. `brand-himmel`, `identityColor` og `themeable` er valgfrie.
-
-### Bruke eget theme
+Har dere en egen merkevare, bruker du samme temafil som på web. Se [Lag temafila](./egne-temaer#lag-temafila). På Android og iOS brukes bare `colors`; font og avrunding setter dere i appen.
 
 ```bash
-npx @sb1/indeks-tokens build-colors platform=android path=./android/colors theme=./my-theme.json
-```
-
-Eller for iOS:
-
-```bash
-npx @sb1/indeks-tokens build-colors platform=ios path=./ios/colors theme=./my-theme.json
+npx @sb1/indeks-tokens@<versjon> build-colors platform=android path=./android/colors theme=./mitt-tema.json
+npx @sb1/indeks-tokens@<versjon> build-colors platform=ios path=./ios/colors theme=./mitt-tema.json
 ```
 
 ## Fargeskalaer
@@ -149,7 +104,7 @@ Se [Fargeskalaer](./fargeskalaer) for hvordan skalaene genereres, og hvorfor det
 
 For å oppdatere fargene i native-appen din:
 
-1. Oppdater versjonen av `@sb1/indeks-tokens` i kommandoen
+1. Bytt versjonen av `@sb1/indeks-tokens` i kommandoen
 2. Kjør build-scriptet på nytt
 3. Commit de genererte filene
 

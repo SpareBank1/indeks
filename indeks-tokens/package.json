@@ -25,7 +25,7 @@
         ".": "./dist/index.css",
         "./tailwind.css": "./dist/tailwind.css",
         "./generate": {
-            "types": "./dist/scripts/build-colors/generate.d.ts",
+            "types": "./dist/types/scripts/generate.d.ts",
             "import": "./dist/generate.js"
         }
     },
@@ -44,20 +44,10 @@
         "lib": "lib"
     },
     "scripts": {
-        "build": "rm -rf ./dist ./.build && pnpm run build:tokens:css && pnpm run build:colors:web && pnpm run build:colors:figma && pnpm run build:bundle && pnpm run build:tailwind && pnpm run build:cli && pnpm run build:generate && pnpm run build:types",
-        "build:cli": "pnpm exec esbuild scripts/build-colors/cli.ts --bundle --platform=node --format=esm --outfile=dist/cli.js --banner:js='#!/usr/bin/env node' --define:__PKG_VERSION__=\"\\\"$npm_package_version\\\"\"",
-        "build:generate": "pnpm exec esbuild scripts/build-colors/generate.ts --bundle --platform=neutral --format=esm --outfile=dist/generate.js",
-        "build:types": "pnpm exec tsc -p tsconfig.generate.json",
+        "build": "tsx scripts/build.ts",
         "test": "vitest run",
-        "build:colors:web": "tsx ./scripts/build-colors/index platform=web path=./.build/css",
-        "build:colors:figma": "tsx ./scripts/build-colors/index platform=figma path=./tokens/colors/from-code",
-        "build:colors:ios": "tsx ./scripts/build-colors/index platform=ios path=./dist/ios",
-        "build:colors:android": "tsx ./scripts/build-colors/index platform=android path=./dist/android",
         "sync": "sh scripts/figma-api/sync.sh",
-        "update-packages": "ncu -i --format group",
-        "build:tokens:css": "tsx scripts/build-tokens/index.ts platform=css path=./.build/css",
-        "build:bundle": "postcss ./.build/css/index.css -o ./dist/index.css",
-        "build:tailwind": "postcss ./.build/css/tailwind.css -o ./dist/tailwind.css"
+        "update-packages": "ncu -i --format group"
     },
     "author": "",
     "license": "MIT",
@@ -70,7 +60,6 @@
         "dotenv": "^18.0.9",
         "esbuild": "0.28.2",
         "postcss": "^8.5.35",
-        "postcss-cli": "^12.0.0",
         "postcss-import": "^17.0.1",
         "postcss-preset-env": "^11.6.1",
         "tsx": "^4.23.15",

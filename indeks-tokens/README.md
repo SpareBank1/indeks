@@ -23,7 +23,7 @@ Du trenger kun å installere `@sb1/indeks-tokens` hvis du:
 2. **Bygger egne verktøy** som trenger tilgang til token-data
 3. **Trenger TypeScript-typer** for tokens
 
-**OBS:** Du trenger ikke installere pakken for å generere fargetokens. Fargegeneratoren kjøres direkte med `npx @sb1/indeks-tokens build-colors ...` (se [dokumentasjonen](#-dokumentasjon)).
+**OBS:** Du trenger ikke installere pakken for å generere fargetokens. Kommandoene kjøres direkte med `npx` (se [under](#generér-fargetokens)).
 
 ## 📥 Installasjon
 
@@ -49,13 +49,14 @@ npm install @sb1/indeks-tokens
 
 ### Generér fargetokens
 
-Pakken har en `build-colors`-kommando som genererer fargetokens for flere plattformer — kjøres uten å installere pakken:
+`build-colors` lager fargene for en plattform, og `build-scale` lager én fargeskala:
 
 ```bash
-npx @sb1/indeks-tokens build-colors platform=<figma|web|android|ios> path=<utmappe> [theme=<sti-til-theme.json>]
+npx @sb1/indeks-tokens@<versjon> build-colors platform=<figma|web|android|ios> path=<utmappe> [theme=<temafil.json>]
+npx @sb1/indeks-tokens@<versjon> build-scale color=<hex|rgb()|hsl()> [name=<skala>] [selector=<css-selektor>] [format=<css|style|json>] [path=<fil>]
 ```
 
-Uten `theme=` brukes standard `sb1`-theme. Se dokumentasjonen for [web](https://sparebank1.github.io/designsystem/?path=/docs/design-farger-web--docs) og [native (iOS/Android)](https://sparebank1.github.io/designsystem/?path=/docs/design-farger-native--docs), inkludert hvordan du lager ditt eget theme.
+Uten `theme=` brukes SpareBank 1-temaet. Se [Egne temaer](https://beta.design.sparebank1.no/docs/grunnleggende/tokens/egne-temaer), [Farger for Web](https://beta.design.sparebank1.no/docs/grunnleggende/tokens/farger-web) og [Farger for Native](https://beta.design.sparebank1.no/docs/grunnleggende/tokens/farger-native).
 
 ## 🔗 Relaterte pakker
 
@@ -66,7 +67,7 @@ Uten `theme=` brukes standard `sb1`-theme. Se dokumentasjonen for [web](https://
 ## 📚 Dokumentasjon
 
 Full dokumentasjon finnes på:
-**[Midlertidig lenke Indeks](https://automatic-meme-yv23n9e.pages.github.io/)**
+**[beta.design.sparebank1.no](https://beta.design.sparebank1.no)**
 
 ## 📄 Lisens
 

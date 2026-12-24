@@ -63,7 +63,7 @@ Utilities inkluderer klasser som:
 ## 📚 Dokumentasjon
 
 Full dokumentasjon finnes på
-**[Midlertidig lenke Indeks](https://automatic-meme-yv23n9e.pages.github.io/)**
+**[beta.design.sparebank1.no](https://beta.design.sparebank1.no)**
 
 ## 📄 Lisens
 

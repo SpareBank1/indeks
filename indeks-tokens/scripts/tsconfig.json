@@ -1,0 +1,12 @@
+{
+    "$comment": "Typene til @sb1/indeks-tokens/generate. JS-en bundles av esbuild i build.ts.",
+    "extends": "../../tsconfig.base.json",
+    "compilerOptions": {
+        "noEmit": false,
+        "declaration": true,
+        "emitDeclarationOnly": true,
+        "outDir": "../dist/types",
+        "rootDir": ".."
+    },
+    "files": ["generate.ts"]
+}

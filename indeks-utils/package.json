@@ -34,14 +34,9 @@
         "access": "public"
     },
     "scripts": {
-        "build": "rm -rf ./dist ./.build && pnpm run build:utils && pnpm run build:color-utils && pnpm run build:bundle && pnpm run build:tailwind",
+        "build": "tsx scripts/build.ts",
         "test": "vitest run",
         "update-packages": "ncu -i --format group",
-        "build:utils": "npm run build:utils:css",
-        "build:utils:css": "tsx scripts/build-utils/index.ts platform=css path=./.build/css",
-        "build:color-utils": "node scripts/build-colors/index.js",
-        "build:bundle": "postcss ./index.css -o ./dist/index.css",
-        "build:tailwind": "postcss ./.build/css/tailwind-utils.css -o ./dist/tailwind.css",
         "lint": "stylelint \"css/**/*.css\" && node ../scripts/check-css-variables.js . && node ../scripts/check-css-fokusring.ts css && node ../scripts/check-css-linjehoyde.ts css && node ../scripts/check-css-host.ts css"
     },
     "author": "",
@@ -53,7 +48,6 @@
         "autoprefixer": "^10.6.1",
         "cssnano": "^9.9.0",
         "postcss": "^8.5.35",
-        "postcss-cli": "^12.0.0",
         "postcss-import": "^17.0.1",
         "postcss-preset-env": "^11.6.1",
         "tsx": "^4.23.15",

@@ -1,9 +1,11 @@
 export type OriginColor = `#${string}` | `rgb(${string})` | `rgba(${string})` | `hsl(${string})` | `hsla(${string})`;
 
 /** Skalaene alle temaer må ha. */
-export type RequiredScaleNames = 'brand' | 'neutral' | 'success' | 'danger' | 'warning' | 'info' | 'gray';
+export const REQUIRED_SCALE_NAMES = ['brand', 'neutral', 'success', 'danger', 'warning', 'info', 'gray'] as const;
 /** Skalaene et tema kan utelate. Ingen semantiske tokens peker på dem. */
-export type OptionalScaleNames = 'brand-himmel';
+export const OPTIONAL_SCALE_NAMES = ['brand-himmel'] as const;
+export type RequiredScaleNames = (typeof REQUIRED_SCALE_NAMES)[number];
+export type OptionalScaleNames = (typeof OPTIONAL_SCALE_NAMES)[number];
 export type OriginScaleNames = RequiredScaleNames | OptionalScaleNames;
 
 export type ThemeableProperties = {
