@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import { Heading } from '@sb1/indeks-react';
 import { usePreferences } from '@site/src/preferences/PreferencesContext';
+import Pyntslider from './Sesongtema/Pyntslider';
 import styles from './PreferencesPanel.module.css';
 
 type Props = {
@@ -8,7 +9,8 @@ type Props = {
 };
 
 export function PreferencesPanel({ showHeading = true }: Props) {
-    const { preferences, setPreference, setPreferences } = usePreferences();
+    const { preferences, setPreferences } = usePreferences();
+    const sesongId = useId();
 
     // Enhver endring i panelet markerer brukeren som "onboarded" slik at
     // banneret på komponentoversikten forsvinner etter første valg.
@@ -53,12 +55,12 @@ export function PreferencesPanel({ showHeading = true }: Props) {
                 onChange={(checked) => update('ffeMigrering', checked)}
             />
 
-            <ToggleRow
-                title="Sesongpynt"
-                description="Julelys, snø og annen pynt i høytidene. Slå av hvis det forstyrrer eller gjør siden treg."
-                checked={preferences.sesongtema}
-                onChange={(checked) => setPreference('sesongtema', checked)}
-            />
+            <div className={styles.sliderRow}>
+                <Pyntslider label="Sesongpynt" describedBy={sesongId} className={styles.slider} />
+                <span id={sesongId} className={styles.description}>
+                    Julelys, snø og annen pynt i høytidene. Litt er diskré, masse er med vilje litt for mye. Skru ned eller av hvis det forstyrrer eller gjør siden treg.
+                </span>
+            </div>
         </div>
     );
 }

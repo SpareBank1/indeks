@@ -1,17 +1,28 @@
 import { useEffect, useRef } from 'react';
+import type { Sesongmengde } from '@site/src/preferences/storage';
 import styles from './Jul.module.css';
 
 const KOLONNE = 4; // px per kolonne i snødekket
-const MAKS_ANDEL = 0.6; // snødekket blir aldri høyere enn dette av vinduet
 const MÅKERADIUS = 40;
 const RASVINKEL = 1.5; // største høydeforskjell mellom naboer før snøen raser
-const VEKST = 3; // px per sekund i full snøstorm
+
+// Masse er slik snøen var før mengden kunne velges.
+// andel: snødekket blir aldri høyere enn dette av vinduet.
+// vekst: px per sekund i full snøstorm. fnugg: andel av fnuggene.
+const MENGDE: Record<Sesongmengde, { andel: number; vekst: number; fnugg: number }> = {
+    litt: { andel: 0.1, vekst: 0.5, fnugg: 0.2 },
+    passe: { andel: 0.3, vekst: 1.5, fnugg: 0.5 },
+    masse: { andel: 0.6, vekst: 3, fnugg: 1 },
+};
 
 type Fnugg = { x: number; y: number; r: number; vy: number; fase: number };
 type Sprut = { x: number; y: number; vx: number; vy: number; r: number; liv: number };
 
-export default function Snø() {
+export default function Snø({ mengde: valgt }: { mengde: Sesongmengde }) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
+    // Leses hver frame, så snødekket blir liggende når mengden endres.
+    const mengdeRef = useRef(MENGDE[valgt]);
+    mengdeRef.current = MENGDE[valgt];
 
     useEffect(() => {
         // ?snøfart=10 gjør alt ti ganger raskere, for å se på det uten å vente.
@@ -37,7 +48,7 @@ export default function Snø() {
         const φ1 = Math.random() * Math.PI * 2;
         const φ2 = Math.random() * Math.PI * 2;
         const drive = (x: number) => 1 + 0.12 * Math.sin(x / 210 + φ1) + 0.05 * Math.sin(x / 67 + φ2);
-        const tak = () => H * MAKS_ANDEL;
+        const tak = () => H * mengdeRef.current.andel;
 
         const tilpass = () => {
             const dpr = window.devicePixelRatio || 1;
@@ -68,7 +79,7 @@ export default function Snø() {
         const legg = (kolonne: number, mengde: number) => {
             for (let d = -2; d <= 2; d++) {
                 const i = kolonne + d;
-                if (i < 0 || i >= dekke.length) continue;
+                if (i < 0 || i >= dekke.length || dekke[i] >= tak()) continue;
                 dekke[i] = Math.min(tak(), dekke[i] + mengde * (1 - Math.abs(d) / 3));
             }
         };
@@ -105,7 +116,7 @@ export default function Snø() {
         // Snøen som ville lagt seg mens fanen var skjult, kommer på én gang.
         const tilbake = (stilleTid: number) => {
             if (stilleTid <= 0) return;
-            vokse((stilleTid / 1000) * VEKST * fart);
+            vokse((stilleTid / 1000) * mengdeRef.current.vekst * fart);
             sistAktiv = performance.now() - STILLE_ETTER - OPPTRAPPING;
         };
 
@@ -173,11 +184,15 @@ export default function Snø() {
             const storm = intensitet(nå);
             const mørk = document.documentElement.dataset.theme === 'dark';
 
-            const ønsket = Math.round((B / 1400) * (40 + 360 * storm) * Math.min(2, 1 + fart / 10));
+            const { andel, vekst, fnugg: fnuggAndel } = mengdeRef.current;
+            const ønsket = Math.round((B / 1400) * (40 + 360 * storm) * fnuggAndel * Math.min(2, 1 + fart / 10));
             while (fnugg.length < ønsket) fnugg.push(nyttFnugg(fnugg.length > 0));
             if (fnugg.length > ønsket + 20) fnugg.length = ønsket;
 
             if (nå < smelterTil) for (let i = 0; i < dekke.length; i++) dekke[i] = Math.max(0, dekke[i] - 4 * dt);
+            // Går mengden ned, smelter snøen ned til det nye taket i stedet for å forsvinne.
+            const t = tak();
+            for (let i = 0; i < dekke.length; i++) if (dekke[i] > t) dekke[i] = Math.max(t, dekke[i] - 2 * dt);
 
             const vind = Math.sin(nå / 4000) * 0.4 + storm * 0.6;
             ctx.clearRect(0, 0, B, H);
@@ -202,12 +217,12 @@ export default function Snø() {
             }
             ctx.fill();
 
-            if (storm > 0) vokse((VEKST * fart * storm * dt) / 60);
+            if (storm > 0) vokse((vekst * fart * storm * dt) / 60);
             ras();
             ras();
 
             // Snødekket
-            const grad = ctx.createLinearGradient(0, H * (1 - MAKS_ANDEL), 0, H);
+            const grad = ctx.createLinearGradient(0, H * (1 - andel), 0, H);
             grad.addColorStop(0, '#ffffff');
             grad.addColorStop(1, mørk ? '#c9d6e6' : '#dde7f2');
             ctx.fillStyle = grad;

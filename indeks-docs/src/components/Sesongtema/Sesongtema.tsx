@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
-import { ToggleSwitch } from '@sb1/indeks-react';
 import { usePreferences } from '@site/src/preferences/PreferencesContext';
 import { temaer } from './temaer';
 import { velgTema } from './velgTema';
+import Pyntslider from './Pyntslider';
 import type { Tema } from './typer';
 import styles from './Sesongtema.module.css';
 
 // Velges etter mount: datoen og URL-en finnes ikke under SSR.
-// Bryteren vises hele sesongen, også når pynten er av, så den kan slås på igjen.
+// Slideren vises hele sesongen, også når pynten er av, så den kan slås på igjen.
 export default function Sesongtema() {
-    const { preferences, hydrated, setPreference } = usePreferences();
+    const { preferences, hydrated } = usePreferences();
     const [tema, setTema] = useState<Tema | null>(null);
 
     useEffect(() => {
@@ -29,13 +29,9 @@ export default function Sesongtema() {
     if (!hydrated || !tema) return null;
     return (
         <>
-            {på && <tema.Komponent />}
+            {på && <tema.Komponent mengde={preferences.sesongmengde} />}
             <div className={styles.bryter}>
-                <ToggleSwitch
-                    label={tema.navn}
-                    checked={preferences.sesongtema}
-                    onChange={(e) => setPreference('sesongtema', e.target.checked)}
-                />
+                <Pyntslider label={tema.navn} />
             </div>
         </>
     );

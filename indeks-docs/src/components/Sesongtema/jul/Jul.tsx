@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import Julelys from './Julelys';
 import Snø from './Snø';
+import type { Sesongmengde } from '@site/src/preferences/storage';
 
-export default function Jul() {
+export default function Jul({ mengde }: { mengde: Sesongmengde }) {
     const [redusertBevegelse, setRedusertBevegelse] = useState(true);
 
     useEffect(() => {
@@ -15,8 +16,8 @@ export default function Jul() {
 
     return (
         <>
-            <Julelys />
-            {!redusertBevegelse && <Snø />}
+            <Julelys mengde={mengde} />
+            {!redusertBevegelse && <Snø mengde={mengde} />}
         </>
     );
 }
