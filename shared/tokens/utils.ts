@@ -98,7 +98,9 @@ export function flattenTokens(
                     ? String(child._property)
                     : currentProperty;
 
-            result = result.concat(flattenTokens(child, tokenType, nextPath, nextKeyPath, nextProperty, currentPrefixes));
+            result = result.concat(
+                flattenTokens(child, tokenType, nextPath, nextKeyPath, nextProperty, currentPrefixes)
+            );
         }
     }
     return result;

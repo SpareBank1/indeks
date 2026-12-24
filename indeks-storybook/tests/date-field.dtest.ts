@@ -19,7 +19,9 @@ test.describe('DateField med kalender', () => {
         await expect(page.getByRole('button', { name: /14\. mars 2025/ })).toBeFocused();
         await expect(page).toHaveScreenshot();
 
-        const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+        const results = await new AxeBuilder({ page })
+            .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+            .analyze();
         expect(results.violations).toEqual([]);
     });
 

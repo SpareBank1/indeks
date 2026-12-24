@@ -2,7 +2,6 @@ import { HStack } from '@sb1/indeks-react';
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-
 interface MenuItem {
     path: string;
     label: string;
@@ -17,9 +16,7 @@ export const SubMenu: React.FC<SubMenuProps> = ({ menuItems, basePath }) => {
     const [activePage, setActivePage] = React.useState<string>(`${basePath}/${menuItems[0].path}`);
     const linkStyles = (path: string) => ({
         color:
-            activePage === path
-                ? 'var(--ix-color-foreground-link-active)'
-                : 'var(--ix-color-foreground-main-subtle)',
+            activePage === path ? 'var(--ix-color-foreground-link-active)' : 'var(--ix-color-foreground-main-subtle)',
     });
 
     return (

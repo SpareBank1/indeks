@@ -36,6 +36,7 @@ jobs:
                   check-latest: true
 
             - name: Install dependencies
+              id: install
               run: pnpm install --frozen-lockfile --ignore-scripts
 
             # Egen jobb så lint-feil synes som «Lint» og ikke stopper bygget og testene.
@@ -43,6 +44,11 @@ jobs:
             # feilen stopper merge. --continue: vis feil fra alle pakker i samme runde.
             - name: Lint
               run: pnpm turbo run lint --continue
+
+            # Kjører selv om lint feiler, så begge feilene synes i samme runde.
+            - name: Formatering
+              if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+              run: pnpm format:check
 
     build:
         if: ${{ !github.event.pull_request.head.repo.fork }}

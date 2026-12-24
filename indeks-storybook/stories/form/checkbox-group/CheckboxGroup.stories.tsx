@@ -86,8 +86,14 @@ export const LangeLabels: Story = {
     ],
     render: (args) => (
         <CheckboxGroup {...args}>
-            <CheckboxButton value="post" label="POST /corporate/banking/financing/application/soknad/{soknadId}/laan/{laanId}/egenkapital" />
-            <CheckboxButton value="put" label="PUT /corporate/banking/financing/application/soknad/{soknadId}/laan/{laanId}/egenkapital/{egenkapitalId}" />
+            <CheckboxButton
+                value="post"
+                label="POST /corporate/banking/financing/application/soknad/{soknadId}/laan/{laanId}/egenkapital"
+            />
+            <CheckboxButton
+                value="put"
+                label="PUT /corporate/banking/financing/application/soknad/{soknadId}/laan/{laanId}/egenkapital/{egenkapitalId}"
+            />
             <CheckboxButton value="les" label="Les" />
         </CheckboxGroup>
     ),

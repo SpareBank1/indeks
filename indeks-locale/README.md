@@ -30,13 +30,13 @@ import { useLocale } from '@sb1/indeks-locale/react';
 const t = texts(useLocale()); // <html lang>, eller useLocale(ref) for nærmeste lang fra et element
 ```
 
-| Funksjon | Gir |
-|---|---|
-| `resolveLocale(element?)` | `nb`, `nn` eller `en` fra nærmeste `lang`, eller `<html lang>` uten element. Ellers bokmål |
-| `normalizeLocale(value)` | `nb`, `nn`, `en` eller `null` for en språkkode, også eldre koder som `no_NO_NY` |
-| `createTexts(entries)` | En funksjon som gir tekstene på ett språk. Uten språk brukes `<html lang>` |
+| Funksjon                       | Gir                                                                                                  |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `resolveLocale(element?)`      | `nb`, `nn` eller `en` fra nærmeste `lang`, eller `<html lang>` uten element. Ellers bokmål           |
+| `normalizeLocale(value)`       | `nb`, `nn`, `en` eller `null` for en språkkode, også eldre koder som `no_NO_NY`                      |
+| `createTexts(entries)`         | En funksjon som gir tekstene på ett språk. Uten språk brukes `<html lang>`                           |
 | `intlLocale(elementOrLocale?)` | Koden `Intl` skal ha: `nb-NO`, `nn-NO`, og for engelsk regionen fra `lang` (`en-US`), ellers `en-GB` |
-| `useLocale(ref?)` | Språket komponenten står i (`@sb1/indeks-locale/react`) |
-| `LocaleProvider` | Språket på serveren, der det ikke finnes noen `lang` å lese (`@sb1/indeks-locale/react`) |
+| `useLocale(ref?)`              | Språket komponenten står i (`@sb1/indeks-locale/react`)                                              |
+| `LocaleProvider`               | Språket på serveren, der det ikke finnes noen `lang` å lese (`@sb1/indeks-locale/react`)             |
 
 Dokumentasjon: [indeks-locale](https://design.sparebank1.no/docs/verktoy/indeks-locale).

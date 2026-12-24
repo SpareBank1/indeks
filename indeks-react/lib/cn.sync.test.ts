@@ -25,5 +25,5 @@ const CASES: ClassValue[][] = [
 describeInSync(
     'cn output',
     CASES.map((args) => cnReact(...args)),
-    CASES.map((args) => cnWeb(...args)),
+    CASES.map((args) => cnWeb(...args))
 );

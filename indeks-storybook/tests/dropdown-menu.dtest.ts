@@ -16,7 +16,7 @@ test.describe('DropdownMenu', () => {
     // Dropdown-tester kjører kun på desktop-chromium.
     // Mobil: tastaturnavigasjon ikke relevant. Firefox/Webkit: ustabil i Docker.
     // eslint-disable-next-line no-empty-pattern -- Playwright krever objekt-destrukturering
-    test.beforeEach(async ({ }, testInfo) => {
+    test.beforeEach(async ({}, testInfo) => {
         test.skip(testInfo.project.name !== 'desktop-chromium', 'Kun desktop-chromium');
     });
 

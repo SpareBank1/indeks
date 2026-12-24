@@ -13,15 +13,15 @@ export default function GenererFarger() {
                 <div>
                     <Heading as="h1">Generer farger</Heading>
                     <Text className="ix-mt-sm">
-                        Skriv inn en basisfarge per skala og se hele appen rethem-e seg live. Fargene
-                        genereres i runtime med <code>@sb1/indeks-tokens/generate</code>, som setter de
-                        interne <code>--ii-primitive-*</code>-variablene på dokumentet — de semantiske{' '}
-                        <code>--ix-color-*</code>-tokenene re-resolver seg selv via <code>var()</code>.
-                        Nullstill igjen fra innstillinger (tannhjulet oppe til høyre).
+                        Skriv inn en basisfarge per skala og se hele appen rethem-e seg live. Fargene genereres i
+                        runtime med <code>@sb1/indeks-tokens/generate</code>, som setter de interne{' '}
+                        <code>--ii-primitive-*</code>-variablene på dokumentet — de semantiske <code>--ix-color-*</code>
+                        -tokenene re-resolver seg selv via <code>var()</code>. Nullstill igjen fra innstillinger
+                        (tannhjulet oppe til høyre).
                     </Text>
                     <Text className="ix-mt-sm">
-                        Merk: basisfargen styrer bare <strong>fargetone og metning</strong> — lysheten
-                        settes per trinn. En mørkere basisfarge gir derfor ikke en mørkere skala.{' '}
+                        Merk: basisfargen styrer bare <strong>fargetone og metning</strong> — lysheten settes per trinn.
+                        En mørkere basisfarge gir derfor ikke en mørkere skala.{' '}
                         <LinkText href="https://design.sparebank1.no/docs/grunnleggende/tokens/fargeskalaer">
                             Les mer om hvordan fargeskalaene fungerer
                         </LinkText>

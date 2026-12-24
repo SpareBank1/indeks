@@ -30,9 +30,7 @@ describe('Button', () => {
 
     it('skal videresende type når den er satt eksplisitt', () => {
         render(<Button type="submit">Send inn</Button>);
-        expect(screen.getByRole('button', { name: 'Send inn' }).getAttribute('type')).toBe(
-            'submit'
-        );
+        expect(screen.getByRole('button', { name: 'Send inn' }).getAttribute('type')).toBe('submit');
     });
 
     it('skal videresende ekstra props til elementet', () => {
@@ -97,9 +95,6 @@ describe('Button loading-tilstand', () => {
         expect(button.getAttribute('data-loading')).toBe('true');
     });
 });
-
-
-
 
 describe('Button varianter', () => {
     it('skal sette data-variant=primary som standard', () => {

@@ -4,7 +4,9 @@ import React from 'react';
 const GridKomponent: React.FC = () => {
     return (
         <div className="ix-p-md ix-color-background-default">
-            <Heading as="h1" addRecommendedSpacing>Grid-komponent</Heading>
+            <Heading as="h1" addRecommendedSpacing>
+                Grid-komponent
+            </Heading>
 
             <Grid cols={3} gap="md" className="ix-mb-md">
                 <div className="ix-p-md ix-color-surface-main-default">1</div>
@@ -36,7 +38,9 @@ const GridKomponent: React.FC = () => {
                 ))}
             </Grid>
 
-            <Heading as="h2" addRecommendedSpacing>Colspan (12 kolonner by default)</Heading>
+            <Heading as="h2" addRecommendedSpacing>
+                Colspan (12 kolonner by default)
+            </Heading>
             <Grid gap="md" className="ix-mb-md">
                 <Grid.Item colspan={4} className="ix-p-md ix-color-surface-main-default">
                     1 (colspan=4)

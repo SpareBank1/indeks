@@ -21,7 +21,7 @@ interface DividerComponent {
  */
 export const Divider = forwardRef(function Divider(
     props: DividerProps<ElementType>,
-    ref: ForwardedRef<HTMLElement>,
+    ref: ForwardedRef<HTMLElement>
 ): JSX.Element {
     const { as: Component = 'hr', variant = 'default', className, ...restProps } = props;
 

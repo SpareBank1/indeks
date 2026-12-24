@@ -1,21 +1,18 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" theme-customizer>
-
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Indeks Eksempelapp</title>
-  <!-- Koble til CDN tidlig for ikon-SVG-ene (ix-icon henter glyfer herfra). -->
-  <link rel="preconnect" href="https://cdn.sparebank1.no" crossorigin />
-  <!-- Web components lastes fra lokal indeks-web via src/main.tsx (ikke CDN), så
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Indeks Eksempelapp</title>
+        <!-- Koble til CDN tidlig for ikon-SVG-ene (ix-icon henter glyfer herfra). -->
+        <link rel="preconnect" href="https://cdn.sparebank1.no" crossorigin />
+        <!-- Web components lastes fra lokal indeks-web via src/main.tsx (ikke CDN), så
        appen alltid speiler repoets nåværende WC-kode. -->
+    </head>
 
-</head>
-
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
-</body>
-
+    <body>
+        <div id="root"></div>
+        <script type="module" src="/src/main.tsx"></script>
+    </body>
 </html>

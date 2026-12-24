@@ -144,7 +144,7 @@
     border: 0;
     border-radius: var(--ix-border-radius-sm);
     cursor: pointer;
-    transition: 
+    transition:
         background-color var(--ix-transition-duration) var(--ix-transition-animation),
         outline-color var(--ix-transition-duration) var(--ix-transition-animation);
     outline: var(--ix-outline-width-default) var(--ix-outline-style-default, solid) transparent;

@@ -77,8 +77,7 @@
     text-decoration-thickness: 1px;
     /* Fokusringen tegnes av ::after rundt hele kortet. */
     outline: none;
-    transition:
-        text-decoration-thickness var(--ix-transition-duration) var(--ix-transition-animation);
+    transition: text-decoration-thickness var(--ix-transition-duration) var(--ix-transition-animation);
 }
 
 /* Ellers vinner vertens a:hover (0,1,1) hver gang kortet er :hover. */
@@ -122,8 +121,7 @@
 }
 
 .ix-card__nav-icon[name='arrow_forward'] {
-    transition:
-        transform var(--ix-transition-duration) var(--ix-transition-animation);
+    transition: transform var(--ix-transition-duration) var(--ix-transition-animation);
 }
 
 /* Ikonet er ikke inni lenken, så fokus fanges på kortet. :has(:focus-visible)

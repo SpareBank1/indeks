@@ -11,10 +11,7 @@ export const BackgroundBlock: React.FC<BackgroundBlockProps> = ({ className, chi
         <tr className="ix-color-background-default ix-mb-xs">
             <td className="ix-p-0">
                 <div
-                    className={clsx(
-                        'ix-flex ix-items-center ix-justify-center',
-                        className
-                    )}
+                    className={clsx('ix-flex ix-items-center ix-justify-center', className)}
                     style={{
                         width: `100px`,
                         height: `100px`,

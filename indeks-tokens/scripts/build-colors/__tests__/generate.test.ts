@@ -34,9 +34,7 @@ describe('buildColorScaleVariables med justeringer', () => {
     const oklch = (hex: string) => new Color(hex).to('oklch');
 
     it('gir samme skala som uten options når options er tomme', () => {
-        expect(buildColorScaleVariables('brand', '#0078D8', {})).toEqual(
-            buildColorScaleVariables('brand', '#0078D8')
-        );
+        expect(buildColorScaleVariables('brand', '#0078D8', {})).toEqual(buildColorScaleVariables('brand', '#0078D8'));
     });
 
     it('overstyrer lysstyrken bare på angitt trinn', () => {
@@ -87,10 +85,7 @@ describe('colorScaleVariablesToCss', () => {
     });
 
     it('bruker angitt selektor', () => {
-        const css = colorScaleVariablesToCss(
-            { '--ii-primitive-brand-500': '#123456' },
-            { selector: '.min-merkevare' }
-        );
+        const css = colorScaleVariablesToCss({ '--ii-primitive-brand-500': '#123456' }, { selector: '.min-merkevare' });
         expect(css).toBe('.min-merkevare {\n  --ii-primitive-brand-500: #123456;\n}');
     });
 });

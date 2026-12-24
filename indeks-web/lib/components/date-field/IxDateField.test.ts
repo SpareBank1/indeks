@@ -277,9 +277,17 @@ describe('IxDateField', () => {
     });
 
     it('har innebygd navn på knappen ut fra nærmeste lang', () => {
-        expect(toggleOf(mount(`<ix-date-field>${FIELD}</ix-date-field>`)).getAttribute('aria-label')).toBe('Åpne kalender');
-        expect(toggleOf(mount(`<div lang="nn-NO"><ix-date-field>${FIELD}</ix-date-field></div>`)).getAttribute('aria-label')).toBe('Opne kalender');
-        expect(toggleOf(mount(`<ix-date-field lang="en-GB">${FIELD}</ix-date-field>`)).getAttribute('aria-label')).toBe('Open calendar');
+        expect(toggleOf(mount(`<ix-date-field>${FIELD}</ix-date-field>`)).getAttribute('aria-label')).toBe(
+            'Åpne kalender'
+        );
+        expect(
+            toggleOf(mount(`<div lang="nn-NO"><ix-date-field>${FIELD}</ix-date-field></div>`)).getAttribute(
+                'aria-label'
+            )
+        ).toBe('Opne kalender');
+        expect(toggleOf(mount(`<ix-date-field lang="en-GB">${FIELD}</ix-date-field>`)).getAttribute('aria-label')).toBe(
+            'Open calendar'
+        );
     });
 
     describe('kalendermodus', () => {
@@ -314,7 +322,9 @@ describe('IxDateField', () => {
 
         it('åpner popup med kalender på valgt dato og flytter fokus inn', () => {
             stubMedia(true);
-            const el = mount(`<ix-date-field value="2026-03-14" min="2026-01-01" data-disabled-dates="2026-03-20" data-prev-label="Tilbake">${FIELD}</ix-date-field>`);
+            const el = mount(
+                `<ix-date-field value="2026-03-14" min="2026-01-01" data-disabled-dates="2026-03-20" data-prev-label="Tilbake">${FIELD}</ix-date-field>`
+            );
             toggleOf(el).click();
             const popup = popupOf(el)!;
             expect(popup.hidden).toBe(false);

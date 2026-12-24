@@ -158,7 +158,9 @@ describe('Combobox', () => {
         it('single: feltet og den skjulte select-en følger ny value', () => {
             const { container, rerender } = renderCombobox({ name: 'land', value: 'no', onChange: () => {} });
             expect(input(container).value).toBe('Norge');
-            rerender(<Combobox label="Land" options={OPTIONS} noHitsText="x" name="land" value="se" onChange={() => {}} />);
+            rerender(
+                <Combobox label="Land" options={OPTIONS} noHitsText="x" name="land" value="se" onChange={() => {}} />
+            );
             expect(input(container).value).toBe('Sverige');
             expect(select(container).value).toBe('se');
         });

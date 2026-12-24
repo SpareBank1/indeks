@@ -28,7 +28,7 @@ describe('ReadMore', () => {
         const { container } = render(
             <ReadMore label="Les mer" defaultOpen>
                 Innhold
-            </ReadMore>,
+            </ReadMore>
         );
         expect((container.firstElementChild as HTMLDetailsElement).open).toBe(true);
     });
@@ -37,7 +37,7 @@ describe('ReadMore', () => {
         const { container } = render(
             <ReadMore label="Les mer" className="custom">
                 Innhold
-            </ReadMore>,
+            </ReadMore>
         );
         expect(container.firstElementChild?.classList.contains('custom')).toBe(true);
     });
@@ -47,7 +47,7 @@ describe('ReadMore', () => {
         render(
             <ReadMore ref={ref} label="Les mer">
                 Innhold
-            </ReadMore>,
+            </ReadMore>
         );
         expect(ref.current?.classList.contains('ix-read-more')).toBe(true);
     });
@@ -56,7 +56,7 @@ describe('ReadMore', () => {
         const { container } = render(
             <ReadMore label="Les mer" id="vilkar" lang="nb" data-testid="rm" onToggle={() => {}}>
                 Innhold
-            </ReadMore>,
+            </ReadMore>
         );
         const details = container.querySelector('details')!;
         expect(details.id).toBe('vilkar');

@@ -114,7 +114,9 @@ export function createPatternFormatter(pattern: string): FieldFormatter {
     // Separator-tegnene patternet setter inn (literal-tokens). parse fjerner kun
     // disse. En slot-definisjon som også kan matche et separator-tegn ville vært
     // tvetydig, men patternene våre bruker mellomrom/punktum som ingen slot matcher.
-    const separators = new Set(tokens.filter((t) => t.type === 'literal').map((t) => (t as Extract<PatternToken, { type: 'literal' }>).value));
+    const separators = new Set(
+        tokens.filter((t) => t.type === 'literal').map((t) => (t as Extract<PatternToken, { type: 'literal' }>).value)
+    );
 
     return {
         parse(display: string): string {
@@ -252,7 +254,9 @@ export function createDateFormatter(): FieldFormatter {
  * Rå verdi = siffer med valgfritt desimalskilletegn (`decimalSeparator`), uten
  * tusenskille: `"1234567,89"`. Visning = med tusenskille: `"1 234 567,89"`.
  */
-export function createAmountFormatter(options: { groupSeparator?: string; decimalSeparator?: string } = {}): FieldFormatter {
+export function createAmountFormatter(
+    options: { groupSeparator?: string; decimalSeparator?: string } = {}
+): FieldFormatter {
     const group = options.groupSeparator ?? ' ';
     const decimal = options.decimalSeparator ?? ',';
 

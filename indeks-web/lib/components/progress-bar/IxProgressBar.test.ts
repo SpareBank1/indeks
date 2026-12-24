@@ -134,7 +134,7 @@ describe('IxProgressBar', () => {
 
         it('viser check-badge foran støtteteksten', () => {
             const el = mount(
-                `<ix-progress-bar value="100" data-state="success" label="Opplasting" data-support-text="Dokumentene er lastet opp."></ix-progress-bar>`,
+                `<ix-progress-bar value="100" data-state="success" label="Opplasting" data-support-text="Dokumentene er lastet opp."></ix-progress-bar>`
             );
             const support = el.querySelector('.ix-progress-bar__support')!;
             const icon = support.firstElementChild!;
@@ -147,7 +147,7 @@ describe('IxProgressBar', () => {
 
         it('har ikke ikon i headeren, og labelen blir stående', () => {
             const el = mount(
-                `<ix-progress-bar value="100" data-state="success" label="Opplasting" data-support-text="Ferdig."></ix-progress-bar>`,
+                `<ix-progress-bar value="100" data-state="success" label="Opplasting" data-support-text="Ferdig."></ix-progress-bar>`
             );
             const header = el.querySelector<HTMLElement>('.ix-progress-bar__header')!;
             expect(header.hidden).toBe(false);
@@ -181,7 +181,7 @@ describe('IxProgressBar', () => {
 
         it('viser close-badge foran støtteteksten', () => {
             const el = mount(
-                `<ix-progress-bar value="60" data-state="error" data-support-text="Opplastingen feilet."></ix-progress-bar>`,
+                `<ix-progress-bar value="60" data-state="error" data-support-text="Opplastingen feilet."></ix-progress-bar>`
             );
             const support = el.querySelector('.ix-progress-bar__support')!;
             const icon = support.querySelector('ix-icon')!;
@@ -210,7 +210,7 @@ describe('IxProgressBar', () => {
 
         it('går tilbake til active: gjenoppretter role og fjerner ValidationMessage', () => {
             const el = mount(
-                `<ix-progress-bar value="80" data-state="error" data-support-text="Feilet."></ix-progress-bar>`,
+                `<ix-progress-bar value="80" data-state="error" data-support-text="Feilet."></ix-progress-bar>`
             );
             expect(el.querySelector('ix-icon')).not.toBeNull();
             el.setAttribute('data-state', 'active');
@@ -221,7 +221,7 @@ describe('IxProgressBar', () => {
 
         it('går fra error til success: bytter ikon og status', () => {
             const el = mount(
-                `<ix-progress-bar value="80" data-state="error" data-support-text="Feilet."></ix-progress-bar>`,
+                `<ix-progress-bar value="80" data-state="error" data-support-text="Feilet."></ix-progress-bar>`
             );
             el.setAttribute('data-state', 'success');
             const support = el.querySelector('.ix-progress-bar__support')!;
@@ -234,7 +234,7 @@ describe('IxProgressBar', () => {
     describe('kollisjon med skjemafelt', () => {
         it('setter aldri data-field, så ix-field og gruppene ikke tar meldingen for sin egen', () => {
             const el = mount(
-                `<ix-progress-bar value="60" data-state="error" data-support-text="Opplastingen feilet."></ix-progress-bar>`,
+                `<ix-progress-bar value="60" data-state="error" data-support-text="Opplastingen feilet."></ix-progress-bar>`
             );
             expect(el.querySelector('[data-field]')).toBeNull();
             el.setAttribute('data-state', 'success');
@@ -288,9 +288,7 @@ describe('IxProgressBar', () => {
         }
 
         it('bruker role=img og baker prosent inn i aria-label på iOS', () => {
-            const spy = stubUserAgent(
-                'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15',
-            );
+            const spy = stubUserAgent('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15');
             const el = mount(`<ix-progress-bar value="25" label="Laster opp"></ix-progress-bar>`);
             expect(el.getAttribute('role')).toBe('img');
             // Hardt mellomrom (U+00A0) foran %-tegnet, som i header-verdien.
@@ -301,22 +299,18 @@ describe('IxProgressBar', () => {
         });
 
         it('foretrekker valueText i iOS-label', () => {
-            const spy = stubUserAgent(
-                'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15',
-            );
+            const spy = stubUserAgent('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15');
             const el = mount(
-                `<ix-progress-bar value="25" label="Laster opp" data-value-text="25 av 100"></ix-progress-bar>`,
+                `<ix-progress-bar value="25" label="Laster opp" data-value-text="25 av 100"></ix-progress-bar>`
             );
             expect(el.getAttribute('aria-label')).toBe('Laster opp, 25 av 100');
             spy.mockRestore();
         });
 
         it('beholder aria-describedby for støttetekst på iOS', () => {
-            const spy = stubUserAgent(
-                'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15',
-            );
+            const spy = stubUserAgent('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15');
             const el = mount(
-                `<ix-progress-bar value="25" label="Laster opp" data-support-text="Vent litt"></ix-progress-bar>`,
+                `<ix-progress-bar value="25" label="Laster opp" data-support-text="Vent litt"></ix-progress-bar>`
             );
             const support = el.querySelector('.ix-progress-bar__support')!;
             expect(el.getAttribute('aria-describedby')).toBe(support.id);
@@ -324,9 +318,7 @@ describe('IxProgressBar', () => {
         });
 
         it('beholder role=progressbar på ikke-iOS', () => {
-            const spy = stubUserAgent(
-                'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120',
-            );
+            const spy = stubUserAgent('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120');
             const el = mount(`<ix-progress-bar value="25" label="Laster opp"></ix-progress-bar>`);
             expect(el.getAttribute('role')).toBe('progressbar');
             expect(el.getAttribute('aria-valuenow')).toBe('25');
@@ -346,7 +338,7 @@ describe('IxProgressBar', () => {
         it('advarer ikke når success har støttetekst', () => {
             const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
             mount(
-                `<ix-progress-bar value="100" data-state="success" label="Ferdig" data-support-text="Alt lastet opp"></ix-progress-bar>`,
+                `<ix-progress-bar value="100" data-state="success" label="Ferdig" data-support-text="Alt lastet opp"></ix-progress-bar>`
             );
             expect(warn).not.toHaveBeenCalled();
             warn.mockRestore();

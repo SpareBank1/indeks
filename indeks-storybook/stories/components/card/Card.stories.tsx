@@ -34,7 +34,13 @@ export const SmallLeading: Story = {
     name: 'Small med leading',
     render: () => (
         <VStack align="stretch" gap="md">
-            <Card href="#" subtitle="1234 56 78901" title="Ikon" leading={<Icon name="account_balance" />} leadingType="icon" />
+            <Card
+                href="#"
+                subtitle="1234 56 78901"
+                title="Ikon"
+                leading={<Icon name="account_balance" />}
+                leadingType="icon"
+            />
             <Card
                 href="#"
                 subtitle="1234 56 78901"
@@ -42,7 +48,13 @@ export const SmallLeading: Story = {
                 leading={<Icon name="account_balance" />}
                 leadingType="icon-background"
             />
-            <Card href="#" subtitle="1234 56 78901" title="Illustrasjon" leading={<Illustrasjon size={40} />} leadingType="illustration" />
+            <Card
+                href="#"
+                subtitle="1234 56 78901"
+                title="Illustrasjon"
+                leading={<Illustrasjon size={40} />}
+                leadingType="illustration"
+            />
         </VStack>
     ),
 };
@@ -150,7 +162,12 @@ export const HTML: Story = {
                 <div className="ix-card__content">
                     <div className="ix-card__heading">
                         <h3 className="ix-card__title">
-                            <a className="ix-card__link" href="https://www.sparebank1.no" target="_blank" rel="noopener noreferrer">
+                            <a
+                                className="ix-card__link"
+                                href="https://www.sparebank1.no"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 Boliglån <span className="ix-sr-only">(åpnes i ny fane)</span>
                             </a>
                         </h3>

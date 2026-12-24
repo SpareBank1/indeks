@@ -185,7 +185,7 @@ if (missing.length > 0) {
         `Fant ikke ${missing.map((source) => source.path).join(', ')}.\n` +
             `${flere ? 'Filene er' : 'Den er'} generert, og uten ${flere ? 'dem' : 'den'} vet ikke` +
             ' sjekken hvilke navn som finnes.\n' +
-            `Kjør ${builds.map((name) => `\`pnpm --filter ${name} run build\``).join(' og ')} først.`,
+            `Kjør ${builds.map((name) => `\`pnpm --filter ${name} run build\``).join(' og ')} først.`
     );
     process.exit(2);
 }
@@ -237,7 +237,6 @@ if (process.env.GITHUB_ACTIONS) {
     }
 }
 console.error(
-    `\n${problems.length} treff. Rett navnet, eller gi var() en fallback hvis navnet` +
-        ' med vilje kan være usatt.\n',
+    `\n${problems.length} treff. Rett navnet, eller gi var() en fallback hvis navnet` + ' med vilje kan være usatt.\n'
 );
 process.exit(1);

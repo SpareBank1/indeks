@@ -6,7 +6,7 @@ const ffeNavn = (sti: string) => migreringForSide(sti).flatMap((r) => r.rad.ffe.
 describe('migreringForSide', () => {
     it('finner FFE-komponentene en side erstatter', () => {
         expect(ffeNavn('/docs/komponenter/button')).toEqual(
-            expect.arrayContaining(['PrimaryButton', 'SecondaryButton', 'TertiaryButton']),
+            expect.arrayContaining(['PrimaryButton', 'SecondaryButton', 'TertiaryButton'])
         );
     });
 

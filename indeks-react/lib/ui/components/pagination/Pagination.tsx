@@ -46,8 +46,7 @@ function getSteps({
     boundaryCount = 1,
     siblingCount = 1,
 }: Pick<PaginationProps, 'page' | 'count' | 'boundaryCount' | 'siblingCount'>): Step[] {
-    const range = (start: number, end: number) =>
-        Array.from({ length: end - start + 1 }, (_, i) => start + i);
+    const range = (start: number, end: number) => Array.from({ length: end - start + 1 }, (_, i) => start + i);
 
     if (count <= (boundaryCount + siblingCount) * 2 + 3) {
         return range(1, count);
@@ -58,7 +57,7 @@ function getSteps({
 
     const siblingsStart = Math.max(
         Math.min(page - siblingCount, count - boundaryCount - siblingCount * 2 - 1),
-        boundaryCount + 2,
+        boundaryCount + 2
     );
     const siblingsEnd = siblingsStart + siblingCount * 2;
 
@@ -98,7 +97,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
         'aria-label': ariaLabel,
         ...rest
     },
-    ref,
+    ref
 ): JSX.Element | null {
     const navRef = useRef<HTMLElement>(null);
     const setRef = useCallback(
@@ -107,7 +106,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
             if (typeof ref === 'function') ref(node);
             else if (ref) ref.current = node;
         },
-        [ref],
+        [ref]
     );
     const texts = TEXTS(useLocale(navRef));
     const previous = previousLabel ?? texts.previous;
@@ -123,12 +122,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
     const isLastPage = page === count;
 
     return (
-        <nav
-            {...rest}
-            ref={setRef}
-            className={cn('ix-pagination', className)}
-            aria-label={ariaLabel ?? texts.nav}
-        >
+        <nav {...rest} ref={setRef} className={cn('ix-pagination', className)} aria-label={ariaLabel ?? texts.nav}>
             <ul className="ix-pagination__list">
                 <li>
                     <button
@@ -163,7 +157,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
                                 {step}
                             </button>
                         </li>
-                    ),
+                    )
                 )}
                 <li>
                     <button

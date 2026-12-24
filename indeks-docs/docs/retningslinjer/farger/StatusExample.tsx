@@ -5,13 +5,7 @@ import './status-example.css';
 const StatusExample: React.FC = () => {
     const [selectedStatus, setSelectedStatus] = useState('neutral');
 
-    const statusOptions = [
-        'neutral',
-        'info',
-        'success',
-        'warning',
-        'danger',
-    ];
+    const statusOptions = ['neutral', 'info', 'success', 'warning', 'danger'];
 
     return (
         <div className="ix-w-md ix-my-md">

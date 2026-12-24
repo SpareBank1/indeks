@@ -48,7 +48,7 @@ export type HeadingProps = React.ComponentProps<HeadingElement> & {
 
 export const Heading = forwardRef(function Heading(
     { as, className, size, addRecommendedSpacing, ...rest }: HeadingProps,
-    ref: ForwardedRef<HTMLHeadingElement>,
+    ref: ForwardedRef<HTMLHeadingElement>
 ) {
     const Component = as;
     const headingSize = size ?? getsizeFromElement(as);

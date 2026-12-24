@@ -16,10 +16,7 @@ export function rgbToHex({ r, g, b, ...rest }: RGB | RGBA) {
  * Compares two colors for approximate equality since converting between Figma RGBA objects (from 0 -> 1) and
  * hex colors can result in slight differences.
  */
-export function colorApproximatelyEqual(
-    colorA: RGB | RGBA,
-    colorB: RGB | RGBA,
-) {
+export function colorApproximatelyEqual(colorA: RGB | RGBA, colorB: RGB | RGBA) {
     return rgbToHex(colorA) === rgbToHex(colorB);
 }
 
@@ -34,12 +31,11 @@ export function parseColor(color: string): RGB | RGBA {
             hexValue.length === 3 || hexValue.length === 4
                 ? hexValue
                       .split('')
-                      .map(char => char + char)
+                      .map((char) => char + char)
                       .join('')
                 : hexValue;
 
-        const alphaValue =
-            expandedHex.length === 8 ? expandedHex.slice(6, 8) : undefined;
+        const alphaValue = expandedHex.length === 8 ? expandedHex.slice(6, 8) : undefined;
 
         return {
             r: parseInt(expandedHex.slice(0, 2), 16) / 255,

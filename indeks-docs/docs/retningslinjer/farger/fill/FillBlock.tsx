@@ -33,7 +33,9 @@ export const FillBlock: React.FC<FillBlockProps> = ({ variant, strength = 'defau
                     }}
                 >
                     {variant.charAt(0).toUpperCase() + variant.slice(1)}
-                    {strength !== '' && strength !== 'default' ? ` - ${strength.charAt(0).toUpperCase() + strength.slice(1)}` : ''}
+                    {strength !== '' && strength !== 'default'
+                        ? ` - ${strength.charAt(0).toUpperCase() + strength.slice(1)}`
+                        : ''}
                 </div>
             </td>
             <td className="ix-p-sm ix-color-surface-main-default" style={{ minWidth: '20vw' }}>

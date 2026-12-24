@@ -73,11 +73,14 @@ describe('sokKomponenter', () => {
     });
 
     it('finner undersider på tittelen', () => {
-        expect(sokKomponenter('radio chip')[0]).toMatchObject({ href: '/docs/komponenter/chip/radio', tittel: 'Radio chip' });
+        expect(sokKomponenter('radio chip')[0]).toMatchObject({
+            href: '/docs/komponenter/chip/radio',
+            tittel: 'Radio chip',
+        });
         expect(sokKomponenter('radio chip')[0].treffPå).toBeUndefined();
         expect(sokKomponenter('removable chip')[0].tittel).toBe('Removable chip');
         expect(sokKomponenter('chip').map((t) => t.tittel ?? t.komponent.navn)).toEqual(
-            expect.arrayContaining(['Chip', 'Checkbox chip', 'Radio chip']),
+            expect.arrayContaining(['Chip', 'Checkbox chip', 'Radio chip'])
         );
     });
 

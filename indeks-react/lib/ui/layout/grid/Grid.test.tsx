@@ -12,7 +12,11 @@ describe('Grid', () => {
 
     it('sender ref til elementet fra as', () => {
         const ref = createRef<HTMLElement>();
-        render(<Grid as="section" ref={ref}>test</Grid>);
+        render(
+            <Grid as="section" ref={ref}>
+                test
+            </Grid>
+        );
         expect(ref.current?.tagName).toBe('SECTION');
     });
 
@@ -84,7 +88,7 @@ describe('Grid', () => {
         const { container } = render(
             <Grid as="div" cols={4}>
                 Innhold
-            </Grid>,
+            </Grid>
         );
         const div = container.querySelector('div');
         expect(div?.classList.contains('ix-grid-cols-4')).toBe(true);
@@ -94,7 +98,7 @@ describe('Grid', () => {
         const { container } = render(
             <Grid as="div" cols="auto-fit-lg">
                 Innhold
-            </Grid>,
+            </Grid>
         );
         const div = container.querySelector('div');
         expect(div?.classList.contains('ix-grid-auto-fit-lg')).toBe(true);
@@ -104,7 +108,7 @@ describe('Grid', () => {
         const { container } = render(
             <Grid as="div" rows={3}>
                 Innhold
-            </Grid>,
+            </Grid>
         );
         const div = container.querySelector('div');
         expect(div?.classList.contains('ix-grid-rows-3')).toBe(true);
@@ -114,7 +118,7 @@ describe('Grid', () => {
         const { container } = render(
             <Grid as="div" align="stretch">
                 Innhold
-            </Grid>,
+            </Grid>
         );
         const div = container.querySelector('div');
         expect(div?.classList.contains('ix-grid-align-stretch')).toBe(true);
@@ -124,7 +128,7 @@ describe('Grid', () => {
         const { container } = render(
             <Grid as="div" justify="center">
                 Innhold
-            </Grid>,
+            </Grid>
         );
         const div = container.querySelector('div');
         expect(div?.classList.contains('ix-grid-justify-center')).toBe(true);
@@ -134,7 +138,7 @@ describe('Grid', () => {
         const { container } = render(
             <Grid as="div" inline>
                 Innhold
-            </Grid>,
+            </Grid>
         );
         const div = container.querySelector('div');
         expect(div?.classList.contains('ix-inline-grid')).toBe(true);
@@ -144,7 +148,7 @@ describe('Grid', () => {
         const { container } = render(
             <Grid as="div" gap="md">
                 Innhold
-            </Grid>,
+            </Grid>
         );
         const div = container.querySelector('div');
         expect(div?.className).not.toContain('ix-gap-');
@@ -154,7 +158,7 @@ describe('Grid', () => {
         const { container } = render(
             <Grid as="div" className="custom">
                 Innhold
-            </Grid>,
+            </Grid>
         );
         const div = container.querySelector('div');
         expect(div?.classList.contains('custom')).toBe(true);
@@ -200,7 +204,7 @@ describe('Grid.Item', () => {
         const { container } = render(
             <Grid.Item colspan={6} rowspan={2}>
                 Innhold
-            </Grid.Item>,
+            </Grid.Item>
         );
         const item = container.querySelector('div');
         expect(item?.classList.contains('ix-col-span-6')).toBe(true);
@@ -217,7 +221,7 @@ describe('Grid.Item', () => {
         const { container } = render(
             <Grid.Item as="section" colspan={3}>
                 Innhold
-            </Grid.Item>,
+            </Grid.Item>
         );
         const section = container.querySelector('section');
         expect(section).toBeTruthy();

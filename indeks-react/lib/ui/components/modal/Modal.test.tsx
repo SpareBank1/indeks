@@ -41,7 +41,7 @@ function renderModal(props: Partial<React.ComponentProps<typeof Modal>> = {}) {
                     <button>Slett</button>
                 </Modal.ButtonGroup>
             </Modal.Footer>
-        </Modal>,
+        </Modal>
     );
     return { onOpenChange, ...result };
 }
@@ -70,7 +70,7 @@ describe('Modal', () => {
         rerender(
             <Modal open={false} onOpenChange={vi.fn()}>
                 <Modal.Body>tom</Modal.Body>
-            </Modal>,
+            </Modal>
         );
         expect(dialog.open).toBe(false);
     });
@@ -87,7 +87,7 @@ describe('Modal', () => {
         const { container } = render(
             <Modal open onOpenChange={vi.fn()}>
                 <Modal.Body>Uten tittel</Modal.Body>
-            </Modal>,
+            </Modal>
         );
         expect(container.querySelector('dialog')!.getAttribute('aria-labelledby')).toBeNull();
     });
@@ -98,7 +98,7 @@ describe('Modal', () => {
                 <Modal.Body>
                     <Modal.Description>En beskrivelse</Modal.Description>
                 </Modal.Body>
-            </Modal>,
+            </Modal>
         );
         const dialog = container.querySelector('dialog')!;
         const description = container.querySelector('.ix-modal__description')!;
@@ -119,7 +119,7 @@ describe('Modal', () => {
         rerender(
             <Modal open onOpenChange={vi.fn()} size="large">
                 <Modal.Body>x</Modal.Body>
-            </Modal>,
+            </Modal>
         );
         expect(dialog.getAttribute('data-size')).toBe('large');
     });
@@ -186,7 +186,7 @@ describe('Modal', () => {
         rerender(
             <Modal open={false} onOpenChange={vi.fn()}>
                 <Modal.Body>tom</Modal.Body>
-            </Modal>,
+            </Modal>
         );
 
         expect(dialog.open).toBe(false);
@@ -228,7 +228,7 @@ describe('Modal', () => {
                 <Modal open onOpenChange={onOpenChange}>
                     <Modal.Body>x</Modal.Body>
                 </Modal>
-            </StrictMode>,
+            </StrictMode>
         );
         expect(container.querySelector('dialog')!.open).toBe(true);
         expect(onOpenChange).not.toHaveBeenCalled();
@@ -238,7 +238,7 @@ describe('Modal', () => {
         const { container } = render(
             <Modal defaultOpen>
                 <Modal.Body>x</Modal.Body>
-            </Modal>,
+            </Modal>
         );
         expect(container.querySelector('dialog')!.open).toBe(true);
     });
@@ -247,7 +247,7 @@ describe('Modal', () => {
         const { container } = render(
             <Modal>
                 <Modal.Body>x</Modal.Body>
-            </Modal>,
+            </Modal>
         );
         expect(container.querySelector('dialog')!.open).toBe(false);
     });
@@ -259,7 +259,7 @@ describe('Modal', () => {
                     <Modal.CloseButton label="Lukk" />
                 </Modal.Header>
                 <Modal.Body>x</Modal.Body>
-            </Modal>,
+            </Modal>
         );
         const dialog = container.querySelector('dialog')!;
         expect(dialog.open).toBe(true);
@@ -276,7 +276,7 @@ describe('Modal', () => {
                     <Modal.CloseButton label="Lukk" />
                 </Modal.Header>
                 <Modal.Body>x</Modal.Body>
-            </Modal>,
+            </Modal>
         );
         fireEvent.click(screen.getByRole('button', { name: 'Lukk' }));
         expect(onOpenChange).toHaveBeenCalledWith(false);
@@ -292,7 +292,7 @@ describe('Modal', () => {
                     <Modal.CloseButton label="Lukk" />
                 </Modal.Header>
                 <Modal.Body>x</Modal.Body>
-            </Modal>,
+            </Modal>
         );
         const dialog = container.querySelector('dialog')!;
         fireEvent.click(screen.getByRole('button', { name: 'Lukk' }));
@@ -314,7 +314,7 @@ describe('Modal', () => {
                     <Modal.Title id="min-tittel">Tittel</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>x</Modal.Body>
-            </Modal>,
+            </Modal>
         );
         const dialog = container.querySelector('dialog')!;
         expect(dialog.getAttribute('aria-labelledby')).toBe('min-tittel');
@@ -327,7 +327,7 @@ describe('Modal', () => {
                 <Modal.Body>
                     <Modal.Description id="min-beskrivelse">Beskrivelse</Modal.Description>
                 </Modal.Body>
-            </Modal>,
+            </Modal>
         );
         const dialog = container.querySelector('dialog')!;
         expect(dialog.getAttribute('aria-describedby')).toBe('min-beskrivelse');
@@ -338,7 +338,7 @@ describe('Modal', () => {
         render(
             <Modal ref={ref} open onOpenChange={vi.fn()}>
                 <Modal.Body>x</Modal.Body>
-            </Modal>,
+            </Modal>
         );
         expect(ref.current?.tagName.toLowerCase()).toBe('dialog');
     });
@@ -361,7 +361,7 @@ describe('Modal', () => {
                             <Modal.Body data-testid="indre">Indre</Modal.Body>
                         </Modal>
                     </Modal.Body>
-                </Modal>,
+                </Modal>
             );
             const inner = screen.getByTestId('indre').closest('dialog')!;
             return { onOuter, onInner, inner };
@@ -390,7 +390,7 @@ describe('Modal', () => {
             render(
                 <Modal ref={ref} id="m" lang="en" data-testid="dlg" className="egen" style={{ color: 'red' }}>
                     <Modal.Title>Tittel</Modal.Title>
-                </Modal>,
+                </Modal>
             );
             const dialog = screen.getByTestId('dlg');
             expect(dialog.id).toBe('m');
@@ -406,7 +406,7 @@ describe('Modal', () => {
             render(
                 <Modal open onOpenChange={onOpenChange} onClose={onClose} data-testid="dlg">
                     <Modal.Title>Tittel</Modal.Title>
-                </Modal>,
+                </Modal>
             );
             fireEvent(screen.getByTestId('dlg'), new Event('close'));
             expect(onClose).toHaveBeenCalledTimes(1);

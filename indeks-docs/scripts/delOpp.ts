@@ -15,18 +15,20 @@ export type Seksjon = {
 const OVERSKRIFT = /^(#{1,3}) (.*?)(?:\[\u200b\]\(#([^\s)]+)[^)]*\))?\s*$/;
 
 function rens(linje: string): string {
-    return linje
-        .replace(/<!-- -->/g, '')
-        .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
-        // llms-txt escaper tegn som `\~16px` og `\[tittel]`.
-        .replace(/\\([\\`*_{}[\]()#+\-.!|~<>"])/g, '$1')
-        .replace(/[*`]/g, '')
-        .replace(/\|/g, ' ')
-        .replace(/^\s*(?:[-+]|\d+\.)\s+/, '')
-        .replace(/\s+/g, ' ')
-        .replace(/ ([,.:;)])(?=\s|$)/g, '$1')
-        .replace(/\( /g, '(')
-        .trim();
+    return (
+        linje
+            .replace(/<!-- -->/g, '')
+            .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+            // llms-txt escaper tegn som `\~16px` og `\[tittel]`.
+            .replace(/\\([\\`*_{}[\]()#+\-.!|~<>"])/g, '$1')
+            .replace(/[*`]/g, '')
+            .replace(/\|/g, ' ')
+            .replace(/^\s*(?:[-+]|\d+\.)\s+/, '')
+            .replace(/\s+/g, ' ')
+            .replace(/ ([,.:;)])(?=\s|$)/g, '$1')
+            .replace(/\( /g, '(')
+            .trim()
+    );
 }
 
 /** Deler en markdown-side fra bygget i én seksjon per h2 og h3. */

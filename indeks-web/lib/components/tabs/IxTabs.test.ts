@@ -180,7 +180,6 @@ describe('IxTabs — aktivering', () => {
         tabs(el)[0].click(); // allerede valgt
         expect(handler).not.toHaveBeenCalled();
     });
-
 });
 
 describe('IxTabs — tastaturnavigasjon (manuell aktivering)', () => {

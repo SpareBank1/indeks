@@ -13,7 +13,9 @@
     color: var(--ix-color-foreground-main-default);
 }
 
-:is(ix-phone-number-field, .ix-phone-number-field):is([data-state='error'], [aria-invalid='true']) [data-field='legend'] ix-icon {
+:is(ix-phone-number-field, .ix-phone-number-field):is([data-state='error'], [aria-invalid='true'])
+    [data-field='legend']
+    ix-icon {
     color: var(--ix-color-foreground-danger-default);
 }
 

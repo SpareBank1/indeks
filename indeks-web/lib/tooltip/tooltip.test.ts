@@ -122,8 +122,15 @@ describe('tooltip', () => {
             const btn = createTrigger();
             // Simuler at trigger er midt paa siden saa det er plass over
             vi.spyOn(btn, 'getBoundingClientRect').mockReturnValue({
-                top: 400, bottom: 420, left: 100, right: 200,
-                width: 100, height: 20, x: 100, y: 400, toJSON: () => ({})
+                top: 400,
+                bottom: 420,
+                left: 100,
+                right: 200,
+                width: 100,
+                height: 20,
+                x: 100,
+                y: 400,
+                toJSON: () => ({}),
             });
             btn.dispatchEvent(new FocusEvent('focusin', { bubbles: true, relatedTarget: null }));
 

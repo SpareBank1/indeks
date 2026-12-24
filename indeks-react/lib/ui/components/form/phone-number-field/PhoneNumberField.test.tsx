@@ -79,7 +79,9 @@ describe('PhoneNumberField', () => {
         expect(numberInput()?.getAttribute('aria-describedby')?.split(' ')).toContain(groupError()!.id);
         expect(countryInput()?.hasAttribute('aria-invalid')).toBe(false);
         // Feilen står bare på feltet, så skjermleseren ikke leser den to ganger.
-        expect(document.querySelector('ix-phone-number-field')?.getAttribute('aria-describedby') ?? '').not.toContain(groupError()!.id);
+        expect(document.querySelector('ix-phone-number-field')?.getAttribute('aria-describedby') ?? '').not.toContain(
+            groupError()!.id
+        );
     });
 
     it('viser landkode-feilen og markerer landvelgeren', async () => {
@@ -101,7 +103,10 @@ describe('PhoneNumberField', () => {
     });
 
     it('flytter markeringen til nummeret når landkoden blir rettet', async () => {
-        const { rerender } = renderField({ countryErrorMessage: 'Velg landkode', errorMessage: 'Skriv inn et gyldig telefonnummer' });
+        const { rerender } = renderField({
+            countryErrorMessage: 'Velg landkode',
+            errorMessage: 'Skriv inn et gyldig telefonnummer',
+        });
         await Promise.resolve();
         rerender(
             <PhoneNumberField
@@ -122,7 +127,14 @@ describe('PhoneNumberField', () => {
     it('rydder markeringen når feilen er borte', async () => {
         const { rerender } = renderField({ errorMessage: 'Skriv inn et gyldig telefonnummer' });
         await Promise.resolve();
-        rerender(<PhoneNumberField label="Mobilnummer" countryLabel="Landkode" numberLabel="Telefonnummer" noHitsText="Ingen treff" />);
+        rerender(
+            <PhoneNumberField
+                label="Mobilnummer"
+                countryLabel="Landkode"
+                numberLabel="Telefonnummer"
+                noHitsText="Ingen treff"
+            />
+        );
         await Promise.resolve();
         expect(groupError()?.textContent).toBe('');
         expect(numberInput()?.hasAttribute('aria-invalid')).toBe(false);
@@ -155,7 +167,9 @@ describe('PhoneNumberField', () => {
 
     it('forhåndsvelger land via defaultCountryCode', () => {
         renderField({ defaultCountryCode: '46' });
-        const selected = document.querySelector('.ix-combobox__option[aria-selected="true"] .ix-combobox__option-label');
+        const selected = document.querySelector(
+            '.ix-combobox__option[aria-selected="true"] .ix-combobox__option-label'
+        );
         expect(selected?.textContent).toBe('+46');
     });
 

@@ -17,10 +17,19 @@ afterEach(() => {
 
 describe('localizedText', () => {
     it('bruker attributtet når det er satt', () => {
-        expect(localizedText(element('<span data-test data-close-label="Steng"></span>'), 'data-close-label', texts, 'close')).toBe('Steng');
+        expect(
+            localizedText(
+                element('<span data-test data-close-label="Steng"></span>'),
+                'data-close-label',
+                texts,
+                'close'
+            )
+        ).toBe('Steng');
     });
 
     it('bruker innebygd tekst for språket ellers', () => {
-        expect(localizedText(element('<span data-test lang="en-GB"></span>'), 'data-close-label', texts, 'close')).toBe('Close');
+        expect(localizedText(element('<span data-test lang="en-GB"></span>'), 'data-close-label', texts, 'close')).toBe(
+            'Close'
+        );
     });
 });

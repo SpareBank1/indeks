@@ -54,16 +54,9 @@ function Oppsummering({ rader }: { rader: FfeForSide[] }) {
     const fasesUt = rader.filter((r) => r.fasesUt);
     return (
         <p>
-            {erstatter.length > 0 && (
-                <>Erstatter {liste(erstatter.flatMap((r) => navnFor(r.rad)))} fra FFE.</>
-            )}
+            {erstatter.length > 0 && <>Erstatter {liste(erstatter.flatMap((r) => navnFor(r.rad)))} fra FFE.</>}
             {erstatter.length > 0 && fasesUt.length > 0 && ' '}
-            {fasesUt.length > 0 && (
-                <>
-                    {liste(fasesUt.flatMap((r) => navnFor(r.rad)))} fases ut. Bruk denne i
-                    stedet.
-                </>
-            )}
+            {fasesUt.length > 0 && <>{liste(fasesUt.flatMap((r) => navnFor(r.rad)))} fases ut. Bruk denne i stedet.</>}
         </p>
     );
 }

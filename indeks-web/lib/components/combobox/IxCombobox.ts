@@ -311,8 +311,15 @@ export class IxCombobox extends HTMLElement {
         if (import.meta.env.DEV && this._options.length === 0) {
             console.warn('[ix-combobox] Fant ingen .ix-combobox__option. Lista er tom.');
         }
-        if (import.meta.env.DEV && !input.getAttribute('aria-label') && !input.getAttribute('aria-labelledby') && !input.id) {
-            console.warn('[ix-combobox] Inputen mangler tilgjengelig navn. Pakk komponenten i <ix-field> med <label>, eller sett aria-label.');
+        if (
+            import.meta.env.DEV &&
+            !input.getAttribute('aria-label') &&
+            !input.getAttribute('aria-labelledby') &&
+            !input.id
+        ) {
+            console.warn(
+                '[ix-combobox] Inputen mangler tilgjengelig navn. Pakk komponenten i <ix-field> med <label>, eller sett aria-label.'
+            );
         }
 
         // Opprett skjult select hvis forfatteren ikke la den til — kreves for
@@ -631,9 +638,11 @@ export class IxCombobox extends HTMLElement {
 
     // Tekstene et søk skal treffe: label, data-value og beskrivelse (2. linje).
     private _searchTexts(option: HTMLElement): string[] {
-        return [this._optionLabelText(option), option.getAttribute('data-value') ?? '', this._optionDescriptionText(option)].filter(
-            (text) => text.length > 0
-        );
+        return [
+            this._optionLabelText(option),
+            option.getAttribute('data-value') ?? '',
+            this._optionDescriptionText(option),
+        ].filter((text) => text.length > 0);
     }
 
     // Locale-bevisst substring-match (æøå, aksent-uavhengig).

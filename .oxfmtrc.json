@@ -1,0 +1,25 @@
+{
+    "$schema": "./node_modules/oxfmt/configuration_schema.json",
+    "semi": true,
+    "singleQuote": true,
+    "tabWidth": 4,
+    "useTabs": false,
+    "trailingComma": "es5",
+    "printWidth": 120,
+    "arrowParens": "always",
+    "endOfLine": "lf",
+    "sortPackageJson": false,
+    "ignorePatterns": [
+        "**/*.mdx",
+        "**/CHANGELOG.md",
+        "indeks-tokens/tokens/**",
+        "**/dist/**",
+        "**/storybook-static/**",
+        "**/playwright-report/**",
+        "**/test-results/**",
+        "indeks-docs/build/**",
+        "indeks-docs/.docusaurus/**",
+        "indeks-docs/docs/endringslogg/*.md",
+        "indeks-react/sb1-indeks-react-*"
+    ]
+}

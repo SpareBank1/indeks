@@ -25,22 +25,34 @@ type FieldOwnProps = {
  */
 export type FieldProps = FieldOwnProps & Omit<React.HTMLAttributes<HTMLElement>, 'className' | 'children'>;
 
-export const Field = forwardRef<IxField, FieldProps>(function Field({
-    className,
-    label,
-    children,
-    inputId,
-    description,
-    errorMessage,
-    disabled,
-    readOnly,
-    tooltip,
-    tooltipLabel,
-    tooltipPlacement,
-    ...restProps
-}, ref) {
+export const Field = forwardRef<IxField, FieldProps>(function Field(
+    {
+        className,
+        label,
+        children,
+        inputId,
+        description,
+        errorMessage,
+        disabled,
+        readOnly,
+        tooltip,
+        tooltipLabel,
+        tooltipPlacement,
+        ...restProps
+    },
+    ref
+) {
     return (
-        <ix-field ref={ref} {...restProps} class={className} data-disabled={disabled || undefined} data-readonly={readOnly || undefined} tooltip={tooltip || undefined} tooltip-label={tooltipLabel || undefined} tooltip-placement={tooltipPlacement || undefined}>
+        <ix-field
+            ref={ref}
+            {...restProps}
+            class={className}
+            data-disabled={disabled || undefined}
+            data-readonly={readOnly || undefined}
+            tooltip={tooltip || undefined}
+            tooltip-label={tooltipLabel || undefined}
+            tooltip-placement={tooltipPlacement || undefined}
+        >
             {label && <Label htmlFor={inputId}>{label}</Label>}
             <span data-field="description">{description}</span>
             {children}

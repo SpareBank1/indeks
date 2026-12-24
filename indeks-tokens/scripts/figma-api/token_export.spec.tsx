@@ -60,12 +60,7 @@ describe('tokenFilesFromLocalVariables', () => {
                         remote: false,
                         key: 'variableKey',
                         hiddenFromPublishing: false,
-                        variableIds: [
-                            'VariableID:2:1',
-                            'VariableID:2:2',
-                            'VariableID:2:3',
-                            'VariableID:2:4',
-                        ],
+                        variableIds: ['VariableID:2:1', 'VariableID:2:2', 'VariableID:2:3', 'VariableID:2:4'],
                     },
                 },
                 variables: {

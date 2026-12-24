@@ -12,7 +12,7 @@ async function rot(page: Page): Promise<Locator> {
 
 test.describe('Web components i en shadow root', () => {
     // eslint-disable-next-line no-empty-pattern -- Playwright krever objekt-destrukturering
-    test.beforeEach(async ({ }, testInfo) => {
+    test.beforeEach(async ({}, testInfo) => {
         test.skip(testInfo.project.name.startsWith('mobile'), 'Klikk utenfor og kalenderpopup gjelder desktop');
     });
 

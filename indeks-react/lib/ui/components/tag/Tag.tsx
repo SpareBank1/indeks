@@ -1,14 +1,6 @@
 import { cn } from '../../../cn';
 import { forwardRef } from 'react';
-import type {
-    ComponentPropsWithRef,
-    ElementType,
-    FC,
-    HTMLAttributes,
-    JSX,
-    ReactNode,
-    RefAttributes,
-} from 'react';
+import type { ComponentPropsWithRef, ElementType, FC, HTMLAttributes, JSX, ReactNode, RefAttributes } from 'react';
 
 export type TagVariant = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
 
@@ -31,16 +23,13 @@ export interface TagProps extends HTMLAttributes<HTMLSpanElement> {
 interface OverridableComponent<Component, Element extends HTMLElement> {
     (props: Component & RefAttributes<Element>): ReturnType<FC>;
     <As extends ElementType>(
-        props: { as: As } & Component & Omit<ComponentPropsWithRef<As>, keyof Component | 'as'>,
+        props: { as: As } & Component & Omit<ComponentPropsWithRef<As>, keyof Component | 'as'>
     ): ReturnType<FC>;
 }
 
-export const Tag: OverridableComponent<TagProps, HTMLSpanElement> = forwardRef<
-    HTMLSpanElement,
-    TagProps
->(function Tag(
+export const Tag: OverridableComponent<TagProps, HTMLSpanElement> = forwardRef<HTMLSpanElement, TagProps>(function Tag(
     { as, children, variant = 'neutral', type = 'emphasis', size = 'md', className, ...rest },
-    ref,
+    ref
 ): JSX.Element {
     const Component = (as ?? 'span') as ElementType;
     return (

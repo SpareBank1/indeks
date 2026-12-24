@@ -16,7 +16,7 @@
  * på 4.36–4.87:1. */
 :root,
 :host,
-[data-status="neutral"],
+[data-status='neutral'],
 .ix-dark-mode,
 .ix-light-mode,
 .regard-color-scheme-preference {
@@ -59,7 +59,7 @@
     background-color: var(--ix-color-status-fill-subtle);
 }
 
-[data-status="info"] {
+[data-status='info'] {
     --ix-color-status-surface: var(--ix-color-surface-info-default);
     --ix-color-status-surface-hover: var(--ix-color-surface-info-hover);
     --ix-color-status-surface-active: var(--ix-color-surface-info-active);
@@ -71,7 +71,7 @@
     --ix-color-status-fill-subtle-active: var(--ix-color-fill-info-subtle-active);
 }
 
-[data-status="success"] {
+[data-status='success'] {
     --ix-color-status-surface: var(--ix-color-surface-success-default);
     --ix-color-status-surface-hover: var(--ix-color-surface-success-hover);
     --ix-color-status-surface-active: var(--ix-color-surface-success-active);
@@ -83,7 +83,7 @@
     --ix-color-status-fill-subtle-active: var(--ix-color-fill-success-subtle-active);
 }
 
-[data-status="warning"] {
+[data-status='warning'] {
     --ix-color-status-surface: var(--ix-color-surface-warning-default);
     --ix-color-status-surface-hover: var(--ix-color-surface-warning-hover);
     --ix-color-status-surface-active: var(--ix-color-surface-warning-active);
@@ -95,7 +95,7 @@
     --ix-color-status-fill-subtle-active: var(--ix-color-fill-warning-subtle-active);
 }
 
-[data-status="danger"] {
+[data-status='danger'] {
     --ix-color-status-surface: var(--ix-color-surface-danger-default);
     --ix-color-status-surface-hover: var(--ix-color-surface-danger-hover);
     --ix-color-status-surface-active: var(--ix-color-surface-danger-active);

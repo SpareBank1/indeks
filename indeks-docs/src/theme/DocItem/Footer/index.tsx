@@ -26,7 +26,7 @@ function ReportLink() {
     const { metadata } = doc;
     const title = encodeURIComponent(`Dokumentasjonsfeil: ${metadata.title}`);
     const body = encodeURIComponent(
-        `**Side:** ${siteConfig.url}${metadata.permalink}\n\n**Beskrivelse av feilen:**\n\n`,
+        `**Side:** ${siteConfig.url}${metadata.permalink}\n\n**Beskrivelse av feilen:**\n\n`
     );
     const issueUrl = `https://github.com/SpareBank1/indeks/issues/new?template=dokumentasjonsfeil.yml&title=${title}&body=${body}`;
 

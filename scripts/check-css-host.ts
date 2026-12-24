@@ -40,12 +40,16 @@ function main(mapper: string[]): number {
     }
 
     const alle = mapper.flatMap((mappe) =>
-        cssFiler(mappe).map((sti) => sjekk(postcss.parse(readFileSync(sti, 'utf8'), { from: sti }), relative(process.cwd(), sti))).flat(),
+        cssFiler(mappe)
+            .map((sti) => sjekk(postcss.parse(readFileSync(sti, 'utf8'), { from: sti }), relative(process.cwd(), sti)))
+            .flat()
     );
 
     for (const b of alle) console.error(`${b.fil}:${b.linje}  ${b.selektor} mangler :host`);
     if (alle.length > 0) {
-        console.error(`\n${alle.length} selektorer med :root uten :host. Se scripts/${basename(import.meta.filename)}.`);
+        console.error(
+            `\n${alle.length} selektorer med :root uten :host. Se scripts/${basename(import.meta.filename)}.`
+        );
         return 1;
     }
     return 0;

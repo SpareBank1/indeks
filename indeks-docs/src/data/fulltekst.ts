@@ -58,7 +58,7 @@ export function sokFulltekst(
     indeks: Indeks,
     query: string,
     maks: number,
-    utenInnledning: ReadonlySet<string> = new Set(),
+    utenInnledning: ReadonlySet<string> = new Set()
 ): TekstTreff[] {
     const ord = ordI(query);
     if (!ord.length) return [];
@@ -89,7 +89,14 @@ export function sokFulltekst(
         const antall = perSide.get(s.url) ?? 0;
         if (antall >= MAKS_PER_SIDE) continue;
         perSide.set(s.url, antall + 1);
-        treff.push({ side: s.side, url: s.url, overskrift: s.overskrift, anker: s.anker, tekst: s.tekst, utdrag: utdrag(s, ord) });
+        treff.push({
+            side: s.side,
+            url: s.url,
+            overskrift: s.overskrift,
+            anker: s.anker,
+            tekst: s.tekst,
+            utdrag: utdrag(s, ord),
+        });
         if (treff.length >= maks) break;
     }
     return treff;

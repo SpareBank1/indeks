@@ -4,7 +4,9 @@ import React from 'react';
 const ResponsivLayout: React.FC = () => {
     return (
         <div className="ix-p-md ix-color-background-default">
-            <Heading as="h1" addRecommendedSpacing>Responsiv layout</Heading>
+            <Heading as="h1" addRecommendedSpacing>
+                Responsiv layout
+            </Heading>
 
             <Heading as="h2" addRecommendedSpacing>
                 Responsiv grid

@@ -1,5 +1,5 @@
 // This file has been automatically migrated to valid ESM format by Storybook.
-import { fileURLToPath } from "node:url";
+import { fileURLToPath } from 'node:url';
 import type { StorybookConfig } from '@storybook/react-vite';
 import { resolve, dirname } from 'path';
 
@@ -9,12 +9,12 @@ const __dirname = dirname(__filename);
 const config: StorybookConfig = {
     stories: ['../stories/**/*.mdx', '../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
     addons: [
-        getAbsolutePath("@storybook/addon-docs"),
-        getAbsolutePath("@storybook/addon-a11y"),
-        getAbsolutePath("storybook-addon-pseudo-states"),
+        getAbsolutePath('@storybook/addon-docs'),
+        getAbsolutePath('@storybook/addon-a11y'),
+        getAbsolutePath('storybook-addon-pseudo-states'),
     ],
     framework: {
-        name: getAbsolutePath("@storybook/react-vite"),
+        name: getAbsolutePath('@storybook/react-vite'),
         options: {},
     },
     staticDirs: [],

@@ -204,10 +204,7 @@ describe('RadioGroup', () => {
 
         it('options overstyrer children når begge er gitt', () => {
             const { container } = render(
-                <RadioGroup
-                    legend="Velg"
-                    options={[{ value: 'a', label: 'A' }]}
-                >
+                <RadioGroup legend="Velg" options={[{ value: 'a', label: 'A' }]}>
                     <RadioButton value="ignorert" label="Ignorert" />
                 </RadioGroup>
             );

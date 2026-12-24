@@ -113,9 +113,7 @@ export const RadioGroup = forwardRef<HTMLInputElement, RadioGroupProps>(function
 
     const dataState = errorMessage ? 'error' : readOnly ? 'readonly' : disabled ? 'disabled' : undefined;
     const renderedChildren = options
-        ? options.map((option) => (
-              <RadioButton key={option.value} value={option.value} label={option.label} />
-          ))
+        ? options.map((option) => <RadioButton key={option.value} value={option.value} label={option.label} />)
         : children;
 
     return (

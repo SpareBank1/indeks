@@ -49,7 +49,7 @@ const justifyClass: Record<NonNullable<SurfaceProps['justifyContent']>, string> 
  */
 export const Surface = forwardRef(function Surface(
     props: SurfaceProps<ElementType>,
-    ref: ForwardedRef<HTMLElement>,
+    ref: ForwardedRef<HTMLElement>
 ): JSX.Element {
     const {
         border,

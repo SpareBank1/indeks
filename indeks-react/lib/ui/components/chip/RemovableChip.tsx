@@ -9,8 +9,7 @@ const TEXTS = createTexts({
     remove: { nb: 'fjern', nn: 'fjern', en: 'remove' },
 });
 
-export interface RemovableChipProps
-    extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
+export interface RemovableChipProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
     /** Etiketten på chipen. Inngår også i det tilgjengelige navnet. */
     children: string;
     /** @default "md" */
@@ -37,60 +36,47 @@ export interface RemovableChipProps
  * Hele chipen er fjern-knappen; krysset er et dekorativt CSS-ikon (`::after`).
  * Tynn wrapper over CSS-klassen `.ix-chip` med `data-removable`.
  */
-export const RemovableChip = forwardRef<HTMLButtonElement, RemovableChipProps>(
-    function RemovableChip(
-        {
-            children,
-            size = 'md',
-            removeLabel,
-            onRemove,
-            error,
-            readOnly,
-            onClick,
-            type,
-            className,
-            ...props
+export const RemovableChip = forwardRef<HTMLButtonElement, RemovableChipProps>(function RemovableChip(
+    { children, size = 'md', removeLabel, onRemove, error, readOnly, onClick, type, className, ...props },
+    ref
+): JSX.Element {
+    const buttonRef = useRef<HTMLButtonElement>(null);
+    const setRef = useCallback(
+        (node: HTMLButtonElement | null) => {
+            buttonRef.current = node;
+            if (typeof ref === 'function') ref(node);
+            else if (ref) ref.current = node;
         },
-        ref
-    ): JSX.Element {
-        const buttonRef = useRef<HTMLButtonElement>(null);
-        const setRef = useCallback(
-            (node: HTMLButtonElement | null) => {
-                buttonRef.current = node;
-                if (typeof ref === 'function') ref(node);
-                else if (ref) ref.current = node;
-            },
-            [ref]
-        );
-        const texts = TEXTS(useLocale(buttonRef));
+        [ref]
+    );
+    const texts = TEXTS(useLocale(buttonRef));
 
-        // Samme rangering som RadioGroup og CheckboxGroup utleder data-state med.
-        const dataState = error ? 'error' : readOnly ? 'readonly' : undefined;
+    // Samme rangering som RadioGroup og CheckboxGroup utleder data-state med.
+    const dataState = error ? 'error' : readOnly ? 'readonly' : undefined;
 
-        function handleClick(event: MouseEvent<HTMLButtonElement>): void {
-            if (readOnly) {
-                event.preventDefault();
-                return;
-            }
-            onClick?.(event);
-            onRemove?.();
+    function handleClick(event: MouseEvent<HTMLButtonElement>): void {
+        if (readOnly) {
+            event.preventDefault();
+            return;
         }
-
-        return (
-            <button
-                ref={setRef}
-                type={type ?? 'button'}
-                className={cn('ix-chip', className)}
-                data-removable=""
-                data-size={size !== 'md' ? size : undefined}
-                data-state={dataState}
-                aria-disabled={readOnly ? 'true' : undefined}
-                aria-label={`${children}, ${removeLabel ?? texts.remove}`}
-                onClick={handleClick}
-                {...props}
-            >
-                {children}
-            </button>
-        );
+        onClick?.(event);
+        onRemove?.();
     }
-);
+
+    return (
+        <button
+            ref={setRef}
+            type={type ?? 'button'}
+            className={cn('ix-chip', className)}
+            data-removable=""
+            data-size={size !== 'md' ? size : undefined}
+            data-state={dataState}
+            aria-disabled={readOnly ? 'true' : undefined}
+            aria-label={`${children}, ${removeLabel ?? texts.remove}`}
+            onClick={handleClick}
+            {...props}
+        >
+            {children}
+        </button>
+    );
+});

@@ -34,7 +34,7 @@ export type RowLeadingProps = { className?: string } & Omit<ComponentPropsWithou
 /** Ikon, ikon på flate, illustrasjon eller bilde foran innholdet. Ikonene er dekorative. */
 export const RowLeading = forwardRef<HTMLSpanElement, RowLeadingProps>(function RowLeading(
     { variant, icon, badgeIcon, src, alt, className, ...rest },
-    ref,
+    ref
 ): JSX.Element {
     let content: ReactNode;
     if (variant === 'icon' || variant === 'icon-background') {

@@ -13,56 +13,88 @@
     gap: var(--ii-stack-gap);
 }
 
-ix-stack[vertical], .ix-stack-vertical {
+ix-stack[vertical],
+.ix-stack-vertical {
     --ii-stack-align: flex-start;
 }
 
-ix-stack[vertical="center"], .ix-stack-vertical-center {
+ix-stack[vertical='center'],
+.ix-stack-vertical-center {
     --ii-stack-align: center;
 }
 
-ix-stack[vertical="end"], .ix-stack-vertical-end {
+ix-stack[vertical='end'],
+.ix-stack-vertical-end {
     --ii-stack-align: flex-end;
 }
 
-ix-stack[vertical="stretch"], .ix-stack-vertical-stretch {
+ix-stack[vertical='stretch'],
+.ix-stack-vertical-stretch {
     --ii-stack-align: stretch;
 }
 
-ix-stack[horizontal], .ix-stack-horizontal, .ix-stack-horizontal-center {
+ix-stack[horizontal],
+.ix-stack-horizontal,
+.ix-stack-horizontal-center {
     --ii-stack-direction: row;
     --ii-stack-align: center;
 }
 
-ix-stack[horizontal="start"], .ix-stack-horizontal-start {
+ix-stack[horizontal='start'],
+.ix-stack-horizontal-start {
     --ii-stack-direction: row;
     --ii-stack-align: flex-start;
 }
 
-ix-stack[horizontal="end"], .ix-stack-horizontal-end {
+ix-stack[horizontal='end'],
+.ix-stack-horizontal-end {
     --ii-stack-direction: row;
     --ii-stack-align: flex-end;
 }
 
-ix-stack[horizontal="stretch"], .ix-stack-horizontal-stretch {
+ix-stack[horizontal='stretch'],
+.ix-stack-horizontal-stretch {
     --ii-stack-direction: row;
     --ii-stack-align: stretch;
 }
 
-ix-stack[gap="none"] { --ii-stack-gap: 0; }
-ix-stack[gap="2xs"]  { --ii-stack-gap: var(--ix-spacing-2xs); }
-ix-stack[gap="xs"]   { --ii-stack-gap: var(--ix-spacing-xs); }
-ix-stack[gap="sm"]   { --ii-stack-gap: var(--ix-spacing-sm); }
-ix-stack[gap="md"]   { --ii-stack-gap: var(--ix-spacing-md); }
-ix-stack[gap="lg"]   { --ii-stack-gap: var(--ix-spacing-lg); }
-ix-stack[gap="xl"]   { --ii-stack-gap: var(--ix-spacing-xl); }
-ix-stack[gap="2xl"]  { --ii-stack-gap: var(--ix-spacing-2xl); }
-ix-stack[gap="3xl"]  { --ii-stack-gap: var(--ix-spacing-3xl); }
-ix-stack[gap="4xl"]  { --ii-stack-gap: var(--ix-spacing-4xl); }
-ix-stack[gap="5xl"]  { --ii-stack-gap: var(--ix-spacing-5xl); }
+ix-stack[gap='none'] {
+    --ii-stack-gap: 0;
+}
+ix-stack[gap='2xs'] {
+    --ii-stack-gap: var(--ix-spacing-2xs);
+}
+ix-stack[gap='xs'] {
+    --ii-stack-gap: var(--ix-spacing-xs);
+}
+ix-stack[gap='sm'] {
+    --ii-stack-gap: var(--ix-spacing-sm);
+}
+ix-stack[gap='md'] {
+    --ii-stack-gap: var(--ix-spacing-md);
+}
+ix-stack[gap='lg'] {
+    --ii-stack-gap: var(--ix-spacing-lg);
+}
+ix-stack[gap='xl'] {
+    --ii-stack-gap: var(--ix-spacing-xl);
+}
+ix-stack[gap='2xl'] {
+    --ii-stack-gap: var(--ix-spacing-2xl);
+}
+ix-stack[gap='3xl'] {
+    --ii-stack-gap: var(--ix-spacing-3xl);
+}
+ix-stack[gap='4xl'] {
+    --ii-stack-gap: var(--ix-spacing-4xl);
+}
+ix-stack[gap='5xl'] {
+    --ii-stack-gap: var(--ix-spacing-5xl);
+}
 
 /* Etter retningene, så reverse vinner over dem. */
-ix-stack[reverse], .ix-stack-reverse {
+ix-stack[reverse],
+.ix-stack-reverse {
     --ii-stack-direction: column-reverse;
 }
 
@@ -77,6 +109,7 @@ ix-stack[horizontal][reverse],
     --ii-stack-direction: row-reverse;
 }
 
-ix-stack[nowrap], .ix-stack-nowrap {
+ix-stack[nowrap],
+.ix-stack-nowrap {
     --ii-stack-wrap: nowrap;
 }

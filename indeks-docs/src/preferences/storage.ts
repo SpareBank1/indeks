@@ -29,7 +29,8 @@ function normalize(raw: unknown): Preferences {
     const obj = raw as Record<string, unknown>;
     return {
         variant: obj.variant === 'html' ? 'html' : 'react',
-        showCodeByDefault: typeof obj.showCodeByDefault === 'boolean' ? obj.showCodeByDefault : defaultPreferences.showCodeByDefault,
+        showCodeByDefault:
+            typeof obj.showCodeByDefault === 'boolean' ? obj.showCodeByDefault : defaultPreferences.showCodeByDefault,
         mobilbank: typeof obj.mobilbank === 'boolean' ? obj.mobilbank : defaultPreferences.mobilbank,
         ffeMigrering: typeof obj.ffeMigrering === 'boolean' ? obj.ffeMigrering : defaultPreferences.ffeMigrering,
         onboarded: typeof obj.onboarded === 'boolean' ? obj.onboarded : defaultPreferences.onboarded,

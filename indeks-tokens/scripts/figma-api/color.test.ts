@@ -3,40 +3,13 @@ import { colorApproximatelyEqual, parseColor, rgbToHex } from './color';
 
 describe('colorApproximatelyEqual', () => {
     it('compares by hex value', () => {
-        expect(
-            colorApproximatelyEqual({ r: 0, g: 0, b: 0 }, { r: 0, g: 0, b: 0 }),
-        ).toBe(true);
-        expect(
-            colorApproximatelyEqual(
-                { r: 0, g: 0, b: 0 },
-                { r: 0, g: 0, b: 0, a: 1 },
-            ),
-        ).toBe(true);
-        expect(
-            colorApproximatelyEqual(
-                { r: 0, g: 0, b: 0, a: 0.5 },
-                { r: 0, g: 0, b: 0, a: 0.5 },
-            ),
-        ).toBe(true);
-        expect(
-            colorApproximatelyEqual(
-                { r: 0, g: 0, b: 0 },
-                { r: 0, g: 0, b: 0, a: 0 },
-            ),
-        ).toBe(false);
+        expect(colorApproximatelyEqual({ r: 0, g: 0, b: 0 }, { r: 0, g: 0, b: 0 })).toBe(true);
+        expect(colorApproximatelyEqual({ r: 0, g: 0, b: 0 }, { r: 0, g: 0, b: 0, a: 1 })).toBe(true);
+        expect(colorApproximatelyEqual({ r: 0, g: 0, b: 0, a: 0.5 }, { r: 0, g: 0, b: 0, a: 0.5 })).toBe(true);
+        expect(colorApproximatelyEqual({ r: 0, g: 0, b: 0 }, { r: 0, g: 0, b: 0, a: 0 })).toBe(false);
 
-        expect(
-            colorApproximatelyEqual(
-                { r: 0, g: 0, b: 0 },
-                { r: 0.001, g: 0, b: 0 },
-            ),
-        ).toBe(true);
-        expect(
-            colorApproximatelyEqual(
-                { r: 0, g: 0, b: 0 },
-                { r: 0.0028, g: 0, b: 0 },
-            ),
-        ).toBe(false);
+        expect(colorApproximatelyEqual({ r: 0, g: 0, b: 0 }, { r: 0.001, g: 0, b: 0 })).toBe(true);
+        expect(colorApproximatelyEqual({ r: 0, g: 0, b: 0 }, { r: 0.0028, g: 0, b: 0 })).toBe(false);
     });
 });
 
@@ -87,12 +60,8 @@ describe('parseColor', () => {
         expect(() => parseColor('#')).toThrowError('Invalid color format');
         expect(() => parseColor('#0')).toThrowError('Invalid color format');
         expect(() => parseColor('#00')).toThrowError('Invalid color format');
-        expect(() => parseColor('#0000000')).toThrowError(
-            'Invalid color format',
-        );
-        expect(() => parseColor('#000000000')).toThrowError(
-            'Invalid color format',
-        );
+        expect(() => parseColor('#0000000')).toThrowError('Invalid color format');
+        expect(() => parseColor('#000000000')).toThrowError('Invalid color format');
         expect(() => parseColor('#hhh')).toThrowError('Invalid color format');
     });
 });
@@ -107,7 +76,7 @@ describe('rgbToHex', () => {
                 r: 0.3686274509803922,
                 g: 0.8784313725490196,
                 b: 0.8627450980392157,
-            }),
+            })
         ).toBe('#5ee0dc');
     });
 
@@ -121,7 +90,7 @@ describe('rgbToHex', () => {
                 g: 0.8784313725490196,
                 b: 0.8627450980392157,
                 a: 0,
-            }),
+            })
         ).toBe('#5ee0dc00');
     });
 });

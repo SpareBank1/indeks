@@ -86,10 +86,7 @@ export const EngelskLandliste: Story = {
  */
 export const HTML: Story = {
     render: () => (
-        <ix-phone-number-field
-            class="ix-phone-number-field"
-            data-default-country-code="47"
-        >
+        <ix-phone-number-field class="ix-phone-number-field" data-default-country-code="47">
             <span data-field="legend" id="tlf-html-legend">
                 Mobilnummer
             </span>
@@ -97,10 +94,7 @@ export const HTML: Story = {
                 <div data-field="country">
                     <ix-combobox class="ix-combobox" data-no-hits-text="Ingen treff" name="landkode">
                         <div className="ix-text-field">
-                            <input
-                                id="tlf-html-country"
-                                aria-label="Landkode"
-                            />
+                            <input id="tlf-html-country" aria-label="Landkode" />
                             <button type="button" className="ix-combobox__toggle" aria-label="Vis landkoder" />
                         </div>
                         <div className="ix-combobox__listbox" hidden />
@@ -109,11 +103,7 @@ export const HTML: Story = {
                 <div data-field="number">
                     <ix-field class="ix-field">
                         <div className="ix-text-field">
-                            <input
-                                id="tlf-html-number"
-                                aria-label="Telefonnummer"
-                                name="tlf"
-                            />
+                            <input id="tlf-html-number" aria-label="Telefonnummer" name="tlf" />
                         </div>
                     </ix-field>
                 </div>

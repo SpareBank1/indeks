@@ -16,7 +16,7 @@ export type AccordionContentProps = {
  */
 export const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(function AccordionContent(
     { children, className, ...rest },
-    ref,
+    ref
 ): JSX.Element {
     return (
         <div {...rest} ref={ref} className={cn('ix-accordion__content', className)}>

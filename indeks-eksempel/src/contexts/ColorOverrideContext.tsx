@@ -52,8 +52,7 @@ export const useColorOverrides = (): ColorOverrideContextType => {
 };
 
 /** Gyldig 6-sifret hex — ellers hopper vi over (brukeren skriver kanskje fortsatt). */
-const isValidHex = (value: string | undefined): value is OriginColor =>
-    !!value && /^#[0-9a-fA-F]{6}$/.test(value);
+const isValidHex = (value: string | undefined): value is OriginColor => !!value && /^#[0-9a-fA-F]{6}$/.test(value);
 
 interface ColorOverrideProviderProps {
     children: React.ReactNode;

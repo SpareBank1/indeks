@@ -25,7 +25,10 @@ type ToggleSwitchOwnProps = {
 
 export type ToggleSwitchProps = ToggleSwitchName &
     ToggleSwitchOwnProps &
-    Omit<React.InputHTMLAttributes<HTMLInputElement>, keyof ToggleSwitchOwnProps | 'label' | 'aria-label' | 'type' | 'role' | 'size'>;
+    Omit<
+        React.InputHTMLAttributes<HTMLInputElement>,
+        keyof ToggleSwitchOwnProps | 'label' | 'aria-label' | 'type' | 'role' | 'size'
+    >;
 
 export const ToggleSwitch = forwardRef<HTMLInputElement, ToggleSwitchProps>(function ToggleSwitch(
     { label, className, id, description, labelPlacement = 'left', disabled, ...inputAttrs },
@@ -54,11 +57,7 @@ export const ToggleSwitch = forwardRef<HTMLInputElement, ToggleSwitchProps>(func
     );
 
     if (description) {
-        return (
-            <ix-field data-disabled={disabled || undefined}>
-                {toggleSwitch}
-            </ix-field>
-        );
+        return <ix-field data-disabled={disabled || undefined}>{toggleSwitch}</ix-field>;
     }
 
     return toggleSwitch;

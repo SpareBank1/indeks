@@ -104,7 +104,9 @@ describe('DateField', () => {
     it('rendrer error-span og aria-invalid ved feilmelding', () => {
         renderDateField({ errorMessage: 'Påkrevd' });
         expect(document.querySelector('[data-field="error"]')?.textContent).toBe('Påkrevd');
-        expect(document.querySelector<HTMLInputElement>('.ix-text-field input')?.getAttribute('aria-invalid')).toBe('true');
+        expect(document.querySelector<HTMLInputElement>('.ix-text-field input')?.getAttribute('aria-invalid')).toBe(
+            'true'
+        );
     });
 
     it('setter data-state på host ved feil', () => {
@@ -122,7 +124,9 @@ describe('DateField', () => {
         const { container } = renderDateField({ label: undefined, 'aria-label': 'Fødselsdato' });
         expect(document.querySelector('label')).toBeNull();
         expect(container.querySelector('ix-date-field')?.hasAttribute('aria-label')).toBe(false);
-        expect(document.querySelector<HTMLInputElement>('.ix-text-field input')?.getAttribute('aria-label')).toBe('Fødselsdato');
+        expect(document.querySelector<HTMLInputElement>('.ix-text-field input')?.getAttribute('aria-label')).toBe(
+            'Fødselsdato'
+        );
     });
 
     it('sender className videre til ix-field', () => {
@@ -132,7 +136,9 @@ describe('DateField', () => {
 
     it('setter placeholder på input', () => {
         renderDateField({ placeholder: 'dd.mm.åååå' });
-        expect(document.querySelector<HTMLInputElement>('.ix-text-field input')?.getAttribute('placeholder')).toBe('dd.mm.åååå');
+        expect(document.querySelector<HTMLInputElement>('.ix-text-field input')?.getAttribute('placeholder')).toBe(
+            'dd.mm.åååå'
+        );
     });
 
     describe('register()-modus (proxy-ref)', () => {
@@ -183,7 +189,9 @@ describe('DateField', () => {
         it('proxy.focus() delegerer til den synlige inputen', () => {
             const ref = createRef<HTMLInputElement>();
             const { container } = renderDateField({ name: 'fodt', ref });
-            const visible = container.querySelector<HTMLInputElement>('.ix-text-field input:not(.ix-date-field__native)')!;
+            const visible = container.querySelector<HTMLInputElement>(
+                '.ix-text-field input:not(.ix-date-field__native)'
+            )!;
             ref.current?.focus();
             expect(document.activeElement).toBe(visible);
         });

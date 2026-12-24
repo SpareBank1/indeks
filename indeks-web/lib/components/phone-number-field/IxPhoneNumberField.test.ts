@@ -261,7 +261,10 @@ describe('IxPhoneNumberField', () => {
         });
 
         it('legger tilbake forfatterens aria-invalid="false" og aria-describedby når målet flyttes', async () => {
-            const el = scaffold('data-error-field="number"', '<input aria-invalid="false" aria-describedby="egen-hjelp" />');
+            const el = scaffold(
+                'data-error-field="number"',
+                '<input aria-invalid="false" aria-describedby="egen-hjelp" />'
+            );
             const { error, number } = parts(el);
             error.textContent = 'Skriv inn et gyldig telefonnummer';
             await Promise.resolve();
@@ -453,7 +456,10 @@ describe('IxPhoneNumberField', () => {
         it('bygger lista på nytt når data-countries endres etter mount', async () => {
             const el = scaffold();
             expect(el.querySelectorAll('.ix-combobox__option').length).toBe(32);
-            el.setAttribute('data-countries', JSON.stringify([{ value: '47', label: '+47', description: 'Bare Norge' }]));
+            el.setAttribute(
+                'data-countries',
+                JSON.stringify([{ value: '47', label: '+47', description: 'Bare Norge' }])
+            );
             await Promise.resolve();
             expect(el.querySelector('.ix-combobox__option-description')?.textContent).toBe('Bare Norge');
             expect(el.querySelectorAll('.ix-combobox__option').length).toBe(1);

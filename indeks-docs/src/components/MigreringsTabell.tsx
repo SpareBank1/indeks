@@ -35,7 +35,7 @@ function TilCelle({ til }: Pick<MigreringsRad, 'til'>) {
         case 'komponent':
             return liste(
                 til.komponenter.map((k, i) => <Ref key={i} komponent={k} />),
-                til.skille,
+                til.skille
             );
         case 'erstattesAv':
             return (
@@ -43,7 +43,7 @@ function TilCelle({ til }: Pick<MigreringsRad, 'til'>) {
                     <strong>Erstattes av</strong>{' '}
                     {liste(
                         til.komponenter.map((k, i) => <Ref key={i} komponent={k} />),
-                        til.skille,
+                        til.skille
                     )}
                     {til.merknad}
                 </>
@@ -104,6 +104,6 @@ export function NyIIndeks() {
             <Link key={k.navn} to={k.href!}>
                 {liste((k.reactNavn ?? [k.navn]).map((n) => <code key={n}>{n}</code>))}
             </Link>
-        )),
+        ))
     );
 }

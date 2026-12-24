@@ -31,7 +31,7 @@ describe('Message', () => {
                 <a className="ix-link-text" href="/mer">
                     Les mer
                 </a>
-            </Message>,
+            </Message>
         );
         const body = container.querySelector('.ix-message__body');
         // Lenken er en direkte etterkommer av body (ikke pakket i en ekstra <p>).
@@ -58,7 +58,7 @@ describe('Message', () => {
         const { container } = render(
             <Message status="info" className="custom">
                 Tekst
-            </Message>,
+            </Message>
         );
         expect(container.firstElementChild?.classList.contains('custom')).toBe(true);
     });
@@ -79,7 +79,7 @@ describe('Message', () => {
         render(
             <Message status="info" title="Min tittel">
                 Tekst
-            </Message>,
+            </Message>
         );
         expect(screen.getByText('Min tittel')).toBeTruthy();
     });
@@ -94,7 +94,7 @@ describe('Message', () => {
         render(
             <Message status="info" closeLabel="Lukk melding" onClose={onClose}>
                 Tekst
-            </Message>,
+            </Message>
         );
         fireEvent.click(screen.getByRole('button', { name: 'Lukk melding' }));
         expect(onClose).toHaveBeenCalledOnce();
@@ -104,7 +104,7 @@ describe('Message', () => {
         render(
             <Message status="info" closeLabel="Lukk melding">
                 Tekst
-            </Message>,
+            </Message>
         );
         const button = screen.getByRole('button', { name: 'Lukk melding' });
         expect(button.classList.contains('ix-interactive-icon')).toBe(true);
@@ -116,7 +116,7 @@ describe('Message', () => {
         render(
             <Message status="info" closeLabel="Lukk melding">
                 Tekst
-            </Message>,
+            </Message>
         );
         expect(screen.getByText('Tekst')).toBeTruthy();
         fireEvent.click(screen.getByRole('button', { name: 'Lukk melding' }));
@@ -130,7 +130,7 @@ describe('Message', () => {
                     <Message status="success" announceOnPageLoad>
                         Endringene er lagret
                     </Message>
-                </MessageRegion>,
+                </MessageRegion>
             );
             expect(getRegion(container)?.textContent).toBe('Endringene er lagret');
         });
@@ -141,7 +141,7 @@ describe('Message', () => {
                     <Message status="danger" announceOnPageLoad>
                         Betalingen feilet
                     </Message>
-                </MessageRegion>,
+                </MessageRegion>
             );
             expect(getRegion(container)?.textContent).toBe('Betalingen feilet');
         });
@@ -150,7 +150,7 @@ describe('Message', () => {
             const { container } = render(
                 <MessageRegion>
                     <Message status="info">Standing content</Message>
-                </MessageRegion>,
+                </MessageRegion>
             );
             expect(getRegion(container)?.textContent).toBe('');
         });
@@ -161,7 +161,7 @@ describe('Message', () => {
                     <Message status="danger" announceOnPageLoad announceText="Betalingen feilet">
                         <p>Vi klarte ikke å gjennomføre betalingen.</p>
                     </Message>
-                </MessageRegion>,
+                </MessageRegion>
             );
             expect(getRegion(container)?.textContent).toBe('Betalingen feilet');
         });
@@ -179,7 +179,7 @@ describe('Message', () => {
                     <Message status="danger" announceOnPageLoad announce={false}>
                         Betalingen feilet
                     </Message>
-                </MessageRegion>,
+                </MessageRegion>
             );
             expect(getRegion(container)?.textContent).toBe('');
         });
@@ -187,7 +187,11 @@ describe('Message', () => {
         it('announce={false} advarer ikke om manglende MessageRegion', () => {
             // Har du valgt bort annonsering, er en advarsel om at annonseringen
             // ikke virker bare støy.
-            render(<Message status="info" announce={false}>Tekst</Message>);
+            render(
+                <Message status="info" announce={false}>
+                    Tekst
+                </Message>
+            );
             expect(warnSpy).not.toHaveBeenCalled();
         });
     });
@@ -199,7 +203,7 @@ describe('Message', () => {
             const { container } = render(
                 <Message status="danger" id="feiloppsummering" tabIndex={-1} role="group" aria-label="3 feil">
                     Tekst
-                </Message>,
+                </Message>
             );
             const root = container.firstElementChild as HTMLElement;
             expect(root.id).toBe('feiloppsummering');
@@ -212,7 +216,7 @@ describe('Message', () => {
             const { container } = render(
                 <Message status="danger" data-status="success">
                     Tekst
-                </Message>,
+                </Message>
             );
             expect(container.firstElementChild?.getAttribute('data-status')).toBe('danger');
         });
@@ -221,7 +225,7 @@ describe('Message', () => {
             const { container } = render(
                 <Message status="info" title="Overskrift">
                     Tekst
-                </Message>,
+                </Message>
             );
             const root = container.firstElementChild as HTMLElement;
             expect(screen.getByText('Overskrift').classList.contains('ix-message__title')).toBe(true);
@@ -239,7 +243,7 @@ describe('Message', () => {
             const { container } = render(
                 <Message status="info" fullWidth>
                     Tekst
-                </Message>,
+                </Message>
             );
             expect(container.firstElementChild?.getAttribute('data-full-width')).toBe('');
         });
@@ -248,7 +252,7 @@ describe('Message', () => {
             render(
                 <Message status="info" fullWidth closeLabel="Lukk melding">
                     Tekst
-                </Message>,
+                </Message>
             );
             expect(screen.getByRole('button', { name: 'Lukk melding' })).toBeTruthy();
         });

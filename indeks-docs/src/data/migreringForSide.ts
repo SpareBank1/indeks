@@ -25,6 +25,8 @@ export function migreringForSide(sti: string): FfeForSide[] {
                 : til.type === 'fasesUt'
                   ? (til.bruk ?? []).map(hrefFor)
                   : [];
-        return hrefs.some((href) => href && utenSkråstrek(href) === side) ? [{ rad, fasesUt: til.type === 'fasesUt' }] : [];
+        return hrefs.some((href) => href && utenSkråstrek(href) === side)
+            ? [{ rad, fasesUt: til.type === 'fasesUt' }]
+            : [];
     });
 }

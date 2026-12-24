@@ -30,7 +30,7 @@ export type DropdownMenuProps = {
 
 export const DropdownMenu = forwardRef<HTMLElement, DropdownMenuProps>(function DropdownMenu(
     { open: controlledOpen, defaultOpen, onOpenChange, placement = 'bottom-start', children, className, ...rest },
-    ref,
+    ref
 ): JSX.Element {
     const hostRef = useRef<HTMLElement | null>(null);
     const isControlled = controlledOpen !== undefined;
@@ -52,7 +52,7 @@ export const DropdownMenu = forwardRef<HTMLElement, DropdownMenuProps>(function 
         const host = hostRef.current;
         if (!host || isControlled || !defaultOpen) return;
         host.setAttribute('open', '');
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- defaultOpen gjelder bare ved mount
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- defaultOpen gjelder bare ved mount
     }, []);
 
     useEffect(() => {
@@ -138,15 +138,16 @@ export type DropdownMenuContentProps = HTMLAttributes<HTMLDivElement> & {
     children?: ReactNode;
 };
 
-const DropdownMenuContent = forwardRef<HTMLDivElement, DropdownMenuContentProps>(
-    function DropdownMenuContent({ children, className, ...rest }, ref): JSX.Element {
-        return (
-            <div ref={ref} className={cn('ix-dropdown__menu', className)} role="menu" {...rest}>
-                {children}
-            </div>
-        );
-    },
-);
+const DropdownMenuContent = forwardRef<HTMLDivElement, DropdownMenuContentProps>(function DropdownMenuContent(
+    { children, className, ...rest },
+    ref
+): JSX.Element {
+    return (
+        <div ref={ref} className={cn('ix-dropdown__menu', className)} role="menu" {...rest}>
+            {children}
+        </div>
+    );
+});
 
 DropdownMenuContent.displayName = 'DropdownMenu.Content';
 
@@ -164,37 +165,35 @@ export type DropdownMenuItemProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>
     children?: ReactNode;
 };
 
-const DropdownMenuItem = forwardRef<HTMLButtonElement, DropdownMenuItemProps>(
-    function DropdownMenuItem(
-        { onSelect, danger, icon, children, className, disabled, ...rest },
-        ref,
-    ): JSX.Element {
-        const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
-            if (disabled) {
-                e.preventDefault();
-                return;
-            }
-            onSelect?.();
-        };
+const DropdownMenuItem = forwardRef<HTMLButtonElement, DropdownMenuItemProps>(function DropdownMenuItem(
+    { onSelect, danger, icon, children, className, disabled, ...rest },
+    ref
+): JSX.Element {
+    const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
+        if (disabled) {
+            e.preventDefault();
+            return;
+        }
+        onSelect?.();
+    };
 
-        return (
-            <button
-                ref={ref}
-                type="button"
-                role="menuitem"
-                className={cn('ix-dropdown__item', className)}
-                data-danger={danger ? '' : undefined}
-                disabled={disabled}
-                aria-disabled={disabled ? 'true' : undefined}
-                onClick={handleClick}
-                {...rest}
-            >
-                {icon}
-                {children}
-            </button>
-        );
-    },
-);
+    return (
+        <button
+            ref={ref}
+            type="button"
+            role="menuitem"
+            className={cn('ix-dropdown__item', className)}
+            data-danger={danger ? '' : undefined}
+            disabled={disabled}
+            aria-disabled={disabled ? 'true' : undefined}
+            onClick={handleClick}
+            {...rest}
+        >
+            {icon}
+            {children}
+        </button>
+    );
+});
 
 DropdownMenuItem.displayName = 'DropdownMenu.Item';
 
@@ -204,18 +203,12 @@ DropdownMenuItem.displayName = 'DropdownMenu.Item';
 
 export type DropdownMenuDividerProps = HTMLAttributes<HTMLHRElement>;
 
-const DropdownMenuDivider = forwardRef<HTMLHRElement, DropdownMenuDividerProps>(
-    function DropdownMenuDivider({ className, ...rest }, ref): JSX.Element {
-        return (
-            <hr
-                ref={ref}
-                role="separator"
-                className={cn('ix-dropdown__divider', className)}
-                {...rest}
-            />
-        );
-    },
-);
+const DropdownMenuDivider = forwardRef<HTMLHRElement, DropdownMenuDividerProps>(function DropdownMenuDivider(
+    { className, ...rest },
+    ref
+): JSX.Element {
+    return <hr ref={ref} role="separator" className={cn('ix-dropdown__divider', className)} {...rest} />;
+});
 
 DropdownMenuDivider.displayName = 'DropdownMenu.Divider';
 
@@ -234,7 +227,7 @@ export type DropdownMenuSubProps = {
 
 const DropdownMenuSub = forwardRef<HTMLElement, DropdownMenuSubProps>(function DropdownMenuSub(
     { open: controlledOpen, onOpenChange, children, className, ...rest },
-    ref,
+    ref
 ): JSX.Element {
     const hostRef = useRef<HTMLElement | null>(null);
     const isControlled = controlledOpen !== undefined;
@@ -325,7 +318,7 @@ const DropdownMenuSubTrigger = forwardRef<HTMLButtonElement, DropdownMenuSubTrig
                 <span className="ix-dropdown__chevron" aria-hidden="true" />
             </button>
         );
-    },
+    }
 );
 
 DropdownMenuSubTrigger.displayName = 'DropdownMenu.SubTrigger';
@@ -338,15 +331,16 @@ export type DropdownMenuSubContentProps = HTMLAttributes<HTMLDivElement> & {
     children?: ReactNode;
 };
 
-const DropdownMenuSubContent = forwardRef<HTMLDivElement, DropdownMenuSubContentProps>(
-    function DropdownMenuSubContent({ children, className, ...rest }, ref): JSX.Element {
-        return (
-            <div ref={ref} className={cn('ix-dropdown__menu', className)} role="menu" {...rest}>
-                {children}
-            </div>
-        );
-    },
-);
+const DropdownMenuSubContent = forwardRef<HTMLDivElement, DropdownMenuSubContentProps>(function DropdownMenuSubContent(
+    { children, className, ...rest },
+    ref
+): JSX.Element {
+    return (
+        <div ref={ref} className={cn('ix-dropdown__menu', className)} role="menu" {...rest}>
+            {children}
+        </div>
+    );
+});
 
 DropdownMenuSubContent.displayName = 'DropdownMenu.SubContent';
 
@@ -361,4 +355,3 @@ DropdownMenu.Divider = DropdownMenuDivider;
 DropdownMenu.Sub = DropdownMenuSub;
 DropdownMenu.SubTrigger = DropdownMenuSubTrigger;
 DropdownMenu.SubContent = DropdownMenuSubContent;
-

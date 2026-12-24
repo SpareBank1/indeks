@@ -625,7 +625,7 @@ describe('Table HTML-attributter', () => {
                     data-testid="body"
                     empty={<Table.Empty ref={empty} title="Ingen treff" id="tom" className="min" />}
                 />
-            </Table>,
+            </Table>
         );
         const tbody = container.querySelector('tbody')!;
         expect(tbody.id).toBe('rader');

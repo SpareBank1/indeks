@@ -107,9 +107,7 @@ export const MedTooltip: Story = {
 export const HTML: Story = {
     render: () => (
         <ix-field>
-            <label>
-                Land
-            </label>
+            <label>Land</label>
             <span data-field="description">Velg landet du bor i</span>
             <div className="ix-select-wrapper">
                 <select className="ix-select" name="land">

@@ -118,11 +118,22 @@ export class IxPhoneNumberField extends HTMLElement {
     // Inputene vi har markert via data-error-field: ID-en til feilmeldingen vi
     // la i aria-describedby, og det forfatteren selv hadde satt, så det kan
     // legges tilbake når markeringen fjernes.
-    private _markedInvalid: WeakMap<HTMLInputElement, { id: string; ownInvalid: string | null; ownDescribedBy: boolean }> =
-        new WeakMap();
+    private _markedInvalid: WeakMap<
+        HTMLInputElement,
+        { id: string; ownInvalid: string | null; ownDescribedBy: boolean }
+    > = new WeakMap();
 
     static get observedAttributes(): string[] {
-        return ['disabled', 'readonly', 'required', 'data-countries', 'data-country-code', 'data-default-country-code', 'data-error-field', 'lang'];
+        return [
+            'disabled',
+            'readonly',
+            'required',
+            'data-countries',
+            'data-country-code',
+            'data-default-country-code',
+            'data-error-field',
+            'lang',
+        ];
     }
 
     connectedCallback(): void {
@@ -171,7 +182,9 @@ export class IxPhoneNumberField extends HTMLElement {
             if (!legend.id) legend.id = `ix-phone-number-field-legend-${this._instanceId}`;
             this.setAttribute('aria-labelledby', legend.id);
         } else if (import.meta.env.DEV) {
-            console.warn('[ix-phone-number-field] Mangler [data-field="legend"]. Legg til en synlig eller visuelt skjult legend-tekst — uten den får ikke gruppen et tilgjengelig navn.');
+            console.warn(
+                '[ix-phone-number-field] Mangler [data-field="legend"]. Legg til en synlig eller visuelt skjult legend-tekst — uten den får ikke gruppen et tilgjengelig navn.'
+            );
         }
 
         // ── 3. aria-describedby (description + error) ─────────────────────────
@@ -197,9 +210,10 @@ export class IxPhoneNumberField extends HTMLElement {
         this._childObserver = new MutationObserver((mutations) => {
             if (this._filling) return;
 
-            const hasControlChange = mutations.some((m) =>
-                Array.from(m.addedNodes).some((n) => this._containsControl(n)) ||
-                Array.from(m.removedNodes).some((n) => this._containsControl(n))
+            const hasControlChange = mutations.some(
+                (m) =>
+                    Array.from(m.addedNodes).some((n) => this._containsControl(n)) ||
+                    Array.from(m.removedNodes).some((n) => this._containsControl(n))
             );
             if (hasControlChange) {
                 this._fillCombobox();
@@ -211,9 +225,10 @@ export class IxPhoneNumberField extends HTMLElement {
                 queueMicrotask(() => this._syncErrorField());
             }
 
-            const hasGroupFieldChange = mutations.some((m) =>
-                Array.from(m.addedNodes).some((n) => this._containsGroupField(n)) ||
-                Array.from(m.removedNodes).some((n) => this._containsGroupField(n))
+            const hasGroupFieldChange = mutations.some(
+                (m) =>
+                    Array.from(m.addedNodes).some((n) => this._containsGroupField(n)) ||
+                    Array.from(m.removedNodes).some((n) => this._containsGroupField(n))
             );
             if (hasGroupFieldChange) {
                 this._wireDescribedBy();
@@ -315,9 +330,10 @@ export class IxPhoneNumberField extends HTMLElement {
         const numberField = this.querySelector('[data-field="number"]');
         if (numberField) return numberField.querySelector<HTMLInputElement>('input');
         const combobox = this._combobox();
-        return Array.from(this.querySelectorAll<HTMLInputElement>('input')).find(
-            (input) => !combobox?.contains(input)
-        ) ?? null;
+        return (
+            Array.from(this.querySelectorAll<HTMLInputElement>('input')).find((input) => !combobox?.contains(input)) ??
+            null
+        );
     }
 
     // En suksessmelding (data-status="success") er ingen feil.
@@ -385,7 +401,13 @@ export class IxPhoneNumberField extends HTMLElement {
     // Speiler dataState-utledningen React tidligere gjorde i JSX.
     private _syncDataState(): void {
         const error = this.querySelector<HTMLElement>(':scope > [data-field="error"]');
-        const state = this._hasError(error) ? 'error' : this.hasAttribute('readonly') ? 'readonly' : this.hasAttribute('disabled') ? 'disabled' : null;
+        const state = this._hasError(error)
+            ? 'error'
+            : this.hasAttribute('readonly')
+              ? 'readonly'
+              : this.hasAttribute('disabled')
+                ? 'disabled'
+                : null;
         if (state) this.setAttribute('data-state', state);
         else this.removeAttribute('data-state');
     }
@@ -420,7 +442,12 @@ export class IxPhoneNumberField extends HTMLElement {
     // Per-kontroll-verdien snapshottes KUN når vi er i ferd med å overstyre den,
     // og gjenopprettes når group-toggelen slås av — forfatterens egen verdi
     // bevares dermed.
-    private _applyState(control: Element, isDisabled: boolean, isReadonly: boolean, mode: 'attribute' | 'property'): void {
+    private _applyState(
+        control: Element,
+        isDisabled: boolean,
+        isReadonly: boolean,
+        mode: 'attribute' | 'property'
+    ): void {
         this._applyFlag(control, 'disabled', isDisabled, this._ownDisabled, mode);
         this._applyFlag(control, 'readonly', isReadonly, this._ownReadonly, mode);
     }
@@ -567,15 +594,22 @@ export class IxPhoneNumberField extends HTMLElement {
         if (raw) {
             try {
                 const parsed: unknown = JSON.parse(raw);
-                if (Array.isArray(parsed) && parsed.every((o) => o && typeof o.value === 'string' && typeof o.label === 'string')) {
+                if (
+                    Array.isArray(parsed) &&
+                    parsed.every((o) => o && typeof o.value === 'string' && typeof o.label === 'string')
+                ) {
                     return parsed as CountryOption[];
                 }
                 if (import.meta.env.DEV) {
-                    console.warn('[ix-phone-number-field] data-countries er ikke en gyldig options-liste ({value,label}[]) — bruker innebygd landliste.');
+                    console.warn(
+                        '[ix-phone-number-field] data-countries er ikke en gyldig options-liste ({value,label}[]) — bruker innebygd landliste.'
+                    );
                 }
             } catch {
                 if (import.meta.env.DEV) {
-                    console.warn('[ix-phone-number-field] Kunne ikke parse data-countries som JSON — bruker innebygd landliste.');
+                    console.warn(
+                        '[ix-phone-number-field] Kunne ikke parse data-countries som JSON — bruker innebygd landliste.'
+                    );
                 }
             }
         }

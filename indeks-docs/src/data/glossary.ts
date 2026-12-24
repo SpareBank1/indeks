@@ -37,7 +37,7 @@ export const glossary = {
     },
     'Custom Elements API': {
         short: 'Webstandard-API for å definere egne HTML-elementer med tilhørende logikk.',
-        long: 'Custom Elements API er en del av Web Components-standarden. Det lar utviklere registrere egne HTML-elementer (`customElements.define(\'ix-field\', IxField)`) med tilhørende klasse og livssyklus-metoder. Elementene fungerer i alle moderne nettlesere uten ekstra rammeverk.',
+        long: "Custom Elements API er en del av Web Components-standarden. Det lar utviklere registrere egne HTML-elementer (`customElements.define('ix-field', IxField)`) med tilhørende klasse og livssyklus-metoder. Elementene fungerer i alle moderne nettlesere uten ekstra rammeverk.",
         links: [
             {
                 label: 'Custom Elements på MDN',
@@ -87,7 +87,9 @@ export const glossary = {
     'npm provenance': {
         short: 'Kryptografisk kobling mellom en npm-pakke og GitHub Actions-kjøringen som produserte den.',
         long: 'npm provenance er en mekanisme der publiserte pakker signeres med kryptografisk bevis på at de ble bygget av en spesifikk GitHub Actions-kjøring fra en spesifikk commit i et spesifikk repo. Konsumenter kan verifisere at pakken faktisk kommer fra kildekoden og ikke er manipulert. Indeks publiserer alle pakker med provenance.',
-        links: [{ label: 'npm provenance-dokumentasjon', href: 'https://docs.npmjs.com/generating-provenance-statements' }],
+        links: [
+            { label: 'npm provenance-dokumentasjon', href: 'https://docs.npmjs.com/generating-provenance-statements' },
+        ],
     },
     OKLCH: {
         short: 'Perseptuelt uniformt fargerom der lik lightness-verdi gir lik opplevd lysstyrke.',

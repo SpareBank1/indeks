@@ -3,8 +3,7 @@ import { usePreferences } from '@site/src/preferences/PreferencesContext';
 import { OPEN_PREFERENCES_EVENT } from './PreferencesButton';
 import styles from './PreferencesOnboarding.module.css';
 
-const openPreferences = () =>
-    window.dispatchEvent(new CustomEvent(OPEN_PREFERENCES_EVENT));
+const openPreferences = () => window.dispatchEvent(new CustomEvent(OPEN_PREFERENCES_EVENT));
 
 export default function PreferencesOnboarding() {
     const { preferences } = usePreferences();
@@ -27,9 +26,7 @@ export default function PreferencesOnboarding() {
             <Heading as="h2" size="sm">
                 Tilpass dokumentasjonen
             </Heading>
-            <Text as="p">
-                Velg teknologi og andre innstillinger så tilpasser vi eksemplene til stacken din.
-            </Text>
+            <Text as="p">Velg teknologi og andre innstillinger så tilpasser vi eksemplene til stacken din.</Text>
             <div className={styles.choices}>
                 <Button variant="primary" onClick={openPreferences}>
                     Åpne innstillinger

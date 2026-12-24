@@ -10,8 +10,8 @@ const meta = {
         label: 'Hva regnes som helsemessige begrensninger?',
         children: (
             <p>
-                Med helsemessige begrensninger mener vi funksjonshemming, sykdom eller skade som
-                påvirker hverdagen din over tid.
+                Med helsemessige begrensninger mener vi funksjonshemming, sykdom eller skade som påvirker hverdagen din
+                over tid.
             </p>
         ),
     },
@@ -68,8 +68,8 @@ export const HTML: Story = {
             <summary>Hva regnes som helsemessige begrensninger?</summary>
             <div className="ix-read-more__content">
                 <p>
-                    Med helsemessige begrensninger mener vi funksjonshemming, sykdom eller skade som
-                    påvirker hverdagen din over tid.
+                    Med helsemessige begrensninger mener vi funksjonshemming, sykdom eller skade som påvirker hverdagen
+                    din over tid.
                 </p>
             </div>
         </details>

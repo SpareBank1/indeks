@@ -29,7 +29,7 @@ export type ReadMoreProps = {
  */
 export const ReadMore = forwardRef<HTMLDetailsElement, ReadMoreProps>(function ReadMore(
     { label, children, defaultOpen = false, className, ...rest },
-    ref,
+    ref
 ): JSX.Element {
     return (
         <details

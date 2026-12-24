@@ -33,12 +33,12 @@
     min-width: 0;
 }
 
-.ix-message__body>p {
+.ix-message__body > p {
     margin: 0;
 }
 
 /* Strekkes ikke, ellers blir fokusringen like bred som meldingen. */
-.ix-message__body>.ix-link-text {
+.ix-message__body > .ix-link-text {
     align-self: flex-start;
 }
 

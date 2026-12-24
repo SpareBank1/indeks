@@ -20,7 +20,9 @@ describe('Spinner', () => {
     });
 
     it('bruker loadingLabel over label', () => {
-        const { container } = render(createElement(Spinner, { label: 'Henter data...', loadingLabel: 'Vennligst vent' }));
+        const { container } = render(
+            createElement(Spinner, { label: 'Henter data...', loadingLabel: 'Vennligst vent' })
+        );
         expect(container.querySelector('[aria-label="Vennligst vent"]')).toBeTruthy();
     });
 
@@ -50,7 +52,7 @@ describe('Spinner innebygd tekst', () => {
 
     it('loadingLabel vinner over innebygd tekst', () => {
         const { container } = render(
-            createElement('div', { lang: 'en' }, createElement(Spinner, { loadingLabel: 'Vent' })),
+            createElement('div', { lang: 'en' }, createElement(Spinner, { loadingLabel: 'Vent' }))
         );
         expect(labelOf(container)).toBe('Vent');
     });

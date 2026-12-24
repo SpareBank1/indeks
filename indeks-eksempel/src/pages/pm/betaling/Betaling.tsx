@@ -92,7 +92,11 @@ export default function PMBetaling() {
                         description="Oversikt over tidligere betalinger og overføringer"
                     />
                 </Surface>
-                <Surface border="default" radius="md" className="ix-mt-xl ix-w-full ix-items-center ix-p-xl ix-gap-lg ix-max-w-sm ">
+                <Surface
+                    border="default"
+                    radius="md"
+                    className="ix-mt-xl ix-w-full ix-items-center ix-p-xl ix-gap-lg ix-max-w-sm "
+                >
                     Hva synes du om denne siden?
                     <HStack gap="xs">
                         <Button variant="secondary">

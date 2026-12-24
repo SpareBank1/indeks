@@ -213,7 +213,9 @@ describe('TextField', () => {
     });
 
     it('formatLive={false} tvinger innebygd variant til blur (rå ved fokus)', () => {
-        const { container } = render(<TextField label="Telefon" name="tlf" format="phone" defaultValue="12345678" formatLive={false} />);
+        const { container } = render(
+            <TextField label="Telefon" name="tlf" format="phone" defaultValue="12345678" formatLive={false} />
+        );
         const input = screen.getByRole('textbox') as HTMLInputElement;
         expect(input.value).toBe('123 45 678');
         input.focus();
@@ -246,10 +248,13 @@ describe('TextField', () => {
     describe('controlled formatering (mirror-modell)', () => {
         // Mirror-modell: synlig input viser formatert tekst (live) eller rå ved
         // fokus (blur); en skjult input[type=hidden] bærer den rå verdien.
-        const mirrorValue = (container: HTMLElement): string | undefined => (container.querySelector('input[type="hidden"]') as HTMLInputElement | null)?.value;
+        const mirrorValue = (container: HTMLElement): string | undefined =>
+            (container.querySelector('input[type="hidden"]') as HTMLInputElement | null)?.value;
 
         it('synlig input viser formatert (live), mirror holder rå (controlled)', () => {
-            const { container } = render(<TextField label="Tlf" name="tlf" format="phone" value="12345678" onChange={() => {}} />);
+            const { container } = render(
+                <TextField label="Tlf" name="tlf" format="phone" value="12345678" onChange={() => {}} />
+            );
             const input = screen.getByRole('textbox') as HTMLInputElement;
             expect(input.value).toBe('123 45 678');
             expect(mirrorValue(container)).toBe('12345678');
@@ -279,7 +284,13 @@ describe('TextField', () => {
                 const [v, setV] = useState('12345678');
                 return (
                     <>
-                        <TextField label="Tlf" name="tlf" format="phone" value={v} onChange={(e) => setV((e.target as HTMLInputElement).value)} />
+                        <TextField
+                            label="Tlf"
+                            name="tlf"
+                            format="phone"
+                            value={v}
+                            onChange={(e) => setV((e.target as HTMLInputElement).value)}
+                        />
                         <button onClick={() => setV('87654321')}>sett ny</button>
                     </>
                 );
@@ -295,7 +306,9 @@ describe('TextField', () => {
 
         it('onChange gir rå verdi i live-modus (form/input.value er formatert)', () => {
             const onChange = vi.fn();
-            const { container } = render(<TextField label="Tlf" name="tlf" format="phone" defaultValue="" onChange={onChange} />);
+            const { container } = render(
+                <TextField label="Tlf" name="tlf" format="phone" defaultValue="" onChange={onChange} />
+            );
             const input = screen.getByRole('textbox') as HTMLInputElement;
             input.value = '12345678';
             input.setSelectionRange(8, 8);
@@ -319,7 +332,8 @@ describe('TextField', () => {
         // inputen, slik at RHF register() kan lese rå via `ref.value`, skrive rå via
         // `ref.value = …` (re-formaterer), og fokusere ved feil. Uten formatter
         // forwardes den ekte inputen som før.
-        const mirrorValue = (container: HTMLElement): string | undefined => (container.querySelector('input[type="hidden"]') as HTMLInputElement | null)?.value;
+        const mirrorValue = (container: HTMLElement): string | undefined =>
+            (container.querySelector('input[type="hidden"]') as HTMLInputElement | null)?.value;
 
         it('formatter-ref er en proxy (ikke HTMLInputElement) med value/focus/name', () => {
             const ref = createRef<HTMLInputElement>();

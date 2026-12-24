@@ -124,29 +124,25 @@ describe('Pagination', () => {
         });
 
         it('viser korrekt layout med siblingCount=2', () => {
-            const { container } = render(
-                <Pagination {...defaultProps} page={10} count={20} siblingCount={2} />,
-            );
+            const { container } = render(<Pagination {...defaultProps} page={10} count={20} siblingCount={2} />);
             expect(getLayout(container)).toEqual([1, '...', 8, 9, 10, 11, 12, '...', 20]);
         });
 
         it('viser korrekt layout med boundaryCount=2', () => {
-            const { container } = render(
-                <Pagination {...defaultProps} page={10} count={20} boundaryCount={2} />,
-            );
+            const { container } = render(<Pagination {...defaultProps} page={10} count={20} boundaryCount={2} />);
             expect(getLayout(container)).toEqual([1, 2, '...', 9, 10, 11, '...', 19, 20]);
         });
 
         it('viser korrekt layout med siblingCount=2 og boundaryCount=2', () => {
             const { container } = render(
-                <Pagination {...defaultProps} page={10} count={20} siblingCount={2} boundaryCount={2} />,
+                <Pagination {...defaultProps} page={10} count={20} siblingCount={2} boundaryCount={2} />
             );
             expect(getLayout(container)).toEqual([1, 2, '...', 8, 9, 10, 11, 12, '...', 19, 20]);
         });
 
         it('viser alle sider uten ellipsis når count er liten nok', () => {
             const { container } = render(
-                <Pagination {...defaultProps} page={5} count={7} siblingCount={1} boundaryCount={1} />,
+                <Pagination {...defaultProps} page={5} count={7} siblingCount={1} boundaryCount={1} />
             );
             expect(getLayout(container)).toEqual([1, 2, 3, 4, 5, 6, 7]);
         });
@@ -171,18 +167,22 @@ describe('Pagination', () => {
             render(
                 <div lang="nn-NO">
                     <Pagination {...base} />
-                </div>,
+                </div>
             );
             expect(screen.getByRole('button', { name: 'Førre side' })).toBeTruthy();
         });
 
         it('gir hver seksjon sitt språk', () => {
-            render(<div lang="nb-NO"><Pagination {...base} /></div>);
+            render(
+                <div lang="nb-NO">
+                    <Pagination {...base} />
+                </div>
+            );
             const nav = screen.getByRole('navigation');
             render(
                 <div lang="en-GB">
                     <Pagination {...base} />
-                </div>,
+                </div>
             );
             expect(nav.getAttribute('aria-label')).toBe('Sidenavigering');
             expect(screen.getByRole('navigation', { name: 'Pagination' })).toBeTruthy();
@@ -193,7 +193,7 @@ describe('Pagination', () => {
             render(
                 <div lang="en-GB">
                     <Pagination {...base} nextLabel="Videre" />
-                </div>,
+                </div>
             );
             expect(screen.getByRole('button', { name: 'Videre' })).toBeTruthy();
             expect(screen.getByRole('button', { name: 'Previous page' })).toBeTruthy();
@@ -207,7 +207,16 @@ describe('Pagination', () => {
     });
 
     it('sender HTML-attributter videre til nav', () => {
-        render(<Pagination page={1} count={3} onPageChange={() => {}} id="sider" data-testid="paginering" aria-label="Resultater" />);
+        render(
+            <Pagination
+                page={1}
+                count={3}
+                onPageChange={() => {}}
+                id="sider"
+                data-testid="paginering"
+                aria-label="Resultater"
+            />
+        );
         const nav = screen.getByTestId('paginering');
         expect(nav.id).toBe('sider');
         expect(nav.getAttribute('aria-label')).toBe('Resultater');

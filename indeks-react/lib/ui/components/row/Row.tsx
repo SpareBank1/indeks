@@ -133,84 +133,83 @@ interface RowComponent {
  * interaktiv rad er en `<div>` med én lenke eller knapp i tittelen; CSS
  * strekker klikkflaten over hele raden, så det finnes bare ett interaktivt mål.
  */
-export const Row = forwardRef<HTMLDivElement, RowProps | RowLinkAsProps<ElementType>>(function Row(
-    props,
-    ref
-): JSX.Element {
-    const {
-        title,
-        titleAs: TitleTag = 'p',
-        titleId,
-        subtitle,
-        description,
-        leading,
-        trailing,
-        trailingControl,
-        href,
-        linkProps,
-        linkAs,
-        onClick,
-        buttonProps,
-        navigation,
-        externalLabel,
-        className,
-        ...rest
-    } = props;
+export const Row = forwardRef<HTMLDivElement, RowProps | RowLinkAsProps<ElementType>>(
+    function Row(props, ref): JSX.Element {
+        const {
+            title,
+            titleAs: TitleTag = 'p',
+            titleId,
+            subtitle,
+            description,
+            leading,
+            trailing,
+            trailingControl,
+            href,
+            linkProps,
+            linkAs,
+            onClick,
+            buttonProps,
+            navigation,
+            externalLabel,
+            className,
+            ...rest
+        } = props;
 
-    const external = navigation === 'external';
-    const Link = (linkAs ?? 'a') as ElementType;
+        const external = navigation === 'external';
+        const Link = (linkAs ?? 'a') as ElementType;
 
-    let titleContent: ReactNode = title;
-    if (href !== undefined || linkAs !== undefined) {
-        titleContent = (
-            <Link
-                {...linkProps}
-                className="ix-row__action"
-                href={href}
-                target={external ? '_blank' : undefined}
-                rel={external ? 'noopener noreferrer' : undefined}
-            >
-                {title}
-                {external && (
-                    <>
-                        {' '}
-                        <span className="ix-sr-only">{externalLabel}</span>
-                    </>
+        let titleContent: ReactNode = title;
+        if (href !== undefined || linkAs !== undefined) {
+            titleContent = (
+                <Link
+                    {...linkProps}
+                    className="ix-row__action"
+                    href={href}
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noopener noreferrer' : undefined}
+                >
+                    {title}
+                    {external && (
+                        <>
+                            {' '}
+                            <span className="ix-sr-only">{externalLabel}</span>
+                        </>
+                    )}
+                </Link>
+            );
+        } else if (onClick) {
+            titleContent = (
+                <button {...buttonProps} type="button" className="ix-row__action" onClick={onClick}>
+                    {title}
+                </button>
+            );
+        }
+
+        return (
+            <div ref={ref} className={cn('ix-row', className)} {...rest}>
+                {leading}
+                <div className="ix-row__body">
+                    <div className="ix-row__content">
+                        <TitleTag id={titleId} className="ix-row__title">
+                            {titleContent}
+                        </TitleTag>
+                        {hasContent(subtitle) && <p className="ix-row__subtitle">{subtitle}</p>}
+                        {hasContent(description) && <p className="ix-row__description">{description}</p>}
+                    </div>
+                    {hasContent(trailing) && <div className="ix-row__trailing">{trailing}</div>}
+                </div>
+                {hasContent(trailingControl) && <div className="ix-row__control">{trailingControl}</div>}
+                {navigation && (
+                    <Icon
+                        name={external ? 'open_in_new' : 'keyboard_arrow_right'}
+                        className="ix-row__nav-icon"
+                        aria-hidden
+                    />
                 )}
-            </Link>
-        );
-    } else if (onClick) {
-        titleContent = (
-            <button {...buttonProps} type="button" className="ix-row__action" onClick={onClick}>
-                {title}
-            </button>
+            </div>
         );
     }
-
-    return (
-        <div ref={ref} className={cn('ix-row', className)} {...rest}>
-            {leading}
-            <div className="ix-row__body">
-                <div className="ix-row__content">
-                    <TitleTag id={titleId} className="ix-row__title">
-                        {titleContent}
-                    </TitleTag>
-                    {hasContent(subtitle) && <p className="ix-row__subtitle">{subtitle}</p>}
-                    {hasContent(description) && <p className="ix-row__description">{description}</p>}
-                </div>
-                {hasContent(trailing) && <div className="ix-row__trailing">{trailing}</div>}
-            </div>
-            {hasContent(trailingControl) && <div className="ix-row__control">{trailingControl}</div>}
-            {navigation && (
-                <Icon
-                    name={external ? 'open_in_new' : 'keyboard_arrow_right'}
-                    className="ix-row__nav-icon"
-                    aria-hidden
-                />
-            )}
-        </div>
-    );
-}) as unknown as RowComponent;
+) as unknown as RowComponent;
 
 Row.displayName = 'Row';
 Row.Leading = RowLeading;

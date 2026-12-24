@@ -14,7 +14,7 @@ function renderBasic() {
                 <Accordion.Header>Tittel 2</Accordion.Header>
                 <Accordion.Content>Innhold 2</Accordion.Content>
             </Accordion.Item>
-        </Accordion>,
+        </Accordion>
     );
 }
 
@@ -52,7 +52,7 @@ describe('Accordion', () => {
                     <Accordion.Header>Tittel 2</Accordion.Header>
                     <Accordion.Content>Innhold 2</Accordion.Content>
                 </Accordion.Item>
-            </Accordion>,
+            </Accordion>
         );
         const [a, b] = details(container);
         expect(a.open).toBe(true);
@@ -66,7 +66,7 @@ describe('Accordion', () => {
                     <Accordion.Header>Tittel</Accordion.Header>
                     <Accordion.Content>Innhold</Accordion.Content>
                 </Accordion.Item>
-            </Accordion>,
+            </Accordion>
         );
         expect(details(container)[0].open).toBe(true);
     });
@@ -78,7 +78,7 @@ describe('Accordion', () => {
                     <Accordion.Header>T</Accordion.Header>
                     <Accordion.Content>I</Accordion.Content>
                 </Accordion.Item>
-            </Accordion>,
+            </Accordion>
         );
         expect(container.firstElementChild?.classList.contains('custom')).toBe(true);
     });
@@ -91,7 +91,7 @@ describe('Accordion', () => {
                     <Accordion.Header>T</Accordion.Header>
                     <Accordion.Content>I</Accordion.Content>
                 </Accordion.Item>
-            </Accordion>,
+            </Accordion>
         );
         expect(ref.current?.classList.contains('ix-accordion')).toBe(true);
     });
@@ -105,7 +105,7 @@ describe('Accordion', () => {
                     </Accordion.Header>
                     <Accordion.Content>Innhold</Accordion.Content>
                 </Accordion.Item>
-            </Accordion>,
+            </Accordion>
         );
         expect(screen.getByTestId('ikon')).toBeTruthy();
         expect(screen.getByText(/Tittel/)).toBeTruthy();
@@ -122,7 +122,7 @@ describe('Accordion', () => {
                         Innhold
                     </Accordion.Content>
                 </Accordion.Item>
-            </Accordion>,
+            </Accordion>
         );
         expect(screen.getByTestId('acc').getAttribute('lang')).toBe('en-GB');
         expect(screen.getByTestId('acc').id).toBe('faq');
@@ -140,7 +140,7 @@ describe('Accordion', () => {
                         Innhold
                     </Accordion.Content>
                 </Accordion.Item>
-            </Accordion>,
+            </Accordion>
         );
         expect(screen.getByTestId('acc').className).toBe('ix-accordion egen');
         expect(screen.getByTestId('content').className).toBe('ix-accordion__content egen');

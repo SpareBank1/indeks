@@ -175,7 +175,8 @@ export const PhoneNumberField = forwardRef<IxPhoneNumberFieldElement, PhoneNumbe
     // meldingen gjelder (data-error-field), så det andre ikke blir rødt uten
     // en forklaring.
     const errorField = countryErrorMessage?.trim() ? 'country' : errorMessage?.trim() ? 'number' : undefined;
-    const shownError = errorField === 'country' ? countryErrorMessage : errorField === 'number' ? errorMessage : undefined;
+    const shownError =
+        errorField === 'country' ? countryErrorMessage : errorField === 'number' ? errorMessage : undefined;
 
     return (
         <ix-phone-number-field

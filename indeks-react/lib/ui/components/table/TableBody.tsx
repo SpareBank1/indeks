@@ -12,7 +12,7 @@ export type TableBodyProps = {
 /** Radområdet. Viser loading mens tabellen laster, og `empty` når det ikke er rader. */
 export const TableBody = forwardRef<HTMLTableSectionElement, TableBodyProps>(function TableBody(
     { children, empty, ...rest },
-    ref,
+    ref
 ): JSX.Element {
     const { loading, loadingLabel } = useTableContext();
     const hasRows = Children.toArray(children).length > 0;
@@ -47,7 +47,7 @@ export type TableEmptyProps = {
 /** Rad for ingen treff. Spenner over alle kolonnene. */
 export const TableEmpty = forwardRef<HTMLTableRowElement, TableEmptyProps>(function TableEmpty(
     { title, children, className, ...rest },
-    ref,
+    ref
 ): JSX.Element {
     return (
         <tr {...rest} ref={ref} className={cn('ix-table__empty', className)}>

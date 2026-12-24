@@ -550,11 +550,17 @@ describe('run — gammel URL-form på disk', () => {
 describe('run — --check ser npm-installert versjon, ikke bare CDN-URL-er', () => {
     function skrivInstallertPakke(navn: string, versjon: string) {
         mkdirSync(join(tmp, 'node_modules', navn), { recursive: true });
-        writeFileSync(join(tmp, 'node_modules', navn, 'package.json'), JSON.stringify({ name: navn, version: versjon }));
+        writeFileSync(
+            join(tmp, 'node_modules', navn, 'package.json'),
+            JSON.stringify({ name: navn, version: versjon })
+        );
     }
 
     test('feiler med exit 1 når npm-installert web-versjon avviker, selv om alle CDN-URL-er matcher', () => {
-        writeFileSync(join(tmp, 'index.html'), `<link href="https://cdn.sparebank1.no/indeks/css/${OWN_VERSION}/index.css">`);
+        writeFileSync(
+            join(tmp, 'index.html'),
+            `<link href="https://cdn.sparebank1.no/indeks/css/${OWN_VERSION}/index.css">`
+        );
         writeFileSync(
             join(tmp, 'package.json'),
             JSON.stringify({ name: 'demo', dependencies: { '@sb1/indeks-web': '^0.1.0' } })
@@ -569,7 +575,10 @@ describe('run — --check ser npm-installert versjon, ikke bare CDN-URL-er', () 
     });
 
     test('gir exit 0 når npm-installert versjon matcher og alle CDN-URL-er matcher', () => {
-        writeFileSync(join(tmp, 'index.html'), `<link href="https://cdn.sparebank1.no/indeks/css/${OWN_VERSION}/index.css">`);
+        writeFileSync(
+            join(tmp, 'index.html'),
+            `<link href="https://cdn.sparebank1.no/indeks/css/${OWN_VERSION}/index.css">`
+        );
         writeFileSync(
             join(tmp, 'package.json'),
             JSON.stringify({ name: 'demo', dependencies: { '@sb1/indeks-css': '^0.1.0' } })
@@ -583,7 +592,10 @@ describe('run — --check ser npm-installert versjon, ikke bare CDN-URL-er', () 
     });
 
     test('uendret oppførsel når pakken ikke er npm-installert i det hele tatt', () => {
-        writeFileSync(join(tmp, 'index.html'), `<link href="https://cdn.sparebank1.no/indeks/css/${OWN_VERSION}/index.css">`);
+        writeFileSync(
+            join(tmp, 'index.html'),
+            `<link href="https://cdn.sparebank1.no/indeks/css/${OWN_VERSION}/index.css">`
+        );
         fangConsole();
 
         const exit = run(['node', 'bin', 'sync-cdn', '--root', tmp, '--check']);
@@ -592,7 +604,10 @@ describe('run — --check ser npm-installert versjon, ikke bare CDN-URL-er', () 
     });
 
     test('teller ikke som avvik når pakken bare er deklarert, ikke faktisk installert', () => {
-        writeFileSync(join(tmp, 'index.html'), `<link href="https://cdn.sparebank1.no/indeks/css/${OWN_VERSION}/index.css">`);
+        writeFileSync(
+            join(tmp, 'index.html'),
+            `<link href="https://cdn.sparebank1.no/indeks/css/${OWN_VERSION}/index.css">`
+        );
         writeFileSync(
             join(tmp, 'package.json'),
             JSON.stringify({ name: 'demo', dependencies: { '@sb1/indeks-web': '^0.1.0' } })
@@ -635,7 +650,10 @@ describe('run — --check ser npm-installert versjon, ikke bare CDN-URL-er', () 
     });
 
     test('feilrapporten er tydelig merket, ikke bare en fortsettelse av «alt matcher»', () => {
-        writeFileSync(join(tmp, 'index.html'), `<link href="https://cdn.sparebank1.no/indeks/css/${OWN_VERSION}/index.css">`);
+        writeFileSync(
+            join(tmp, 'index.html'),
+            `<link href="https://cdn.sparebank1.no/indeks/css/${OWN_VERSION}/index.css">`
+        );
         writeFileSync(
             join(tmp, 'package.json'),
             JSON.stringify({ name: 'demo', dependencies: { '@sb1/indeks-web': '^0.1.0' } })
@@ -657,13 +675,19 @@ describe('run — --check ser npm-installert versjon, ikke bare CDN-URL-er', () 
 describe('run — --check finner npm-installert versjon via hoisting', () => {
     function skrivInstallertPakke(dir: string, navn: string, versjon: string) {
         mkdirSync(join(dir, 'node_modules', navn), { recursive: true });
-        writeFileSync(join(dir, 'node_modules', navn, 'package.json'), JSON.stringify({ name: navn, version: versjon }));
+        writeFileSync(
+            join(dir, 'node_modules', navn, 'package.json'),
+            JSON.stringify({ name: navn, version: versjon })
+        );
     }
 
     test('finner avviket i node_modules to nivåer over --root, og forklarer hvor', () => {
         const appRoot = join(tmp, 'packages', 'app');
         mkdirSync(appRoot, { recursive: true });
-        writeFileSync(join(appRoot, 'index.html'), `<link href="https://cdn.sparebank1.no/indeks/css/${OWN_VERSION}/index.css">`);
+        writeFileSync(
+            join(appRoot, 'index.html'),
+            `<link href="https://cdn.sparebank1.no/indeks/css/${OWN_VERSION}/index.css">`
+        );
         writeFileSync(
             join(appRoot, 'package.json'),
             JSON.stringify({ name: 'app', dependencies: { '@sb1/indeks-web': '^0.1.0' } })
@@ -675,13 +699,18 @@ describe('run — --check finner npm-installert versjon via hoisting', () => {
         const exit = run(['node', 'bin', 'sync-cdn', '--root', appRoot, '--check']);
 
         expect(exit).toBe(1);
-        expect(output()).toContain(`web: npm 0.1.0 installert (funnet i ../../node_modules), forventet ${OWN_VERSION} ✗`);
+        expect(output()).toContain(
+            `web: npm 0.1.0 installert (funnet i ../../node_modules), forventet ${OWN_VERSION} ✗`
+        );
     });
 
     test('teller ikke som avvik når den hoistede versjonen matcher', () => {
         const appRoot = join(tmp, 'packages', 'app');
         mkdirSync(appRoot, { recursive: true });
-        writeFileSync(join(appRoot, 'index.html'), `<link href="https://cdn.sparebank1.no/indeks/css/${OWN_VERSION}/index.css">`);
+        writeFileSync(
+            join(appRoot, 'index.html'),
+            `<link href="https://cdn.sparebank1.no/indeks/css/${OWN_VERSION}/index.css">`
+        );
         skrivInstallertPakke(tmp, '@sb1/indeks-web', OWN_VERSION);
         fangConsole();
 
@@ -693,7 +722,10 @@ describe('run — --check finner npm-installert versjon via hoisting', () => {
     test('lokal installasjon i --root selv vinner over en hoistet lenger opp', () => {
         const appRoot = join(tmp, 'packages', 'app');
         mkdirSync(appRoot, { recursive: true });
-        writeFileSync(join(appRoot, 'index.html'), `<link href="https://cdn.sparebank1.no/indeks/css/${OWN_VERSION}/index.css">`);
+        writeFileSync(
+            join(appRoot, 'index.html'),
+            `<link href="https://cdn.sparebank1.no/indeks/css/${OWN_VERSION}/index.css">`
+        );
         skrivInstallertPakke(appRoot, '@sb1/indeks-web', OWN_VERSION);
         skrivInstallertPakke(tmp, '@sb1/indeks-web', '0.1.0');
         const output = fangConsole();
@@ -709,11 +741,23 @@ describe('run — --check finner npm-installert versjon via hoisting', () => {
         const eksternRoot = mkdtempSync(join(tmpdir(), 'sync-cdn-ekstern-'));
         try {
             mkdirSync(appRoot, { recursive: true });
-            writeFileSync(join(appRoot, 'index.html'), `<link href="https://cdn.sparebank1.no/indeks/css/${OWN_VERSION}/index.css">`);
+            writeFileSync(
+                join(appRoot, 'index.html'),
+                `<link href="https://cdn.sparebank1.no/indeks/css/${OWN_VERSION}/index.css">`
+            );
             skrivInstallertPakke(eksternRoot, '@sb1/indeks-web', '0.1.0');
             const output = fangConsole();
 
-            const exit = run(['node', 'bin', 'sync-cdn', '--root', appRoot, '--check', '--node-modules-root', eksternRoot]);
+            const exit = run([
+                'node',
+                'bin',
+                'sync-cdn',
+                '--root',
+                appRoot,
+                '--check',
+                '--node-modules-root',
+                eksternRoot,
+            ]);
 
             expect(exit).toBe(1);
             expect(output()).toContain('installert (funnet i --node-modules-root');
@@ -727,7 +771,10 @@ describe('run — --check finner npm-installert versjon via hoisting', () => {
         const eksternRoot = mkdtempSync(join(tmpdir(), 'sync-cdn-ekstern-'));
         try {
             mkdirSync(appRoot, { recursive: true });
-            writeFileSync(join(appRoot, 'index.html'), `<link href="https://cdn.sparebank1.no/indeks/css/${OWN_VERSION}/index.css">`);
+            writeFileSync(
+                join(appRoot, 'index.html'),
+                `<link href="https://cdn.sparebank1.no/indeks/css/${OWN_VERSION}/index.css">`
+            );
             skrivInstallertPakke(eksternRoot, '@sb1/indeks-web', '0.1.0');
             fangConsole();
 

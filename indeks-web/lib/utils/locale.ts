@@ -9,7 +9,7 @@ export function localizedText<Key extends string>(
     element: Element,
     attribute: string,
     texts: (locale: Locale) => Record<Key, string>,
-    key: Key,
+    key: Key
 ): string {
     return element.getAttribute(attribute) || texts(resolveLocale(element))[key];
 }

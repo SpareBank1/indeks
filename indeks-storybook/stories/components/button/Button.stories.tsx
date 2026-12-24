@@ -68,9 +68,7 @@ export const LoadingVariants: Story = {
     name: 'Laster (alle varianter)',
     render: () => (
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-            <Button loading>
-                Primary
-            </Button>
+            <Button loading>Primary</Button>
             <Button variant="secondary" loading>
                 Secondary
             </Button>
@@ -83,7 +81,6 @@ export const LoadingVariants: Story = {
         </div>
     ),
 };
-
 
 export const WithIcon: Story = {
     args: { size: 'md' },

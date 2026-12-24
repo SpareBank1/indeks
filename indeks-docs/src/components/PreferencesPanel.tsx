@@ -73,10 +73,7 @@ type ToggleRowProps = {
 function ToggleRow({ title, description, checked, onChange }: ToggleRowProps) {
     const id = useId();
     return (
-        <label
-            htmlFor={id}
-            className={`${styles.row} ${checked ? styles.rowChecked : ''}`}
-        >
+        <label htmlFor={id} className={`${styles.row} ${checked ? styles.rowChecked : ''}`}>
             <span className={styles.text}>
                 <span className={styles.title}>{title}</span>
                 <span className={styles.description}>{description}</span>

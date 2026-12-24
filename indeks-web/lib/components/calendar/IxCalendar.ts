@@ -267,7 +267,9 @@ export class IxCalendar extends HTMLElement {
         const locale = intlLocale(this);
         const { y, m } = this._focused;
         const monthTitle = capitalize(
-            new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(toUtc({ y, m, d: 1 })),
+            new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+                toUtc({ y, m, d: 1 })
+            )
         );
 
         this._caption!.textContent = monthTitle;
@@ -442,8 +444,10 @@ export class IxCalendar extends HTMLElement {
             ArrowDown: () => addDays(current, 7),
             Home: () => addDays(current, -weekday),
             End: () => addDays(current, 6 - weekday),
-            PageUp: () => withMonth(current, current.y - (event.shiftKey ? 1 : 0), current.m - (event.shiftKey ? 0 : 1)),
-            PageDown: () => withMonth(current, current.y + (event.shiftKey ? 1 : 0), current.m + (event.shiftKey ? 0 : 1)),
+            PageUp: () =>
+                withMonth(current, current.y - (event.shiftKey ? 1 : 0), current.m - (event.shiftKey ? 0 : 1)),
+            PageDown: () =>
+                withMonth(current, current.y + (event.shiftKey ? 1 : 0), current.m + (event.shiftKey ? 0 : 1)),
         };
         const move = moves[event.key];
         if (!move) return;

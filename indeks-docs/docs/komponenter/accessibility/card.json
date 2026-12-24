@@ -1,87 +1,120 @@
 {
-  "component": "Card",
-  "lastReviewed": "2026-12-02",
-  "consumerResponsibilities": [
-    {
-      "summary": "Skriv en tittel som forklarer hvor kortet leder",
-      "details": "Tittelen er lenketeksten, og dermed det skjermlesere leser som lenkenavn — også når brukeren lister opp alle lenker på siden. Bruk unike og beskrivende titler (\"Brukskonto\", ikke \"Les mer\"). Undertittel, beskrivelse og tag er ikke en del av lenkenavnet. Ikke overstyr lenkenavnet med aria-label via linkProps — da kan navnet slutte å inneholde den synlige tittelen.",
-      "wcag": ["2.4.4", "2.4.6", "2.5.3"]
-    },
-    {
-      "summary": "Velg riktig overskriftsnivå for tittelen",
-      "details": "Tittelen rendres som <h3> som standard. Sett titleAs (React) eller bytt elementet (HTML) slik at nivået passer i sidens overskriftshierarki, f.eks. h2 når kortene ligger rett under sidens h1. Bruk span hvis kortet ikke skal stå i overskriftsstrukturen.",
-      "wcag": ["1.3.1", "2.4.6"]
-    },
-    {
-      "summary": "Sett riktig lang for ekstern lenke",
-      "details": "Ved ekstern lenke åpnes siden i ny fane. Komponenten viser open_in_new-ikonet. React-komponenten legger til teksten selv ut fra lang (\"(åpnes i ny fane)\", \"(opnast i ny fane)\", \"(opens in a new tab)\"), og externalLabel overstyrer den. I HTML legges teksten i et .ix-sr-only-element inni lenken.",
-      "wcag": ["3.2.5", "2.4.4"]
-    },
-    {
-      "summary": "Gi media-bilder riktig alternativ tekst",
-      "details": "Bilder i media-feltet må ha alt-attributt. Er bildet rent dekorativt (vanligvis, siden tittelen bærer meningen), bruk alt=\"\". Illustrasjoner og leading-ikoner er dekorative og skal være skjult for skjermlesere (aria-hidden=\"true\" på svg, alt=\"\" på img).",
-      "wcag": ["1.1.1"]
-    },
-    {
-      "summary": "Ikke legg andre interaktive elementer inni kortet",
-      "details": "Hele kortet er én lenke via et usynlig lag over flaten. Knapper, lenker eller skjemafelt inni kortet vil ligge under dette laget, være vanskelige å treffe og gi to mål på samme flate. Trenger innholdet egne handlinger, bruk Surface med vanlige lenker og knapper.",
-      "wcag": ["2.5.3", "2.1.1"]
-    }
-  ],
-  "handled": [
-    { "id": "1.3.1", "notes": "Tittelen er en ekte overskrift med en native <a> inni. Undertittel og beskrivelse er vanlige avsnitt i DOM-rekkefølge." },
-    { "id": "1.3.2", "notes": "Media og leading står før innholdet i DOM og visuelt; leserekkefølgen er lik i begge." },
-    { "id": "1.4.1", "notes": "Klikkbarhet vises med understreket tittel og navigasjonsikon i hviletilstand — ikke farge alene, og ikke bare ved hover." },
-    { "id": "1.4.3", "notes": "Tittel og undertittel bruker foreground-main-default/-subtle, som oppfyller 4.5:1 mot surface-main i både lys og mørk modus." },
-    { "id": "1.4.4", "notes": "Typografi bruker font-size-tokens og relativ linjehøyde — skalerer ved 200 % zoom." },
-    { "id": "1.4.10", "notes": "Mobile first: fungerer ved 320 px uten horisontal scroll. Lange ord brytes, og horisontal media er begrenset til 40 % av kortbredden." },
-    { "id": "1.4.11", "notes": "Fokusringen bruker border-focus-default (over 11:1 mot flaten i lys og mørk modus). Kortet identifiseres som lenke av understreket tittel og navigasjonsikon; kortkanten er avgrensning, ikke det som viser at kortet er klikkbart, og er derfor ikke underlagt 3:1-kravet." },
-    { "id": "1.4.12", "notes": "Ingen faste høyder på tekstinnhold; kortet vokser med økt linje- og bokstavavstand." },
-    { "id": "2.1.1", "notes": "Native <a> — nås med Tab og aktiveres med Enter, uten JavaScript." },
-    { "id": "2.1.2", "notes": "Ingen fokusfelle; Tab og Shift+Tab flytter videre." },
-    { "id": "2.4.3", "notes": "Én fokuserbar lenke per kort, i DOM-rekkefølge." },
-    { "id": "2.4.7", "notes": "Fokusringen tegnes rundt hele kortet ved :focus-visible, ikke bare rundt tittelteksten." },
-    { "id": "2.4.11", "notes": "Fokusringen ligger utenfor kortets kant og skjules ikke av innholdet i kortet." },
-    { "id": "2.5.2", "notes": "Native lenke aktiveres ved slipp (click), ikke ved trykk ned." },
-    { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: lenken dekker hele kortet." },
-    { "id": "2.3.3", "notes": "Overganger på kant og fokusring slås av med prefers-reduced-motion: reduce." },
-    { "id": "3.2.1", "notes": "Fokus utløser ingen kontekstendring." },
-    { "id": "4.1.2", "notes": "Native <a> gir rollen lenke og navn fra tittelen. Navigasjonsikonet er aria-hidden, så det ikke forstyrrer lenkenavnet." }
-  ],
-  "issues": [],
-  "notRelevant": [
-    { "id": "1.2.1" },
-    { "id": "1.2.2" },
-    { "id": "1.2.3" },
-    { "id": "1.2.4" },
-    { "id": "1.2.5" },
-    { "id": "1.3.5", "reason": "Ikke et skjemafelt som ber om personlig informasjon." },
-    { "id": "1.4.2" },
-    { "id": "1.4.5", "reason": "Komponenten inneholder ikke tekst som bilde; media-bilder er konsumentens innhold." },
-    { "id": "1.4.13", "reason": "Ingen innhold vises ved hover eller fokus." },
-    { "id": "2.1.4" },
-    { "id": "2.2.1" },
-    { "id": "2.2.2" },
-    { "id": "2.3.1" },
-    { "id": "2.4.1" },
-    { "id": "2.4.2", "reason": "Sidetittel er ikke kortets ansvar." },
-    { "id": "3.1.1" },
-    { "id": "3.1.2" },
-    { "id": "3.2.2", "reason": "Ingen skjemakontroller." },
-    { "id": "3.3.1" },
-    { "id": "3.3.2" },
-    { "id": "3.3.3" },
-    { "id": "3.3.4" },
-    { "id": "4.1.3", "reason": "Kortet genererer ingen statusmeldinger." }
-  ],
-  "keyboard": [
-    { "key": "Tab", "action": "Flytter fokus til kortets lenke; fokusringen vises rundt hele kortet" },
-    { "key": "Shift+Tab", "action": "Flytter fokus til forrige fokuserbare element" },
-    { "key": "Enter", "action": "Følger lenken" }
-  ],
-  "screenReader": [
-    "Ved fokus: \"[tittel], lenke\" (i overskriftsnavigasjon: \"[tittel], overskrift nivå 3, lenke\")",
-    "Ekstern lenke: \"[tittel] [externalLabel], lenke\"",
-    "Undertittel, beskrivelse og tag leses som vanlig tekst når brukeren leser videre i kortet"
-  ]
+    "component": "Card",
+    "lastReviewed": "2026-12-02",
+    "consumerResponsibilities": [
+        {
+            "summary": "Skriv en tittel som forklarer hvor kortet leder",
+            "details": "Tittelen er lenketeksten, og dermed det skjermlesere leser som lenkenavn — også når brukeren lister opp alle lenker på siden. Bruk unike og beskrivende titler (\"Brukskonto\", ikke \"Les mer\"). Undertittel, beskrivelse og tag er ikke en del av lenkenavnet. Ikke overstyr lenkenavnet med aria-label via linkProps — da kan navnet slutte å inneholde den synlige tittelen.",
+            "wcag": ["2.4.4", "2.4.6", "2.5.3"]
+        },
+        {
+            "summary": "Velg riktig overskriftsnivå for tittelen",
+            "details": "Tittelen rendres som <h3> som standard. Sett titleAs (React) eller bytt elementet (HTML) slik at nivået passer i sidens overskriftshierarki, f.eks. h2 når kortene ligger rett under sidens h1. Bruk span hvis kortet ikke skal stå i overskriftsstrukturen.",
+            "wcag": ["1.3.1", "2.4.6"]
+        },
+        {
+            "summary": "Sett riktig lang for ekstern lenke",
+            "details": "Ved ekstern lenke åpnes siden i ny fane. Komponenten viser open_in_new-ikonet. React-komponenten legger til teksten selv ut fra lang (\"(åpnes i ny fane)\", \"(opnast i ny fane)\", \"(opens in a new tab)\"), og externalLabel overstyrer den. I HTML legges teksten i et .ix-sr-only-element inni lenken.",
+            "wcag": ["3.2.5", "2.4.4"]
+        },
+        {
+            "summary": "Gi media-bilder riktig alternativ tekst",
+            "details": "Bilder i media-feltet må ha alt-attributt. Er bildet rent dekorativt (vanligvis, siden tittelen bærer meningen), bruk alt=\"\". Illustrasjoner og leading-ikoner er dekorative og skal være skjult for skjermlesere (aria-hidden=\"true\" på svg, alt=\"\" på img).",
+            "wcag": ["1.1.1"]
+        },
+        {
+            "summary": "Ikke legg andre interaktive elementer inni kortet",
+            "details": "Hele kortet er én lenke via et usynlig lag over flaten. Knapper, lenker eller skjemafelt inni kortet vil ligge under dette laget, være vanskelige å treffe og gi to mål på samme flate. Trenger innholdet egne handlinger, bruk Surface med vanlige lenker og knapper.",
+            "wcag": ["2.5.3", "2.1.1"]
+        }
+    ],
+    "handled": [
+        {
+            "id": "1.3.1",
+            "notes": "Tittelen er en ekte overskrift med en native <a> inni. Undertittel og beskrivelse er vanlige avsnitt i DOM-rekkefølge."
+        },
+        {
+            "id": "1.3.2",
+            "notes": "Media og leading står før innholdet i DOM og visuelt; leserekkefølgen er lik i begge."
+        },
+        {
+            "id": "1.4.1",
+            "notes": "Klikkbarhet vises med understreket tittel og navigasjonsikon i hviletilstand — ikke farge alene, og ikke bare ved hover."
+        },
+        {
+            "id": "1.4.3",
+            "notes": "Tittel og undertittel bruker foreground-main-default/-subtle, som oppfyller 4.5:1 mot surface-main i både lys og mørk modus."
+        },
+        {
+            "id": "1.4.4",
+            "notes": "Typografi bruker font-size-tokens og relativ linjehøyde — skalerer ved 200 % zoom."
+        },
+        {
+            "id": "1.4.10",
+            "notes": "Mobile first: fungerer ved 320 px uten horisontal scroll. Lange ord brytes, og horisontal media er begrenset til 40 % av kortbredden."
+        },
+        {
+            "id": "1.4.11",
+            "notes": "Fokusringen bruker border-focus-default (over 11:1 mot flaten i lys og mørk modus). Kortet identifiseres som lenke av understreket tittel og navigasjonsikon; kortkanten er avgrensning, ikke det som viser at kortet er klikkbart, og er derfor ikke underlagt 3:1-kravet."
+        },
+        {
+            "id": "1.4.12",
+            "notes": "Ingen faste høyder på tekstinnhold; kortet vokser med økt linje- og bokstavavstand."
+        },
+        { "id": "2.1.1", "notes": "Native <a> — nås med Tab og aktiveres med Enter, uten JavaScript." },
+        { "id": "2.1.2", "notes": "Ingen fokusfelle; Tab og Shift+Tab flytter videre." },
+        { "id": "2.4.3", "notes": "Én fokuserbar lenke per kort, i DOM-rekkefølge." },
+        {
+            "id": "2.4.7",
+            "notes": "Fokusringen tegnes rundt hele kortet ved :focus-visible, ikke bare rundt tittelteksten."
+        },
+        { "id": "2.4.11", "notes": "Fokusringen ligger utenfor kortets kant og skjules ikke av innholdet i kortet." },
+        { "id": "2.5.2", "notes": "Native lenke aktiveres ved slipp (click), ikke ved trykk ned." },
+        { "id": "2.5.8", "notes": "Klikkflaten er minst 24×24 px: lenken dekker hele kortet." },
+        { "id": "2.3.3", "notes": "Overganger på kant og fokusring slås av med prefers-reduced-motion: reduce." },
+        { "id": "3.2.1", "notes": "Fokus utløser ingen kontekstendring." },
+        {
+            "id": "4.1.2",
+            "notes": "Native <a> gir rollen lenke og navn fra tittelen. Navigasjonsikonet er aria-hidden, så det ikke forstyrrer lenkenavnet."
+        }
+    ],
+    "issues": [],
+    "notRelevant": [
+        { "id": "1.2.1" },
+        { "id": "1.2.2" },
+        { "id": "1.2.3" },
+        { "id": "1.2.4" },
+        { "id": "1.2.5" },
+        { "id": "1.3.5", "reason": "Ikke et skjemafelt som ber om personlig informasjon." },
+        { "id": "1.4.2" },
+        {
+            "id": "1.4.5",
+            "reason": "Komponenten inneholder ikke tekst som bilde; media-bilder er konsumentens innhold."
+        },
+        { "id": "1.4.13", "reason": "Ingen innhold vises ved hover eller fokus." },
+        { "id": "2.1.4" },
+        { "id": "2.2.1" },
+        { "id": "2.2.2" },
+        { "id": "2.3.1" },
+        { "id": "2.4.1" },
+        { "id": "2.4.2", "reason": "Sidetittel er ikke kortets ansvar." },
+        { "id": "3.1.1" },
+        { "id": "3.1.2" },
+        { "id": "3.2.2", "reason": "Ingen skjemakontroller." },
+        { "id": "3.3.1" },
+        { "id": "3.3.2" },
+        { "id": "3.3.3" },
+        { "id": "3.3.4" },
+        { "id": "4.1.3", "reason": "Kortet genererer ingen statusmeldinger." }
+    ],
+    "keyboard": [
+        { "key": "Tab", "action": "Flytter fokus til kortets lenke; fokusringen vises rundt hele kortet" },
+        { "key": "Shift+Tab", "action": "Flytter fokus til forrige fokuserbare element" },
+        { "key": "Enter", "action": "Følger lenken" }
+    ],
+    "screenReader": [
+        "Ved fokus: \"[tittel], lenke\" (i overskriftsnavigasjon: \"[tittel], overskrift nivå 3, lenke\")",
+        "Ekstern lenke: \"[tittel] [externalLabel], lenke\"",
+        "Undertittel, beskrivelse og tag leses som vanlig tekst når brukeren leser videre i kortet"
+    ]
 }

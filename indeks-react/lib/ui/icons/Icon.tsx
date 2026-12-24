@@ -23,15 +23,9 @@ interface IconComponent {
 
 export const Icon = forwardRef(function Icon(
     props: IconProps<ElementType>,
-    ref: ForwardedRef<HTMLElement>,
+    ref: ForwardedRef<HTMLElement>
 ): JSX.Element {
-    const {
-        as: Component = 'ix-icon',
-        className,
-        name,
-        size = 'md',
-        ...restProps
-    } = props;
+    const { as: Component = 'ix-icon', className, name, size = 'md', ...restProps } = props;
 
     return (
         <Component

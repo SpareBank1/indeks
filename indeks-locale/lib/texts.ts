@@ -32,7 +32,7 @@ export function createTexts<Texts extends Record<string, unknown>>(entries: {
         let texts = cache.get(locale);
         if (!texts) {
             texts = Object.fromEntries(
-                Object.entries(entries).map(([key, perLocale]) => [key, (perLocale as PerLocale<unknown>)[locale]]),
+                Object.entries(entries).map(([key, perLocale]) => [key, (perLocale as PerLocale<unknown>)[locale]])
             ) as Texts;
             cache.set(locale, texts);
         }

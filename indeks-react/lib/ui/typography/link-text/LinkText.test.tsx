@@ -6,13 +6,21 @@ import { LinkText } from './LinkText';
 describe('LinkText', () => {
     it('sender ref til elementet', () => {
         const ref = createRef<HTMLElement>();
-        const { container } = render(<LinkText href="#" ref={ref}>Lenke</LinkText>);
+        const { container } = render(
+            <LinkText href="#" ref={ref}>
+                Lenke
+            </LinkText>
+        );
         expect(ref.current).toBe(container.firstElementChild);
     });
 
     it('sender ref til elementet fra as', () => {
         const ref = createRef<HTMLElement>();
-        render(<LinkText as="button" ref={ref}>Lenke</LinkText>);
+        render(
+            <LinkText as="button" ref={ref}>
+                Lenke
+            </LinkText>
+        );
         expect(ref.current?.tagName).toBe('BUTTON');
     });
 
@@ -28,17 +36,29 @@ describe('LinkText', () => {
     });
 
     it('sets data-active when isActive', () => {
-        const { container } = render(<LinkText href="#" isActive>Lenke</LinkText>);
+        const { container } = render(
+            <LinkText href="#" isActive>
+                Lenke
+            </LinkText>
+        );
         expect(container.querySelector('a')?.hasAttribute('data-active')).toBe(true);
     });
 
     it('sets data-no-underline when underline is false', () => {
-        const { container } = render(<LinkText href="#" underline={false}>Lenke</LinkText>);
+        const { container } = render(
+            <LinkText href="#" underline={false}>
+                Lenke
+            </LinkText>
+        );
         expect(container.querySelector('a')?.hasAttribute('data-no-underline')).toBe(true);
     });
 
     it('has only the block class besides className', () => {
-        const { container } = render(<LinkText href="#" isActive underline={false} className="custom">Lenke</LinkText>);
+        const { container } = render(
+            <LinkText href="#" isActive underline={false} className="custom">
+                Lenke
+            </LinkText>
+        );
         expect(container.querySelector('a')?.className).toBe('ix-link-text custom');
     });
 });

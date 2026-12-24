@@ -200,7 +200,15 @@ export const Table = forwardRef<HTMLElement, TableProps>(function Table(
     }, [keysSignature]);
 
     const context = useMemo(
-        () => ({ variant, sort, selectedKeys: selectedSet, selectAllLabel, name: groupName, loading, loadingLabel: loadingText }),
+        () => ({
+            variant,
+            sort,
+            selectedKeys: selectedSet,
+            selectAllLabel,
+            name: groupName,
+            loading,
+            loadingLabel: loadingText,
+        }),
         [variant, sort, selectedSet, selectAllLabel, groupName, loading, loadingText]
     );
 

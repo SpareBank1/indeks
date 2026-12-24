@@ -12,7 +12,11 @@ describe('Surface', () => {
 
     it('sender ref til elementet fra as', () => {
         const ref = createRef<HTMLElement>();
-        render(<Surface as="section" ref={ref}>test</Surface>);
+        render(
+            <Surface as="section" ref={ref}>
+                test
+            </Surface>
+        );
         expect(ref.current?.tagName).toBe('SECTION');
     });
 

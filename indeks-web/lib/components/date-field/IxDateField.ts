@@ -471,8 +471,7 @@ export class IxDateField extends HTMLElement {
 
     private _syncMode(): void {
         const picker = this.getAttribute('data-picker');
-        this._mode =
-            picker === 'calendar' || (picker !== 'native' && this._media?.matches) ? 'calendar' : 'native';
+        this._mode = picker === 'calendar' || (picker !== 'native' && this._media?.matches) ? 'calendar' : 'native';
         // På touch med nettleserens velger fanger den gjennomsiktige native-inputen
         // trykket og åpner OS-velgeren direkte. Ellers slipper den pekeren gjennom
         // til knappen (pointer-events: none), som åpner kalenderen eller kaller

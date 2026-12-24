@@ -1,9 +1,5 @@
 import { GetLocalVariablesResponse } from '@figma/rest-api-spec';
-import {
-    FlattenedTokensByFile,
-    generatePostVariablesPayload,
-    readJsonFiles,
-} from './token_import';
+import { FlattenedTokensByFile, generatePostVariablesPayload, readJsonFiles } from './token_import';
 
 jest.mock('fs', () => {
     const MOCK_FILE_INFO: { [fileName: string]: string } = {
@@ -112,20 +108,14 @@ describe('readJsonFiles', () => {
                 'tokens/collection1.mode1.2.json',
                 'tokens/collection1.mode1.3.json',
             ]);
-        }).toThrowError(
-            'Duplicate collection and mode in file: tokens/collection1.mode1.2.json',
-        );
+        }).toThrowError('Duplicate collection and mode in file: tokens/collection1.mode1.2.json');
     });
 
     it('handles file names that do not match the expected format', () => {
         expect(() => {
-            readJsonFiles([
-                'tokens/collection1.mode1.json',
-                'tokens/collection2.mode1.json',
-                'foo.json',
-            ]);
+            readJsonFiles(['tokens/collection1.mode1.json', 'tokens/collection2.mode1.json', 'foo.json']);
         }).toThrowError(
-            'Invalid tokens file name: foo.json. File names must be in the format: {collectionName}.{modeName}.json',
+            'Invalid tokens file name: foo.json. File names must be in the format: {collectionName}.{modeName}.json'
         );
     });
 
@@ -141,9 +131,7 @@ describe('readJsonFiles', () => {
     it('handles empty files', () => {
         expect(() => {
             readJsonFiles(['empty_file.mode1.json']);
-        }).toThrowError(
-            'Invalid tokens file: empty_file.mode1.json. File is empty.',
-        );
+        }).toThrowError('Invalid tokens file: empty_file.mode1.json. File is empty.');
     });
 });
 
@@ -201,10 +189,7 @@ describe('generatePostVariablesPayload', () => {
             },
         };
 
-        const result = generatePostVariablesPayload(
-            tokensByFile,
-            localVariablesResponse,
-        );
+        const result = generatePostVariablesPayload(tokensByFile, localVariablesResponse);
         expect(result.variableCollections).toEqual([
             {
                 action: 'CREATE',
@@ -374,12 +359,7 @@ describe('generatePostVariablesPayload', () => {
                         remote: false,
                         key: 'variableKey',
                         hiddenFromPublishing: false,
-                        variableIds: [
-                            'VariableID:2:1',
-                            'VariableID:2:2',
-                            'VariableID:2:3',
-                            'VariableID:2:4',
-                        ],
+                        variableIds: ['VariableID:2:1', 'VariableID:2:2', 'VariableID:2:3', 'VariableID:2:4'],
                     },
                 },
                 variables: {
@@ -510,10 +490,7 @@ describe('generatePostVariablesPayload', () => {
             },
         };
 
-        const result = generatePostVariablesPayload(
-            tokensByFile,
-            localVariablesResponse,
-        );
+        const result = generatePostVariablesPayload(tokensByFile, localVariablesResponse);
         expect(result.variableCollections).toEqual([
             {
                 action: 'CREATE',
@@ -711,10 +688,7 @@ describe('generatePostVariablesPayload', () => {
             },
         };
 
-        const result = generatePostVariablesPayload(
-            tokensByFile,
-            localVariablesResponse,
-        );
+        const result = generatePostVariablesPayload(tokensByFile, localVariablesResponse);
 
         expect(result).toEqual({
             variableCollections: [],
@@ -808,10 +782,7 @@ describe('generatePostVariablesPayload', () => {
             },
         };
 
-        const result = generatePostVariablesPayload(
-            tokensByFile,
-            localVariablesResponse,
-        );
+        const result = generatePostVariablesPayload(tokensByFile, localVariablesResponse);
 
         expect(result).toEqual({
             variableCollections: [],
@@ -907,9 +878,7 @@ describe('generatePostVariablesPayload', () => {
 
         expect(() => {
             generatePostVariablesPayload(tokensByFile, localVariablesResponse);
-        }).toThrowError(
-            `Cannot update remote variable "var1" in collection "collection"`,
-        );
+        }).toThrowError(`Cannot update remote variable "var1" in collection "collection"`);
     });
 
     it('updates aliases to remote variables', () => {
@@ -1004,10 +973,7 @@ describe('generatePostVariablesPayload', () => {
             },
         };
 
-        const result = generatePostVariablesPayload(
-            tokensByFile,
-            localVariablesResponse,
-        );
+        const result = generatePostVariablesPayload(tokensByFile, localVariablesResponse);
 
         expect(result.variableCollections).toEqual([]);
         expect(result.variableModes).toEqual([]);

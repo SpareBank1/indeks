@@ -60,7 +60,7 @@ const felter = new Map(
             ...(k.klasser ?? []).map((tekst) => ({ tekst, kilde: 'klasse' as const })),
             ...(ffeFelter.get(k.navn) ?? []),
         ] satisfies Felt[],
-    ]),
+    ])
 );
 
 function poengFor(ord: string, felt: Felt): number {
@@ -105,7 +105,14 @@ export function sokKomponenter(query: string): KomponentTreff[] {
                 ? { komponent: k, poeng }
                 : felt.kilde === 'side'
                   ? { komponent: k, poeng, href: felt.href, tittel: felt.tittel }
-                  : { komponent: k, poeng, treffPå: felt.tekst, treffKilde: felt.kilde, href: felt.href, tittel: felt.tittel },
+                  : {
+                        komponent: k,
+                        poeng,
+                        treffPå: felt.tekst,
+                        treffKilde: felt.kilde,
+                        href: felt.href,
+                        tittel: felt.tittel,
+                    }
         );
     }
 
@@ -113,6 +120,6 @@ export function sokKomponenter(query: string): KomponentTreff[] {
         (a, b) =>
             b.poeng - a.poeng ||
             Number(!!a.komponent.status) - Number(!!b.komponent.status) ||
-            a.komponent.navn.localeCompare(b.komponent.navn, 'nb'),
+            a.komponent.navn.localeCompare(b.komponent.navn, 'nb')
     );
 }

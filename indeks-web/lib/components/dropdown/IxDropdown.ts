@@ -89,7 +89,8 @@ export class IxDropdown extends HTMLElement {
         if (this._menu) {
             if (this._onMenuKeydown) this._menu.removeEventListener('keydown', this._onMenuKeydown);
             if (this._onMenuClick) this._menu.removeEventListener('click', this._onMenuClick);
-            if (this._onMenuPointerenter) this._menu.removeEventListener('pointerenter', this._onMenuPointerenter, true);
+            if (this._onMenuPointerenter)
+                this._menu.removeEventListener('pointerenter', this._onMenuPointerenter, true);
         }
         if (this._onDocPointer) {
             document.removeEventListener('pointerdown', this._onDocPointer, true);
@@ -157,11 +158,11 @@ export class IxDropdown extends HTMLElement {
         if (this._isSubmenu) {
             this._trigger = this.querySelector<HTMLElement>(':scope > .ix-dropdown__item');
         } else {
-            this._trigger = Array.from(this.children).find(
-                (child): child is HTMLElement =>
-                    child instanceof HTMLElement &&
-                    !child.classList.contains('ix-dropdown__menu')
-            ) ?? null;
+            this._trigger =
+                Array.from(this.children).find(
+                    (child): child is HTMLElement =>
+                        child instanceof HTMLElement && !child.classList.contains('ix-dropdown__menu')
+                ) ?? null;
         }
 
         if (!this._trigger || !this._menu) {

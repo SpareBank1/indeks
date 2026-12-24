@@ -21,7 +21,7 @@ export type AccordionItemProps = {
  */
 export const AccordionItem = forwardRef<HTMLDetailsElement, AccordionItemProps>(function AccordionItem(
     { children, defaultOpen = false, className, ...rest },
-    ref,
+    ref
 ): JSX.Element {
     return (
         <details

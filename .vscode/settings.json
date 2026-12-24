@@ -2,5 +2,6 @@
     "editor.rulers": [120],
     "editor.wordWrap": "on",
     "editor.wordWrapColumn": 120,
-    "editor.formatOnSave": true
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "oxc.oxc-vscode"
 }

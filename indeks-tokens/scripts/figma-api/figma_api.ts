@@ -1,8 +1,4 @@
-import {
-    GetLocalVariablesResponse,
-    PostVariablesRequestBody,
-    PostVariablesResponse,
-} from '@figma/rest-api-spec';
+import { GetLocalVariablesResponse, PostVariablesRequestBody, PostVariablesResponse } from '@figma/rest-api-spec';
 
 export default class FigmaApi {
     private baseUrl = 'https://api.figma.com';
@@ -23,10 +19,7 @@ export default class FigmaApi {
         return resp.json() as Promise<GetLocalVariablesResponse>;
     }
 
-    async postVariables(
-        fileKey: string,
-        payload: PostVariablesRequestBody
-    ): Promise<PostVariablesResponse> {
+    async postVariables(fileKey: string, payload: PostVariablesRequestBody): Promise<PostVariablesResponse> {
         const resp = await fetch(`${this.baseUrl}/v1/files/${fileKey}/variables`, {
             method: 'POST',
             headers: {

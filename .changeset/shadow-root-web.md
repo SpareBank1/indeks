@@ -1,6 +1,6 @@
 ---
-"@sb1/indeks-web": patch
-"@sb1/indeks-locale": patch
+'@sb1/indeks-web': patch
+'@sb1/indeks-locale': patch
 ---
 
 Web componentene virker nå i en shadow root:

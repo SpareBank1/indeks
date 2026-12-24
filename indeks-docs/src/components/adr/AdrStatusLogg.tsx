@@ -27,9 +27,7 @@ export default function AdrStatusLogg({ historikk }: AdrStatusLoggProps) {
         <div className={styles.meta}>
             <div className={styles.statusRad}>
                 <span className={styles.label}>Status</span>
-                <span className={`${styles.badge} ${styles[statusColor[gjeldende.status]]}`}>
-                    {gjeldende.status}
-                </span>
+                <span className={`${styles.badge} ${styles[statusColor[gjeldende.status]]}`}>{gjeldende.status}</span>
             </div>
             {historikk.length > 1 && (
                 <table className={styles.tabell}>

@@ -19,7 +19,7 @@ export type SpinnerProps = {
 
 export const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(function Spinner(
     { className, label, loadingLabel, size = 'md', ...rest },
-    ref,
+    ref
 ): JSX.Element {
     const divRef = useRef<HTMLDivElement>(null);
     const setRef = useCallback(
@@ -28,7 +28,7 @@ export const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(function Spinner
             if (typeof ref === 'function') ref(node);
             else if (ref) ref.current = node;
         },
-        [ref],
+        [ref]
     );
     const texts = TEXTS(useLocale(divRef));
 

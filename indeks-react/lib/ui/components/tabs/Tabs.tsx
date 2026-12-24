@@ -31,7 +31,7 @@ export type TabsProps = {
 // aria-selected på fanene — samme kilde WC-en leser fra.
 export const Tabs = forwardRef<HTMLElement, TabsProps>(function Tabs(
     { value: controlledValue, defaultValue, onChange, children, className, ...rest },
-    ref,
+    ref
 ): JSX.Element {
     const hostRef = useRef<HTMLElement | null>(null);
 
@@ -58,7 +58,9 @@ export const Tabs = forwardRef<HTMLElement, TabsProps>(function Tabs(
         const host = hostRef.current;
         if (!host || !onChange) return;
         const handler = () => {
-            const selected = host.querySelector<HTMLElement>('ix-tab[aria-selected="true"], [role="tab"][aria-selected="true"]');
+            const selected = host.querySelector<HTMLElement>(
+                'ix-tab[aria-selected="true"], [role="tab"][aria-selected="true"]'
+            );
             const selectedValue = selected?.getAttribute('data-value');
             if (selectedValue != null) onChange(selectedValue);
         };

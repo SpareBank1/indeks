@@ -46,9 +46,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
     const hasFieldWrapper = description || errorMessage || tooltip;
 
     const checkboxContent = (
-        <div
-            className={`ix-checkbox${className && !hasFieldWrapper ? ` ${className}` : ''}`}
-        >
+        <div className={`ix-checkbox${className && !hasFieldWrapper ? ` ${className}` : ''}`}>
             <input
                 ref={inputRef}
                 {...inputAttrs}

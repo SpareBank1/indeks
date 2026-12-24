@@ -27,8 +27,10 @@ test('1.5 og 150 % skal være long', () => {
 
 test('andre tall og tokens gir ingen brudd', () => {
     assert.deepEqual(
-        tokens('.a { line-height: 1.125; } .b { line-height: var(--ix-line-height-component); } .c { line-height: 24px; }'),
-        [],
+        tokens(
+            '.a { line-height: 1.125; } .b { line-height: var(--ix-line-height-component); } .c { line-height: 24px; }'
+        ),
+        []
     );
 });
 

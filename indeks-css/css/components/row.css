@@ -185,8 +185,7 @@
 
 .ix-row__action::before {
     z-index: -1;
-    transition:
-        background-color var(--ix-transition-duration) var(--ix-transition-animation);
+    transition: background-color var(--ix-transition-duration) var(--ix-transition-animation);
 }
 
 /* Over innholdet, så klikk på ikoner og tekst også treffer kontrollen. */
@@ -196,8 +195,7 @@
     /* Innenfor raden: en liste med overflow: hidden klipper ikke ringen, og
        raden under dekker den ikke. all: unset har fjernet den native ringen. */
     outline-offset: calc(-1 * var(--ix-outline-width-default));
-    transition:
-        outline-color var(--ix-transition-duration) var(--ix-transition-animation);
+    transition: outline-color var(--ix-transition-duration) var(--ix-transition-animation);
 }
 
 .ix-row__action:hover::before {
